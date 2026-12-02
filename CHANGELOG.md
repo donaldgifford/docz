@@ -5,6 +5,16 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Documentation
+
+- *(impl)* Record the homelab check of both betas in IMPL-0033
+
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.5.0 for v2.7.0
+
+## [2.7.0-beta.2] - 2026-11-24
+
 ### Bug Fixes
 
 - *(ui)* Send a relative link to a type's README to the type's page
