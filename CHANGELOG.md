@@ -5,6 +5,10 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Bug Fixes
+
+- *(deps)* Bump react-router to 8.5.1 for CVE-2026-139995 and CVE-2026-139996
+
 ### Documentation
 
 - *(impl)* Record the homelab check of both betas in IMPL-0033
