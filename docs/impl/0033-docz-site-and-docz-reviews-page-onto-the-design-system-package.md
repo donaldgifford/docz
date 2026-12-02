@@ -694,12 +694,16 @@ This is the phase a reader sees.
   looked at while building; the comparison against the mockup, and what
   to accept where they differ, is a person's. The author does it on the
   beta.
-- [ ] Cut a beta from this branch and check it on the homelab (question
+- [x] Cut a beta from this branch and check it on the homelab (question
   5 below), since the release workflows' token wiring runs nowhere else.
-  **Deferred** - human required: `v2.7.0-beta.1` was cut from this
-  branch on 2026-11-23, on the author's word. `prerelease.yml` passed,
-  and chart `1.5.0-beta.1` and both images are published. Deploying it
-  to the homelab and checking it there is the author's.
+  `v2.7.0-beta.1` was cut on 2026-11-23 and `v2.7.0-beta.2` on
+  2026-11-24, both from this branch on the author's word;
+  `prerelease.yml` passed each time. The author ran both on the homelab.
+  Beta 1 found one fault, older than this plan: a relative link to a
+  type's `README.md` lost the repository from its URL. Beta 2 carries
+  the fix, and on 2026-12-02 the author confirmed it there, with links
+  to documents and pages unchanged and docz-api's spans still arriving
+  under the site's proxy span after the OpenTelemetry 1.47.0 bump.
 - [x] `ui/CLAUDE.md`: rewrite the routing, shell, and per-type accent
   paragraphs.
 
