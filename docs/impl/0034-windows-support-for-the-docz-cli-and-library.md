@@ -546,7 +546,7 @@ beta is cut by hand from its merge commit.
 - [x] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
   described as "`.docz.yaml` in your home directory". Bump
   `plugin.json` from 2.1.0.
-- [ ] `plugins/docz-html` skill: add
+- [x] `plugins/docz-html` skill: add
   `PowerShell(docz export html *)` and `PowerShell(docz validate *)`
   to `allowed-tools`; name `start` beside `open` for opening the page.
   Bump `plugin.json` from 0.3.1.

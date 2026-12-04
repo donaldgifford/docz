@@ -6,7 +6,7 @@ description: >-
   the repository. Use when the user asks for an HTML version, a
   walkthrough page, a page to share, or "docz html" for a document.
 argument-hint: "<id|path> [theme]"
-allowed-tools: Bash(docz export html *), Bash(docz validate *), Bash(open build/html/*), Read, Edit
+allowed-tools: Bash(docz export html *), Bash(docz validate *), PowerShell(docz export html *), PowerShell(docz validate *), Bash(open build/html/*), Read, Edit
 ---
 
 # docz-html
@@ -56,7 +56,8 @@ document (it has no docz frontmatter and no id).
 3. Report the path, the tabs the page has if the user asked about them,
    and anything the report lists: an unresolved link, or a problem such
    as a widget whose YAML did not validate. Open the page only when the
-   user asks to see it (`open build/html/<path>.html` on macOS).
+   user asks to see it (`open build/html/<path>.html` on macOS,
+   `start build/html/<path>.html` on Windows).
 
 ## Make it read better through the markdown
 
