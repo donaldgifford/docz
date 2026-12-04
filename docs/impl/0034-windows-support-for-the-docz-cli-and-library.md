@@ -352,8 +352,8 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   "repo-relative, forward-slashed on every host".
 - [x] `api/cli/*.schema.json`: the same words in each `path`
   description; bump each changed file's `$version`.
-- [ ] `just ui gen-cli-check` is green after the schema edits.
-- [ ] `pkg/doczcore/CLAUDE.md` and `cmd/CLAUDE.md`: the rule, and that
+- [x] `just ui gen-cli-check` is green after the schema edits.
+- [x] `pkg/doczcore/CLAUDE.md` and `cmd/CLAUDE.md`: the rule, and that
   an argument is accepted in either spelling.
 
 <!--docz:tasks:end-->
