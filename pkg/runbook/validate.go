@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
 )
@@ -72,6 +73,10 @@ var (
 //
 // No rule reads the clock.
 func Validate(doc []byte) []validate.Finding {
+	// The same conversion Parse makes, so the rules below read the bytes
+	// the parsed lines number.
+	doc = document.NormalizeLineEndings(doc)
+
 	parsed, err := Parse(doc)
 	if err != nil {
 		return []validate.Finding{parseFinding(err)}

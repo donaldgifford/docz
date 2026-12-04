@@ -215,7 +215,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] `document.LoadFrontmatter` returns normalised content, so
   `ScanDocuments`' `DocEntry.Content` is LF. Update both doc comments,
   which say "verbatim" and "raw".
-- [ ] The six type packages (`rfc`, `adr`, `design`, `impl`,
+- [x] The six type packages (`rfc`, `adr`, `design`, `impl`,
   `investigation`, `runbook`): `Parse` normalises first and returns
   `ErrUnsupportedLineEndings` only when a `\r` remains.
 - [ ] `validate.Document` normalises first. `checkFile` reports

@@ -404,8 +404,8 @@ func TestParse_Errors(t *testing.T) {
 			want: document.ErrNoFrontmatter,
 		},
 		{
-			name: "CR line endings",
-			doc:  []byte(strings.ReplaceAll(string(doc), "\n", "\r\n")),
+			name: "a lone CR",
+			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
 			want: document.ErrUnsupportedLineEndings,
 		},
 	}

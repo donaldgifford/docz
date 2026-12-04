@@ -11,14 +11,22 @@ import (
 
 // Parse interprets a DESIGN document. It never touches the filesystem.
 //
-// It fails for exactly two things: no frontmatter, and a carriage return
-// anywhere in the input. Nothing about the content can make it fail — a
+// It fails for exactly two things: no frontmatter, and a lone carriage
+// return. Nothing about the content can make it fail — a
 // document missing a section leaves that field zero and is reported by
 // validate.Document against the document's schema. The division is
 // deliberate, because a half-written design is the normal state of a design
 // and a parser that refused one would be useless during the thinking it
 // records.
+//
+// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// document checked out by Git for Windows gives the same Doc, line numbers
+// included, as the one git stores. A carriage return that ends no line is
+// the failure above.
 func Parse(doc []byte) (Doc, error) {
+	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
+	// a CR that ends no line.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return Doc{}, fmt.Errorf("design: %w", document.ErrUnsupportedLineEndings)
 	}

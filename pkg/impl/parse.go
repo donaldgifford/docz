@@ -22,13 +22,21 @@ var implementsID = regexp.MustCompile(`\b([A-Za-z][A-Za-z0-9]*-\d+)\b`)
 
 // Parse interprets an IMPL document. It never touches the filesystem.
 //
-// It fails for exactly three things: no frontmatter, CR line endings, and no
-// phases. Everything else a document might be missing leaves its field zero
+// It fails for exactly three things: no frontmatter, a lone carriage return,
+// and no phases. Everything else a document might be missing leaves its field zero
 // and is reported by validate.Document against the document's schema — the
 // division is deliberate, because a half-written plan is the normal state of
 // a plan and a parser that refused one would be useless during the work it
 // describes.
+//
+// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// document checked out by Git for Windows gives the same Doc, line numbers
+// included, as the one git stores. A carriage return that ends no line is
+// the failure above.
 func Parse(doc []byte) (Doc, error) {
+	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
+	// a CR that ends no line.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return Doc{}, fmt.Errorf("impl: %w", document.ErrUnsupportedLineEndings)
 	}

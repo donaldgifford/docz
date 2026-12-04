@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
 )
@@ -18,8 +19,8 @@ const (
 	//
 	// It is not one of the rule families: the rules below all describe a
 	// document that parsed. The design requires a single finding for a
-	// rejected document, and the two rejections — no frontmatter, CR line
-	// endings — have no rule of their own, so they get this. The generic tier
+	// rejected document, and the two rejections — no frontmatter, a lone
+	// carriage return — have no rule of their own, so they get this. The generic tier
 	// reports the same document's underlying problem in its own family, and
 	// this says only that the typed model is unavailable, which is why every
 	// other check is silent for it.
@@ -56,6 +57,10 @@ var adrIDPattern = regexp.MustCompile(`(?i)\bADR-\d+\b`)
 // a parsed Doc, so reporting more would mean guessing at a document the parser
 // could not read.
 func Validate(doc []byte) []validate.Finding {
+	// The same conversion Parse makes, so the rules below read the bytes
+	// the parsed lines number.
+	doc = document.NormalizeLineEndings(doc)
+
 	parsed, err := Parse(doc)
 	if err != nil {
 		return []validate.Finding{{
