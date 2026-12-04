@@ -260,10 +260,10 @@ twin on every host, and no writer produces a mixed file.
 - [x] `api/cli/inspect.schema.json` and `validate.schema.json`: say in
   `content` and `content_sha256`'s descriptions that they describe the
   LF document; bump `$version`.
-- [ ] `just build && just ui gen-review-fixture`, and confirm
+- [x] `just build && just ui gen-review-fixture`, and confirm
   `ui/e2e/fixtures/review-session.json` does not change (its
   documents are LF).
-- [ ] Amend DESIGN-0005 Decision 7 in place, with a pointer to
+- [x] Amend DESIGN-0005 Decision 7 in place, with a pointer to
   DESIGN-0030.
 - [ ] Doc comments: `document.ErrUnsupportedLineEndings`,
   `docparse.Markers`' note about the write side, each type package's
