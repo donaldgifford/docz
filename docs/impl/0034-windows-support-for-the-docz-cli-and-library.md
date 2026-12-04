@@ -159,6 +159,10 @@ its failures are the size of Phases 2 to 4.
 - [ ] Record the job's failures in the table under "Phase 1 results"
   below: the test, the package, and which of line endings, path
   separator, or something else caused it.
+  **Deferred - human required** (2026-12-04): the job runs only on
+  GitHub, and `feat/windows-support` has not been pushed. Push the
+  branch and open the pull request, then fill in the table from the
+  job's first run.
 - [x] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
   `test/parity`, `test/consumer`, `test/archive`), and why it calls
   `go test` and not `just`.
@@ -199,14 +203,14 @@ twin on every host, and no writer produces a mixed file.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `pkg/doczcore/document`: add
+- [x] `pkg/doczcore/document`: add
   `NormalizeLineEndings(b []byte) []byte`. It returns `b` itself when
   it holds no `\r`, and a new slice with every `\r\n` replaced by `\n`
   otherwise. A lone `\r` is left in place.
-- [ ] Unit tests: LF, CRLF, mixed, a lone CR, a CR as the last byte,
+- [x] Unit tests: LF, CRLF, mixed, a lone CR, a CR as the last byte,
   empty and nil input; the input is unchanged; the LF case returns the
   same backing array.
-- [ ] `FuzzNormalizeLineEndings`: the output holds no `\r\n`, and its
+- [x] `FuzzNormalizeLineEndings`: the output holds no `\r\n`, and its
   `\n` count equals the input's.
 - [ ] `document.LoadFrontmatter` returns normalised content, so
   `ScanDocuments`' `DocEntry.Content` is LF. Update both doc comments,
