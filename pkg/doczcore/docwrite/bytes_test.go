@@ -118,8 +118,21 @@ func TestSetStatusBytes(t *testing.T) {
 			err:    docwrite.ErrStatusFieldMissing,
 		},
 		{
-			name:   "CRLF is refused",
-			doc:    "---\r\nstatus: Draft\r\n---\r\n",
+			name:   "CRLF comes back as LF",
+			doc:    "---\r\nstatus: Draft\r\n---\r\nbody\r\n",
+			status: "Accepted",
+			want:   "---\nstatus: Accepted\n---\nbody\n",
+			old:    "Draft",
+		},
+		{
+			name:   "a lone CR is refused",
+			doc:    "---\nstatus: Draft\n---\nbo\rdy\n",
+			status: "Accepted",
+			err:    docwrite.ErrUnsupportedLineEndings,
+		},
+		{
+			name:   "a lone CR in a CRLF document is refused",
+			doc:    "---\r\nstatus: Draft\r\n---\r\nbo\rdy\r\n",
 			status: "Accepted",
 			err:    docwrite.ErrUnsupportedLineEndings,
 		},
@@ -145,6 +158,20 @@ func TestSetStatusBytes(t *testing.T) {
 
 			if err != nil {
 				t.Fatalf("SetStatusBytes: %v", err)
+			}
+
+			// The CRLF twin gives the LF document's output, byte for byte
+			// (DESIGN-0030 part 1).
+			twin := strings.ReplaceAll(strings.ReplaceAll(tt.doc, "\r\n", "\n"), "\n", "\r\n")
+
+			gotTwin, oldTwin, err := docwrite.SetStatusBytes([]byte(twin), tt.status)
+			if err != nil {
+				t.Fatalf("SetStatusBytes(CRLF twin): %v", err)
+			}
+
+			if !bytes.Equal(gotTwin, got) || oldTwin != old {
+				t.Errorf("SetStatusBytes(CRLF twin) = %q, %q; want the LF document's %q, %q",
+					gotTwin, oldTwin, got, old)
 			}
 
 			if string(got) != tt.want {
@@ -272,8 +299,15 @@ func TestSetTaskStateBytes(t *testing.T) {
 			err:     docwrite.ErrLineOutOfRange,
 		},
 		{
-			name:    "CRLF is refused",
-			doc:     "- [ ] first\r\n",
+			name:    "CRLF comes back as LF",
+			doc:     "- [ ] first\r\n- [ ] second\r\n",
+			line:    2,
+			checked: true,
+			want:    "- [ ] first\n- [x] second\n",
+		},
+		{
+			name:    "a lone CR is refused",
+			doc:     "- [ ] first\rmore\n",
 			line:    1,
 			checked: true,
 			err:     docwrite.ErrUnsupportedLineEndings,
@@ -300,6 +334,19 @@ func TestSetTaskStateBytes(t *testing.T) {
 
 			if err != nil {
 				t.Fatalf("SetTaskStateBytes: %v", err)
+			}
+
+			// The CRLF twin gives the LF document's output, byte for byte, for
+			// the same line number (DESIGN-0030 part 1).
+			twin := strings.ReplaceAll(strings.ReplaceAll(tt.doc, "\r\n", "\n"), "\n", "\r\n")
+
+			gotTwin, err := docwrite.SetTaskStateBytes([]byte(twin), tt.line, tt.checked)
+			if err != nil {
+				t.Fatalf("SetTaskStateBytes(CRLF twin): %v", err)
+			}
+
+			if !bytes.Equal(gotTwin, got) {
+				t.Errorf("SetTaskStateBytes(CRLF twin) = %q, want the LF document's %q", gotTwin, got)
 			}
 
 			if string(got) != tt.want {

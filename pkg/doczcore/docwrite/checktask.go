@@ -8,6 +8,7 @@ import (
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 )
 
 // Sentinel errors returned by SetTaskState and CheckTask, distinguishable
@@ -63,7 +64,8 @@ func CheckTask(path string, line int) error {
 //   - ErrNotTaskItem if the line is not a checkbox task item.
 //   - ErrTaskAlreadyChecked or ErrTaskAlreadyUnchecked if the item already
 //     holds the requested state.
-//   - ErrUnsupportedLineEndings if the file uses CR/CRLF endings.
+//   - ErrUnsupportedLineEndings if the file holds a lone CR. A CRLF file
+//     is read, and written back in LF.
 //   - os.ReadFile / os.WriteFile errors, wrapped with path.
 func SetTaskState(path string, line int, checked bool) error {
 	content, err := os.ReadFile(path)
@@ -91,11 +93,16 @@ func SetTaskState(path string, line int, checked bool) error {
 // API and commits through it too. The input is not modified: the splice lands
 // in a copy, so a caller may keep or reuse what it passed in.
 //
+// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// which moves no line, so line means the same thing either way and the result
+// is the whole document in LF.
+//
 // Errors are bare sentinels, with no path or line in them. The caller knows
 // which line it asked for, and the wrapper above adds both.
 func SetTaskStateBytes(doc []byte, line int, checked bool) ([]byte, error) {
-	// Reject CR/CRLF up front: the line scan below assumes LF, and a
-	// silent rewrite of a CRLF file would corrupt its endings.
+	// CRLF in, LF out. A CR left after that ends no line, and the line scan
+	// below would splice around it, so it is refused.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return nil, ErrUnsupportedLineEndings
 	}

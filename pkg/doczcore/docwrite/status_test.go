@@ -242,8 +242,8 @@ func TestSetStatus_Errors(t *testing.T) {
 		wantErr error
 	}{
 		{
-			name:    "crlf endings",
-			input:   "---\r\nstatus: Draft\r\n---\r\nbody\r\n",
+			name:    "a lone cr in a crlf file",
+			input:   "---\r\nstatus: Draft\r\n---\r\nbo\rdy\r\n",
 			wantErr: ErrUnsupportedLineEndings,
 		},
 		{

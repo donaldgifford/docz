@@ -118,12 +118,27 @@ func TestCheckTask(t *testing.T) {
 		}
 	})
 
-	t.Run("rejects CRLF", func(t *testing.T) {
+	t.Run("rejects a lone CR", func(t *testing.T) {
 		t.Parallel()
-		p := writeTemp(t, "- [ ] task\r\n")
+		p := writeTemp(t, "- [ ] task\rmore\n")
 		err := CheckTask(p, 1)
 		if !errors.Is(err, ErrUnsupportedLineEndings) {
 			t.Errorf("error = %v, want ErrUnsupportedLineEndings", err)
+		}
+	})
+
+	t.Run("a CRLF file is written back in LF", func(t *testing.T) {
+		t.Parallel()
+		p := writeTemp(t, "# Plan\r\n\r\n- [ ] task\r\n")
+		if err := CheckTask(p, 3); err != nil {
+			t.Fatalf("CheckTask: %v", err)
+		}
+		got, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := "# Plan\n\n- [x] task\n"; string(got) != want {
+			t.Errorf("file = %q, want %q", got, want)
 		}
 	})
 

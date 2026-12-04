@@ -221,7 +221,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] `validate.Document` normalises first. `checkFile` reports
   `file.crlf` only for a remaining `\r`, with a message that names a
   bare carriage return.
-- [ ] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise
+- [x] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise
   first, so their output is the whole document in LF.
 - [ ] `docwrite.Render` normalises the resolved template, so a CRLF
   override under `docs/templates/` renders an LF document.

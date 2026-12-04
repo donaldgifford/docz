@@ -9,8 +9,17 @@
 // The two mutators share a byte-preservation contract: they read the
 // whole file, splice only the bytes that must change (the status value;
 // the checkbox state byte), and write the result back, so the on-disk
-// diff is a single line. Both are LF-only and reject CR/CRLF input via
-// ErrUnsupportedLineEndings.
+// diff is a single line.
+//
+// Line endings are CRLF in, LF out (DESIGN-0030 part 1). Every entry point
+// that takes a document converts CRLF to LF first with
+// document.NormalizeLineEndings, works in LF, and returns LF, so a file
+// checked out by Git for Windows is written back in LF the first time docz
+// has a reason to write it, and never otherwise. Create renders LF from a
+// CRLF template override for the same reason. A carriage return that ends
+// no line is not converted: the mutators refuse it with
+// ErrUnsupportedLineEndings, because a line-based splice would carry it
+// into the middle of a line.
 //
 // The package depends on its read-side siblings — document for
 // frontmatter parsing and docparse for the task-item shape — and keeps
