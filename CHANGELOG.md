@@ -78,6 +78,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(release)* A Windows block in the release header
 - *(chart)* Bump charts/docz to 1.6.0-beta.1 for v2.8.0-beta.1
 - *(release)* Verify the Windows install after a release
+- *(windows)* Enforce the Windows job
 
 ## [2.7.0] - 2026-12-02
 
