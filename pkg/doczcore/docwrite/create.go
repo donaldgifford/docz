@@ -125,6 +125,9 @@ func NextNumber(dir string, width int) (string, error) {
 // and Rendered.Generic says so (issue #92), so a custom type declared in
 // .docz.yaml creates documents before anybody writes it a template.
 //
+// The content is LF whatever the template's line endings: a CRLF override
+// renders the document its LF twin would.
+//
 // The error return is the template resolution and execution, which is the only
 // thing here that can fail.
 func Render(opts *CreateOptions, number string) (Rendered, error) {
@@ -135,6 +138,11 @@ func Render(opts *CreateOptions, number string) (Rendered, error) {
 	if err != nil {
 		return Rendered{}, fmt.Errorf("resolving template: %w", err)
 	}
+
+	// A template override under docs/templates/ is a file in the working
+	// tree, so Git for Windows may have checked it out with CRLF. The
+	// document is written in LF either way (DESIGN-0030 part 1).
+	tmplContent = string(document.NormalizeLineEndings([]byte(tmplContent)))
 
 	createdAt := opts.CreatedAt
 	if createdAt.IsZero() {

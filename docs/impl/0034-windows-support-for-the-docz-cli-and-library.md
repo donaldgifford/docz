@@ -223,7 +223,7 @@ twin on every host, and no writer produces a mixed file.
   bare carriage return.
 - [x] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise
   first, so their output is the whole document in LF.
-- [ ] `docwrite.Render` normalises the resolved template, so a CRLF
+- [x] `docwrite.Render` normalises the resolved template, so a CRLF
   override under `docs/templates/` renders an LF document.
 - [ ] `doctemplate`: normalise what `ResolveIndexHeader` and
   `ResolveSchema` read from disk.

@@ -478,6 +478,57 @@ func TestRenderEqualsWhatCreateWrites(t *testing.T) {
 	}
 }
 
+// TestRender_CRLFTemplateOverrideRendersLF pins DESIGN-0030 part 1 for
+// Create: a template override checked out with CRLF renders the document its
+// LF twin does, so nothing docz creates starts life with a carriage return.
+func TestRender_CRLFTemplateOverrideRendersLF(t *testing.T) {
+	t.Parallel()
+
+	const tmpl = "---\nid: {{ .Prefix }}-{{ .Number }}\ntitle: \"{{ .Title }}\"\n" +
+		"status: {{ .Status }}\nauthor: {{ .Author }}\ncreated: {{ .Date }}\n---\n\n" +
+		"# {{ .Prefix }}-{{ .Number }}: {{ .Title }}\n\n## Summary\n"
+
+	render := func(t *testing.T, body string) []byte {
+		t.Helper()
+
+		dir := t.TempDir()
+		if err := os.MkdirAll(filepath.Join(dir, config.TemplatesDir), 0o755); err != nil {
+			t.Fatal(err)
+		}
+
+		path := filepath.Join(dir, config.TemplatesDir, "rfc.md")
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		rendered, err := docwrite.Render(&docwrite.CreateOptions{
+			Type:      "rfc",
+			Title:     "A placeholder title",
+			Author:    "Test Author",
+			Status:    "Draft",
+			Prefix:    "RFC",
+			DocsDir:   dir,
+			CreatedAt: time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC),
+		}, "0001")
+		if err != nil {
+			t.Fatalf("Render: %v", err)
+		}
+
+		return rendered.Content
+	}
+
+	want := render(t, tmpl)
+	got := render(t, strings.ReplaceAll(tmpl, "\n", "\r\n"))
+
+	if !bytes.Equal(got, want) {
+		t.Errorf("Render(CRLF template) = %q, want the LF template's %q", got, want)
+	}
+
+	if bytes.IndexByte(got, '\r') >= 0 {
+		t.Errorf("Render(CRLF template) holds a carriage return: %q", got)
+	}
+}
+
 // TestNextNumber counts from what a directory already holds.
 func TestNextNumber(t *testing.T) {
 	t.Parallel()
