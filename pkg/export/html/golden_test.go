@@ -111,6 +111,12 @@ func renderFile(t *testing.T, path, typ string) []byte {
 		t.Fatal(err)
 	}
 
+	return renderSource(src, path, typ)
+}
+
+// renderSource renders src as the document at path, so a test can render
+// bytes other than the file's own under the file's name.
+func renderSource(src []byte, path, typ string) []byte {
 	var spec kinds.HeadingSpec
 	if f, ok := specs[typ]; ok {
 		spec = f()
@@ -171,6 +177,23 @@ func TestGoldenPages(t *testing.T) {
 
 			got := themeBlock.ReplaceAll(cutMermaid(page), []byte(string(themeOpen)+string(themeClose)))
 			compare(t, golden, got)
+
+			// The CRLF twin renders the same page, byte for byte
+			// (DESIGN-0030 part 1), so it is held to the same golden without
+			// a second file.
+			src, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if bytes.IndexByte(src, '\r') >= 0 {
+				t.Fatalf("%s holds a carriage return, want an LF fixture", path)
+			}
+
+			twin := renderSource(bytes.ReplaceAll(src, []byte("\n"), []byte("\r\n")), path, typ)
+			if !bytes.Equal(twin, page) {
+				t.Errorf("%s: the CRLF twin renders a different page from the LF document", path)
+			}
 		})
 	}
 }

@@ -95,19 +95,25 @@ type Page struct {
 // gives a page no id and no title. It wraps document.ErrNoFrontmatter.
 var ErrNoFrontmatter = fmt.Errorf("html: %w", document.ErrNoFrontmatter)
 
-// ErrLineEndings reports a document with CR or CRLF line endings. It wraps
-// document.ErrUnsupportedLineEndings.
+// ErrLineEndings reports a document holding a carriage return that is not
+// part of a CRLF line ending. CRLF itself is read as LF (DESIGN-0030 part 1).
+// It wraps document.ErrUnsupportedLineEndings.
 var ErrLineEndings = fmt.Errorf("html: %w", document.ErrUnsupportedLineEndings)
 
 // Render converts one docz document to a standalone HTML page.
 //
 // It never modifies src, touches no filesystem, and keeps no state between
-// calls. It fails for CR line endings ([ErrLineEndings]), for a document
-// with no frontmatter ([ErrNoFrontmatter]), for frontmatter that does not
-// parse, and for an unknown theme.
+// calls. It fails for a lone carriage return ([ErrLineEndings]), for a
+// document with no frontmatter ([ErrNoFrontmatter]), for frontmatter that
+// does not parse, and for an unknown theme.
+//
+// CRLF line endings are converted to LF first, so a document checked out by
+// Git for Windows renders the page, the hash, and the link lines of the one
+// git stores.
 //
 //nolint:gocritic // RenderOptions by value is the API (DESIGN-0025); copied once per page.
 func Render(src []byte, opts RenderOptions) (Page, error) {
+	src = document.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
 		return Page{}, ErrLineEndings
 	}

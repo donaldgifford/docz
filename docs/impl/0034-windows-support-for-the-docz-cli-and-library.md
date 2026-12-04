@@ -233,7 +233,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] `toc.UpdateToC` normalises its input. This is the fix for the
   mixed-ending file in DESIGN-0030's Background.
 - [x] `index.Splice` normalises an existing README.
-- [ ] `html.Render` and `confluence.Render` normalise first and keep
+- [x] `html.Render` and `confluence.Render` normalise first and keep
   their sentinels for a remaining `\r`.
 - [ ] `content_sha256` is the hash of the normalised bytes. Confirm
   `repo`'s `ContentSHA256` is computed after the read normalises, and

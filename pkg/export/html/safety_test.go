@@ -161,8 +161,8 @@ func TestRenderRejects(t *testing.T) {
 		src  string
 		want error
 	}{
-		{"crlf", "---\r\nid: X-0001\r\n---\r\nBody\r\n", ErrLineEndings},
-		{"cr", "---\nid: X-0001\n---\nBody\rmore\n", ErrLineEndings},
+		{"a lone cr", "---\nid: X-0001\n---\nBody\rmore\n", ErrLineEndings},
+		{"a lone cr in a crlf document", "---\r\nid: X-0001\r\n---\r\nBody\rmore\r\n", ErrLineEndings},
 		{"no frontmatter", "# Just markdown\n", ErrNoFrontmatter},
 	}
 

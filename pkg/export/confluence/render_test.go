@@ -6,6 +6,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -115,6 +116,27 @@ func TestRender_Goldens(t *testing.T) {
 			if !bytes.Equal(b.Bytes(), want) {
 				t.Errorf("Render(%s) mismatch\ngot:\n%s\nwant:\n%s", name, b.Bytes(), want)
 			}
+
+			// The CRLF twin renders the same body, hash, and link lines
+			// (DESIGN-0030 part 1), so it is held to the same golden without
+			// a second file.
+			if bytes.IndexByte(src, '\r') >= 0 {
+				t.Fatalf("%s holds a carriage return, want an LF fixture", in)
+			}
+
+			twin, err := Render(bytes.ReplaceAll(src, []byte("\n"), []byte("\r\n")), goldenOptions(name))
+			if err != nil {
+				t.Fatalf("Render(CRLF twin): %v", err)
+			}
+
+			if twin.Hash != got.Hash || twin.Title != got.Title ||
+				!bytes.Equal(restoreLocalIDs(twin.Body), restoreLocalIDs(got.Body)) {
+				t.Errorf("Render(%s): the CRLF twin renders a different page from the LF document", name)
+			}
+
+			if !reflect.DeepEqual(twin.Links, got.Links) {
+				t.Errorf("Render(%s): CRLF twin links = %v, want %v", name, twin.Links, got.Links)
+			}
 		})
 	}
 }
@@ -128,7 +150,11 @@ func TestRender_Errors(t *testing.T) {
 		opts RenderOptions
 		want error
 	}{
-		{"CR line endings", "---\r\nid: X\r\n---\r\n", RenderOptions{}, document.ErrUnsupportedLineEndings},
+		{"a lone CR", "---\nid: X\n---\na lone\rcarriage return\n", RenderOptions{}, document.ErrUnsupportedLineEndings},
+		{
+			"a lone CR in a CRLF document", "---\r\nid: X\r\n---\r\na lone\rcarriage return\r\n",
+			RenderOptions{}, document.ErrUnsupportedLineEndings,
+		},
 		{"no frontmatter, no title", "# Just a heading\n", RenderOptions{}, document.ErrNoFrontmatter},
 	}
 

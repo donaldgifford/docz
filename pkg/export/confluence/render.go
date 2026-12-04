@@ -109,13 +109,19 @@ type Rendered struct {
 // Render converts one docz document to a Confluence storage-format page.
 //
 // It never modifies src, touches no filesystem, and keeps no state between
-// calls. It fails for CR line endings, for a document with neither
+// calls. It fails for a lone carriage return
+// (document.ErrUnsupportedLineEndings), for a document with neither
 // frontmatter nor opts.Title, for frontmatter that does not parse, and for
 // output that is not well-formed XML (*MalformedError), which is how raw
 // HTML a renderer cannot place shows itself.
 //
+// CRLF line endings are converted to LF first (DESIGN-0030 part 1), so a
+// document checked out by Git for Windows, or committed with CRLF, renders
+// the body, the hash, and the link lines of its LF twin.
+//
 //nolint:gocritic // RenderOptions by value is the API (DESIGN-0020); copied once per page.
 func Render(src []byte, opts RenderOptions) (Rendered, error) {
+	src = document.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
 		return Rendered{}, fmt.Errorf("confluence: %w", document.ErrUnsupportedLineEndings)
 	}
