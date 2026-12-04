@@ -208,6 +208,48 @@ jobs:
           slug: donaldgifford/docz
         continue-on-error: true
 
+  # The CLI and the library on Windows (DESIGN-0030 part 3, IMPL-0034). It
+  # calls `go test` and not a recipe, because the recipes are bash and are
+  # not part of what is supported there. ./internal/... is the server, which
+  # is not a Windows target; test/parity replays a v1.2.2 binary that has no
+  # Windows build, and test/consumer and test/archive test nothing that
+  # differs by host.
+  test-go-windows:
+    name: Test Go (Windows)
+    needs: changes
+    if: |
+      !contains(github.event.pull_request.labels.*.name, 'graft') && (
+        github.event_name == 'push' ||
+        needs.changes.outputs.go == 'true')
+    runs-on: windows-latest
+    # Reporting only until IMPL-0034 Phase 4, which fixes what this job
+    # finds and removes this line. A red run must not fail the workflow
+    # before then.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      # The runner's git has core.autocrlf=true, and the fixtures and goldens
+      # are compared byte for byte. The root .gitattributes is what keeps the
+      # working tree LF; this fails the job if it stops doing so, before a
+      # hundred tests fail for the same reason.
+      - name: Working tree is LF
+        shell: pwsh
+        run: |
+          $crlf = git ls-files --eol | Select-String -Pattern '\sw/(crlf|mixed)\s'
+          if ($crlf) {
+            $crlf | Select-Object -First 20 | ForEach-Object { $_.Line }
+            throw "files were checked out with CRLF; see .gitattributes"
+          }
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+
+      - name: Run unit tests
+        run: go test ./cmd/... ./pkg/... ./api/...
+
   docs:
     name: Docs and repository checks
     # Runs on every PR, because some Go tests read the real tree rather

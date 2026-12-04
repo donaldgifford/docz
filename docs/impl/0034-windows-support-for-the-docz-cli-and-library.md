@@ -143,13 +143,13 @@ its failures are the size of Phases 2 to 4.
 - [x] Run `git add --renormalize .` and confirm `git status` is clean.
 - [x] Run `go test ./test/archive/...` and fix whatever it says about
   the new tracked file.
-- [ ] `ci.yml`: add the job `test-go-windows`, named
+- [x] `ci.yml`: add the job `test-go-windows`, named
   `Test Go (Windows)`, on `windows-latest`, with the same `needs` and
   `if` as `test-go`. Steps: checkout, `setup-go` from `go.mod`, then
   `go test ./cmd/... ./pkg/... ./api/...`.
-- [ ] Mark the job `continue-on-error: true`, with a comment naming
+- [x] Mark the job `continue-on-error: true`, with a comment naming
   this document and Phase 4 as where it comes off.
-- [ ] Confirm the checkout on the runner is LF: add a step that fails
+- [x] Confirm the checkout on the runner is LF: add a step that fails
   when `git ls-files --eol` reports any `w/crlf`.
 - [ ] `pkg/doczcore/repo/document_test.go` and `cmd/inspect_test.go`:
   skip the symlink case when `os.Symlink` fails with a privilege error,
