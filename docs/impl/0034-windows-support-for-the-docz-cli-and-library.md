@@ -594,12 +594,12 @@ beta, and then the release is cut.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add a `verify-windows-install` job to `prerelease.yml` and
+- [x] Add a `verify-windows-install` job to `prerelease.yml` and
   `release.yml`, on `windows-latest`, after the job that publishes the
   release (question 2). It installs `mise`, runs
   `mise use -g github:donaldgifford/docz@<tag>`, and fails unless
   `docz version` prints the tag's version.
-- [ ] The job also runs `docz init` and `docz create rfc "Probe"` in
+- [x] The job also runs `docz init` and `docz create rfc "Probe"` in
   a temporary directory, so the installed binary is shown to run and
   not only to exist.
 - [ ] Run the job against the Phase 5 beta with `workflow_dispatch`

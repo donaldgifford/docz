@@ -1,0 +1,118 @@
+---
+# $schema=https://www.schemastore.org/github-action.json
+#
+# The Windows install check (DESIGN-0030 part 4.2, IMPL-0034 Phase 6).
+#
+# Everything else about docz on Windows is tested from a checkout. This is
+# the one thing that needs a published release: that mise finds the Windows
+# asset by its name, that the zip holds a docz.exe that runs, and that the
+# binary is the version the tag says. prerelease.yml and release.yml call it
+# after the release is published, so a failure is tied to the tag that was
+# just cut. workflow_dispatch runs it against any tag by hand.
+#
+# It checks the README's two install paths, mise and the zip by hand, and
+# nothing here reads the checkout: the job has no checkout step.
+name: Verify Windows install
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The release tag to install, such as v2.8.0
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to install, such as v2.8.0-beta.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-windows-install:
+    name: Verify Windows install
+    runs-on: windows-latest
+    env:
+      # Read from the environment and never written into a script, so a tag
+      # cannot be read as PowerShell.
+      TAG: ${{ inputs.tag }}
+      # mise and gh both read the release through GitHub's API, which
+      # rate-limits a runner's shared address without a token.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Set up mise
+        uses: jdx/mise-action@v4
+        with:
+          # There is no checkout and so no mise.toml to install from.
+          install: false
+
+      # The README's first path. The version is pinned to the tag and not
+      # `latest`, so the check is of this release and a beta is installable:
+      # mise names a version without the tag's leading v.
+      - name: Install docz with mise
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = $env:TAG -replace '^v', ''
+
+          mise use -g "github:donaldgifford/docz@$version"
+
+          $got = (mise exec -- docz version) -join "`n"
+          Write-Host $got
+
+          if (-not $got.StartsWith("docz $version (commit: ")) {
+            throw "docz version printed '$got', want 'docz $version (commit: ...)'"
+          }
+
+      # Shown to run, and not only to exist and name itself.
+      - name: Run the installed docz
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $work = Join-Path $env:RUNNER_TEMP 'docz-install-probe'
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+
+          # docz create takes the author from git.
+          git init --quiet .
+          git config user.name 'install check'
+          git config user.email 'install-check@example.invalid'
+
+          mise exec -- docz init
+          mise exec -- docz create rfc "Probe"
+
+          if (-not (Test-Path (Join-Path $work 'docs' 'rfc' '0001-probe.md'))) {
+            throw 'docz create rfc "Probe" wrote no docs/rfc/0001-probe.md'
+          }
+
+      # The README's second path: the zip from the release page, unzipped.
+      # The runner is x64, so this is the amd64 asset; arm64 is built and
+      # released but has no hosted runner here to install it on.
+      - name: Install docz from the zip
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = $env:TAG -replace '^v', ''
+          $download = Join-Path $env:RUNNER_TEMP 'docz-zip'
+          $dest = Join-Path $env:RUNNER_TEMP 'docz-unzipped'
+
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --pattern 'docz_windows_amd64.zip' --dir $download
+
+          Expand-Archive (Join-Path $download 'docz_windows_amd64.zip') -DestinationPath $dest
+
+          $files = @(Get-ChildItem -Recurse -File $dest | ForEach-Object { $_.Name })
+
+          if (($files -join ',') -ne 'docz.exe') {
+            throw "the zip holds '$($files -join ', ')', want docz.exe and nothing else"
+          }
+
+          $got = (& (Join-Path $dest 'docz.exe') version) -join "`n"
+          Write-Host $got
+
+          if (-not $got.StartsWith("docz $version (commit: ")) {
+            throw "docz.exe version printed '$got', want 'docz $version (commit: ...)'"
+          }

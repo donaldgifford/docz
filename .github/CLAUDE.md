@@ -107,6 +107,20 @@ bare-semver test says so.
   operating system and architecture in its name, so the archive's
   `name_template` is part of the install path; change it and the Windows
   install check has to pass again.
+- **`verify-windows-install.yml`** (IMPL-0034 Phase 6) is that check, a
+  reusable workflow `prerelease.yml` and `release.yml` each call after
+  their `release` job (in `release.yml` only when a tag was cut), and one
+  `workflow_dispatch` runs against any tag by hand. On `windows-latest`,
+  with no checkout: `mise use -g github:donaldgifford/docz@<version>`
+  (the tag without its `v`, pinned so a beta installs and `latest` is not
+  what is tested), `docz version` held to `docz <version> (commit: …)`,
+  `docz init` and `docz create rfc "Probe"` in a temporary directory, and
+  then the README's manual path: `gh release download` of
+  `docz_windows_amd64.zip`, `Expand-Archive`, the zip holding `docz.exe`
+  alone, and the same version line. Each step sets
+  `$PSNativeCommandUseErrorActionPreference`, since PowerShell does not
+  stop on a native command's exit code by itself. arm64 is released and
+  not installed anywhere: there is no hosted runner for it here.
 
 ## docz-api's CI notes
 

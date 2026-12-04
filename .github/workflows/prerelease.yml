@@ -135,6 +135,17 @@ jobs:
             --detach-sign ui/dist-review-bin/docz-review_checksums.txt
           gh release upload "$TAG" ui/dist-review-bin/docz-review_checksums.txt.sig
 
+  # The Windows install check (IMPL-0034 Phase 6): mise and the zip, on a
+  # Windows runner, against the release the job above just published.
+  verify-windows-install:
+    name: Verify Windows install
+    needs: release
+    uses: ./.github/workflows/verify-windows-install.yml
+    permissions:
+      contents: read
+    with:
+      tag: ${{ github.ref_name }}
+
   # The server's image for the same tag. ghcr.yml's image job runs because
   # tag is set; component api has no chart, so its chart job skips.
   # Caller-job permissions are a hard ceiling for the reusable workflow, so
