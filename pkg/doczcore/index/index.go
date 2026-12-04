@@ -169,6 +169,12 @@ func hasTrailingPair(header string) bool {
 // (INV-0009 Finding 4). The first index region wins when a README carries more
 // than one, which is what the old string scan did and what issue #99's doubled
 // pair relies on.
+//
+// An existing README's CRLF line endings are converted to LF first
+// (document.NormalizeLineEndings), so the body is LF throughout and equals
+// what the LF README would have given, byte for byte (DESIGN-0030 part 1).
+// The table is LF, and splicing it into a CRLF README as it stood left a file
+// with both endings. The input is not modified.
 func Splice(existing []byte, header, table string) ([]byte, UpdateAction) {
 	if existing == nil {
 		existing = Scaffold(header)
@@ -183,7 +189,7 @@ func Splice(existing []byte, header, table string) ([]byte, UpdateAction) {
 		return body, ActionCreated
 	}
 
-	body, ok := spliceRegion(existing, table)
+	body, ok := spliceRegion(document.NormalizeLineEndings(existing), table)
 	if !ok {
 		return nil, ActionNoMarkers
 	}

@@ -132,7 +132,33 @@ func TestSplice(t *testing.T) {
 			if string(got) != tt.want {
 				t.Errorf("body mismatch\ngot:  %q\nwant: %q", got, tt.want)
 			}
+
+			// The CRLF twin of an existing README gives the LF README's body,
+			// byte for byte (DESIGN-0030 part 1).
+			if tt.existing == nil {
+				return
+			}
+
+			twin := bytes.ReplaceAll(tt.existing, []byte("\n"), []byte("\r\n"))
+
+			gotTwin, actionTwin := Splice(twin, tt.header, table)
+			if actionTwin != action || !bytes.Equal(gotTwin, got) {
+				t.Errorf("Splice(CRLF twin) = %q, %v; want the LF README's %q, %v",
+					gotTwin, actionTwin, got, action)
+			}
 		})
+	}
+}
+
+// TestSplice_CRLFReadmeWithNoMarkersIsLeftAlone is the twin of the no-marker
+// cases, which the table's loop returns before reaching: a hand-written CRLF
+// README is not docz's to rewrite either.
+func TestSplice_CRLFReadmeWithNoMarkersIsLeftAlone(t *testing.T) {
+	t.Parallel()
+
+	got, action := Splice([]byte("# RFCs\r\n\r\nSomebody wrote this by hand.\r\n"), "ignored", table)
+	if got != nil || action != ActionNoMarkers {
+		t.Errorf("Splice(CRLF README, no markers) = %q, %v; want nil, %v", got, action, ActionNoMarkers)
 	}
 }
 
