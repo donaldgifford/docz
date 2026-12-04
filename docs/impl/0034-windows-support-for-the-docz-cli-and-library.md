@@ -342,7 +342,7 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   `pkg/wiki`'s `InitReport` and `NavReport`, and the two exporters'
   reports. Convert any that are repo-relative and host-separated, and
   list in this document any left as they are, with the reason.
-- [ ] Remove the `filepath.ToSlash` calls around `RelPath` in
+- [x] Remove the `filepath.ToSlash` calls around `RelPath` in
   `cmd/create.go` and `cmd/inspect.go`. Leave the two in
   `cmd/export_html.go`, which convert the `--out` directory.
 - [ ] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`

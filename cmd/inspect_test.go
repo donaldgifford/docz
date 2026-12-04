@@ -87,7 +87,7 @@ func TestInspect_ResolvesIDAndPaths(t *testing.T) {
 	for _, arg := range []string{"DESIGN-0001", rel, filepath.Join(root, rel)} {
 		got := inspectJSON(t, r, out, arg)
 
-		if got.Path != filepath.ToSlash(rel) || got.Type != "design" || got.ID != "DESIGN-0001" {
+		if got.Path != rel || got.Type != "design" || got.ID != "DESIGN-0001" {
 			t.Errorf("inspect(%q) = path %q type %q id %q", arg, got.Path, got.Type, got.ID)
 		}
 
@@ -175,10 +175,10 @@ func TestInspect_DuplicateIDResolvesByPath(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	dup := filepath.Join("docs", "design", "0003-copy.md")
+	dup := "docs/design/0003-copy.md"
 	vtestWrite(t, filepath.Join(root, dup), string(src))
 
-	if got := inspectJSON(t, r, out, dup); got.Path != filepath.ToSlash(dup) {
+	if got := inspectJSON(t, r, out, dup); got.Path != dup {
 		t.Errorf("inspect(%q).Path = %q, want the path asked for", dup, got.Path)
 	}
 }

@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -263,7 +262,7 @@ func (r *Runner) printCreatedJSON(
 		SchemaVersion:   clischema.SchemaVersionCreate,
 		ID:              r.Cfg.Types[docType].IDPrefix + "-" + result.Number,
 		Type:            docType,
-		Path:            filepath.ToSlash(rp.RelPath(result.FilePath)),
+		Path:            rp.RelPath(result.FilePath),
 		Title:           title,
 		GenericTemplate: result.GenericTemplate,
 		Update:          toCreateUpdate(rp, result.Update),
@@ -298,7 +297,7 @@ func (r *Runner) createNavJSON(ctx context.Context, rp *repo.Repo, noUpdate bool
 		}
 
 		return &createNav{
-			Path:    filepath.ToSlash(rp.RelPath(report.Path)),
+			Path:    rp.RelPath(report.Path),
 			Pages:   report.Pages,
 			Written: report.Written,
 		}, nil
@@ -316,11 +315,11 @@ func toCreateUpdate(rp *repo.Repo, tr *repo.TypeReport) *createUpdate {
 
 	out := &createUpdate{
 		Type: tr.Type,
-		Dir:  filepath.ToSlash(rp.RelPath(tr.Dir)),
+		Dir:  rp.RelPath(tr.Dir),
 		Docs: tr.Docs,
 		Index: createIndex{
 			Action: indexActionName(tr.Index.Action),
-			Path:   filepath.ToSlash(rp.RelPath(tr.Index.Path)),
+			Path:   rp.RelPath(tr.Index.Path),
 		},
 	}
 
@@ -335,7 +334,7 @@ func toCreateToC(rp *repo.Repo, report *toc.UpdateReport) *createToC {
 	files := func(in []toc.FileResult) []createToCFile {
 		out := make([]createToCFile, 0, len(in))
 		for _, f := range in {
-			out = append(out, createToCFile{Path: filepath.ToSlash(rp.RelPath(f.Path)), Headings: f.Headings})
+			out = append(out, createToCFile{Path: rp.RelPath(f.Path), Headings: f.Headings})
 		}
 
 		return out
@@ -350,12 +349,12 @@ func toCreateToC(rp *repo.Repo, report *toc.UpdateReport) *createToC {
 	}
 
 	for _, p := range report.Skipped {
-		out.Skipped = append(out.Skipped, filepath.ToSlash(rp.RelPath(p)))
+		out.Skipped = append(out.Skipped, rp.RelPath(p))
 	}
 
 	for _, e := range report.WriteErrors {
 		out.WriteErrors = append(out.WriteErrors, createToCError{
-			Path: filepath.ToSlash(rp.RelPath(e.Path)), Error: e.Err.Error(),
+			Path: rp.RelPath(e.Path), Error: e.Err.Error(),
 		})
 	}
 

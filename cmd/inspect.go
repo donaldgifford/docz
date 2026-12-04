@@ -244,7 +244,7 @@ func buildInspect(ctx context.Context, rp *repo.Repo, report *repo.DocumentRepor
 	out := &inspectOutput{
 		SchemaVersion: clischema.SchemaVersionInspect,
 		DoczVersion:   Version,
-		Path:          filepath.ToSlash(report.Path),
+		Path:          report.Path,
 		Type:          report.Type,
 		ID:            documentID(rp, report),
 		Schema:        report.Schema,
