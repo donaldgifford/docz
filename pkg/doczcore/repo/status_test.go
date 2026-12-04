@@ -246,7 +246,7 @@ func TestSetStatus(t *testing.T) {
 					t.Fatalf("want *WriteError, got %T: %v", err, err)
 				}
 
-				if write.Path != filepath.Join("docs", "design", "0002-lone-cr.md") {
+				if write.Path != "docs/design/0002-lone-cr.md" {
 					t.Errorf("Path = %q, want the repo-relative document path", write.Path)
 				}
 
@@ -292,7 +292,7 @@ func TestSetStatus(t *testing.T) {
 				t.Errorf("got ID %q type %q, want %q design", res.ID, res.Type, tt.id)
 			}
 
-			if res.Path != filepath.Join("docs", "design", "0001-a-design.md") {
+			if res.Path != "docs/design/0001-a-design.md" {
 				t.Errorf("Path = %q, want the repo-relative document path", res.Path)
 			}
 

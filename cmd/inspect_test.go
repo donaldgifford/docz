@@ -75,7 +75,7 @@ func inspectJSON(t *testing.T, r *Runner, out *bytes.Buffer, arg string) inspect
 func TestInspect_ResolvesIDAndPaths(t *testing.T) {
 	r, out, root := fixtureRunner(t, "design")
 
-	rel := filepath.Join("docs", "design", "0001-token-refresh-flow.md")
+	rel := "docs/design/0001-token-refresh-flow.md"
 
 	body, err := os.ReadFile(filepath.Join(root, rel))
 	if err != nil {
@@ -208,7 +208,7 @@ func TestInspect_EveryType(t *testing.T) {
 func TestInspect_UnmarkedWithoutFrontmatter(t *testing.T) {
 	r, out, root := fixtureRunner(t, "design")
 
-	rel := filepath.Join("docs", "design", "draft.md")
+	rel := "docs/design/draft.md"
 	vtestWrite(t, filepath.Join(root, rel),
 		"## Overview\n\nText.\n\n## Open Questions\n\n### 1. Which?\n\n- a. This. *(recommendation)*\n- b. That.\n")
 

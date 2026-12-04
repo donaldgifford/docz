@@ -102,7 +102,7 @@ func TestCLIJSONContract(t *testing.T) {
 		}
 
 		r, out, root := fixtureRunner(t, "design")
-		rel := filepath.Join("docs", "design", "draft.md")
+		rel := "docs/design/draft.md"
 		vtestWrite(t, filepath.Join(root, rel), "## Overview\n\nText.\n")
 
 		if err := r.inspect(t.Context(), formatJSON, rel); err != nil {

@@ -335,10 +335,10 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   Windows job runs the conversion and Linux the no-op. Add one case
   with a literal backslash-separated relative path that runs only on
   `windows`.
-- [ ] Read every `RelPath` caller in `pkg/doczcore/repo` (about
+- [x] Read every `RelPath` caller in `pkg/doczcore/repo` (about
   twenty-five sites) and confirm none passes the result to the
   filesystem without going through `Repo.Path`.
-- [ ] Find paths the library reports without `RelPath`:
+- [x] Find paths the library reports without `RelPath`:
   `pkg/wiki`'s `InitReport` and `NavReport`, and the two exporters'
   reports. Convert any that are repo-relative and host-separated, and
   list in this document any left as they are, with the reason.
@@ -371,6 +371,30 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   in this document as a deliberate exception.
 
 <!--docz:criteria:end-->
+
+#### Phase 3 results
+
+The caller audit (2026-12-04): all twenty-five `RelPath` sites in
+`pkg/doczcore/repo` use the result for a report field, an error, or a
+hook event. Every filesystem call beside them takes the absolute path
+the result was computed from. `validate.Options.Filename` receives the
+relative path and takes `filepath.Base` of it, which reads either
+separator on Windows.
+
+Nothing outside `repo` needed converting. `pkg/wiki`'s `NavEntry.Path`
+and both exporters' `Source` and page paths were already
+forward-slashed.
+
+Paths the library reports that are left as they are:
+
+| Path | Form | Why |
+| ---- | ---- | --- |
+| A path outside the repository root, from `RelPath` | absolute, the host's spelling | There is no repo-relative form of it (DESIGN-0030 part 2.1) |
+| `wiki.InitReport.MkDocsPath` and `IndexPath`, `wiki.NavReport.Path` | absolute, the host's spelling | They are the paths the write used, with the root joined on. `docz wiki` prints them as given, which the v1.2.2 goldens pin |
+| `repo.TypeReport.ToC`'s file paths and `TypeReport.Index.Path` | absolute, the host's spelling | They are `toc`'s and `index`'s own reports, passed through verbatim. A consumer calls `Repo.RelPath` on them, as `cmd/create.go` does |
+| `repo.CreateResult.FilePath` | absolute, the host's spelling | `docwrite.Create`'s result, the path it wrote. `cmd/create.go` reports `RelPath` of it |
+| `html.Report.Out` | absolute, the host's spelling | The output directory as the run resolved it, which may be outside the root. `cmd/export_html.go` makes it relative and forward-slashed for the JSON report |
+
 <!--docz:phase:end-->
 
 ---

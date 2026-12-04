@@ -233,7 +233,7 @@ func TestList(t *testing.T) {
 			t.Fatalf("List = %v, want nil", err)
 		}
 
-		want := filepath.Join("docs", "rfc", "0001-a.md")
+		want := "docs/rfc/0001-a.md"
 		if entries[0].Path != want {
 			t.Errorf("Path = %q, want %q", entries[0].Path, want)
 		}
@@ -332,7 +332,7 @@ func TestFindIn(t *testing.T) {
 			t.Fatalf("FindIn = %v, want nil", err)
 		}
 
-		want := filepath.Join("docs", "adr", "0003-x.md")
+		want := "docs/adr/0003-x.md"
 		if entry.Path != want {
 			t.Errorf("Path = %q, want %q", entry.Path, want)
 		}

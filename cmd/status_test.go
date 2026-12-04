@@ -154,7 +154,7 @@ func TestStatusSet_UnknownID(t *testing.T) {
 	if !errors.Is(err, errExitCode1) {
 		t.Errorf("error = %v, want errExitCode1", err)
 	}
-	if err == nil || !strings.Contains(err.Error(), filepath.Join("docs", "rfc")) {
+	if err == nil || !strings.Contains(err.Error(), "docs/rfc") {
 		t.Errorf("error %v, want mention of the scanned type dir", err)
 	}
 }

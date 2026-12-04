@@ -145,7 +145,7 @@ func TestInsertRegionsAlreadyMarked(t *testing.T) {
 		t.Fatalf("want no changed documents, got %v", report.Changed)
 	}
 
-	want := []string{filepath.Join("docs", "design", "0001-fixture.md")}
+	want := []string{"docs/design/0001-fixture.md"}
 	if !slices.Equal(report.Unchanged, want) {
 		t.Errorf("Unchanged = %v, want %v", report.Unchanged, want)
 	}
@@ -536,7 +536,7 @@ func TestInsertRegionsCancelled(t *testing.T) {
 		t.Fatalf("err = %v, want context.Canceled", err)
 	}
 
-	want := []string{filepath.Join("docs", "design", "0001-fixture.md")}
+	want := []string{"docs/design/0001-fixture.md"}
 
 	got := make([]string, 0, len(report.Changed))
 	for i := range report.Changed {
@@ -580,7 +580,7 @@ func TestInsertRegionsMalformedOutput(t *testing.T) {
 		t.Fatalf("err = %v, want ErrMalformedOutput", err)
 	}
 
-	rel := filepath.Join("docs", "design", "0001-fixture.md")
+	rel := "docs/design/0001-fixture.md"
 	if !strings.Contains(err.Error(), rel) {
 		t.Errorf("error %q does not name the document", err)
 	}

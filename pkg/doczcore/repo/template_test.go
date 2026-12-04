@@ -165,7 +165,7 @@ func TestExportTemplate_EmptyDestIsTheOverride(t *testing.T) {
 		t.Fatalf("ExportTemplate: %v", err)
 	}
 
-	want := filepath.Join("docs", config.TemplatesDir, "adr.md")
+	want := "docs/" + config.TemplatesDir + "/adr.md"
 	if res.Path != want {
 		t.Fatalf("Path = %q, want %q", res.Path, want)
 	}
@@ -260,8 +260,8 @@ func TestExportTemplate_ScaffoldsACustomType(t *testing.T) {
 		t.Error("Scaffolded = false, want true for a type with no template")
 	}
 
-	wantTmpl := filepath.Join("docs", config.TemplatesDir, templateTestCustomType+".md")
-	wantSchema := filepath.Join("docs", config.TemplatesDir, "schema", templateTestCustomType+".md")
+	wantTmpl := "docs/" + config.TemplatesDir + "/" + templateTestCustomType + ".md"
+	wantSchema := "docs/" + config.TemplatesDir + "/schema/" + templateTestCustomType + ".md"
 
 	if res.Path != wantTmpl {
 		t.Errorf("Path = %q, want %q", res.Path, wantTmpl)
