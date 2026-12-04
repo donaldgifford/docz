@@ -121,7 +121,7 @@
         },
         "path": {
           "type": "string",
-          "description": "Repo-relative path; empty for docz's embedded template"
+          "description": "The document's or template's path: repo-relative, forward-slashed on every host; empty for docz's embedded template"
         },
         "schema": {
           "type": "string"
@@ -186,7 +186,8 @@
           "type": "string"
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The type's README: repo-relative, forward-slashed on every host"
         }
       },
       "required": [

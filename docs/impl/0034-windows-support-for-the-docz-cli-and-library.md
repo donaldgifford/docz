@@ -350,7 +350,7 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
 - [x] `repo`'s package documentation and the `Entry.Path`,
   `DocFindings.Path`, `WriteError.Path`, and `PathError.Path` comments:
   "repo-relative, forward-slashed on every host".
-- [ ] `api/cli/*.schema.json`: the same words in each `path`
+- [x] `api/cli/*.schema.json`: the same words in each `path`
   description; bump each changed file's `$version`.
 - [ ] `just ui gen-cli-check` is green after the schema edits.
 - [ ] `pkg/doczcore/CLAUDE.md` and `cmd/CLAUDE.md`: the rule, and that

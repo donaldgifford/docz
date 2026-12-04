@@ -16,7 +16,7 @@
     },
     "path": {
       "type": "string",
-      "description": "Repo-relative path"
+      "description": "The document's path: repo-relative, forward-slashed on every host"
     },
     "type": {
       "type": "string",

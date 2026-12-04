@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/export-html/v1",
-  "$version": "1.1",
+  "$version": "1.2",
   "title": "docz export html",
   "description": "Output of `docz export html --format json`: the whole of stdout.",
   "type": "object",
@@ -12,7 +12,7 @@
     },
     "out": {
       "type": "string",
-      "description": "The output directory, relative to the repository root when it is under it"
+      "description": "The output directory, forward-slashed on every host, and relative to the repository root when it is under it"
     },
     "theme": {
       "type": "string",
@@ -69,11 +69,11 @@
         },
         "source": {
           "type": "string",
-          "description": "The document's repository-relative path; empty for the index"
+          "description": "The document's path: repo-relative, forward-slashed on every host; empty for the index"
         },
         "path": {
           "type": "string",
-          "description": "The page's path relative to the output directory"
+          "description": "The page's path relative to the output directory, forward-slashed on every host"
         },
         "action": {
           "enum": ["wrote", "unchanged", "failed"],

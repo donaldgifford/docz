@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/review/v1",
-  "$version": "1.0",
+  "$version": "1.1",
   "title": "docz review",
   "description": "The review record docz-review writes per document per round, and prints under --json.",
   "type": "object",
@@ -79,7 +79,8 @@
           "type": "string"
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The document's path as docz inspect reported it: repo-relative, forward-slashed on every host"
         },
         "type": {
           "type": "string"
