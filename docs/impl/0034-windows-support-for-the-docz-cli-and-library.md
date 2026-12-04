@@ -137,11 +137,11 @@ its failures are the size of Phases 2 to 4.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add a root `.gitattributes` holding `* text=auto eol=lf`. No
+- [x] Add a root `.gitattributes` holding `* text=auto eol=lf`. No
   tracked text file contains a carriage return today (checked
   2026-12-04), so the rule rewrites nothing.
-- [ ] Run `git add --renormalize .` and confirm `git status` is clean.
-- [ ] Run `go test ./test/archive/...` and fix whatever it says about
+- [x] Run `git add --renormalize .` and confirm `git status` is clean.
+- [x] Run `go test ./test/archive/...` and fix whatever it says about
   the new tracked file.
 - [ ] `ci.yml`: add the job `test-go-windows`, named
   `Test Go (Windows)`, on `windows-latest`, with the same `needs` and
