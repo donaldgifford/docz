@@ -78,6 +78,19 @@ bare-semver test says so.
   job that runs `goreleaser-action` installs cosign first, so the action
   verifies the signature on the GoReleaser it downloads; the release itself
   is still GPG-signed.
+- **`Test Go (Windows)`** (DESIGN-0030 part 3, IMPL-0034) runs on
+  `windows-latest` under the same `go` filter as Test Go:
+  `go test ./cmd/... ./pkg/... ./api/...`. It calls `go test` and not a
+  recipe because the recipes are bash, and running docz's own tooling on
+  Windows is not what is supported. It leaves out `./internal/...` (the
+  server is not a Windows target), `test/parity` (it replays a v1.2.2
+  binary that has no Windows build), and `test/consumer` and `test/archive`
+  (neither tests anything that differs by host). Its first step fails when
+  `git ls-files --eol` shows a CRLF working-tree file: the runner's git has
+  `core.autocrlf=true`, the goldens are compared byte for byte, and the root
+  `.gitattributes` (`* text=auto eol=lf`) is what keeps the checkout LF.
+  **The job is `continue-on-error` until IMPL-0034 Phase 4**, so a red run
+  reports and does not fail the workflow.
 
 ## docz-api's CI notes
 

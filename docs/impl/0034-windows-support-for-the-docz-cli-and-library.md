@@ -159,7 +159,7 @@ its failures are the size of Phases 2 to 4.
 - [ ] Record the job's failures in the table under "Phase 1 results"
   below: the test, the package, and which of line endings, path
   separator, or something else caused it.
-- [ ] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
+- [x] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
   `test/parity`, `test/consumer`, `test/archive`), and why it calls
   `go test` and not `just`.
 
