@@ -538,7 +538,7 @@ beta is cut by hand from its merge commit.
   `docz_windows_arm64.zip`, each with `docz.exe` and nothing else, and
   that `checksums.txt` lists both.
 - [x] Confirm the `sboms` step writes an SPDX file for each zip.
-- [ ] `.goreleaser.yml` release header: a Windows block (unzip, put
+- [x] `.goreleaser.yml` release header: a Windows block (unzip, put
   `docz.exe` on `PATH`), and a line that docz-review has no Windows
   build and runs under WSL.
 - [ ] `README.md`: a Windows install section with the `mise` line and

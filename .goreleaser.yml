@@ -132,6 +132,17 @@ release:
     # the review page: docz-review_<os>_<arch>, a single executable
     ```
 
+    #### Windows (Manual)
+    ```powershell
+    # Download docz_windows_amd64.zip, or docz_windows_arm64.zip
+    Expand-Archive docz_windows_amd64.zip -DestinationPath "$env:LOCALAPPDATA\Programs\docz"
+    # Add that directory to PATH, for this user, then open a new terminal
+    [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Programs\docz", 'User')
+    ```
+
+    The Windows build is the `docz` CLI only. docz-review and docz-api
+    have no Windows build; docz-review runs under WSL.
+
     `checksums.txt` covers the Go archives and `docz-review_checksums.txt`
     the docz-review binaries; each has a detached GPG signature beside it.
     docz-review is compiled with Bun: `docz-review.spdx.json` lists its
