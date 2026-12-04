@@ -212,7 +212,7 @@ twin on every host, and no writer produces a mixed file.
   same backing array.
 - [x] `FuzzNormalizeLineEndings`: the output holds no `\r\n`, and its
   `\n` count equals the input's.
-- [ ] `document.LoadFrontmatter` returns normalised content, so
+- [x] `document.LoadFrontmatter` returns normalised content, so
   `ScanDocuments`' `DocEntry.Content` is LF. Update both doc comments,
   which say "verbatim" and "raw".
 - [ ] The six type packages (`rfc`, `adr`, `design`, `impl`,

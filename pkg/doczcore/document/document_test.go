@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"go.yaml.in/yaml/v3"
@@ -166,6 +167,39 @@ func TestLoadFrontmatter_Valid(t *testing.T) {
 	}
 	if !bytes.Equal(got, content) {
 		t.Errorf("returned bytes do not equal file content")
+	}
+}
+
+// TestLoadFrontmatter_CRLFReturnsLF pins DESIGN-0030 part 1 at the read
+// boundary: a CRLF file gives the frontmatter and the content of its LF
+// twin, and the file on disk is left as it was.
+func TestLoadFrontmatter_CRLFReturnsLF(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	path := filepath.Join(dir, "doc.md")
+	lf := "---\nid: RFC-0001\ntitle: \"Hello\"\nstatus: Draft\nauthor: T\ncreated: 2026-01-01\n---\n# Body\n"
+	crlf := []byte(strings.ReplaceAll(lf, "\n", "\r\n"))
+	if err := os.WriteFile(path, crlf, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	fm, got, err := LoadFrontmatter(path)
+	if err != nil {
+		t.Fatalf("LoadFrontmatter() error: %v", err)
+	}
+	if fm.ID != "RFC-0001" || fm.Title != "Hello" || fm.Status != "Draft" {
+		t.Errorf("frontmatter = %+v", fm)
+	}
+	if string(got) != lf {
+		t.Errorf("LoadFrontmatter(CRLF file) content = %q, want %q", got, lf)
+	}
+
+	onDisk, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(onDisk, crlf) {
+		t.Error("LoadFrontmatter changed the file on disk")
 	}
 }
 

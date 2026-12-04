@@ -61,8 +61,10 @@ func TestScanDocuments_WithDocuments(t *testing.T) {
 }
 
 // TestScanDocuments_PopulatesContent guards the IMPL-0007 Phase 2
-// contract: every returned DocEntry carries the raw file bytes so
-// downstream callers (cmd/update.go ToC pass) can skip re-reading.
+// contract: every returned DocEntry carries the file's bytes so
+// downstream callers (cmd/update.go ToC pass) can skip re-reading. For an
+// LF file those are the bytes on disk; LoadFrontmatter's CRLF test covers
+// the other case.
 func TestScanDocuments_PopulatesContent(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
