@@ -227,7 +227,7 @@ twin on every host, and no writer produces a mixed file.
   override under `docs/templates/` renders an LF document.
 - [x] `doctemplate`: normalise what `ResolveIndexHeader` and
   `ResolveSchema` read from disk.
-- [ ] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
+- [x] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
   place of the refusal in `insertRegionsInDoc`; `ValidateDocument` and
   the README read in `Validate` normalise what they read.
 - [ ] `toc.UpdateToC` normalises its input. This is the fix for the
