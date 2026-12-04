@@ -5,9 +5,77 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Features
+
+- *(document)* Add NormalizeLineEndings
+- *(document)* LoadFrontmatter returns LF content for a CRLF file
+- *(types)* The six type packages read CRLF as LF
+- *(validate)* Document reads CRLF as LF; file.crlf is a bare carriage return
+- *(docwrite)* SetStatusBytes and SetTaskStateBytes read CRLF and return LF
+- *(docwrite)* Render writes LF from a CRLF template override
+- *(doctemplate)* On-disk index headers and schemas come back LF
+- *(repo)* InsertRegions and ValidateDocument read CRLF as LF
+- *(export)* Html.Render and confluence.Render read CRLF as LF
+- *(repo)* RelPath is forward-slashed on every host
+- *(plugins)* Docz-html allows its two commands under PowerShell
+
+### Bug Fixes
+
+- *(toc)* UpdateToC no longer writes mixed line endings into a CRLF document
+- *(index)* Splice no longer writes mixed line endings into a CRLF README
+
+### Refactor
+
+- *(cmd)* Drop the ToSlash calls RelPath made redundant
+
 ### Documentation
 
 - Windows support for the docz CLI and library (INV-0039, DESIGN-0030, IMPL-0034)
+- *(ci)* Describe the Windows test job in .github/CLAUDE.md
+- *(repo)* ContentSHA256 is the hash of the LF document
+- *(status)* Say what status set does with CRLF and what exit 2 still covers
+- *(api)* Content and content_sha256 describe the LF document
+- *(design)* Amend DESIGN-0005 Decision 7 with a pointer to DESIGN-0030
+- *(docparse)* The reader takes any bytes; docz hands it LF
+- Record the line-ending rule in the pkg CLAUDE.md files
+- *(impl)* Record Phase 2's results and set IMPL-0034 In Progress
+- *(repo)* Reported paths are repo-relative and forward-slashed
+- *(api)* Every reported path is described as forward-slashed
+- Record the forward-slashed path rule in the area guides
+- *(impl)* Record Phase 3's results
+- *(impl)* Record Phase 4's results and the tests that skip on Windows
+- *(impl)* The snapshot release holds both windows zips
+- *(readme)* A Windows install section
+- *(plugins)* The docz plugin's wording covers Windows
+- *(plugins)* Docz-review is Linux and macOS, and WSL on Windows
+- Record the Windows targets in the plugin and CI guides
+- *(impl)* Mark the release-dependent tasks deferred
+- *(impl)* Record Phase 5's and Phase 6's results
+- *(impl)* Check off the testing plan
+
+### Styling
+
+- *(export)* One field per line in the lone-CR case
+
+### Testing
+
+- Skip the symlink and unreadable-file cases where Windows cannot set them up
+- *(repo)* Update over a CRLF document and a CRLF README
+- *(cmd)* Assert the lone CR where the CLI tests asserted CRLF
+- *(repo)* Expect forward-slashed reported paths on every host
+- *(cmd)* No governed path in the CLI's JSON holds a backslash
+- *(windows)* Add the round trip through a CRLF checkout
+
+### Miscellaneous Tasks
+
+- Add a root .gitattributes so every checkout is LF
+- Add a Test Go (Windows) job that reports without failing the workflow
+- *(windows)* Run the round trip after the unit tests
+- *(release)* Build docz for windows
+- *(release)* Archive the windows build as a zip
+- *(release)* A Windows block in the release header
+- *(chart)* Bump charts/docz to 1.6.0-beta.1 for v2.8.0-beta.1
+- *(release)* Verify the Windows install after a release
 
 ## [2.7.0] - 2026-12-02
 
