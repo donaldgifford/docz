@@ -268,7 +268,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] Doc comments: `document.ErrUnsupportedLineEndings`,
   `docparse.Markers`' note about the write side, each type package's
   "fails for exactly two things", and `docwrite`'s package doc.
-- [ ] `pkg/CLAUDE.md` and `pkg/doczcore/CLAUDE.md`: the rule, the
+- [x] `pkg/CLAUDE.md` and `pkg/doczcore/CLAUDE.md`: the rule, the
   helper, and what a lone CR still does.
 
 <!--docz:tasks:end-->
