@@ -432,17 +432,17 @@ the round trip proves the case a user meets.
   Mark each row with the commit that fixed it.
 - [ ] A test skipped on Windows carries a comment saying why, and is
   listed in this document. None is skipped to make the job pass.
-- [ ] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
+- [x] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
   3.3: build `docz.exe`; `git init` a temporary directory with
   `core.autocrlf=true`; `docz init`; `docz create rfc "Probe"`;
   commit; delete `docs/` and check it out again.
-- [ ] The script asserts the checkout is CRLF before it goes on, so a
+- [x] The script asserts the checkout is CRLF before it goes on, so a
   runner that stops converting cannot make it pass by accident.
-- [ ] The script then runs `docz validate --strict`, `docz status set
+- [x] The script then runs `docz validate --strict`, `docz status set
   rfc RFC-0001 Proposed`, `docz update`, `docz inspect RFC-0001
   --format json`, and `docz export html RFC-0001`, failing on the
   first non-zero exit.
-- [ ] The script fails when a JSON `path` contains a backslash, and
+- [x] The script fails when a JSON `path` contains a backslash, and
   when `git diff --stat` shows more than the status line and the ToC.
 - [ ] `ci.yml`: run the script as a `pwsh` step after the unit tests.
 - [ ] Add `test/windows/**` to the `go` path filter.
