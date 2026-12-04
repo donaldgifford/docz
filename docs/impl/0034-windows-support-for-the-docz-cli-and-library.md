@@ -225,7 +225,7 @@ twin on every host, and no writer produces a mixed file.
   first, so their output is the whole document in LF.
 - [x] `docwrite.Render` normalises the resolved template, so a CRLF
   override under `docs/templates/` renders an LF document.
-- [ ] `doctemplate`: normalise what `ResolveIndexHeader` and
+- [x] `doctemplate`: normalise what `ResolveIndexHeader` and
   `ResolveSchema` read from disk.
 - [ ] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
   place of the refusal in `insertRegionsInDoc`; `ValidateDocument` and
