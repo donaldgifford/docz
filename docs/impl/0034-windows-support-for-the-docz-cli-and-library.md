@@ -559,7 +559,7 @@ beta is cut by hand from its merge commit.
   and record the result here.
 - [x] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
   targets, and that docz-review's `extra_files` stay Linux and macOS.
-- [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
+- [x] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
   the beta, per the beta rule.
 - [ ] After the merge, cut the beta with `just release
   v<next>-beta.1` from the merge commit, and confirm the GitHub
