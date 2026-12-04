@@ -33,6 +33,7 @@ created: 2026-12-04
   - [Phase 4: Windows green and enforced](#phase-4-windows-green-and-enforced)
     - [Tasks](#tasks-3)
     - [Success Criteria](#success-criteria-3)
+    - [Phase 4 results](#phase-4-results)
   - [Phase 5: The Windows build, the docs, and a beta](#phase-5-the-windows-build-the-docs-and-a-beta)
     - [Tasks](#tasks-4)
     - [Success Criteria](#success-criteria-4)
@@ -430,7 +431,10 @@ the round trip proves the case a user meets.
 - [ ] Fix each remaining failure from the Phase 1 table, in the test
   when the test assumed a host and in the code when the code did.
   Mark each row with the commit that fixed it.
-- [ ] A test skipped on Windows carries a comment saying why, and is
+  **Deferred - human required** (2026-12-04): the Phase 1 table is
+  empty until the job has run on GitHub. Once it is filled in, fix
+  what Phases 2 and 3 left and mark the rows.
+- [x] A test skipped on Windows carries a comment saying why, and is
   listed in this document. None is skipped to make the job pass.
 - [x] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
   3.3: build `docz.exe`; `git init` a temporary directory with
@@ -447,7 +451,10 @@ the round trip proves the case a user meets.
 - [x] `ci.yml`: run the script as a `pwsh` step after the unit tests.
 - [x] Add `test/windows/**` to the `go` path filter.
 - [ ] Remove `continue-on-error` from the job.
-- [ ] `test/CLAUDE.md`: the script, what it proves that the unit
+  **Deferred - human required** (2026-12-04): the line comes out when
+  the job has been seen green, and it has not run yet. Removing it
+  first would let an unknown Windows failure fail every pull request.
+- [x] `test/CLAUDE.md`: the script, what it proves that the unit
   tests do not, and how to run it on a Windows machine.
 
 <!--docz:tasks:end-->
@@ -464,6 +471,51 @@ the round trip proves the case a user meets.
 - `just ci` is green.
 
 <!--docz:criteria:end-->
+
+#### Phase 4 results
+
+Checked on 2026-12-04, on macOS. Nothing in this phase has run on
+Windows.
+
+Tests that skip on Windows, each with a comment at the skip saying why:
+
+| Test | Skips when | Why |
+| ---- | ---------- | --- |
+| `TestInspect_RefusesWhatItDoesNotOwn`, the symlink case (`cmd`) | `os.Symlink` fails with `ERROR_PRIVILEGE_NOT_HELD` | A process without the symlink privilege cannot make the link the case is about. Any other failure fails the test |
+| The symlink case in `pkg/doczcore/repo/document_test.go` | the same | the same |
+| `TestLoad_UnreadableRepoConfigReturnsError` (`pkg/doczcore/config`) | `GOOS` is `windows` | A file mode holds only the read-only bit there, so nothing makes a file unreadable to its owner |
+
+A skip added while fixing the Phase 1 table gets a row here.
+
+The round trip differs from the task list in two places, both found by
+running it:
+
+- A new RFC is not clean under `docz validate --strict` on any host:
+  its empty alternatives section is `rfc.alternatives.empty`, a
+  warning. The script writes one alternative over the template's
+  placeholder and runs `docz update` before the commit, so the
+  committed document is clean and `--strict` after the checkout is
+  about the checkout.
+- The diff it accepts is exact: one line in the RFC (the status) and
+  one in `docs/rfc/README.md` (the index row). The ToC is current when
+  the document is committed, so it is not in the diff. It reads
+  `git diff --numstat`, because `git status --porcelain` lists a file
+  whose endings alone changed.
+
+It also fails when the RFC still holds a carriage return after docz
+wrote it, and checks `docz create --format json` for a backslash as
+well as `docz inspect`.
+
+The `go` path filter needed no edit: its `test/**` entry covers
+`test/windows/**`.
+
+| Criterion | Result |
+| --------- | ------ |
+| `Test Go (Windows)` green with no `continue-on-error` | **Deferred - human required**: needs the job's runs on GitHub |
+| The round trip is green, and logs the CRLF assertion first | Green under PowerShell 7.4 in a Linux container, against a Linux build, where git converts the same way: `ok: all 6 files under docs/ are checked out CRLF` is logged before the first command on the checkout. On Windows: **deferred - human required** |
+| Every Phase 1 row is fixed or a documented skip | **Deferred - human required**: the table is empty until the job runs |
+| `just ci` | As Phase 3: every gate but the `ui::` chain is green locally. `actionlint` passes on `ci.yml` |
+
 <!--docz:phase:end-->
 
 ---
