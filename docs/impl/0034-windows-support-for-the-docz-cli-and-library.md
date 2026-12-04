@@ -564,6 +564,9 @@ beta is cut by hand from its merge commit.
 - [ ] After the merge, cut the beta with `just release
   v<next>-beta.1` from the merge commit, and confirm the GitHub
   release lists both Windows zips.
+  **Deferred - human required** (2026-12-04): the branch has to be pushed, reviewed, and merged first, and
+  a tag is pushed by a person. The tag is `v2.8.0-beta.1`, which is
+  what `charts/docz` now carries.
 
 <!--docz:tasks:end-->
 
@@ -604,17 +607,28 @@ beta, and then the release is cut.
   not only to exist.
 - [ ] Run the job against the Phase 5 beta with `workflow_dispatch`
   or a second beta, and record the run here.
+  **Deferred - human required** (2026-12-04): there is no beta yet. The job is on this branch, so
+  `prerelease.yml` runs it for `v2.8.0-beta.1` with no dispatch.
 - [ ] If `mise` does not match the asset, change the archive's
   `name_template` or format, cut another beta, and run again. Record
   what `mise` wanted.
+  **Deferred - human required** (2026-12-04): it depends on the run above.
 - [ ] Bump `charts/docz/Chart.yaml` to the release version.
+  **Deferred - human required** (2026-12-04): the chart carries `1.6.0-beta.1` and `2.8.0-beta.1` until the
+  beta is cut from it. The release pull request sets `1.6.0` and
+  `2.8.0`, with the README regenerated and the two image-tag
+  assertions moved.
 - [ ] Label the pull request `minor`.
+  **Deferred - human required** (2026-12-04): there is no pull request; the branch has not been pushed.
 - [ ] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
+  **Deferred - human required** (2026-12-04): after the release.
 - [ ] Copy the three plugins into `donaldgifford/claude-skills`, in a
   pull request there.
+  **Deferred - human required** (2026-12-04): a pull request in another repository, after the release.
 - [ ] Set INV-0039 to `Concluded`, DESIGN-0030 to `Implemented`, and
   this document to `Completed`, in a follow-up pull request.
+  **Deferred - human required** (2026-12-04): after the minor (question 6).
 
 <!--docz:tasks:end-->
 
