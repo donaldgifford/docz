@@ -255,9 +255,9 @@ twin on every host, and no writer produces a mixed file.
   `cmd/` tests are not frozen any more; change only the CRLF cases.
 - [x] `cmd/status.go`: update `docz status set`'s help text, which
   says exit 2 covers "a file with unsupported line endings".
-- [ ] Regenerate goldens with `go test ./... -update` and read the
+- [x] Regenerate goldens with `go test ./... -update` and read the
   diff: only messages that named CRLF may change.
-- [ ] `api/cli/inspect.schema.json` and `validate.schema.json`: say in
+- [x] `api/cli/inspect.schema.json` and `validate.schema.json`: say in
   `content` and `content_sha256`'s descriptions that they describe the
   LF document; bump `$version`.
 - [ ] `just build && just ui gen-review-fixture`, and confirm
