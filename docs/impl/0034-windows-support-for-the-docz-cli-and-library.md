@@ -253,7 +253,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] Rewrite the tests that assert a CRLF rejection (about thirty
   files across `pkg/` and `cmd/`) to assert the lone-CR case. The
   `cmd/` tests are not frozen any more; change only the CRLF cases.
-- [ ] `cmd/status.go`: update `docz status set`'s help text, which
+- [x] `cmd/status.go`: update `docz status set`'s help text, which
   says exit 2 covers "a file with unsupported line endings".
 - [ ] Regenerate goldens with `go test ./... -update` and read the
   diff: only messages that named CRLF may change.

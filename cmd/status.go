@@ -105,9 +105,14 @@ match), and the new status must appear in the type's configured statuses
 list. Only the status value bytes change; the rest of the frontmatter is
 preserved.
 
+A file with CRLF line endings is read as LF and written back in LF, so
+the first change docz makes to it converts it. A no-op and --dry-run
+write nothing and leave it as it was.
+
 Exit codes: 0 on success, no-op, or --dry-run; 1 when the id is not found
 or a write fails; 2 for an unknown type, an invalid status, or a file
-with unsupported line endings.`,
+holding a bare carriage return (one that is not part of a CRLF line
+ending).`,
 	Args: cobra.ExactArgs(3),
 	RunE: runStatusSet,
 }
@@ -187,7 +192,7 @@ func (r *Runner) statusSetCtx(ctx context.Context, opts statusSetOpts, args []st
 // `docz status set` has always produced (DESIGN-0005 §Exit codes).
 //
 // Exit 2 is the validation family — an unresolvable type, a disabled type,
-// a status outside the lifecycle, unsupported line endings — and exit 1 is
+// a status outside the lifecycle, a bare carriage return — and exit 1 is
 // the lookup-or-write family. The wording is assembled from the typed
 // errors' fields rather than from their Error() strings wherever the two
 // differ: repo's NotFoundError cannot name the directory it searched (only
@@ -248,9 +253,10 @@ func resolveStatusFormat(format string) (string, error) {
 }
 
 // statusWriteError maps a docwrite.SetStatus failure to the right exit
-// code: unsupported line endings are a validation failure (exit 2,
-// Decision 7); everything else (missing frontmatter, IO) is a lookup or
-// write failure (exit 1).
+// code: a carriage return that ends no line is a validation failure (exit
+// 2, DESIGN-0005 Decision 7 as amended by DESIGN-0030: CRLF is read, and
+// only a lone CR is refused); everything else (missing frontmatter, IO) is
+// a lookup or write failure (exit 1).
 func statusWriteError(err error) error {
 	if errors.Is(err, docwrite.ErrUnsupportedLineEndings) {
 		return exitErrorf(errExitCode2, "%v", err)
