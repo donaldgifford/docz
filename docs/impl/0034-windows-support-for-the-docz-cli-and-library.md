@@ -265,7 +265,7 @@ twin on every host, and no writer produces a mixed file.
   documents are LF).
 - [x] Amend DESIGN-0005 Decision 7 in place, with a pointer to
   DESIGN-0030.
-- [ ] Doc comments: `document.ErrUnsupportedLineEndings`,
+- [x] Doc comments: `document.ErrUnsupportedLineEndings`,
   `docparse.Markers`' note about the write side, each type package's
   "fails for exactly two things", and `docwrite`'s package doc.
 - [ ] `pkg/CLAUDE.md` and `pkg/doczcore/CLAUDE.md`: the rule, the

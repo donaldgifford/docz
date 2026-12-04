@@ -727,7 +727,7 @@ func TestCorpusValidateCodeCoverage(t *testing.T) {
 	}{
 		{
 			code: adr.CodeParse,
-			gap:  "every fixture has frontmatter and LF endings; a rejected document is not an ADR corpus",
+			gap:  "every fixture has frontmatter and no lone carriage return; a rejected document is not an ADR corpus",
 		},
 		{
 			code: adr.CodeDecisionEmpty,

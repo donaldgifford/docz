@@ -906,7 +906,7 @@ func hasRegion(doc []byte, kind string) bool {
 // trip a code would be a synthetic document wearing a real one's clothes, and
 // validate_test.go already covers every code against the grammar fixture.
 var corpusCodes = map[string]bool{
-	// A snapshot of a real design has frontmatter and LF endings, so the only
+	// A snapshot of a real design has frontmatter and no lone CR, so the only
 	// way into this code is bytes docz would not have written in the first
 	// place. Covered by TestValidate_ParseErrorIsOneFinding instead.
 	design.CodeParse: false,

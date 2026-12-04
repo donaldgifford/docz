@@ -48,9 +48,9 @@ var taskItemPattern = regexp.MustCompile(`^([ \t]*)[-*][ \t]+\[([ xX])\](?:[ \t]
 // task. Ordinary list items without a checkbox are
 // not task items.
 //
-// Content is expected to use LF line endings (the docz write contract);
-// under CRLF input a trailing carriage return is treated as ordinary
-// text.
+// Content is expected to use LF line endings, which is what every docz
+// entry point hands it after document.NormalizeLineEndings; under CRLF
+// input a trailing carriage return is treated as ordinary text.
 func TaskItems(content []byte) []TaskItem {
 	lines := strings.Split(string(content), "\n")
 
