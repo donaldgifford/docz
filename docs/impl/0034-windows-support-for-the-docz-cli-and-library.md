@@ -550,7 +550,7 @@ beta is cut by hand from its merge commit.
   `PowerShell(docz export html *)` and `PowerShell(docz validate *)`
   to `allowed-tools`; name `start` beside `open` for opening the page.
   Bump `plugin.json` from 0.3.1.
-- [ ] `plugins/docz-review/README.md` and its entry in
+- [x] `plugins/docz-review/README.md` and its entry in
   `.claude-plugin/marketplace.json`: native Windows is not supported;
   run Claude Code, docz, and docz-review inside WSL; set `BROWSER` or
   `DOCZ_REVIEW_BROWSER` there. Bump `plugin.json` from 0.2.0. The

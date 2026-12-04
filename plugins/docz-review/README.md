@@ -12,6 +12,21 @@ The plugin is two hooks and a skill. The work is done by the
 `docz-review` binary, which ships with docz's releases and is installed
 separately.
 
+## Platforms
+
+Linux and macOS. **Native Windows is not supported**: `docz-review` has
+no Windows build, and the plugin's hooks run it on every Bash call and
+at the end of every turn, so on native Windows each of those fails. Do
+not install the plugin there.
+
+On Windows, use WSL: run Claude Code, docz, and docz-review inside WSL,
+installed as the Linux builds in the way described below. The review
+page opens in a browser, and WSL has none of its own, so set `BROWSER`
+or `DOCZ_REVIEW_BROWSER` to a command WSL can run (`wslview`, or the
+path of a Windows browser under `/mnt/c/`). This path is documented and
+has not been tested. The `docz` CLI itself, and the `docz` and
+`docz-html` plugins, run on native Windows.
+
 ## Install
 
 Install the binary and docz with mise. Both come from the same
