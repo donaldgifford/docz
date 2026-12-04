@@ -82,10 +82,10 @@ type ValidateOptions struct {
 // DocFindings is what one document — or one type's rendered template — had to
 // say about itself.
 type DocFindings struct {
-	// Type is the canonical type name. Path is repo-relative: the document's
-	// path, or for a Templates entry the template file a person would edit,
-	// empty when the template is docz's own embedded one and there is no
-	// file to name.
+	// Type is the canonical type name. Path is repo-relative, forward-slashed
+	// on every host: the document's path, or for a Templates entry the
+	// template file a person would edit, empty when the template is docz's
+	// own embedded one and there is no file to name.
 	Type string `json:"type"`
 	Path string `json:"path"`
 

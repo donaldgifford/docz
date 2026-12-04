@@ -19,6 +19,14 @@
 // investigation must answer its question — is the caller's to compose from
 // pkg/impl and its siblings, and cmd/validate.go does exactly that.
 //
+// A path the package reports — in a report, an error, or a hook — is
+// repo-relative and forward-slashed on every host: docs/rfc/0001-x.md on
+// Windows as on Linux, so a report means the same thing wherever it was
+// produced and wherever it is read. RelPath is the one place that makes it
+// so. A path a caller passes in is accepted in either spelling, relative or
+// absolute, and the fields documented as absolute keep the host's own
+// spelling, because they are for opening and not for comparing.
+//
 // Cancellation is checked between per-type iterations, not mid-file. A
 // cancelled run returns the report completed so far together with
 // ctx.Err(), so a caller can report partial progress rather than throwing

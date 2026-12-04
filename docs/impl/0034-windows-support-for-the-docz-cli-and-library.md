@@ -347,7 +347,7 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   `cmd/export_html.go`, which convert the `--out` directory.
 - [x] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`
   value in any governed output contains a backslash.
-- [ ] `repo`'s package documentation and the `Entry.Path`,
+- [x] `repo`'s package documentation and the `Entry.Path`,
   `DocFindings.Path`, `WriteError.Path`, and `PathError.Path` comments:
   "repo-relative, forward-slashed on every host".
 - [ ] `api/cli/*.schema.json`: the same words in each `path`
@@ -390,6 +390,7 @@ Paths the library reports that are left as they are:
 | Path | Form | Why |
 | ---- | ---- | --- |
 | A path outside the repository root, from `RelPath` | absolute, the host's spelling | There is no repo-relative form of it (DESIGN-0030 part 2.1) |
+| `repo.PathError.Path` | the caller's argument, as given | The error says the repository does not own the path, so it names what was asked for. Its comment says so rather than "repo-relative" |
 | `wiki.InitReport.MkDocsPath` and `IndexPath`, `wiki.NavReport.Path` | absolute, the host's spelling | They are the paths the write used, with the root joined on. `docz wiki` prints them as given, which the v1.2.2 goldens pin |
 | `repo.TypeReport.ToC`'s file paths and `TypeReport.Index.Path` | absolute, the host's spelling | They are `toc`'s and `index`'s own reports, passed through verbatim. A consumer calls `Repo.RelPath` on them, as `cmd/create.go` does |
 | `repo.CreateResult.FilePath` | absolute, the host's spelling | `docwrite.Create`'s result, the path it wrote. `cmd/create.go` reports `RelPath` of it |
