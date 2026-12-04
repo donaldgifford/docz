@@ -541,7 +541,7 @@ beta is cut by hand from its merge commit.
 - [x] `.goreleaser.yml` release header: a Windows block (unzip, put
   `docz.exe` on `PATH`), and a line that docz-review has no Windows
   build and runs under WSL.
-- [ ] `README.md`: a Windows install section with the `mise` line and
+- [x] `README.md`: a Windows install section with the `mise` line and
   the manual steps, the SmartScreen note, and docz-review as WSL-only.
 - [ ] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
   described as "`.docz.yaml` in your home directory". Bump

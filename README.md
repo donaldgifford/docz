@@ -73,6 +73,47 @@ the unversioned path, so `go install github.com/donaldgifford/docz/cmd/docz@v1.2
 is how you pin the last v1 release. Coming from v1? See
 [Migrating from docz v1 to v2](docs/migrating-to-v2.md).
 
+#### Windows
+
+The `docz` CLI runs on native Windows, on x64 and on ARM64. Each release
+carries `docz_windows_amd64.zip` and `docz_windows_arm64.zip`, and each
+zip holds `docz.exe` and nothing else.
+
+With [mise](https://mise.jdx.dev), the same line as on Linux and macOS:
+
+```powershell
+mise use -g github:donaldgifford/docz@latest
+docz version
+```
+
+By hand, download the zip for your machine from the
+[releases page](https://github.com/donaldgifford/docz/releases), then in
+PowerShell:
+
+```powershell
+Expand-Archive docz_windows_amd64.zip -DestinationPath "$env:LOCALAPPDATA\Programs\docz"
+& "$env:LOCALAPPDATA\Programs\docz\docz.exe" version
+```
+
+Add that directory to your `PATH` (Settings, "Edit environment variables
+for your account") and open a new terminal to run it as `docz`.
+
+- **The binary is not code-signed.** After a download with a browser,
+  Windows SmartScreen may say it protected your PC the first time
+  `docz.exe` runs; choose "More info", then "Run anyway". An install
+  through mise does not meet the warning.
+- **Line endings need no setup.** Git for Windows checks text out with
+  CRLF by default. docz reads those documents as they are and writes LF,
+  so a file is converted the first time docz changes it and never
+  otherwise. A repository docz manages needs no `.gitattributes`.
+- **Paths are printed with forward slashes** (`docs/rfc/0001-x.md`), the
+  same on every platform. An argument is accepted either way.
+- **docz-review has no Windows build.** It runs under WSL: install Claude
+  Code, docz, and docz-review inside WSL as the Linux builds, and set
+  `BROWSER` or `DOCZ_REVIEW_BROWSER` to a command WSL can run, since
+  the review page opens in a browser. This is documented and not tested.
+  docz-api, the server, has no Windows build either.
+
 ### Initialize a repository
 
 ```bash
