@@ -345,7 +345,7 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
 - [x] Remove the `filepath.ToSlash` calls around `RelPath` in
   `cmd/create.go` and `cmd/inspect.go`. Leave the two in
   `cmd/export_html.go`, which convert the `--out` directory.
-- [ ] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`
+- [x] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`
   value in any governed output contains a backslash.
 - [ ] `repo`'s package documentation and the `Entry.Path`,
   `DocFindings.Path`, `WriteError.Path`, and `PathError.Path` comments:

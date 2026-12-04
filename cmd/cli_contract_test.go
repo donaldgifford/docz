@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -70,6 +72,14 @@ func contractCheck(t *testing.T, sch *jsonschema.Schema, fixture string, output 
 		t.Errorf("%s: output does not match its schema:\n%v\n%s", fixture, err, output)
 	}
 
+	// A governed path is forward-slashed on every host (DESIGN-0030 part
+	// 2). On Linux and macOS no path holds a backslash to begin with, so
+	// this is the Windows job's assertion; the schema cannot make it,
+	// because a description is prose.
+	for _, bad := range backslashedPaths(inst, "") {
+		t.Errorf("%s: %s holds a backslash; a reported path is forward-slashed on every host", fixture, bad)
+	}
+
 	if *updateExportGoldens {
 		if err := os.MkdirAll(contractDir, config.DirMode); err != nil {
 			t.Fatal(err)
@@ -78,6 +88,88 @@ func contractCheck(t *testing.T, sch *jsonschema.Schema, fixture string, output 
 		if err := os.WriteFile(filepath.Join(contractDir, fixture+".json"), output, config.FileMode); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+// governedPathKeys are the JSON keys whose values are paths docz reports:
+// a document, a directory, and the export's output directory.
+var governedPathKeys = map[string]bool{"path": true, "dir": true, "out": true}
+
+// backslashedPaths walks decoded JSON and returns "<where> = <value>" for
+// every string under a governed path key, or in an array under one, that
+// holds a backslash.
+func backslashedPaths(v any, where string) []string {
+	var out []string
+
+	switch v := v.(type) {
+	case map[string]any:
+		for key, child := range v {
+			at := where + "." + key
+
+			if governedPathKeys[key] {
+				out = append(out, backslashedStrings(child, at)...)
+			}
+
+			out = append(out, backslashedPaths(child, at)...)
+		}
+	case []any:
+		for i, child := range v {
+			out = append(out, backslashedPaths(child, where+"["+strconv.Itoa(i)+"]")...)
+		}
+	}
+
+	slices.Sort(out)
+
+	return out
+}
+
+// backslashedStrings reports v when it is a string holding a backslash, and
+// each such string when it is an array of them.
+func backslashedStrings(v any, where string) []string {
+	switch v := v.(type) {
+	case string:
+		if strings.Contains(v, `\`) {
+			return []string{where + " = " + v}
+		}
+	case []any:
+		var out []string
+		for i, child := range v {
+			out = append(out, backslashedStrings(child, where+"["+strconv.Itoa(i)+"]")...)
+		}
+
+		return out
+	}
+
+	return nil
+}
+
+// TestBackslashedPaths proves the walk above finds what it is for. Every
+// output the contract test sees on Linux and macOS passes it, so without
+// this a walk that found nothing at all would look the same as one that
+// works.
+func TestBackslashedPaths(t *testing.T) {
+	doc := `{
+		"path": "docs\\rfc\\0001-x.md",
+		"title": "a\\b is not a path",
+		"update": {"dir": "docs\\rfc", "index": {"path": "docs/rfc/README.md"}},
+		"pages": [{"path": "rfc/0001-x.html"}, {"path": "rfc\\0002-y.html"}],
+		"out": "build/html"
+	}`
+
+	inst, err := jsonschema.UnmarshalJSON(strings.NewReader(doc))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got := backslashedPaths(inst, "")
+	want := []string{
+		`.pages[1].path = rfc\0002-y.html`,
+		`.path = docs\rfc\0001-x.md`,
+		`.update.dir = docs\rfc`,
+	}
+
+	if !slices.Equal(got, want) {
+		t.Errorf("backslashedPaths() = %q, want %q", got, want)
 	}
 }
 
