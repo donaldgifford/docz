@@ -152,8 +152,10 @@ func TestRender_Errors(t *testing.T) {
 	}{
 		{"a lone CR", "---\nid: X\n---\na lone\rcarriage return\n", RenderOptions{}, document.ErrUnsupportedLineEndings},
 		{
-			"a lone CR in a CRLF document", "---\r\nid: X\r\n---\r\na lone\rcarriage return\r\n",
-			RenderOptions{}, document.ErrUnsupportedLineEndings,
+			"a lone CR in a CRLF document",
+			"---\r\nid: X\r\n---\r\na lone\rcarriage return\r\n",
+			RenderOptions{},
+			document.ErrUnsupportedLineEndings,
 		},
 		{"no frontmatter, no title", "# Just a heading\n", RenderOptions{}, document.ErrNoFrontmatter},
 	}
