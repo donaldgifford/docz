@@ -738,21 +738,30 @@ every step the README names to have been run.
 <!--docz:testing:start-->
 ## Testing Plan
 
-- [ ] `NormalizeLineEndings`: table-driven unit tests and a fuzz
+- [x] `NormalizeLineEndings`: table-driven unit tests and a fuzz
   target.
-- [ ] A CRLF twin, generated in the test, for every fixture in the six
+- [x] A CRLF twin, generated in the test, for every fixture in the six
   type packages, `validate`, and both exporters.
-- [ ] A CRLF-in, LF-out equality test for every writer.
-- [ ] No write for a CRLF document with nothing to change.
-- [ ] A lone CR still fails at every entry point that failed before.
+- [x] A CRLF-in, LF-out equality test for every writer.
+- [x] No write for a CRLF document with nothing to change.
+- [x] A lone CR still fails at every entry point that failed before.
 - [ ] `RelPath` tested through `filepath.Join`, on both hosts.
-- [ ] The CLI contract test: no backslash in a governed path.
+  The tests are written and pass on macOS, and
+  `relpath_windows_test.go` vets under `GOOS=windows`.
+  **Deferred - human required** (2026-12-04): the Windows half runs in the Windows job.
+- [x] The CLI contract test: no backslash in a governed path.
 - [ ] `go test ./cmd/... ./pkg/... ./api/...` on `windows-latest`.
-- [ ] The PowerShell round trip through a real CRLF checkout.
+  **Deferred - human required** (2026-12-04): the job has not run; the branch has not been pushed.
+- [x] The PowerShell round trip through a real CRLF checkout. Run
+  under PowerShell on Linux, where git converts the same way; its
+  first run on Windows is the Windows job's.
 - [ ] `goreleaser build --snapshot` for both Windows targets on every
   Go pull request.
+  The local snapshot builds both.
+  **Deferred - human required** (2026-12-04): the `Build` job runs on the pull request.
 - [ ] `mise` installing a published release on a Windows runner.
-- [ ] `just parity` unchanged: the v1.2.2 goldens still replay.
+  **Deferred - human required** (2026-12-04): needs the beta.
+- [x] `just parity` unchanged: the v1.2.2 goldens still replay.
 
 <!--docz:testing:end-->
 
