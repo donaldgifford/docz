@@ -94,6 +94,19 @@ bare-semver test says so.
   filter's `test/**` already covers it.
   **The job is `continue-on-error` until IMPL-0034 Phase 4**, so a red run
   reports and does not fail the workflow.
+- **The Windows build** (DESIGN-0030 part 4, IMPL-0034 Phase 5).
+  `.goreleaser.yml`'s `docz` build lists `windows` beside `linux` and
+  `darwin`, for amd64 and arm64, and the `default` archive's
+  `format_overrides` makes those two a zip: `docz_windows_amd64.zip` and
+  `docz_windows_arm64.zip`, each holding `docz.exe` and nothing else. The
+  SBOM, `checksums.txt`, and the GPG signature cover them through the
+  existing steps, and the `Build` job's `goreleaser build --snapshot`
+  builds them on every pull request. **`docz-api` has no Windows target,
+  and docz-review's `extra_files` globs stay `linux` and `darwin`**: the
+  CLI is the one thing released for Windows. `mise` picks an asset by the
+  operating system and architecture in its name, so the archive's
+  `name_template` is part of the install path; change it and the Windows
+  install check has to pass again.
 
 ## docz-api's CI notes
 

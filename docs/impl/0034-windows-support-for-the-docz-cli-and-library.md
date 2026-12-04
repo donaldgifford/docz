@@ -557,7 +557,7 @@ beta is cut by hand from its merge commit.
   hooks do not change.
 - [ ] Run `just plugin-eval docz-html` locally after the skill edit
   and record the result here.
-- [ ] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
+- [x] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
   targets, and that docz-review's `extra_files` stay Linux and macOS.
 - [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
   the beta, per the beta rule.
