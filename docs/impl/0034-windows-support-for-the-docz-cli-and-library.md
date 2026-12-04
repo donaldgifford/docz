@@ -29,6 +29,7 @@ created: 2026-12-04
   - [Phase 3: Forward-slashed paths](#phase-3-forward-slashed-paths)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
+    - [Phase 3 results](#phase-3-results)
   - [Phase 4: Windows green and enforced](#phase-4-windows-green-and-enforced)
     - [Tasks](#tasks-3)
     - [Success Criteria](#success-criteria-3)
@@ -395,6 +396,23 @@ Paths the library reports that are left as they are:
 | `repo.TypeReport.ToC`'s file paths and `TypeReport.Index.Path` | absolute, the host's spelling | They are `toc`'s and `index`'s own reports, passed through verbatim. A consumer calls `Repo.RelPath` on them, as `cmd/create.go` does |
 | `repo.CreateResult.FilePath` | absolute, the host's spelling | `docwrite.Create`'s result, the path it wrote. `cmd/create.go` reports `RelPath` of it |
 | `html.Report.Out` | absolute, the host's spelling | The output directory as the run resolved it, which may be outside the root. `cmd/export_html.go` makes it relative and forward-slashed for the JSON report |
+
+The criteria, checked on 2026-12-04, on macOS, against the branch's
+build:
+
+| Criterion | Result |
+| --------- | ------ |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `api::lint`, `api::test`, `chart::lint`. The `ui::` chain is **deferred - human required** as in Phase 2, with one exception: `just ui gen-cli-check` runs without `ui/node_modules` and is green after the schema edits |
+| No golden changed | `git diff --stat` over `cmd/testdata` and `test/parity` for this phase's commits prints nothing |
+| `just parity` | Green |
+| The Windows job's path-separator failures | **Deferred - human required**: needs the job's runs on GitHub, before and after |
+| `grep -rn ToSlash cmd/` | Two lines, both in `export_html.go`. `export.go` has none |
+| Every reported path is forward-slashed or listed | The table above |
+
+`$version` moved to 1.1 for `create` and `review` and to 1.2 for
+`export-html`. `inspect` (1.2) and `validate` (1.1) were bumped in
+Phase 2 and have not been released since, so they keep those numbers.
+`list` reports a file name and no path, and did not change.
 
 <!--docz:phase:end-->
 
