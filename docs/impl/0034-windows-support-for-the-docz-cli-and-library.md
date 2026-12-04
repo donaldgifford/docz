@@ -235,14 +235,14 @@ twin on every host, and no writer produces a mixed file.
 - [x] `index.Splice` normalises an existing README.
 - [x] `html.Render` and `confluence.Render` normalise first and keep
   their sentinels for a remaining `\r`.
-- [ ] `content_sha256` is the hash of the normalised bytes. Confirm
+- [x] `content_sha256` is the hash of the normalised bytes. Confirm
   `repo`'s `ContentSHA256` is computed after the read normalises, and
   say so in its doc comment.
-- [ ] CRLF twins: in each type package's corpus test, convert every
+- [x] CRLF twins: in each type package's corpus test, convert every
   fixture to CRLF in memory and assert `Parse` returns a `Doc` equal to
   the LF original's. The same for `validate.Document`, `html.Render`,
   and `confluence.Render` against their existing goldens.
-- [ ] Writer twins: for `SetStatusBytes`, `SetTaskStateBytes`,
+- [x] Writer twins: for `SetStatusBytes`, `SetTaskStateBytes`,
   `UpdateToC`, `index.Splice`, and `InsertRegions`, assert the output
   for the CRLF twin equals the output for the LF original, byte for
   byte.

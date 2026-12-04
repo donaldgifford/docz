@@ -101,6 +101,12 @@ type DocFindings struct {
 	// Templates entry. Content is never serialized; it is here so a caller
 	// composing the per-type tier judges the same bytes this tier did
 	// instead of reading the file a second time.
+	//
+	// Both describe the LF document (DESIGN-0030 part 1.5): the read
+	// converts CRLF before anything is computed, so the hash is the same
+	// on every host for the same commit and equals the hash of the blob
+	// git stores under core.autocrlf. It is not the hash of a CRLF
+	// working-tree file.
 	Content       []byte `json:"-"`
 	ContentSHA256 string `json:"content_sha256,omitempty"`
 
@@ -217,6 +223,11 @@ type DocumentReport struct {
 	// Content is the bytes every finding was computed from, read once.
 	// ContentSHA256 is their lowercase hex SHA-256, the value a caller
 	// compares to prove a line number refers to the text it holds.
+	//
+	// Both describe the LF document (DESIGN-0030 part 1.5): CRLF line
+	// endings are converted on the read, before the hash is taken, so a
+	// document checked out by Git for Windows reports the content and the
+	// hash of the one git stores.
 	Content       []byte
 	ContentSHA256 string
 
