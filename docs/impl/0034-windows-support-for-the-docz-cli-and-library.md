@@ -533,11 +533,11 @@ beta is cut by hand from its merge commit.
   Leave `docz-api`'s alone.
 - [x] `.goreleaser.yml`: add `format_overrides` to the `default`
   archive so `goos: windows` is a `zip`.
-- [ ] Run `goreleaser release --snapshot --clean --skip=sign,publish`
+- [x] Run `goreleaser release --snapshot --clean --skip=sign,publish`
   locally and confirm `dist/` holds `docz_windows_amd64.zip` and
   `docz_windows_arm64.zip`, each with `docz.exe` and nothing else, and
   that `checksums.txt` lists both.
-- [ ] Confirm the `sboms` step writes an SPDX file for each zip.
+- [x] Confirm the `sboms` step writes an SPDX file for each zip.
 - [ ] `.goreleaser.yml` release header: a Windows block (unzip, put
   `docz.exe` on `PATH`), and a line that docz-review has no Windows
   build and runs under WSL.
