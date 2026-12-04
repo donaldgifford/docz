@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -227,5 +228,110 @@ func TestUpdateFiles_EmptyInput(t *testing.T) {
 		report.WouldUpdate != nil || report.Skipped != nil ||
 		report.WriteErrors != nil {
 		t.Errorf("expected zero-value report, got %+v", report)
+	}
+}
+
+// crlf returns s with every LF line ending made CRLF.
+func crlf(s string) string {
+	return strings.ReplaceAll(s, "\n", "\r\n")
+}
+
+// TestUpdateToC_CRLFTwin pins the fix for the mixed-ending file (DESIGN-0030
+// part 1): the splice over a CRLF document gives the LF document's output,
+// byte for byte, so the LF entries it generates never land between CRLF
+// lines.
+func TestUpdateToC_CRLFTwin(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name string
+		doc  string
+	}{
+		{name: "an empty ToC region", doc: docWithMarkers},
+		{name: "a current ToC", doc: UpdateToC(docWithMarkers, 1).Updated},
+		{name: "no markers", doc: docWithoutMarkers},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			want := UpdateToC(tt.doc, 1)
+			got := UpdateToC(crlf(tt.doc), 1)
+
+			if got.Found != want.Found || len(got.Headings) != len(want.Headings) {
+				t.Fatalf("UpdateToC(CRLF twin) found=%v headings=%d, want found=%v headings=%d",
+					got.Found, len(got.Headings), want.Found, len(want.Headings))
+			}
+
+			if !want.Found {
+				// With no markers the input comes back untouched, CRLF and all.
+				if got.Updated != crlf(tt.doc) {
+					t.Errorf("UpdateToC(CRLF twin, no markers) changed its input")
+				}
+
+				return
+			}
+
+			if got.Updated != want.Updated {
+				t.Errorf("UpdateToC(CRLF twin) = %q, want the LF document's %q", got.Updated, want.Updated)
+			}
+
+			if strings.Contains(got.Updated, "\r") {
+				t.Errorf("UpdateToC(CRLF twin) left a carriage return: %q", got.Updated)
+			}
+		})
+	}
+}
+
+// TestUpdateFiles_CRLFWithCurrentToCIsNotWritten pins that a file is
+// converted only when docz writes it for another reason.
+func TestUpdateFiles_CRLFWithCurrentToCIsNotWritten(t *testing.T) {
+	t.Parallel()
+
+	body := crlf(UpdateToC(docWithMarkers, 1).Updated)
+	path := writeDocFile(t, t.TempDir(), "doc.md", body)
+
+	report, err := UpdateFiles([]FileInput{{Path: path, Content: []byte(body)}}, 1, false)
+	if err != nil {
+		t.Fatalf("UpdateFiles() error: %v", err)
+	}
+
+	if len(report.Unchanged) != 1 || len(report.Updated) != 0 {
+		t.Errorf("UpdateFiles(current CRLF document) = %+v, want one Unchanged", report)
+	}
+
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if string(after) != body {
+		t.Error("UpdateFiles rewrote a CRLF document whose ToC was current")
+	}
+}
+
+// TestUpdateFiles_CRLFWithStaleToCIsWrittenLF is the probe from DESIGN-0030's
+// Background: before the fix this file came back with both endings.
+func TestUpdateFiles_CRLFWithStaleToCIsWrittenLF(t *testing.T) {
+	t.Parallel()
+
+	body := crlf(docWithMarkers)
+	path := writeDocFile(t, t.TempDir(), "doc.md", body)
+
+	report, err := UpdateFiles([]FileInput{{Path: path, Content: []byte(body)}}, 1, false)
+	if err != nil {
+		t.Fatalf("UpdateFiles() error: %v", err)
+	}
+
+	if len(report.Updated) != 1 {
+		t.Fatalf("UpdateFiles(stale CRLF document) = %+v, want one Updated", report)
+	}
+
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if want := UpdateToC(docWithMarkers, 1).Updated; string(after) != want {
+		t.Errorf("file = %q, want the LF document with its ToC %q", after, want)
 	}
 }

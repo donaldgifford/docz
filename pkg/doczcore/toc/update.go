@@ -4,6 +4,7 @@ import (
 	"os"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 )
 
 // FileInput is a single document handed to UpdateFiles. Content is the
@@ -52,11 +53,18 @@ type UpdateReport struct {
 // WriteError on failure. The error return is reserved for failures that
 // stop processing; per-file write failures are non-fatal and live in
 // the report.
+//
+// A file is converted to LF only when its ToC changes. Content with CRLF
+// line endings is read as LF, so a current ToC is Unchanged whatever the
+// file's endings, and a stale one is written back with the whole file in LF.
 func UpdateFiles(files []FileInput, minHeadings int, dryRun bool) (UpdateReport, error) {
 	var report UpdateReport
 
 	for _, f := range files {
-		original := string(f.Content)
+		// Compared in LF, so a CRLF document whose ToC is current is
+		// Unchanged and is not written, and one whose ToC is stale is
+		// written whole in LF (DESIGN-0030 part 1).
+		original := string(document.NormalizeLineEndings(f.Content))
 		res := UpdateToC(original, minHeadings)
 		if !res.Found {
 			report.Skipped = append(report.Skipped, f.Path)

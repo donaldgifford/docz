@@ -230,7 +230,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
   place of the refusal in `insertRegionsInDoc`; `ValidateDocument` and
   the README read in `Validate` normalise what they read.
-- [ ] `toc.UpdateToC` normalises its input. This is the fix for the
+- [x] `toc.UpdateToC` normalises its input. This is the fix for the
   mixed-ending file in DESIGN-0030's Background.
 - [ ] `index.Splice` normalises an existing README.
 - [ ] `html.Render` and `confluence.Render` normalise first and keep
