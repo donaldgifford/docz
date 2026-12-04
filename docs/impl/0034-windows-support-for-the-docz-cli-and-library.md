@@ -218,7 +218,7 @@ twin on every host, and no writer produces a mixed file.
 - [x] The six type packages (`rfc`, `adr`, `design`, `impl`,
   `investigation`, `runbook`): `Parse` normalises first and returns
   `ErrUnsupportedLineEndings` only when a `\r` remains.
-- [ ] `validate.Document` normalises first. `checkFile` reports
+- [x] `validate.Document` normalises first. `checkFile` reports
   `file.crlf` only for a remaining `\r`, with a message that names a
   bare carriage return.
 - [ ] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise

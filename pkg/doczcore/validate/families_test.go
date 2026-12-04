@@ -1,6 +1,7 @@
 package validate_test
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 
@@ -39,14 +40,24 @@ func TestDocument_CodeFamilies(t *testing.T) {
 	}{
 		// file.*
 		{
-			name:     "file.crlf: a carriage return",
-			body:     goodFrontmatter + "text\r\n",
+			name:     "file.crlf: a lone carriage return",
+			body:     goodFrontmatter + "text\rmore\n",
+			wantCode: "file.crlf",
+			wantSev:  validate.Error,
+		},
+		{
+			name:     "file.crlf: a lone carriage return in a CRLF file",
+			body:     strings.ReplaceAll(goodFrontmatter, "\n", "\r\n") + "text\rmore\r\n",
 			wantCode: "file.crlf",
 			wantSev:  validate.Error,
 		},
 		{
 			name: "file.crlf: LF only passes",
 			body: goodFrontmatter + "text\n",
+		},
+		{
+			name: "file.crlf: CRLF passes",
+			body: strings.ReplaceAll(goodFrontmatter+"text\n", "\n", "\r\n"),
 		},
 		{
 			name:     "file.name: not a docz filename",
@@ -436,6 +447,16 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			t.Parallel()
 
 			got := validate.Document([]byte(tt.body), tt.opts)
+
+			// The CRLF twin of every case gets the same findings on the same
+			// lines (DESIGN-0030 part 1): the rule under test is about the
+			// document, and the line endings are about the checkout.
+			if !strings.Contains(tt.body, "\r") {
+				twin := strings.ReplaceAll(tt.body, "\n", "\r\n")
+				if gotTwin := validate.Document([]byte(twin), tt.opts); !reflect.DeepEqual(gotTwin, got) {
+					t.Errorf("Document(CRLF twin) = %v, want the LF document's %v", gotTwin, got)
+				}
+			}
 
 			codes := make([]string, 0, len(got))
 			for _, f := range got {

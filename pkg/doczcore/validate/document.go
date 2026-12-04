@@ -6,6 +6,7 @@ import (
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/toc"
 )
@@ -58,10 +59,17 @@ type Options struct {
 // absent is still region.missing, because that section is genuinely
 // unrecognisable and the author has to act.
 //
+// CRLF line endings are read as LF (document.NormalizeLineEndings) before
+// any check runs, so a document checked out by Git for Windows gets the
+// findings of the one git stores, on the same lines (DESIGN-0030 part 1).
+// A carriage return that ends no line is file.crlf.
+//
 // §4); the internal helpers below take a pointer.
 //
 //nolint:gocritic // Options by value is the published signature (DESIGN-0015
 func Document(content []byte, opts Options) []Finding {
+	content = document.NormalizeLineEndings(content)
+
 	findings := checkFile(content)
 	findings = append(findings, checkFrontmatter(content, &opts)...)
 	findings = append(findings, checkMarkers(content)...)
