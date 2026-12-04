@@ -40,6 +40,7 @@ nav:
         - 'DESIGN-0027: docz view and docz-review-rex: a terminal renderer for docz documents and a Rex client for docz-review': design/0027-docz-view-and-docz-review-rex-a-terminal-renderer-for-docz.md
         - 'DESIGN-0028: docz-site and docz-review''s page on the shared design-system package': design/0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md
         - 'DESIGN-0029: Projects: nested .docz.yaml files in one repository': design/0029-projects-nested-doczyaml-files-in-one-repository.md
+        - 'DESIGN-0030: Windows support for the docz CLI and library': design/0030-windows-support-for-the-docz-cli-and-library.md
     - Implementation Plans:
         - Overview: impl/README.md
         - 'IMPL-0001: docz CLI Implementation': impl/0001-docz-cli-implementation.md
@@ -74,6 +75,7 @@ nav:
         - 'IMPL-0031: The review page laid out like docz-html''s exported page': impl/0031-the-review-page-laid-out-like-docz-htmls-exported-page.md
         - 'IMPL-0032: The repo-guardian-look shell, the reader''s document pane from pkg/export/html, and per-type accents': impl/0032-the-repo-guardian-look-shell-the-readers-document-pane.md
         - 'IMPL-0033: docz-site and docz-review''s page onto the design-system package, in nine phases': impl/0033-docz-site-and-docz-reviews-page-onto-the-design-system-package.md
+        - 'IMPL-0034: Windows support for the docz CLI and library': impl/0034-windows-support-for-the-docz-cli-and-library.md
     - Investigations:
         - Overview: investigation/README.md
         - 'INV-0001: Wiki Init Template and Init Enabled Fix': investigation/0001-wiki-init-template-and-init-enabled-fix.md
@@ -114,6 +116,7 @@ nav:
         - 'INV-0036: docz-site on the shared design system, or docz as a backend of repo-guardian''s UI': investigation/0036-docz-site-on-the-shared-design-system-or-docz-as-a-backend-of.md
         - 'INV-0037: Nested .docz.yaml files in one repository: monorepo projects in the CLI, API, site, and MCP': investigation/0037-nested-doczyaml-files-in-one-repository-monorepo-projects-in.md
         - 'INV-0038: A relative --repo-root or --config doubles the root: empty reads and misplaced writes': investigation/0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md
+        - 'INV-0039: Windows support for the client side': investigation/0039-windows-support-for-the-client-side.md
     - RFCs:
         - Overview: rfc/README.md
     - Runbooks:
