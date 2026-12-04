@@ -1,15 +1,15 @@
 # Configuration Reference
 
-Docz is configured via `.docz.yaml` at the repository root. A global config at `~/.docz.yaml` provides defaults that repo-level config overrides per-key.
+Docz is configured via `.docz.yaml` at the repository root. A global config, `.docz.yaml` in your home directory, provides defaults that repo-level config overrides per-key.
 
 See `plugins/docz/example.docz.yaml` for a complete working example.
 
 ## Config Precedence
 
 ```
-.docz.yaml (repo)        highest priority
-~/.docz.yaml (global)    author defaults, personal overrides
-built-in defaults        lowest priority
+.docz.yaml (repo)             highest priority
+<home>/.docz.yaml (global)    author defaults, personal overrides
+built-in defaults             lowest priority
 ```
 
 Run `docz config` to see the fully resolved configuration.
@@ -358,9 +358,9 @@ types:
 docs_dir: documentation
 ```
 
-## Global Config (`~/.docz.yaml`)
+## Global Config (`.docz.yaml` in your home directory)
 
-Personal defaults applied across all repos:
+Personal defaults applied across all repos. The file is `~/.docz.yaml` on Linux and macOS and `%USERPROFILE%\.docz.yaml` on Windows:
 
 ```yaml
 author:

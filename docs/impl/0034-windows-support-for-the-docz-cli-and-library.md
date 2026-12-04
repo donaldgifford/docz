@@ -543,7 +543,7 @@ beta is cut by hand from its merge commit.
   build and runs under WSL.
 - [x] `README.md`: a Windows install section with the `mise` line and
   the manual steps, the SmartScreen note, and docz-review as WSL-only.
-- [ ] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
+- [x] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
   described as "`.docz.yaml` in your home directory". Bump
   `plugin.json` from 2.1.0.
 - [ ] `plugins/docz-html` skill: add
