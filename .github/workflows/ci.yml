@@ -222,10 +222,6 @@ jobs:
         github.event_name == 'push' ||
         needs.changes.outputs.go == 'true')
     runs-on: windows-latest
-    # Reporting only until IMPL-0034 Phase 4, which fixes what this job
-    # finds and removes this line. A red run must not fail the workflow
-    # before then.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 

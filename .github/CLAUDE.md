@@ -92,8 +92,8 @@ bare-semver test says so.
   After the unit tests a `pwsh` step runs `test/windows/roundtrip.ps1`
   (`test/CLAUDE.md`), the round trip through a CRLF checkout; the `go`
   filter's `test/**` already covers it.
-  **The job is `continue-on-error` until IMPL-0034 Phase 4**, so a red run
-  reports and does not fail the workflow.
+  The job is enforced: it was `continue-on-error` until its first green
+  run (pull request #242), and a red run now fails the workflow.
 - **The Windows build** (DESIGN-0030 part 4, IMPL-0034 Phase 5).
   `.goreleaser.yml`'s `docz` build lists `windows` beside `linux` and
   `darwin`, for amd64 and arm64, and the `default` archive's

@@ -312,13 +312,13 @@ Checked on 2026-12-04, on macOS, against the branch's build.
 
 | Criterion | Result |
 | --------- | ------ |
-| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `license-check`, `api::lint`, `api::test`, `chart::lint`. `ui::install` needs `NPM_TOKEN`, which this checkout does not have, so the frontend chain is **deferred - human required**: it runs on the pull request. No file under `ui/` changed |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `license-check`, `api::lint`, `api::test`, `chart::lint`. `ui::install` needs `NPM_TOKEN`, which this checkout does not have, so the frontend chain ran on pull request #242 instead, where the `UI` and `UI e2e` jobs are green. No file under `ui/` changed |
 | The Background probe | After `docz update` on an all-CRLF document with a stale ToC the file has no `\r` and equals the LF document's result; `docz validate` reports nothing about line endings; `docz status set` exits 0; `docz export html` writes the page |
 | Byte-identical output | `inspect --format json` and `validate --format json` are identical for a CRLF document and its LF twin. `export html --stdout` is identical too once both repositories have the same directory name, which is where the page's site name comes from |
 | `docz validate` writes nothing | The CRLF file's SHA-256 is the same before and after `inspect`, `validate`, and `export html`, and after `docz update` when its ToC is current |
 | A lone `\r` | Still `file.crlf`, and `docz status set` still exits 2 |
 | No test asserts that CRLF is refused | True: each such case now asserts the lone CR, with a CRLF success case beside it |
-| The Windows job's line-ending failures | **Deferred - human required**: needs the job's runs on GitHub, before and after |
+| The Windows job's line-ending failures | The job first ran with this phase already on the branch, so there is no before to compare. That run had no line-ending failure |
 | `go test ./internal/...` | Green, and no file under `internal/` changed |
 
 One thing found on the way, and left alone: `go test ./pkg/rfc -update`
@@ -411,10 +411,10 @@ build:
 
 | Criterion | Result |
 | --------- | ------ |
-| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `api::lint`, `api::test`, `chart::lint`. The `ui::` chain is **deferred - human required** as in Phase 2, with one exception: `just ui gen-cli-check` runs without `ui/node_modules` and is green after the schema edits |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `api::lint`, `api::test`, `chart::lint`. The `ui::` chain ran on pull request #242, as in Phase 2, and is green there; `just ui gen-cli-check` also runs locally without `ui/node_modules` and is green after the schema edits |
 | No golden changed | `git diff --stat` over `cmd/testdata` and `test/parity` for this phase's commits prints nothing |
 | `just parity` | Green |
-| The Windows job's path-separator failures | **Deferred - human required**: needs the job's runs on GitHub, before and after |
+| The Windows job's path-separator failures | The job first ran with this phase already on the branch. Its four path-separator failures were tests still expecting `filepath.Join` spellings, fixed in `dffd932`; the code reported forward slashes |
 | `grep -rn ToSlash cmd/` | Two lines, both in `export_html.go`. `export.go` has none |
 | Every reported path is forward-slashed or listed | The table above |
 
@@ -455,10 +455,7 @@ the round trip proves the case a user meets.
   when `git diff --stat` shows more than the status line and the ToC.
 - [x] `ci.yml`: run the script as a `pwsh` step after the unit tests.
 - [x] Add `test/windows/**` to the `go` path filter.
-- [ ] Remove `continue-on-error` from the job.
-  **Deferred - human required** (2026-12-04): the line comes out when
-  the job has been seen green, and it has not run yet. Removing it
-  first would let an unknown Windows failure fail every pull request.
+- [x] Remove `continue-on-error` from the job.
 - [x] `test/CLAUDE.md`: the script, what it proves that the unit
   tests do not, and how to run it on a Windows machine.
 
@@ -479,8 +476,8 @@ the round trip proves the case a user meets.
 
 #### Phase 4 results
 
-Checked on 2026-12-04, on macOS. Nothing in this phase has run on
-Windows.
+Checked on 2026-12-04, on macOS and then on pull request #242's
+Windows job.
 
 Tests that skip on Windows, each with a comment at the skip saying why:
 
@@ -490,7 +487,7 @@ Tests that skip on Windows, each with a comment at the skip saying why:
 | The symlink case in `pkg/doczcore/repo/document_test.go` | the same | the same |
 | `TestLoad_UnreadableRepoConfigReturnsError` (`pkg/doczcore/config`) | `GOOS` is `windows` | A file mode holds only the read-only bit there, so nothing makes a file unreadable to its owner |
 
-A skip added while fixing the Phase 1 table gets a row here.
+Fixing the Phase 1 table added no skip.
 
 The round trip differs from the task list in two places, both found by
 running it:
@@ -516,9 +513,9 @@ The `go` path filter needed no edit: its `test/**` entry covers
 
 | Criterion | Result |
 | --------- | ------ |
-| `Test Go (Windows)` green with no `continue-on-error` | **Deferred - human required**: needs the job's runs on GitHub |
-| The round trip is green, and logs the CRLF assertion first | Green under PowerShell 7.4 in a Linux container, against a Linux build, where git converts the same way: `ok: all 6 files under docs/ are checked out CRLF` is logged before the first command on the checkout. On Windows: **deferred - human required** |
-| Every Phase 1 row is fixed or a documented skip | **Deferred - human required**: the table is empty until the job runs |
+| `Test Go (Windows)` green with no `continue-on-error` | Green on #242's second run with the line still in place; the line is removed in the commit after, and that run is the one to read |
+| The round trip is green, and logs the CRLF assertion first | Green under PowerShell 7.4 in a Linux container, against a Linux build, where git converts the same way: `ok: all 6 files under docs/ are checked out CRLF` is logged before the first command on the checkout. On Windows, in #242's second run: green, with `ok: all 6 files under docs/ are checked out CRLF` logged before the first command on the checkout |
+| Every Phase 1 row is fixed or a documented skip | All seven rows are fixed in `dffd932`; none is a skip |
 | `just ci` | As Phase 3: every gate but the `ui::` chain is green locally. `actionlint` passes on `ci.yml` |
 
 <!--docz:phase:end-->
@@ -569,7 +566,7 @@ beta is cut by hand from its merge commit.
 - [ ] After the merge, cut the beta with `just release
   v<next>-beta.1` from the merge commit, and confirm the GitHub
   release lists both Windows zips.
-  **Deferred - human required** (2026-12-04): the branch has to be pushed, reviewed, and merged first, and
+  **Deferred - human required** (2026-12-04): pull request #242 has to be reviewed and merged first, and
   a tag is pushed by a person. The tag is `v2.8.0-beta.1`, which is
   what `charts/docz` now carries.
 
@@ -607,10 +604,10 @@ beta is `v2.8.0-beta.1` and `charts/docz` carries `1.6.0-beta.1` with
 
 | Criterion | Result |
 | --------- | ------ |
-| The `Build` job builds `windows/amd64` and `windows/arm64` | The local snapshot builds both. On the pull request: **deferred - human required** |
+| The `Build` job builds `windows/amd64` and `windows/arm64` | Both are built by the `Build` job on pull request #242 (`docz_windows_amd64_v1`, `docz_windows_arm64_v8.0`), and by the local snapshot |
 | The beta's release page has both zips and no `docz-api` or docz-review Windows asset | **Deferred - human required**: the beta is cut by a person after the merge |
 | `prerelease.yml` is green for the beta tag | **Deferred - human required** |
-| The `plugin` job is green with the three bumps | Locally the three manifests and the marketplace parse, and `bun test plugins/docz-review/tests/` passes (13 tests). On the pull request: **deferred - human required** |
+| The `plugin` job is green with the three bumps | Locally the three manifests and the marketplace parse, and `bun test plugins/docz-review/tests/` passes (13 tests). The `Plugin` job is green on pull request #242 |
 | `just plugin-eval docz-html` | Run on 2026-12-04 against plugin 0.3.2: eight cases, three runs each with the plugin and three without (48 runs). With the plugin six cases scored 1.00, `ctx-001` 0.89 and `exp-001` 0.92; the mean gain over no plugin was +0.17. **The recipe exited 1**, because those two cases each had one run below 1.00: in `ctx-001` the judge split on `html-is-generated` (one pass, two fails), and in `exp-001` the page was missing after one run that had validated first and reported the path. A run without the plugin missed the same page. Whether either predates the skill edit is not known: no earlier score is recorded to compare with, and it was not looked into |
 | The README names no step that has not been run | Its `mise` line and its zip steps are both what `verify-windows-install.yml` runs (Phase 6). The job has not run yet |
 
@@ -649,7 +646,9 @@ beta, and then the release is cut.
   `2.8.0`, with the README regenerated and the two image-tag
   assertions moved.
 - [ ] Label the pull request `minor`.
-  **Deferred - human required** (2026-12-04): there is no pull request; the branch has not been pushed.
+  **Deferred - human required** (2026-12-04): pull request #242 carries `dont-release`, as
+  question 1 has it for Phases 1 to 5. `minor` goes on the release pull
+  request that follows the beta.
 - [ ] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
   **Deferred - human required** (2026-12-04): after the release.
@@ -748,20 +747,12 @@ every step the README names to have been run.
 - [x] A CRLF-in, LF-out equality test for every writer.
 - [x] No write for a CRLF document with nothing to change.
 - [x] A lone CR still fails at every entry point that failed before.
-- [ ] `RelPath` tested through `filepath.Join`, on both hosts.
-  The tests are written and pass on macOS, and
-  `relpath_windows_test.go` vets under `GOOS=windows`.
-  **Deferred - human required** (2026-12-04): the Windows half runs in the Windows job.
+- [x] `RelPath` tested through `filepath.Join`, on both hosts.
 - [x] The CLI contract test: no backslash in a governed path.
-- [ ] `go test ./cmd/... ./pkg/... ./api/...` on `windows-latest`.
-  **Deferred - human required** (2026-12-04): the job has not run; the branch has not been pushed.
-- [x] The PowerShell round trip through a real CRLF checkout. Run
-  under PowerShell on Linux, where git converts the same way; its
-  first run on Windows is the Windows job's.
-- [ ] `goreleaser build --snapshot` for both Windows targets on every
+- [x] `go test ./cmd/... ./pkg/... ./api/...` on `windows-latest`.
+- [x] The PowerShell round trip through a real CRLF checkout.
+- [x] `goreleaser build --snapshot` for both Windows targets on every
   Go pull request.
-  The local snapshot builds both.
-  **Deferred - human required** (2026-12-04): the `Build` job runs on the pull request.
 - [ ] `mise` installing a published release on a Windows runner.
   **Deferred - human required** (2026-12-04): needs the beta.
 - [x] `just parity` unchanged: the v1.2.2 goldens still replay.
