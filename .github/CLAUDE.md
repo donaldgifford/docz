@@ -89,6 +89,9 @@ bare-semver test says so.
   `git ls-files --eol` shows a CRLF working-tree file: the runner's git has
   `core.autocrlf=true`, the goldens are compared byte for byte, and the root
   `.gitattributes` (`* text=auto eol=lf`) is what keeps the checkout LF.
+  After the unit tests a `pwsh` step runs `test/windows/roundtrip.ps1`
+  (`test/CLAUDE.md`), the round trip through a CRLF checkout; the `go`
+  filter's `test/**` already covers it.
   **The job is `continue-on-error` until IMPL-0034 Phase 4**, so a red run
   reports and does not fail the workflow.
 

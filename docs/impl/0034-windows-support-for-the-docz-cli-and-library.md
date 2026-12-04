@@ -444,8 +444,8 @@ the round trip proves the case a user meets.
   first non-zero exit.
 - [x] The script fails when a JSON `path` contains a backslash, and
   when `git diff --stat` shows more than the status line and the ToC.
-- [ ] `ci.yml`: run the script as a `pwsh` step after the unit tests.
-- [ ] Add `test/windows/**` to the `go` path filter.
+- [x] `ci.yml`: run the script as a `pwsh` step after the unit tests.
+- [x] Add `test/windows/**` to the `go` path filter.
 - [ ] Remove `continue-on-error` from the job.
 - [ ] `test/CLAUDE.md`: the script, what it proves that the unit
   tests do not, and how to run it on a Windows machine.

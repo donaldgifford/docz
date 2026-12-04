@@ -250,6 +250,14 @@ jobs:
       - name: Run unit tests
         run: go test ./cmd/... ./pkg/... ./api/...
 
+      # The unit tests prove CRLF bytes are handled. This proves what a
+      # person does: a repository docz scaffolded, checked out again by a
+      # git with core.autocrlf=true, and every command run on the result
+      # (DESIGN-0030 part 3.3).
+      - name: Round trip through a CRLF checkout
+        shell: pwsh
+        run: ./test/windows/roundtrip.ps1
+
   docs:
     name: Docs and repository checks
     # Runs on every PR, because some Go tests read the real tree rather
