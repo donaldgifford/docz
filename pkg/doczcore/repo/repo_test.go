@@ -194,19 +194,53 @@ func TestPathHelpers(t *testing.T) {
 	t.Run("RelPath", func(t *testing.T) {
 		t.Parallel()
 
-		const root = "/repo"
+		// Every input is built with filepath.Join over a real absolute
+		// directory, so on Windows the inputs are backslashed and the
+		// conversion runs, and on Linux it is the no-op (DESIGN-0030 part
+		// 2). No file is created: RelPath is pure.
+		base := t.TempDir()
+		root := filepath.Join(base, "repo")
 
 		r := coreRepo(t, root)
 
-		if got := r.RelPath(filepath.Join(root, "docs", "rfc", "0001-x.md")); got != "docs/rfc/0001-x.md" {
-			t.Errorf("RelPath = %q, want %q", got, "docs/rfc/0001-x.md")
+		tests := []struct {
+			name string
+			path string
+			want string
+		}{
+			{name: "a document", path: filepath.Join(root, "docs", "rfc", "0001-x.md"), want: "docs/rfc/0001-x.md"},
+			{name: "a type directory", path: filepath.Join(root, "docs", "rfc"), want: "docs/rfc"},
+			{name: "a file at the root", path: filepath.Join(root, ".docz.yaml"), want: ".docz.yaml"},
+			{name: "the root itself", path: root, want: "."},
+			{
+				name: "a name that only starts with two dots",
+				path: filepath.Join(root, "..notes", "x.md"),
+				want: "..notes/x.md",
+			},
+		}
+
+		for _, tt := range tests {
+			if got := r.RelPath(tt.path); got != tt.want {
+				t.Errorf("RelPath(%s) = %q, want %q", tt.name, got, tt.want)
+			}
 		}
 
 		// A path outside the repository is legitimate to report; it just
-		// cannot be shortened, so it comes back as it went in.
-		outside := "/elsewhere/x.md"
-		if got := r.RelPath(outside); !filepath.IsAbs(got) {
-			t.Errorf("RelPath(%q) = %q, want an absolute path", outside, got)
+		// cannot be shortened, so it comes back exactly as it went in, in
+		// the host's own spelling.
+		for _, outside := range []string{
+			filepath.Join(base, "elsewhere", "x.md"),
+			base,
+		} {
+			if got := r.RelPath(outside); got != outside {
+				t.Errorf("RelPath(%q) = %q, want it unchanged", outside, got)
+			}
+		}
+
+		// A reported path goes straight back into Path.
+		doc := filepath.Join(root, "docs", "rfc", "0001-x.md")
+		if got := r.Path(r.RelPath(doc)); got != doc {
+			t.Errorf("Path(RelPath(%q)) = %q, want the path it started from", doc, got)
 		}
 
 		empty := &Repo{}

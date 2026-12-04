@@ -105,14 +105,27 @@ func (r *Repo) ReadmePath(typeName string) string {
 	return filepath.Join(r.TypeDir(typeName), config.IndexFileName)
 }
 
-// RelPath returns path relative to Root, or path unchanged when it is not
-// under Root.
+// RelPath returns path relative to Root and forward-slashed, or path
+// unchanged when it is not under Root.
 //
 // Exported because every consumer that reports a path wants the short
 // form, and computing it means knowing Root — which the consumer would
 // otherwise have to thread alongside every report. Failure is not an
 // error: a path outside the repository is a legitimate thing to report,
 // just not shortenable.
+//
+// The relative form is forward-slashed on every host (DESIGN-0030 part 2):
+// "docs/rfc/0001-x.md" on Windows as on Linux, the way git names a file and
+// the way .docz.yaml already has to spell one. This is the one place the
+// rule lives, so every path the package reports follows it, and a report
+// written on one host reads the same on another. The result goes back into
+// [Repo.Path] unchanged: filepath.Join accepts a forward-slashed relative
+// path on Windows. It is a path for reporting, though, and is not handed to
+// the filesystem without Path in front of it.
+//
+// A path outside Root is the exception. It comes back exactly as it went
+// in, an absolute path in the host's own spelling, because there is no
+// repository-relative form of it to normalise.
 //
 // A result that starts with ".." counts as failure even though
 // filepath.Rel succeeded. "../../etc/passwd" is a worse thing to show
@@ -133,7 +146,7 @@ func (r *Repo) RelPath(path string) string {
 		return path
 	}
 
-	return rel
+	return filepath.ToSlash(rel)
 }
 
 // typesOrEnabled resolves an explicit type list, or returns every enabled

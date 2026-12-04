@@ -329,9 +329,9 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `repo.RelPath` returns `filepath.ToSlash` of the relative path.
+- [x] `repo.RelPath` returns `filepath.ToSlash` of the relative path.
   A path outside the root is still returned unchanged.
-- [ ] Unit test `RelPath` with inputs built by `filepath.Join`, so the
+- [x] Unit test `RelPath` with inputs built by `filepath.Join`, so the
   Windows job runs the conversion and Linux the no-op. Add one case
   with a literal backslash-separated relative path that runs only on
   `windows`.
