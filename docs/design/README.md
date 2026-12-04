@@ -63,5 +63,6 @@ docz create design "Your Design Title"
 | DESIGN-0027 | docz view and docz-review-rex: a terminal renderer for docz documents and a Rex client for docz-review | Draft | 2026-11-12 | Donald Gifford | [0027-docz-view-and-docz-review-rex-a-terminal-renderer-for-docz.md](0027-docz-view-and-docz-review-rex-a-terminal-renderer-for-docz.md) |
 | DESIGN-0028 | docz-site and docz-review's page on the shared design-system package | Draft | 2026-11-23 | Donald Gifford | [0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md](0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md) |
 | DESIGN-0029 | Projects: nested .docz.yaml files in one repository | Draft | 2026-11-23 | Donald Gifford | [0029-projects-nested-doczyaml-files-in-one-repository.md](0029-projects-nested-doczyaml-files-in-one-repository.md) |
+| DESIGN-0030 | Windows support for the docz CLI and library | Approved | 2026-12-03 | Donald Gifford | [0030-windows-support-for-the-docz-cli-and-library.md](0030-windows-support-for-the-docz-cli-and-library.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
