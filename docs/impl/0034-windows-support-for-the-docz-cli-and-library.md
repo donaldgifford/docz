@@ -250,7 +250,7 @@ twin on every host, and no writer produces a mixed file.
   reported unchanged and the file's bytes are untouched.
 - [x] `repo.Update` over a CRLF document whose ToC is stale: the file
   is LF afterwards, with no `\r` anywhere.
-- [ ] Rewrite the tests that assert a CRLF rejection (about thirty
+- [x] Rewrite the tests that assert a CRLF rejection (about thirty
   files across `pkg/` and `cmd/`) to assert the lone-CR case. The
   `cmd/` tests are not frozen any more; change only the CRLF cases.
 - [ ] `cmd/status.go`: update `docz status set`'s help text, which
