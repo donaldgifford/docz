@@ -1,7 +1,7 @@
 ---
 id: IMPL-0034
 title: "Windows support for the docz CLI and library"
-status: Draft
+status: In Progress
 author: Donald Gifford
 created: 2026-12-04
 ---
@@ -25,6 +25,7 @@ created: 2026-12-04
   - [Phase 2: CRLF in, LF out](#phase-2-crlf-in-lf-out)
     - [Tasks](#tasks-1)
     - [Success Criteria](#success-criteria-1)
+    - [Phase 2 results](#phase-2-results)
   - [Phase 3: Forward-slashed paths](#phase-3-forward-slashed-paths)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
@@ -294,6 +295,28 @@ twin on every host, and no writer produces a mixed file.
 - `go test ./internal/...` is green with no server code changed.
 
 <!--docz:criteria:end-->
+
+#### Phase 2 results
+
+Checked on 2026-12-04, on macOS, against the branch's build.
+
+| Criterion | Result |
+| --------- | ------ |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `license-check`, `api::lint`, `api::test`, `chart::lint`. `ui::install` needs `NPM_TOKEN`, which this checkout does not have, so the frontend chain is **deferred - human required**: it runs on the pull request. No file under `ui/` changed |
+| The Background probe | After `docz update` on an all-CRLF document with a stale ToC the file has no `\r` and equals the LF document's result; `docz validate` reports nothing about line endings; `docz status set` exits 0; `docz export html` writes the page |
+| Byte-identical output | `inspect --format json` and `validate --format json` are identical for a CRLF document and its LF twin. `export html --stdout` is identical too once both repositories have the same directory name, which is where the page's site name comes from |
+| `docz validate` writes nothing | The CRLF file's SHA-256 is the same before and after `inspect`, `validate`, and `export html`, and after `docz update` when its ToC is current |
+| A lone `\r` | Still `file.crlf`, and `docz status set` still exits 2 |
+| No test asserts that CRLF is refused | True: each such case now asserts the lone CR, with a CRLF success case beside it |
+| The Windows job's line-ending failures | **Deferred - human required**: needs the job's runs on GitHub, before and after |
+| `go test ./internal/...` | Green, and no file under `internal/` changed |
+
+One thing found on the way, and left alone: `go test ./pkg/rfc -update`
+fails about one run in eight, in tests this phase did not touch. Under
+`-update` the golden test rewrites the fixtures the corpus tests are
+reading in parallel. A second run passes, and a run without `-update`
+is not affected.
+
 <!--docz:phase:end-->
 
 ---
