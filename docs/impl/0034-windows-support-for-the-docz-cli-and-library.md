@@ -37,9 +37,11 @@ created: 2026-12-04
   - [Phase 5: The Windows build, the docs, and a beta](#phase-5-the-windows-build-the-docs-and-a-beta)
     - [Tasks](#tasks-4)
     - [Success Criteria](#success-criteria-4)
+    - [Phase 5 results](#phase-5-results)
   - [Phase 6: The install check and the minor](#phase-6-the-install-check-and-the-minor)
     - [Tasks](#tasks-5)
     - [Success Criteria](#success-criteria-5)
+    - [Phase 6 results](#phase-6-results)
 - [File Changes](#file-changes)
 - [Testing Plan](#testing-plan)
 - [Dependencies](#dependencies)
@@ -555,7 +557,7 @@ beta is cut by hand from its merge commit.
   run Claude Code, docz, and docz-review inside WSL; set `BROWSER` or
   `DOCZ_REVIEW_BROWSER` there. Bump `plugin.json` from 0.2.0. The
   hooks do not change.
-- [ ] Run `just plugin-eval docz-html` locally after the skill edit
+- [x] Run `just plugin-eval docz-html` locally after the skill edit
   and record the result here.
 - [x] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
   targets, and that docz-review's `extra_files` stay Linux and macOS.
@@ -584,6 +586,31 @@ beta is cut by hand from its merge commit.
   the Windows job or by Phase 6's install check.
 
 <!--docz:criteria:end-->
+
+#### Phase 5 results
+
+Checked on 2026-12-04, on macOS.
+
+`goreleaser release --snapshot --clean --skip=sign,publish` (GoReleaser
+2.14.3) wrote `docz_windows_amd64.zip` and `docz_windows_arm64.zip`.
+Each holds `docz.exe` and nothing else, both are in `checksums.txt`,
+and syft wrote an SPDX 2.3 document beside each. No `docz-api` Windows
+archive was built.
+
+Plugin versions: `docz` 2.1.0 to 2.2.0, `docz-html` 0.3.1 to 0.3.2,
+`docz-review` 0.2.0 to 0.2.1. The next docz release is `v2.8.0`, so the
+beta is `v2.8.0-beta.1` and `charts/docz` carries `1.6.0-beta.1` with
+`appVersion` `2.8.0-beta.1`.
+
+| Criterion | Result |
+| --------- | ------ |
+| The `Build` job builds `windows/amd64` and `windows/arm64` | The local snapshot builds both. On the pull request: **deferred - human required** |
+| The beta's release page has both zips and no `docz-api` or docz-review Windows asset | **Deferred - human required**: the beta is cut by a person after the merge |
+| `prerelease.yml` is green for the beta tag | **Deferred - human required** |
+| The `plugin` job is green with the three bumps | Locally the three manifests and the marketplace parse, and `bun test plugins/docz-review/tests/` passes (13 tests). On the pull request: **deferred - human required** |
+| `just plugin-eval docz-html` | Run on 2026-12-04 against plugin 0.3.2: eight cases, three runs each with the plugin and three without (48 runs). With the plugin six cases scored 1.00, `ctx-001` 0.89 and `exp-001` 0.92; the mean gain over no plugin was +0.17. **The recipe exited 1**, because those two cases each had one run below 1.00: in `ctx-001` the judge split on `html-is-generated` (one pass, two fails), and in `exp-001` the page was missing after one run that had validated first and reported the path. A run without the plugin missed the same page. Whether either predates the skill edit is not known: no earlier score is recorded to compare with, and it was not looked into |
+| The README names no step that has not been run | Its `mise` line and its zip steps are both what `verify-windows-install.yml` runs (Phase 6). The job has not run yet |
+
 <!--docz:phase:end-->
 
 ---
@@ -642,6 +669,34 @@ beta, and then the release is cut.
 - The three statuses are flipped and `just validate` is green.
 
 <!--docz:criteria:end-->
+
+#### Phase 6 results
+
+Written on 2026-12-04. Nothing in this phase has run.
+
+The check is one reusable workflow, `verify-windows-install.yml`, that
+`prerelease.yml` and `release.yml` each call after their `release` job,
+and that `workflow_dispatch` runs against any tag. A job in each file
+would have been the same forty lines twice. It installs the tag with
+`mise use -g github:donaldgifford/docz@<version>`, holds `docz version`
+to `docz <version> (commit: ...)`, and runs `docz init` and
+`docz create rfc "Probe"`.
+
+It does one thing the task list does not ask for: it downloads
+`docz_windows_amd64.zip` with `gh release download`, unzips it, checks
+it holds `docz.exe` alone, and holds that binary's version line too.
+That is the README's manual path, and Phase 5's last criterion wants
+every step the README names to have been run.
+
+`actionlint` passes on the three workflows.
+
+| Criterion | Result |
+| --------- | ------ |
+| `verify-windows-install` is green on the beta and on the release | **Deferred - human required**: needs the beta, then the release |
+| The minor is published with both Windows zips | **Deferred - human required** |
+| `mise use` on a Windows runner installs the release | **Deferred - human required**: it is what the job checks |
+| The three statuses are flipped and `just validate` is green | **Deferred - human required**: after the minor |
+
 <!--docz:phase:end-->
 
 ---
