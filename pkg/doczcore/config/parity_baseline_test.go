@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -266,11 +267,15 @@ func TestLoad_MissingRepoConfigSilent(t *testing.T) {
 // wrapped error rather than be silently swallowed.
 //
 // Skipped when running as root (CI containers often do) because root
-// bypasses permission bits.
+// bypasses permission bits, and on Windows, where a file's mode holds only
+// the read-only bit and nothing makes one unreadable to its owner.
 func TestLoad_UnreadableRepoConfigReturnsError(t *testing.T) {
 	t.Parallel()
 	if os.Geteuid() == 0 {
 		t.Skip("permission bits don't constrain root; skipping unreadable-file test")
+	}
+	if runtime.GOOS == "windows" {
+		t.Skip("a file mode cannot make a file unreadable on Windows")
 	}
 
 	dir := t.TempDir()

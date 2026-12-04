@@ -139,9 +139,7 @@ func TestInspect_RefusesWhatItDoesNotOwn(t *testing.T) {
 			vtestWrite(t, target, "x\n")
 
 			link := filepath.Join(root, "docs", "design", "0009-link.md")
-			if err := os.Symlink(target, link); err != nil {
-				t.Fatal(err)
-			}
+			symlinkOrSkip(t, target, link)
 
 			return link
 		}, 2},

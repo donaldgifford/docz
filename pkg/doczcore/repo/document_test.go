@@ -159,9 +159,7 @@ func TestValidateDocument(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if err := os.Symlink(outside, link); err != nil {
-				t.Fatal(err)
-			}
+			symlinkOrSkip(t, outside, link)
 
 			return link
 		}},

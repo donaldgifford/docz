@@ -151,10 +151,10 @@ its failures are the size of Phases 2 to 4.
   this document and Phase 4 as where it comes off.
 - [x] Confirm the checkout on the runner is LF: add a step that fails
   when `git ls-files --eol` reports any `w/crlf`.
-- [ ] `pkg/doczcore/repo/document_test.go` and `cmd/inspect_test.go`:
+- [x] `pkg/doczcore/repo/document_test.go` and `cmd/inspect_test.go`:
   skip the symlink case when `os.Symlink` fails with a privilege error,
   and only then.
-- [ ] `pkg/doczcore/config/parity_baseline_test.go`: skip the
+- [x] `pkg/doczcore/config/parity_baseline_test.go`: skip the
   unreadable-file case on `windows`, where `os.Chmod` cannot make one.
 - [ ] Record the job's failures in the table under "Phase 1 results"
   below: the test, the package, and which of line endings, path
