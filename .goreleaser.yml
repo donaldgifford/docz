@@ -47,6 +47,10 @@ archives:
     ids: [docz]
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
     formats: ["tar.gz"]
+    # A zip is what Windows opens without another tool.
+    format_overrides:
+      - goos: windows
+        formats: ["zip"]
     files:
       - none*
   - id: docz-api

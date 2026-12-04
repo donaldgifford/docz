@@ -531,7 +531,7 @@ beta is cut by hand from its merge commit.
 
 - [x] `.goreleaser.yml`: add `windows` to the `docz` build's `goos`.
   Leave `docz-api`'s alone.
-- [ ] `.goreleaser.yml`: add `format_overrides` to the `default`
+- [x] `.goreleaser.yml`: add `format_overrides` to the `default`
   archive so `goos: windows` is a `zip`.
 - [ ] Run `goreleaser release --snapshot --clean --skip=sign,publish`
   locally and confirm `dist/` holds `docz_windows_amd64.zip` and
