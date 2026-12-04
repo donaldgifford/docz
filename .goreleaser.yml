@@ -3,12 +3,14 @@
 version: 2
 
 builds:
+  # The CLI is the one binary with a Windows build (DESIGN-0030 part 4).
   - id: docz
     binary: docz
     main: ./cmd/docz/main.go
     goos:
       - linux
       - darwin
+      - windows
     goarch:
       - amd64
       - arm64

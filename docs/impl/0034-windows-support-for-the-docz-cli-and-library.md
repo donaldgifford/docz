@@ -529,7 +529,7 @@ beta is cut by hand from its merge commit.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `.goreleaser.yml`: add `windows` to the `docz` build's `goos`.
+- [x] `.goreleaser.yml`: add `windows` to the `docz` build's `goos`.
   Leave `docz-api`'s alone.
 - [ ] `.goreleaser.yml`: add `format_overrides` to the `default`
   archive so `goos: windows` is a `zip`.
