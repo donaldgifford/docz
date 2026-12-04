@@ -130,7 +130,7 @@ func TestExportTemplate_ExplicitDest(t *testing.T) {
 		t.Fatalf("ExportTemplate: %v", err)
 	}
 
-	if res.Path != filepath.Join("out", "adr.md") {
+	if res.Path != "out/adr.md" {
 		t.Errorf("Path = %q, want the repo-relative destination", res.Path)
 	}
 
@@ -202,7 +202,7 @@ func TestExportTemplate_ExistingDest(t *testing.T) {
 			t.Fatalf("want *ExistsError, got %T: %v", err, err)
 		}
 
-		if exists.Path != filepath.Join("out", "adr.md") {
+		if exists.Path != "out/adr.md" {
 			t.Errorf("Path = %q, want the repo-relative destination", exists.Path)
 		}
 

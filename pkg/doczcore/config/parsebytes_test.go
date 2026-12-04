@@ -59,7 +59,7 @@ var parseBytesCases = []struct {
 func TestParseBytes_MatchesLoad(t *testing.T) {
 	for _, tc := range parseBytesCases {
 		t.Run(tc.name, func(t *testing.T) {
-			t.Setenv("HOME", t.TempDir())
+			setHome(t, t.TempDir())
 
 			dir := t.TempDir()
 			path := filepath.Join(dir, ConfigFileName)
@@ -95,7 +95,7 @@ func TestParseBytes_MatchesLoad(t *testing.T) {
 // docz-api existed only because Load reads $HOME.
 func TestParseBytes_ReadsNoFilesystem(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("HOME", home)
+	setHome(t, home)
 	global := "docs_dir: from-global\n"
 	if err := os.WriteFile(filepath.Join(home, ConfigFileName), []byte(global), FileMode); err != nil {
 		t.Fatal(err)
@@ -142,4 +142,14 @@ func TestParseBytes_MalformedYAML(t *testing.T) {
 	if _, err := ParseBytes([]byte("types: [unclosed")); err == nil {
 		t.Fatal("want an error for malformed YAML")
 	}
+}
+
+// setHome points the home directory Load reads its global config from at
+// dir. os.UserHomeDir reads HOME on Linux and macOS and USERPROFILE on
+// Windows, so both are set.
+func setHome(t *testing.T, dir string) {
+	t.Helper()
+
+	t.Setenv("HOME", dir)
+	t.Setenv("USERPROFILE", dir)
 }

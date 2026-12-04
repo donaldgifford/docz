@@ -601,7 +601,10 @@ func TestResolveSiteName(t *testing.T) {
 func TestUnderRoot(t *testing.T) {
 	t.Parallel()
 
-	root := filepath.Join(string(filepath.Separator), "repo")
+	// Built from a temp directory, so both are absolute on every host: a
+	// path that only starts with a separator is not on Windows.
+	root := filepath.Join(t.TempDir(), "repo")
+	outside := filepath.Join(t.TempDir(), "elsewhere", "docs")
 
 	tests := []struct {
 		name string
@@ -618,8 +621,8 @@ func TestUnderRoot(t *testing.T) {
 		{
 			name: "absolute path is left alone",
 			root: root,
-			path: filepath.Join(string(filepath.Separator), "elsewhere", "docs"),
-			want: filepath.Join(string(filepath.Separator), "elsewhere", "docs"),
+			path: outside,
+			want: outside,
 		},
 		{
 			name: "empty root leaves the path alone",

@@ -136,10 +136,10 @@ func TestPathHelpers(t *testing.T) {
 	t.Run("Path", func(t *testing.T) {
 		t.Parallel()
 
-		const (
-			root    = "/repo"
-			outside = "/elsewhere/docs"
-		)
+		// Built from a temp directory, so both are absolute on every host:
+		// "/repo" is not on Windows, where an absolute path names a volume.
+		root := filepath.Join(t.TempDir(), "repo")
+		outside := filepath.Join(t.TempDir(), "elsewhere", "docs")
 
 		tests := []struct {
 			name string
