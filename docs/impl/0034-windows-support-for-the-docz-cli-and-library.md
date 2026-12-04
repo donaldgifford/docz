@@ -246,9 +246,9 @@ twin on every host, and no writer produces a mixed file.
   `UpdateToC`, `index.Splice`, and `InsertRegions`, assert the output
   for the CRLF twin equals the output for the LF original, byte for
   byte.
-- [ ] `repo.Update` over a CRLF document whose ToC is current: it is
+- [x] `repo.Update` over a CRLF document whose ToC is current: it is
   reported unchanged and the file's bytes are untouched.
-- [ ] `repo.Update` over a CRLF document whose ToC is stale: the file
+- [x] `repo.Update` over a CRLF document whose ToC is stale: the file
   is LF afterwards, with no `\r` anywhere.
 - [ ] Rewrite the tests that assert a CRLF rejection (about thirty
   files across `pkg/` and `cmd/`) to assert the lone-CR case. The

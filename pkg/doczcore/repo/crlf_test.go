@@ -4,11 +4,15 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/toc"
 )
 
 // The tests in this file pin DESIGN-0030 part 1 at the repository tier: a
@@ -172,5 +176,132 @@ func TestValidateDocument_CRLFTwin(t *testing.T) {
 
 	if onDisk != crlf(body) {
 		t.Error("ValidateDocument changed the CRLF file it read")
+	}
+}
+
+// TestValidate_CRLFReadmeHasNotDrifted pins the README half of the read
+// rule: an index README checked out with CRLF and otherwise current is not
+// index drift, because the comparison is LF to LF.
+func TestValidate_CRLFReadmeHasNotDrifted(t *testing.T) {
+	t.Parallel()
+
+	r := vtestRepo(t)
+	vtestCreate(t, r, "rfc", "0001", "A proposal")
+	vtestUpdate(t, r, "rfc")
+
+	readme := r.ReadmePath("rfc")
+	lf := regionsReadFile(t, readme)
+
+	if strings.Contains(lf, "\r") {
+		t.Fatal("the fixture README already holds a carriage return")
+	}
+
+	if err := os.WriteFile(readme, []byte(crlf(lf)), config.FileMode); err != nil {
+		t.Fatal(err)
+	}
+
+	report, err := r.Validate(t.Context(), []string{"rfc"}, ValidateOptions{})
+	if err != nil {
+		t.Fatalf("Validate: %v", err)
+	}
+
+	if len(report.Index) != 0 {
+		t.Errorf("Validate().Index = %+v, want no drift for a current CRLF README", report.Index)
+	}
+
+	if got := regionsReadFile(t, readme); got != crlf(lf) {
+		t.Error("Validate changed the CRLF README it read")
+	}
+}
+
+// TestUpdate_CRLFDocument pins the two halves of the write rule through the
+// operation `docz update` runs. It is the probe from DESIGN-0030's
+// Background: before the fix the stale case left a file with both endings.
+func TestUpdate_CRLFDocument(t *testing.T) {
+	t.Parallel()
+
+	update := func(t *testing.T, body string) (*toc.UpdateReport, string) {
+		t.Helper()
+
+		r := updateTestRepo(t)
+		r.Cfg.TOC.Enabled = true
+		updateTestDoc(t, r, "adr", "0001-doc.md", body)
+
+		report, err := r.Update(t.Context(), []string{"adr"}, UpdateOptions{})
+		if err != nil {
+			t.Fatalf("Update: %v", err)
+		}
+
+		if len(report.Types) != 1 || report.Types[0].ToC == nil {
+			t.Fatalf("Update() = %+v, want one type with a ToC report", report)
+		}
+
+		return report.Types[0].ToC, updateTestReadFile(t, filepath.Join(r.TypeDir("adr"), "0001-doc.md"))
+	}
+
+	stale := updateTestBody("ADR-0001")
+
+	// The LF run is the oracle: what the document looks like with its ToC.
+	_, current := update(t, stale)
+
+	t.Run("a current ToC is unchanged and the file is untouched", func(t *testing.T) {
+		t.Parallel()
+
+		body := crlf(current)
+		report, got := update(t, body)
+
+		if len(report.Unchanged) != 1 || len(report.Updated) != 0 {
+			t.Errorf("Update(current CRLF document) ToC = %+v, want one Unchanged", *report)
+		}
+
+		if got != body {
+			t.Error("Update rewrote a CRLF document whose ToC was current")
+		}
+	})
+
+	t.Run("a stale ToC is rewritten and the file is LF", func(t *testing.T) {
+		t.Parallel()
+
+		report, got := update(t, crlf(stale))
+
+		if len(report.Updated) != 1 {
+			t.Errorf("Update(stale CRLF document) ToC = %+v, want one Updated", *report)
+		}
+
+		if strings.Contains(got, "\r") {
+			t.Errorf("Update left a carriage return in the file: %q", got)
+		}
+
+		if got != current {
+			t.Errorf("Update(stale CRLF document) wrote %q, want the LF document's %q", got, current)
+		}
+	})
+}
+
+// TestUpdate_CRLFReadmeIsWrittenLF pins the index half: the table is LF, so a
+// CRLF README it is spliced into comes back LF throughout, equal to what the
+// LF README gives.
+func TestUpdate_CRLFReadmeIsWrittenLF(t *testing.T) {
+	t.Parallel()
+
+	update := func(t *testing.T, readme string) string {
+		t.Helper()
+
+		r := updateTestRepo(t)
+		updateTestDoc(t, r, "adr", "0001-doc.md", updateTestBodyNoToC("ADR-0001"))
+		updateTestDoc(t, r, "adr", config.IndexFileName, readme)
+
+		if _, err := r.Update(t.Context(), []string{"adr"}, UpdateOptions{}); err != nil {
+			t.Fatalf("Update: %v", err)
+		}
+
+		return updateTestReadFile(t, r.ReadmePath("adr"))
+	}
+
+	want := update(t, updateTestMarkedReadme())
+	got := update(t, crlf(updateTestMarkedReadme()))
+
+	if got != want {
+		t.Errorf("Update(CRLF README) wrote %q, want the LF README's %q", got, want)
 	}
 }
