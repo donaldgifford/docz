@@ -161,13 +161,9 @@ its failures are the size of Phases 2 to 4.
   and only then.
 - [x] `pkg/doczcore/config/parity_baseline_test.go`: skip the
   unreadable-file case on `windows`, where `os.Chmod` cannot make one.
-- [ ] Record the job's failures in the table under "Phase 1 results"
+- [x] Record the job's failures in the table under "Phase 1 results"
   below: the test, the package, and which of line endings, path
   separator, or something else caused it.
-  **Deferred - human required** (2026-12-04): the job runs only on
-  GitHub, and `feat/windows-support` has not been pushed. Push the
-  branch and open the pull request, then fill in the table from the
-  job's first run.
 - [x] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
   `test/parity`, `test/consumer`, `test/archive`), and why it calls
   `go test` and not `just`.
@@ -189,11 +185,21 @@ its failures are the size of Phases 2 to 4.
 
 #### Phase 1 results
 
-Filled in when the phase runs.
+From the job's first run, on pull request #242 on 2026-12-04, with
+Phases 2 and 3 already on the branch. Seven tests failed in three
+packages; thirty packages passed. None was a line-ending failure, and
+every one was the test assuming a host, not the code. The round trip
+did not run, because the unit tests failed first.
 
-| Test | Package | Cause |
-| ---- | ------- | ----- |
-|      |         |       |
+| Test | Package | Cause | Fixed in |
+| ---- | ------- | ----- | -------- |
+| `TestInit_CreatesEverything` | `pkg/doczcore/repo` | Path separator: the expected reported paths were built with `filepath.Join` | `dffd932` |
+| `TestInit_FiresHooks` | `pkg/doczcore/repo` | The same, through the same helper | `dffd932` |
+| `TestExportTemplate_ExplicitDest` | `pkg/doczcore/repo` | Path separator: expected `filepath.Join("out", "adr.md")` | `dffd932` |
+| `TestExportTemplate_ExistingDest` | `pkg/doczcore/repo` | The same | `dffd932` |
+| `TestPathHelpers/Path` | `pkg/doczcore/repo` | Something else: `/elsewhere/docs` is not an absolute path on Windows, so `Path` joined it under the root, correctly | `dffd932` |
+| `TestUnderRoot` | `pkg/wiki` | The same, with `\elsewhere\docs` | `dffd932` |
+| `TestParseBytes_ReadsNoFilesystem` | `pkg/doczcore/config` | Something else: the test set `HOME`, and `os.UserHomeDir` reads `USERPROFILE` on Windows | `dffd932` |
 
 <!--docz:phase:end-->
 
@@ -430,12 +436,9 @@ the round trip proves the case a user meets.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Fix each remaining failure from the Phase 1 table, in the test
+- [x] Fix each remaining failure from the Phase 1 table, in the test
   when the test assumed a host and in the code when the code did.
   Mark each row with the commit that fixed it.
-  **Deferred - human required** (2026-12-04): the Phase 1 table is
-  empty until the job has run on GitHub. Once it is filled in, fix
-  what Phases 2 and 3 left and mark the rows.
 - [x] A test skipped on Windows carries a comment saying why, and is
   listed in this document. None is skipped to make the job pass.
 - [x] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
