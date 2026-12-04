@@ -52,6 +52,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Mark the release-dependent tasks deferred
 - *(impl)* Record Phase 5's and Phase 6's results
 - *(impl)* Check off the testing plan
+- *(impl)* Fill in the Phase 1 table from the Windows job's first run
 
 ### Styling
 
@@ -65,6 +66,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(repo)* Expect forward-slashed reported paths on every host
 - *(cmd)* No governed path in the CLI's JSON holds a backslash
 - *(windows)* Add the round trip through a CRLF checkout
+- Fix the seven tests the Windows job's first run failed
 
 ### Miscellaneous Tasks
 
