@@ -8,6 +8,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Bug Fixes
 
 - *(ui)* Dompurify 3.5.1 for CVE-2026-144292
+- *(deps)* Chi 5.4.0 for GHSA-j6qf-3m9c-vwj3
 
 ### Documentation
 
