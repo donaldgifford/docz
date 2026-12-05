@@ -117,9 +117,13 @@ var (
 //
 // Lines are counted by LF and a trailing carriage return is trimmed with
 // the rest of the surrounding whitespace, so a CRLF document's markers are
-// still found. That is deliberate: refusing CRLF is the write side's job
-// (docwrite returns ErrUnsupportedLineEndings) and a reader that silently
-// saw no markers would report the file as unstructured instead.
+// still found. That is deliberate: this package takes whatever bytes it is
+// given, and a reader that silently saw no markers would report the file as
+// unstructured instead. docz itself no longer hands it a CRLF document:
+// every entry point above converts CRLF to LF first with
+// document.NormalizeLineEndings (DESIGN-0030 part 1), and what the write
+// side still refuses with ErrUnsupportedLineEndings is a carriage return
+// that ends no line.
 func Markers(content []byte) []Marker {
 	lines := strings.Split(string(content), "\n")
 

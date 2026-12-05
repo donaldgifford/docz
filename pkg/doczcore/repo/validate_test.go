@@ -643,7 +643,7 @@ func TestValidate_IndexDrift(t *testing.T) {
 			t.Errorf("Index[0].Type = %q, want %q", report.Index[0].Type, "adr")
 		}
 
-		want := filepath.Join("docs", "adr", config.IndexFileName)
+		want := "docs/adr/" + config.IndexFileName
 		if report.Index[0].Path != want {
 			t.Errorf("Index[0].Path = %q, want %q", report.Index[0].Path, want)
 		}
@@ -879,7 +879,7 @@ func TestValidate_V1TemplateOverrideHazard(t *testing.T) {
 		t.Errorf("the template check does not report the cause:\n  %s", vtestCodes(report.Templates[0].Findings))
 	}
 
-	if report.Templates[0].Path != filepath.Join("docs", config.TemplatesDir, "adr.md") {
+	if report.Templates[0].Path != "docs/"+config.TemplatesDir+"/adr.md" {
 		t.Errorf("Templates[0].Path = %q, want the override a person would edit", report.Templates[0].Path)
 	}
 }

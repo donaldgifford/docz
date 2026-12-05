@@ -147,8 +147,10 @@ func TestExportReportsAFailedPage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	crlf := strings.ReplaceAll(string(entries[0].Content), "\n", "\r\n")
-	if err := os.WriteFile(rp.Path(entries[0].Path), []byte(crlf), 0o600); err != nil {
+	// A carriage return that ends no line is the one thing about a
+	// document's bytes Render refuses; a CRLF document renders.
+	loneCR := string(entries[0].Content) + "\na lone\rcarriage return\n"
+	if err := os.WriteFile(rp.Path(entries[0].Path), []byte(loneCR), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -159,6 +161,64 @@ func TestExportReportsAFailedPage(t *testing.T) {
 
 	if rep.Failed() != 1 || rep.Pages[0].Action != ActionFailed || !strings.Contains(rep.Pages[0].Error, "line endings") {
 		t.Errorf("first page %s %q, want it failed for its line endings; %d failed", rep.Pages[0].Action, rep.Pages[0].Error, rep.Failed())
+	}
+}
+
+// TestExportCRLFRepositoryMatchesLF pins DESIGN-0030 part 1 for the run: a
+// repository checked out with CRLF exports the pages, hashes, and index of
+// the LF one, and no page fails for its line endings.
+func TestExportCRLFRepositoryMatchesLF(t *testing.T) {
+	t.Parallel()
+
+	export := func(t *testing.T, convert bool) Report {
+		t.Helper()
+
+		rp := fixtureRepo(t, "design")
+
+		if convert {
+			entries, err := rp.List(context.Background(), []string{"design"})
+			if err != nil || len(entries) == 0 {
+				t.Fatal(err)
+			}
+
+			for i := range entries {
+				path := rp.Path(entries[i].Path)
+
+				body, err := os.ReadFile(path)
+				if err != nil {
+					t.Fatal(err)
+				}
+
+				crlf := strings.ReplaceAll(string(body), "\n", "\r\n")
+				if err := os.WriteFile(path, []byte(crlf), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+
+		rep, err := Export(context.Background(), rp, ExportOptions{DryRun: true, Site: "fixture"})
+		if err != nil {
+			t.Fatalf("Export: %v", err)
+		}
+
+		return rep
+	}
+
+	want, got := export(t, false), export(t, true)
+
+	if got.Failed() != 0 {
+		t.Fatalf("%d pages of the CRLF repository failed", got.Failed())
+	}
+
+	if len(got.Pages) != len(want.Pages) {
+		t.Fatalf("the CRLF repository exported %d pages, the LF one %d", len(got.Pages), len(want.Pages))
+	}
+
+	for i := range want.Pages {
+		if got.Pages[i].Hash != want.Pages[i].Hash || got.Pages[i].Path != want.Pages[i].Path {
+			t.Errorf("page %s: CRLF %s %s, LF %s %s", want.Pages[i].Source,
+				got.Pages[i].Path, got.Pages[i].Hash, want.Pages[i].Path, want.Pages[i].Hash)
+		}
 	}
 }
 

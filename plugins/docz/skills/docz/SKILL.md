@@ -62,7 +62,7 @@ There is no PLAN type in docz v2. A repository whose `.docz.yaml` still carries 
 ### Config
 
 - **`.docz.yaml`** at repo root — `docs_dir`, per-type `dir`, `id_prefix`, `id_width`, `statuses`, `enabled`
-- **`~/.docz.yaml`** (global) — author defaults and personal overrides; repo config wins per key
+- **`.docz.yaml` in your home directory** (global) — author defaults and personal overrides; repo config wins per key
 - **`docz config`** — prints the resolved config; run it to debug, to check whether a type is enabled, or to look up a custom type
 - **Optional blocks** — `changelog:`, `api:`, `sync.confluence:` are dormant until enabled; `html:` (the export theme) and `access:` (who may read the repo through docz-api) always have a value. See `references/config.md`
 - **`--repo-root`** — run docz against a repo without `cd`-ing into it
@@ -99,7 +99,7 @@ This plugin drives the `docz` binary; it does not reimplement it. **Requires `do
 - **`docz:list`** — can read `docs/<type>/*.md` frontmatter directly if the CLI is unavailable
 
 ```bash
-mise use github:donaldgifford/docz@latest   # or download from the releases page
+mise use github:donaldgifford/docz@latest   # Linux, macOS, Windows (≥ v2.8.0); or the releases page
 docz version                                 # confirm ≥ 2.0.0
 ```
 

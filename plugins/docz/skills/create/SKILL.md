@@ -53,7 +53,7 @@ Resolve natural language to the correct CLI type argument:
 
    With docz 2.2.0 or later, add `--format json`, which prints one JSON object carrying the new document's `id`, `type`, `path`, and `title`, so read the path from it rather than from the `Created` line (and the docz-review plugin's hook reads the same object).
 
-   If `docz` is not on `PATH`, stop and tell the user to install it (≥ v2.0.0, e.g. `mise use github:donaldgifford/docz@latest`). There is no offline path — the CLI owns the templates and the ID numbering.
+   If `docz` is not on `PATH`, stop and tell the user to install it (≥ v2.0.0, e.g. `mise use github:donaldgifford/docz@latest`, the same line on Linux, macOS, and Windows). There is no offline path — the CLI owns the templates and the ID numbering.
 
 4. **Show the created file path** and open it for editing.
 

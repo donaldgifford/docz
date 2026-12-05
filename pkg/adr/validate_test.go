@@ -260,8 +260,8 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 			doc:  []byte("# ADR-0001\n\n## Decision\n\nDo the thing.\n"),
 		},
 		{
-			name: "CR line endings",
-			doc:  []byte(strings.ReplaceAll(string(doc), "\n", "\r\n")),
+			name: "a lone CR",
+			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
 		},
 	}
 

@@ -61,10 +61,13 @@ Branch on these in scripts; `--quiet` suppresses stdout but leaves them unchange
 |------|---------|
 | `0` | Applied, no-op (`already at X`), or `--dry-run` |
 | `1` | Id not found in the type's directory, or the write failed |
-| `2` | Unknown or disabled type, invalid status, or unsupported line endings |
+| `2` | Unknown or disabled type, invalid status, or a file holding a bare carriage return |
 
 A wrong-case id returns `1` (it simply is not found); a wrong-case status
 returns `2` with the valid list printed. Both are easy to misdiagnose.
+
+A file with CRLF line endings, as Git for Windows checks one out, is not
+an error from docz v2.8.0: it is read as LF and written back in LF.
 
 Machine-readable output:
 

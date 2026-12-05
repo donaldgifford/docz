@@ -154,7 +154,7 @@ func TestStatusSet_UnknownID(t *testing.T) {
 	if !errors.Is(err, errExitCode1) {
 		t.Errorf("error = %v, want errExitCode1", err)
 	}
-	if err == nil || !strings.Contains(err.Error(), filepath.Join("docs", "rfc")) {
+	if err == nil || !strings.Contains(err.Error(), "docs/rfc") {
 		t.Errorf("error %v, want mention of the scanned type dir", err)
 	}
 }
@@ -173,14 +173,46 @@ func TestStatusSet_InvalidStatus(t *testing.T) {
 	}
 }
 
+// TestStatusSet_CRLF pins DESIGN-0030 part 1 at the CLI: a document checked
+// out with CRLF has its status set like any other, and the file is LF
+// afterwards.
 func TestStatusSet_CRLF(t *testing.T) {
 	dir := t.TempDir()
 	rfcDir := filepath.Join(dir, "docs", "rfc")
 	if err := os.MkdirAll(rfcDir, config.DirMode); err != nil {
 		t.Fatal(err)
 	}
-	crlf := "---\r\nid: RFC-0001\r\ntitle: \"X\"\r\nstatus: Draft\r\n---\r\n\r\n# Body\r\n"
-	if err := os.WriteFile(filepath.Join(rfcDir, "0001-first.md"), []byte(crlf), config.FileMode); err != nil {
+	lf := "---\nid: RFC-0001\ntitle: \"X\"\nstatus: Draft\n---\n\n# Body\n"
+	path := filepath.Join(rfcDir, "0001-first.md")
+	if err := os.WriteFile(path, []byte(strings.ReplaceAll(lf, "\n", "\r\n")), config.FileMode); err != nil {
+		t.Fatal(err)
+	}
+	r := newStatusRunner(t, dir, io.Discard)
+
+	if err := r.statusSet(statusSetOpts{format: formatText}, []string{"rfc", "RFC-0001", "Accepted"}); err != nil {
+		t.Fatalf("statusSet on a CRLF document = %v, want nil", err)
+	}
+
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := strings.Replace(lf, "status: Draft", "status: Accepted", 1); string(got) != want {
+		t.Errorf("file = %q, want the LF document with the new status %q", got, want)
+	}
+}
+
+// TestStatusSet_LoneCR pins what exit 2 is still for: a carriage return that
+// ends no line, which the mutator refuses rather than splice around.
+func TestStatusSet_LoneCR(t *testing.T) {
+	dir := t.TempDir()
+	rfcDir := filepath.Join(dir, "docs", "rfc")
+	if err := os.MkdirAll(rfcDir, config.DirMode); err != nil {
+		t.Fatal(err)
+	}
+	body := "---\nid: RFC-0001\ntitle: \"X\"\nstatus: Draft\n---\n\n# Body\n\na lone\rcarriage return\n"
+	path := filepath.Join(rfcDir, "0001-first.md")
+	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
 		t.Fatal(err)
 	}
 	r := newStatusRunner(t, dir, io.Discard)
@@ -191,6 +223,14 @@ func TestStatusSet_CRLF(t *testing.T) {
 	}
 	if err == nil || !strings.Contains(err.Error(), "unsupported line endings") {
 		t.Errorf("error %v, want mention of unsupported line endings", err)
+	}
+
+	got, readErr := os.ReadFile(path)
+	if readErr != nil {
+		t.Fatal(readErr)
+	}
+	if string(got) != body {
+		t.Error("the refused document was written anyway")
 	}
 }
 

@@ -78,6 +78,49 @@ bare-semver test says so.
   job that runs `goreleaser-action` installs cosign first, so the action
   verifies the signature on the GoReleaser it downloads; the release itself
   is still GPG-signed.
+- **`Test Go (Windows)`** (DESIGN-0030 part 3, IMPL-0034) runs on
+  `windows-latest` under the same `go` filter as Test Go:
+  `go test ./cmd/... ./pkg/... ./api/...`. It calls `go test` and not a
+  recipe because the recipes are bash, and running docz's own tooling on
+  Windows is not what is supported. It leaves out `./internal/...` (the
+  server is not a Windows target), `test/parity` (it replays a v1.2.2
+  binary that has no Windows build), and `test/consumer` and `test/archive`
+  (neither tests anything that differs by host). Its first step fails when
+  `git ls-files --eol` shows a CRLF working-tree file: the runner's git has
+  `core.autocrlf=true`, the goldens are compared byte for byte, and the root
+  `.gitattributes` (`* text=auto eol=lf`) is what keeps the checkout LF.
+  After the unit tests a `pwsh` step runs `test/windows/roundtrip.ps1`
+  (`test/CLAUDE.md`), the round trip through a CRLF checkout; the `go`
+  filter's `test/**` already covers it.
+  The job is enforced: it was `continue-on-error` until its first green
+  run (pull request #242), and a red run now fails the workflow.
+- **The Windows build** (DESIGN-0030 part 4, IMPL-0034 Phase 5).
+  `.goreleaser.yml`'s `docz` build lists `windows` beside `linux` and
+  `darwin`, for amd64 and arm64, and the `default` archive's
+  `format_overrides` makes those two a zip: `docz_windows_amd64.zip` and
+  `docz_windows_arm64.zip`, each holding `docz.exe` and nothing else. The
+  SBOM, `checksums.txt`, and the GPG signature cover them through the
+  existing steps, and the `Build` job's `goreleaser build --snapshot`
+  builds them on every pull request. **`docz-api` has no Windows target,
+  and docz-review's `extra_files` globs stay `linux` and `darwin`**: the
+  CLI is the one thing released for Windows. `mise` picks an asset by the
+  operating system and architecture in its name, so the archive's
+  `name_template` is part of the install path; change it and the Windows
+  install check has to pass again.
+- **`verify-windows-install.yml`** (IMPL-0034 Phase 6) is that check, a
+  reusable workflow `prerelease.yml` and `release.yml` each call after
+  their `release` job (in `release.yml` only when a tag was cut), and one
+  `workflow_dispatch` runs against any tag by hand. On `windows-latest`,
+  with no checkout: `mise use -g github:donaldgifford/docz@<version>`
+  (the tag without its `v`, pinned so a beta installs and `latest` is not
+  what is tested), `docz version` held to `docz <version> (commit: …)`,
+  `docz init` and `docz create rfc "Probe"` in a temporary directory, and
+  then the README's manual path: `gh release download` of
+  `docz_windows_amd64.zip`, `Expand-Archive`, the zip holding `docz.exe`
+  alone, and the same version line. Each step sets
+  `$PSNativeCommandUseErrorActionPreference`, since PowerShell does not
+  stop on a native command's exit code by itself. arm64 is released and
+  not installed anywhere: there is no hosted runner for it here.
 
 ## docz-api's CI notes
 

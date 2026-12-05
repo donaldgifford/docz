@@ -82,10 +82,10 @@ type ValidateOptions struct {
 // DocFindings is what one document — or one type's rendered template — had to
 // say about itself.
 type DocFindings struct {
-	// Type is the canonical type name. Path is repo-relative: the document's
-	// path, or for a Templates entry the template file a person would edit,
-	// empty when the template is docz's own embedded one and there is no
-	// file to name.
+	// Type is the canonical type name. Path is repo-relative, forward-slashed
+	// on every host: the document's path, or for a Templates entry the
+	// template file a person would edit, empty when the template is docz's
+	// own embedded one and there is no file to name.
 	Type string `json:"type"`
 	Path string `json:"path"`
 
@@ -101,6 +101,12 @@ type DocFindings struct {
 	// Templates entry. Content is never serialized; it is here so a caller
 	// composing the per-type tier judges the same bytes this tier did
 	// instead of reading the file a second time.
+	//
+	// Both describe the LF document (DESIGN-0030 part 1.5): the read
+	// converts CRLF before anything is computed, so the hash is the same
+	// on every host for the same commit and equals the hash of the blob
+	// git stores under core.autocrlf. It is not the hash of a CRLF
+	// working-tree file.
 	Content       []byte `json:"-"`
 	ContentSHA256 string `json:"content_sha256,omitempty"`
 
@@ -217,6 +223,11 @@ type DocumentReport struct {
 	// Content is the bytes every finding was computed from, read once.
 	// ContentSHA256 is their lowercase hex SHA-256, the value a caller
 	// compares to prove a line number refers to the text it holds.
+	//
+	// Both describe the LF document (DESIGN-0030 part 1.5): CRLF line
+	// endings are converted on the read, before the hash is taken, so a
+	// document checked out by Git for Windows reports the content and the
+	// hash of the one git stores.
 	Content       []byte
 	ContentSHA256 string
 
@@ -258,6 +269,11 @@ func (r *Repo) ValidateDocument(ctx context.Context, path string) (DocumentRepor
 	if err != nil {
 		return DocumentReport{}, fmt.Errorf("reading %s: %w", r.RelPath(abs), err)
 	}
+
+	// The report's Content, its hash, and every finding's line describe the
+	// LF document, which is what Validate's scan hands the same checks
+	// (DESIGN-0030 part 1.5).
+	content = document.NormalizeLineEndings(content)
 
 	// A parse failure leaves the zero Frontmatter, which is what a document
 	// without one looks like to every check below; validate.Document reports
@@ -673,7 +689,9 @@ func indexDrifted(readme string, outcome *index.UpdateOutcome) (bool, error) {
 			return false, fmt.Errorf("reading %s: %w", readme, err)
 		}
 
-		return string(current) != outcome.Body, nil
+		// outcome.Body is LF, since index.Splice converts what it reads. A
+		// README checked out with CRLF and otherwise current has not drifted.
+		return string(document.NormalizeLineEndings(current)) != outcome.Body, nil
 	case index.ActionNoMarkers, index.ActionCreated, index.ActionUpdated:
 		// NoMarkers is somebody's own README. The other two are not values
 		// DryRunReadme returns; naming them means a new action cannot be

@@ -21,6 +21,7 @@ import (
 	"text/template"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 )
 
 // Data holds all variables available for document-template rendering.
@@ -165,6 +166,10 @@ func ResolveOrGeneric(docType, configPath, docsDir string) (body string, generic
 // a name that resolves nowhere is ErrNoSchema. Both are checked before the
 // filesystem, so a document whose frontmatter names "../../etc/passwd" is
 // refused by the grammar rather than by os.ReadFile.
+//
+// An override on disk comes back with CRLF line endings converted to LF
+// (DESIGN-0030 part 1), so a skeleton checked out by Git for Windows is the
+// skeleton git stores.
 func ResolveSchema(name, docsDir string) ([]byte, error) {
 	if !schemaName.MatchString(name) {
 		return nil, badSchemaName(name)
@@ -172,7 +177,7 @@ func ResolveSchema(name, docsDir string) ([]byte, error) {
 
 	local := filepath.Join(docsDir, config.TemplatesDir, schemaDir, name+".md")
 	if data, err := os.ReadFile(local); err == nil {
-		return data, nil
+		return document.NormalizeLineEndings(data), nil
 	}
 
 	data, err := EmbeddedSchema(name)
@@ -200,14 +205,17 @@ type IndexHeaderData struct {
 //
 // Only tier 3 is rendered through text/template; tiers 1 and 2 are returned
 // byte-for-byte so a literal "{{" in a user override or a built-in header is
-// never reinterpreted (DESIGN-0006 Decision 2). This mirrors Resolve's
+// never reinterpreted (DESIGN-0006 Decision 2). "Byte-for-byte" has one
+// exception: an on-disk override's CRLF line endings come back as LF, so the
+// README the header is spliced into is LF on every host (DESIGN-0030 part
+// 1). This mirrors Resolve's
 // disk-override → embedded fallback shape for body templates, closing the
 // asymmetry where index headers were embedded-only.
 func ResolveIndexHeader(docType, docsDir string, data IndexHeaderData) (string, error) {
 	// 1. On-disk override.
 	localPath := filepath.Join(docsDir, config.TemplatesDir, "index_"+docType+".md")
 	if b, err := os.ReadFile(localPath); err == nil {
-		return string(b), nil
+		return string(document.NormalizeLineEndings(b)), nil
 	}
 
 	return EmbeddedIndexHeader(docType, data)

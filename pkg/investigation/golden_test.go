@@ -876,7 +876,7 @@ func concludedStatus(status string) bool {
 // Not exercised, and deliberately not fixed by inventing a fixture:
 //
 //   - inv.parse — every fixture parses. parse_test.go and validate_test.go
-//     cover the two rejections (no frontmatter, CR line endings) directly, and
+//     cover the two rejections (no frontmatter, a lone CR) directly, and
 //     a snapshot of a real document that could not be parsed would not be a
 //     snapshot of a real document.
 func TestCorpusExercisesTheCodesItCan(t *testing.T) {

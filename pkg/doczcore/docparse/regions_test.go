@@ -127,7 +127,7 @@ func TestMarkers(t *testing.T) {
 			want: []Marker{{Kind: IndexKind, Role: Start, Line: 1, Canonical: false}},
 		},
 		{
-			// Refusing CRLF belongs to the write side; a reader that saw no
+			// This package takes the bytes it is given; a reader that saw no
 			// markers here would report the file as unstructured instead.
 			name: "a trailing carriage return is trimmed with other whitespace",
 			in:   "<!--docz:tasks:start-->\r\n",

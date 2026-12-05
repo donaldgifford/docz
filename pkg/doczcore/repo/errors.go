@@ -102,6 +102,8 @@ func (*UnknownTypeError) Unwrap() error { return config.ErrUnknownType }
 // reach fs.ErrPermission or docwrite.ErrUnsupportedLineEndings through
 // errors.Is while getting the path from the struct.
 type WriteError struct {
+	// Path is the file the failure happened to: repo-relative,
+	// forward-slashed on every host.
 	Path string
 	Err  error
 }
@@ -153,6 +155,10 @@ func (r *Repo) resolveType(token string) (string, error) {
 // out of it is refused rather than followed. Reason is a short phrase a
 // caller may print; branch on the type, not on the phrase.
 type PathError struct {
+	// Path is the path as the caller gave it, in the caller's spelling. It
+	// is the one reported path that is not made repo-relative and
+	// forward-slashed, because a path the repository does not own may have
+	// no repo-relative form to report.
 	Path   string
 	Reason string
 }

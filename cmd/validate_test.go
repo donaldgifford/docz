@@ -367,7 +367,7 @@ func TestValidate_JSONFormatIsTheReport(t *testing.T) {
 		t.Errorf("got type %q schema %q, want adr adr", doc0.Type, doc0.Schema)
 	}
 
-	if doc0.Path != filepath.Join("docs", "adr", "0001-a-decision.md") {
+	if doc0.Path != "docs/adr/0001-a-decision.md" {
 		t.Errorf("path = %q, want the repo-relative document path", doc0.Path)
 	}
 
@@ -526,7 +526,7 @@ func TestValidateFix_MarksInferredRegions(t *testing.T) {
 	// The pass line names the file and the kinds, which is the whole record
 	// of what was rewritten.
 	first := strings.SplitN(out.String(), "\n", 2)[0]
-	if !strings.HasPrefix(first, filepath.Join("docs", "adr", "0001-a-decision.md")+": marked ") {
+	if !strings.HasPrefix(first, "docs/adr/0001-a-decision.md"+": marked ") {
 		t.Errorf("first line does not report the marked document: %q", first)
 	}
 

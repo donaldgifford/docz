@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 )
 
 // Markers used to delimit the ToC region in a document.
@@ -131,8 +132,16 @@ type UpdateResult struct {
 // metadata (notably the `docz update --dry-run` summary) can read them
 // directly instead of walking the same content again — see IMPL-0007
 // Phase 4 / Decisions §5.
+//
+// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// so Updated is the whole document in LF and equals what the LF document
+// would have given, byte for byte (DESIGN-0030 part 1). The generated entries
+// are LF, and splicing them into a CRLF document as it stood left a file with
+// both endings. A caller deciding whether there is anything to write compares
+// Updated with the normalised input, as UpdateFiles does: against the raw
+// CRLF bytes every document would look changed.
 func UpdateToC(content string, minHeadings int) UpdateResult {
-	b := []byte(content)
+	b := document.NormalizeLineEndings([]byte(content))
 
 	region, ok := tocRegion(b)
 	if !ok {

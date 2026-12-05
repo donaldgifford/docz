@@ -26,9 +26,13 @@ author: Tester
 # DESIGN-0001: A Design
 `
 
-// statusCRLFDoc is the same document with CRLF endings, which docwrite
-// refuses: rewriting one line of a file whose endings docz does not
-// understand would leave the rest of it inconsistent.
+// statusLoneCRDoc is the same document with a carriage return that ends no
+// line, which docwrite refuses: it is not a line ending docz or git reads,
+// and a line-based rewrite would carry it into the middle of a line.
+const statusLoneCRDoc = statusDoc + "\na lone\rcarriage return\n"
+
+// statusCRLFDoc is the same document as Git for Windows checks it out, which
+// docz reads as the LF document and writes back in LF (DESIGN-0030 part 1).
 var statusCRLFDoc = strings.ReplaceAll(statusDoc, "\n", "\r\n")
 
 // statusTestRepo builds a repository containing the two design documents the
@@ -50,8 +54,10 @@ func statusTestRepo(t *testing.T) (*repo.Repo, string) {
 	}
 
 	statusTestWrite(t, filepath.Join(dir, "0001-a-design.md"), statusDoc)
-	statusTestWrite(t, filepath.Join(dir, "0002-crlf.md"),
-		strings.ReplaceAll(statusCRLFDoc, "DESIGN-0001", "DESIGN-0002"))
+	statusTestWrite(t, filepath.Join(dir, "0002-lone-cr.md"),
+		strings.ReplaceAll(statusLoneCRDoc, "DESIGN-0001", "DESIGN-0002"))
+	statusTestWrite(t, filepath.Join(dir, "0003-crlf.md"),
+		strings.ReplaceAll(statusCRLFDoc, "DESIGN-0001", "DESIGN-0003"))
 
 	cfg := config.DefaultConfig()
 
@@ -228,7 +234,7 @@ func TestSetStatus(t *testing.T) {
 			},
 		},
 		{
-			name:    "crlf document",
+			name:    "a document with a lone carriage return",
 			typeArg: "design",
 			id:      "DESIGN-0002",
 			status:  "Approved",
@@ -240,7 +246,7 @@ func TestSetStatus(t *testing.T) {
 					t.Fatalf("want *WriteError, got %T: %v", err, err)
 				}
 
-				if write.Path != filepath.Join("docs", "design", "0002-crlf.md") {
+				if write.Path != "docs/design/0002-lone-cr.md" {
 					t.Errorf("Path = %q, want the repo-relative document path", write.Path)
 				}
 
@@ -286,7 +292,7 @@ func TestSetStatus(t *testing.T) {
 				t.Errorf("got ID %q type %q, want %q design", res.ID, res.Type, tt.id)
 			}
 
-			if res.Path != filepath.Join("docs", "design", "0001-a-design.md") {
+			if res.Path != "docs/design/0001-a-design.md" {
 				t.Errorf("Path = %q, want the repo-relative document path", res.Path)
 			}
 
@@ -318,6 +324,70 @@ func TestSetStatus(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestSetStatus_CRLFDocument pins DESIGN-0030 part 1 for the status write: a
+// CRLF document's status is set like any other and the file is LF afterwards,
+// and a run with nothing to change leaves the CRLF file alone.
+func TestSetStatus_CRLFDocument(t *testing.T) {
+	t.Parallel()
+
+	t.Run("a change writes the file in LF", func(t *testing.T) {
+		t.Parallel()
+
+		r, root := statusTestRepo(t)
+
+		res, err := r.SetStatus(t.Context(), "design", "DESIGN-0003", "Approved", repo.StatusOptions{})
+		if err != nil {
+			t.Fatalf("SetStatus(CRLF document): %v", err)
+		}
+
+		if !res.Changed || res.Old != "Draft" || res.New != "Approved" {
+			t.Errorf("SetStatus(CRLF document) = %+v, want Draft -> Approved, changed", res)
+		}
+
+		got, err := os.ReadFile(filepath.Join(root, "docs", "design", "0003-crlf.md"))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		want := strings.ReplaceAll(
+			strings.ReplaceAll(statusDoc, "DESIGN-0001", "DESIGN-0003"),
+			"status: Draft", "status: Approved")
+		if string(got) != want {
+			t.Errorf("file = %q, want the LF document with the new status %q", got, want)
+		}
+	})
+
+	t.Run("no change does not write", func(t *testing.T) {
+		t.Parallel()
+
+		r, root := statusTestRepo(t)
+		path := filepath.Join(root, "docs", "design", "0003-crlf.md")
+
+		before, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		res, err := r.SetStatus(t.Context(), "design", "DESIGN-0003", "Draft", repo.StatusOptions{})
+		if err != nil {
+			t.Fatalf("SetStatus(CRLF document): %v", err)
+		}
+
+		if res.Changed {
+			t.Error("SetStatus(CRLF document, its own status) reported a change")
+		}
+
+		after, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if !bytes.Equal(after, before) {
+			t.Error("SetStatus rewrote a CRLF document whose status did not change")
+		}
+	})
 }
 
 // TestSetStatus_LookupBeforeValidation pins the order the CLI's exit codes

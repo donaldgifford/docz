@@ -487,8 +487,8 @@ func unresolvedAt(parsed *rfc.Doc, line int) bool {
 // grammar fixture, where an edit to a known document is the honest way to
 // reach a rule.
 var codesAbsentFromCorpus = map[string]string{
-	rfc.CodeParse: "every fixture is a real markdown document with frontmatter and LF " +
-		"endings, and Parse rejects only those two things",
+	rfc.CodeParse: "every fixture is a real markdown document with frontmatter and no " +
+		"lone carriage return, and Parse rejects only those two things",
 	rfc.CodeRisksNoMitigation: "all 28 risks rows in the three booty RFCs fill every " +
 		"column, and the rendered template's one row is wholly empty, which the parser drops",
 	rfc.CodeStatusOpenQuestion: "every fixture is status: Draft, and none of them has " +

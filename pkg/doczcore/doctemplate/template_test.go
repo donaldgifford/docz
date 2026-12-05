@@ -174,6 +174,31 @@ func TestResolveIndexHeader_LocalOverride(t *testing.T) {
 	}
 }
 
+// TestResolveIndexHeader_CRLFOverrideComesBackLF pins DESIGN-0030 part 1 for
+// the README header: an override checked out with CRLF resolves to the LF
+// header, so the README it is spliced into never gets mixed endings.
+func TestResolveIndexHeader_CRLFOverrideComesBackLF(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	tmplDir := filepath.Join(dir, config.TemplatesDir)
+	if err := os.MkdirAll(tmplDir, 0o755); err != nil {
+		t.Fatalf("creating templates dir: %v", err)
+	}
+	want := "# Custom Header {{ raw }}\n\nVerbatim override.\n\n"
+	crlf := strings.ReplaceAll(want, "\n", "\r\n")
+	if err := os.WriteFile(filepath.Join(tmplDir, "index_frameworks.md"), []byte(crlf), 0o644); err != nil {
+		t.Fatalf("writing override: %v", err)
+	}
+
+	got, err := ResolveIndexHeader("frameworks", dir, IndexHeaderData{TypeName: "frameworks", PluralLabel: "Frameworks"})
+	if err != nil {
+		t.Fatalf("ResolveIndexHeader() error: %v", err)
+	}
+	if got != want {
+		t.Errorf("ResolveIndexHeader(CRLF override) = %q, want %q", got, want)
+	}
+}
+
 // TestResolveIndexHeader_EmbeddedBuiltin is the golden-stability guard and
 // the registry-coupling invariant: for every doc type in the registry, a
 // matching embedded index_<TemplateName>.md must exist and ResolveIndexHeader

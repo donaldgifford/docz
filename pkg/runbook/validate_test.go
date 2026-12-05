@@ -137,7 +137,7 @@ func TestValidate_AcceptedCellShapes(t *testing.T) {
 func TestValidate_RejectedDocumentGetsOneFinding(t *testing.T) {
 	t.Parallel()
 
-	if got := runbook.Validate([]byte("---\r\nid: X\r\n---\r\n")); len(got) != 1 {
+	if got := runbook.Validate([]byte("---\nid: X\n---\n\na lone\rcarriage return\n")); len(got) != 1 {
 		t.Errorf("findings = %v, want one", got)
 	}
 }

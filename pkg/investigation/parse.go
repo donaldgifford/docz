@@ -21,14 +21,23 @@ const (
 
 // Parse interprets an INV document. It never touches the filesystem.
 //
-// It fails for exactly two things: no frontmatter and CR line endings. There
-// is no content failure — unlike impl, whose phases are addresses, nothing in
-// an investigation makes the document unreadable by being absent. A document
-// missing a region leaves that field zero and is reported by validate.Document
-// against the document's schema, which is what lets an investigation be parsed
-// while it is still being written: a question with no findings yet is the
-// normal state of one for as long as the work takes.
+// It fails for exactly two things: no frontmatter and a lone carriage
+// return. There is no content failure — unlike impl, whose phases are
+// addresses, nothing in an investigation makes the document unreadable by
+// being absent. A document missing a region leaves that field zero and is
+// reported by validate.Document against the document's schema, which is what
+// lets an investigation be parsed while it is still being written: a question
+// with no findings yet is the normal state of one for as long as the work
+// takes.
+//
+// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// document checked out by Git for Windows gives the same Doc, line numbers
+// included, as the one git stores. A carriage return that ends no line is
+// the failure above.
 func Parse(doc []byte) (Doc, error) {
+	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
+	// a CR that ends no line.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return Doc{}, fmt.Errorf("investigation: %w", document.ErrUnsupportedLineEndings)
 	}

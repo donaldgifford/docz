@@ -137,6 +137,19 @@ jobs:
             --detach-sign ui/dist-review-bin/docz-review_checksums.txt
           gh release upload "$TAG" ui/dist-review-bin/docz-review_checksums.txt.sig
 
+  # The Windows install check (IMPL-0034 Phase 6): mise and the zip, on a
+  # Windows runner, against the release the job above just published. It
+  # runs only when there was a release.
+  verify-windows-install:
+    name: Verify Windows install
+    needs: [bump-version, release]
+    if: needs.bump-version.outputs.skipped != 'true'
+    uses: ./.github/workflows/verify-windows-install.yml
+    permissions:
+      contents: read
+    with:
+      tag: ${{ needs.bump-version.outputs.tag }}
+
   # The image publish jobs run on every main push, NOT gated on the binary
   # release: the internal `image` job is gated on `inputs.tag != ''`, so it
   # only fires on a real release. The api and ui components have no chart

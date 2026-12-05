@@ -74,7 +74,7 @@ func TestValidateDocument(t *testing.T) {
 			t.Fatalf("ValidateDocument(%s) error = %v", path, err)
 		}
 
-		if want := filepath.Join("docs", "design", "0001-fixture.md"); got.Path != want {
+		if want := "docs/design/0001-fixture.md"; got.Path != want {
 			t.Errorf("ValidateDocument().Path = %q, want %q", got.Path, want)
 		}
 
@@ -109,7 +109,7 @@ func TestValidateDocument(t *testing.T) {
 		r := regionsFixtureRepo(t)
 		regionsPutDoc(t, r, "design", "0001-fixture.md", documentUnmarked("DESIGN-0001"))
 
-		rel := filepath.Join("docs", "design", "0001-fixture.md")
+		rel := "docs/design/0001-fixture.md"
 
 		got, err := r.ValidateDocument(t.Context(), rel)
 		if err != nil {
@@ -159,9 +159,7 @@ func TestValidateDocument(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if err := os.Symlink(outside, link); err != nil {
-				t.Fatal(err)
-			}
+			symlinkOrSkip(t, outside, link)
 
 			return link
 		}},
@@ -235,7 +233,7 @@ func TestInsertRegionsIn(t *testing.T) {
 	}
 
 	change := regionsOnlyChange(t, &report)
-	if want := filepath.Join("docs", "design", "0001-fixture.md"); change.Path != want {
+	if want := "docs/design/0001-fixture.md"; change.Path != want {
 		t.Errorf("InsertRegionsIn() changed %q, want %q", change.Path, want)
 	}
 

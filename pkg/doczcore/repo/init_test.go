@@ -92,7 +92,8 @@ func initTestWantFiles(cfg *config.Config) []string {
 	want = append(want, config.ConfigFileName)
 
 	for _, typeName := range enabled {
-		want = append(want, filepath.Join(cfg.TypeDir(typeName), config.IndexFileName))
+		// A reported path is forward-slashed on every host.
+		want = append(want, filepath.ToSlash(cfg.TypeDir(typeName))+"/"+config.IndexFileName)
 	}
 
 	return want

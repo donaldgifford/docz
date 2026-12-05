@@ -238,7 +238,7 @@ func TestUpdate_TypeReport(t *testing.T) {
 				t.Errorf("Type = %q, want %q", got.Type, "adr")
 			}
 
-			if want := filepath.Join("docs", "adr"); got.Dir != want {
+			if want := "docs/adr"; got.Dir != want {
 				t.Errorf("Dir = %q, want %q", got.Dir, want)
 			}
 

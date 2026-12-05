@@ -28,9 +28,10 @@ func IsDoczFile(name string) bool {
 }
 
 // DocEntry pairs a document's parsed Frontmatter with its source filename
-// and the raw file bytes read during scanning.
+// and the file bytes read during scanning.
 //
-// Content holds the verbatim file contents read by ScanDocuments. It is
+// Content holds the file's contents as [LoadFrontmatter] returns them:
+// byte for byte for an LF file, and with CRLF converted to LF otherwise. It is
 // populated unconditionally so downstream callers — notably the cmd/update
 // ToC pass — can operate on the bytes without re-reading the file. The
 // expected memory ceiling at CLI scale is roughly the on-disk size of the

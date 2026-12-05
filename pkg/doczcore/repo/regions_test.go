@@ -12,7 +12,6 @@ import (
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
 )
 
 // regionsFence is the three-backtick fence, which a Go raw string cannot
@@ -146,7 +145,7 @@ func TestInsertRegionsAlreadyMarked(t *testing.T) {
 		t.Fatalf("want no changed documents, got %v", report.Changed)
 	}
 
-	want := []string{filepath.Join("docs", "design", "0001-fixture.md")}
+	want := []string{"docs/design/0001-fixture.md"}
 	if !slices.Equal(report.Unchanged, want) {
 		t.Errorf("Unchanged = %v, want %v", report.Unchanged, want)
 	}
@@ -537,7 +536,7 @@ func TestInsertRegionsCancelled(t *testing.T) {
 		t.Fatalf("err = %v, want context.Canceled", err)
 	}
 
-	want := []string{filepath.Join("docs", "design", "0001-fixture.md")}
+	want := []string{"docs/design/0001-fixture.md"}
 
 	got := make([]string, 0, len(report.Changed))
 	for i := range report.Changed {
@@ -581,7 +580,7 @@ func TestInsertRegionsMalformedOutput(t *testing.T) {
 		t.Fatalf("err = %v, want ErrMalformedOutput", err)
 	}
 
-	rel := filepath.Join("docs", "design", "0001-fixture.md")
+	rel := "docs/design/0001-fixture.md"
 	if !strings.Contains(err.Error(), rel) {
 		t.Errorf("error %q does not name the document", err)
 	}
@@ -592,36 +591,6 @@ func TestInsertRegionsMalformedOutput(t *testing.T) {
 
 	if got := regionsReadFile(t, path); got != body {
 		t.Errorf("the refused document was written anyway:\n%s", got)
-	}
-}
-
-// TestInsertRegionsRejectsCRLF pins that a document with CR endings is refused
-// rather than spliced into.
-//
-// Every writer in the module rejects CR endings, and a pass that inserted
-// LF-only marker lines into a CRLF document would leave a file with two kinds
-// of ending and no way to tell which was the author's.
-func TestInsertRegionsRejectsCRLF(t *testing.T) {
-	t.Parallel()
-
-	body := strings.ReplaceAll(regionsDoc("DESIGN-0001",
-		"# DESIGN-0001: Fixture",
-		"",
-		"## Overview",
-		"",
-		"Overview body.",
-	), "\n", "\r\n")
-
-	r := regionsFixtureRepo(t)
-	path := regionsPutDoc(t, r, "design", "0001-fixture.md", body)
-
-	_, err := r.InsertRegions(t.Context(), []string{"design"}, InsertRegionsOptions{})
-	if !errors.Is(err, docwrite.ErrUnsupportedLineEndings) {
-		t.Fatalf("err = %v, want ErrUnsupportedLineEndings", err)
-	}
-
-	if got := regionsReadFile(t, path); got != body {
-		t.Error("the refused document was written anyway")
 	}
 }
 

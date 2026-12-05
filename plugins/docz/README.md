@@ -11,6 +11,8 @@ mise use github:donaldgifford/docz@latest
 docz version   # confirm >= 2.0.0
 ```
 
+The same line installs docz on Windows, from v2.8.0, in PowerShell; the releases page also carries `docz_windows_amd64.zip` and `docz_windows_arm64.zip`, each holding `docz.exe`. Nothing else needs setting up there: docz reads documents checked out with CRLF and writes LF, and prints paths with forward slashes on every platform.
+
 ## Install
 
 From docz's own marketplace, where the plugin is written:

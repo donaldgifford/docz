@@ -35,12 +35,21 @@ const (
 
 // Parse interprets a runbook. It never touches the filesystem.
 //
-// It fails for exactly two things, no frontmatter and CR line endings, plus
-// two procedures claiming one token, which would make step IDs ambiguous.
+// It fails for exactly two things, no frontmatter and a lone carriage
+// return, plus two procedures claiming one token, which would make step IDs
+// ambiguous.
 // Everything else a document might be missing leaves its field zero for
 // validate.Document to report against the schema: a runbook with only
 // scenarios, or with nothing filled in yet, is still a runbook.
+//
+// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// document checked out by Git for Windows gives the same Doc, line numbers
+// included, as the one git stores. A carriage return that ends no line is
+// the failure above.
 func Parse(doc []byte) (Doc, error) {
+	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
+	// a CR that ends no line.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return Doc{}, fmt.Errorf("runbook: %w", document.ErrUnsupportedLineEndings)
 	}

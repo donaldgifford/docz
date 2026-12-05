@@ -357,10 +357,10 @@ func TestParse_Failures(t *testing.T) {
 		}
 	})
 
-	t.Run("CR line endings", func(t *testing.T) {
+	t.Run("a lone CR", func(t *testing.T) {
 		t.Parallel()
 
-		_, err := runbook.Parse([]byte("---\r\nid: X\r\n---\r\n"))
+		_, err := runbook.Parse([]byte("---\nid: X\n---\n\na lone\rcarriage return\n"))
 		if !errors.Is(err, document.ErrUnsupportedLineEndings) {
 			t.Errorf("err = %v, want ErrUnsupportedLineEndings", err)
 		}

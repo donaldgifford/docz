@@ -13,6 +13,7 @@ import (
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/index"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
@@ -241,10 +242,15 @@ func (r *Repo) insertRegionsInDoc(
 ) error {
 	rel := r.RelPath(path)
 
-	// A CR anywhere is refused rather than spliced into. Every writer in the
-	// module rejects CR endings, and a pass that inserted LF-only marker
-	// lines into a CRLF document would leave behind a file with two kinds of
-	// line ending and no way to tell which was original.
+	// CRLF in, LF out (DESIGN-0030 part 1): the spans are computed over the
+	// LF document and the markers spliced into it, so a CRLF file that gets
+	// markers is written back whole in LF, and one that needs none is not
+	// written at all. InsertRegions' content is LF already, since it comes
+	// through the scan; InsertRegionsIn reads the file itself.
+	//
+	// A CR that is left ends no line, and is refused rather than spliced
+	// around, as every writer in the module refuses it.
+	content = document.NormalizeLineEndings(content)
 	if bytes.IndexByte(content, '\r') >= 0 {
 		return &WriteError{Path: rel, Err: docwrite.ErrUnsupportedLineEndings}
 	}

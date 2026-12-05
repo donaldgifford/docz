@@ -19,8 +19,11 @@ import (
 var ErrStatusFieldMissing = errors.New("no status field in frontmatter")
 
 // ErrUnsupportedLineEndings is returned by SetStatus and CheckTask when
-// a file uses CR or CRLF line endings. The byte-level mutators only
-// support LF, matching docz's Unix-only stance (DESIGN-0005 Decision 7).
+// a file holds a carriage return that is not part of a CRLF line ending.
+// CRLF is read: the mutators convert it to LF first and return the whole
+// document in LF (DESIGN-0030 part 1, amending DESIGN-0005 Decision 7). A
+// lone CR is not a line ending docz or git understands, and a line-based
+// splice would carry it into the middle of a line, so it is refused.
 //
 // It is document.ErrUnsupportedLineEndings, not a second sentinel for the
 // same failure: the refusal is a fact about the bytes, so it belongs at
@@ -49,8 +52,13 @@ var statusKeyRE = regexp.MustCompile(`^status:[ \t]*`)
 //   - ErrNoFrontmatter if path has no leading --- block.
 //   - ErrStatusFieldMissing if the block exists but has no usable
 //     status: key.
-//   - ErrUnsupportedLineEndings if the file uses CR/CRLF endings.
+//   - ErrUnsupportedLineEndings if the file holds a lone CR.
 //   - os.ReadFile / os.WriteFile errors, wrapped with path.
+//
+// A CRLF file is written back in LF: the value changes, and every line
+// ending with it. That is the one case where the diff is more than a line
+// in the working tree, and under core.autocrlf it is still one line in
+// what git stores.
 //
 // The helper always writes when it locates a status field; the cmd layer
 // owns the current-vs-new short-circuit (DESIGN-0005 Decision 8). Calling
@@ -83,12 +91,17 @@ func SetStatus(path, newStatus string) (oldStatus string, err error) {
 // guarantee in SetStatus's documentation is this function's, since it is the
 // one that does the splicing.
 //
+// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// so the result is the whole document in LF and equals what the LF document
+// would have given, byte for byte.
+//
 // The input is not modified. Errors are bare sentinels, with no path in them:
 // the caller knows where its bytes came from, and the wrapper adds the path it
 // read.
 func SetStatusBytes(doc []byte, newStatus string) (out []byte, oldStatus string, err error) {
-	// Reject CR/CRLF up front: the line scan below assumes LF, and a
-	// silent rewrite of a CRLF file would corrupt its endings.
+	// CRLF in, LF out. A CR left after that ends no line, and the line scan
+	// below would splice around it, so it is refused.
+	doc = document.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
 		return nil, "", ErrUnsupportedLineEndings
 	}

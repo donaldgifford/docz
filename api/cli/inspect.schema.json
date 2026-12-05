@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/inspect/v1",
-  "$version": "1.1",
+  "$version": "1.2",
   "title": "docz inspect",
   "description": "Output of `docz inspect <id|path> --format json`: one document's structure, read once.",
   "type": "object",
@@ -16,7 +16,7 @@
     },
     "path": {
       "type": "string",
-      "description": "Repo-relative path"
+      "description": "The document's path: repo-relative, forward-slashed on every host"
     },
     "type": {
       "type": "string",
@@ -32,7 +32,7 @@
     "content_sha256": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$",
-      "description": "Lowercase hex SHA-256 of the document's bytes"
+      "description": "Lowercase hex SHA-256 of the document with CRLF line endings read as LF. The same on every host for the same commit; not the hash of a CRLF working-tree file"
     },
     "frontmatter": {
       "oneOf": [
@@ -79,7 +79,7 @@
     },
     "content": {
       "type": "string",
-      "description": "The bytes every other field was read from"
+      "description": "The bytes every other field was read from: the document with CRLF line endings read as LF, which is what content_sha256 is the hash of"
     },
     "theme": {
       "type": "string",

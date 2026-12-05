@@ -187,7 +187,11 @@ The mutation is intentionally byte-level, not a YAML round-trip:
 - Read the file via `os.ReadFile`
 - Locate the leading `---\n` and the closing `---\n`. Non-LF
   endings are rejected with a clear "unsupported line endings"
-  error per Decision 7
+  error per Decision 7. Amended by
+  [DESIGN-0030](0030-windows-support-for-the-docz-cli-and-library.md)
+  part 1: CRLF is converted to LF before the scan and the file is
+  written back in LF, so only a carriage return that ends no line is
+  rejected
 - Within that range, find the line whose trimmed left side matches
   the pattern `^status:\s*(?:"([^"]*)"|'([^']*)'|(\S.*?))\s*$`,
   capturing the existing value and the surrounding quoting
@@ -207,7 +211,7 @@ but necessary for the use case.
 |------|---------|
 | 0 | Success: wrote the change, or no-op (already at target), or `--dry-run` printed the planned change |
 | 1 | Lookup failure: id not found in the type's doc list, or file IO error |
-| 2 | Validation failure: unknown type, invalid status (not in `statuses:`), unsupported line endings (Decision 7) |
+| 2 | Validation failure: unknown type, invalid status (not in `statuses:`), unsupported line endings (Decision 7; since DESIGN-0030, a lone carriage return only) |
 
 These match the conventions Issue #52 calls out (typo → exit 2,
 not-found → exit 1).
@@ -400,7 +404,7 @@ first-class JSON output.
 | 4 | Transition validation depth | (a) Membership only — new status must be in `statuses:`; any → any allowed |
 | 5 | Multi-document batch mode | (a) Out of scope — one id per invocation, callers loop |
 | 6 | Output format | **(c) Both — `--format=text|json`** with default `text`. Matches `docz list`'s existing flag style |
-| 7 | CRLF / Windows line endings | (a) Reject non-LF endings with a clear error — matches docz's Unix-only stance per INV-0004 §Decisions 6 |
+| 7 | CRLF / Windows line endings | (a) Reject non-LF endings with a clear error — matches docz's Unix-only stance per INV-0004 §Decisions 6. **Amended 2026-12-04 by [DESIGN-0030](0030-windows-support-for-the-docz-cli-and-library.md) part 1:** CRLF is read as LF and a write leaves the file LF; only a carriage return that ends no line is still rejected, with the same error and exit code |
 | 8 | Idempotency placement | (a) Cmd-level short-circuit — `cmd/status.go` checks current == new before calling `SetStatus`; the helper always writes when invoked |
 | 9 | Status field name | (a) Hard-coded `status:` — `TypeConfig.StatusField` is `"status"` for every default type |
 | 10 | `status get` / `status list-allowed` companion verbs | (a) Not in this design — `set` only; the `status` parent verb is established here so follow-up additions are one-file |

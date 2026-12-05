@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/create/v1",
-  "$version": "1.0",
+  "$version": "1.1",
   "title": "docz create",
   "description": "Output of `docz create <type> <title> --format json`: the whole of stdout.",
   "type": "object",
@@ -18,7 +18,7 @@
     },
     "path": {
       "type": "string",
-      "description": "Path of the created document"
+      "description": "The created document's path: repo-relative, forward-slashed on every host"
     },
     "title": {
       "type": "string"
@@ -68,7 +68,8 @@
           "type": "string"
         },
         "dir": {
-          "type": "string"
+          "type": "string",
+          "description": "The type's directory: repo-relative, forward-slashed on every host"
         },
         "docs": {
           "type": "integer",
@@ -112,7 +113,8 @@
           ]
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The type's README: repo-relative, forward-slashed on every host"
         }
       },
       "required": [
@@ -168,7 +170,8 @@
       "type": "object",
       "properties": {
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The document whose table of contents was written: repo-relative, forward-slashed on every host"
         },
         "headings": {
           "type": "integer",
@@ -185,7 +188,8 @@
       "type": "object",
       "properties": {
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The document whose table of contents could not be written: repo-relative, forward-slashed on every host"
         },
         "error": {
           "type": "string"
@@ -201,7 +205,8 @@
       "type": "object",
       "properties": {
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The mkdocs.yml the nav was rebuilt in: repo-relative, forward-slashed on every host"
         },
         "pages": {
           "type": "integer",

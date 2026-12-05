@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/validate/v1",
-  "$version": "1.0",
+  "$version": "1.1",
   "title": "docz validate",
   "description": "Output of `docz validate \u2026 --format json`, with or without --fix.",
   "oneOf": [
@@ -121,7 +121,7 @@
         },
         "path": {
           "type": "string",
-          "description": "Repo-relative path; empty for docz's embedded template"
+          "description": "The document's or template's path: repo-relative, forward-slashed on every host; empty for docz's embedded template"
         },
         "schema": {
           "type": "string"
@@ -129,7 +129,7 @@
         "content_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "Lowercase hex SHA-256 of the document's bytes"
+          "description": "Lowercase hex SHA-256 of the document with CRLF line endings read as LF. The same on every host for the same commit; not the hash of a CRLF working-tree file"
         },
         "findings": {
           "type": "array",
@@ -186,7 +186,8 @@
           "type": "string"
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "description": "The type's README: repo-relative, forward-slashed on every host"
         }
       },
       "required": [

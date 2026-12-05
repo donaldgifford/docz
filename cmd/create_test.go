@@ -46,7 +46,7 @@ func TestCreateJSON_EnvelopeCarriesUpdateAndNav(t *testing.T) {
 
 	got := decodeOne(t, out)
 
-	want := filepath.ToSlash(filepath.Join("docs", "design", "0003-a-new-design.md"))
+	want := "docs/design/0003-a-new-design.md"
 	if got.SchemaVersion != 1 || got.ID != "DESIGN-0003" || got.Type != "design" ||
 		got.Path != want || got.Title != "A new design" || got.GenericTemplate {
 		t.Errorf("Create() envelope = %+v", got)

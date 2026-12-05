@@ -34,6 +34,19 @@ installs from `main`.
 - **CI** (the `plugin` job) checks every `plugin.json` has a name, version,
   and description, and that every marketplace source exists. markdownlint
   does not run over `plugins/`.
+- **Windows** (DESIGN-0030 part 5, IMPL-0034 Phase 5). `docz` and
+  `docz-html` work on native Windows, since they only run the `docz` CLI,
+  which has a Windows build from v2.8.0 (`docz_windows_amd64.zip` and
+  `docz_windows_arm64.zip`, each holding `docz.exe`). A skill names the
+  global config as "`.docz.yaml` in your home directory", never
+  `~/.docz.yaml` alone, and does not tell anyone to configure line
+  endings: docz reads CRLF and writes LF. docz-html's `allowed-tools`
+  carries each command under `PowerShell(...)` as well as `Bash(...)`.
+  **docz-review is not supported on native Windows**: its binary is built
+  by Bun for linux and darwin only, GoReleaser's `extra_files` globs name
+  those two and stay that way, and its hooks would fail on every turn.
+  Its README and marketplace entry say to run it under WSL and not to
+  install the plugin on native Windows; the hooks carry no guard.
 
 ## docz-review (`ui/review/`, `plugins/docz-review/`)
 
@@ -84,7 +97,7 @@ created. It is three pieces, and `ui/CLAUDE.md` has the detail.
 docz-html (DESIGN-0025, IMPL-0028) turns one docz document into one
 standalone HTML page in docz's theme. `docz export html` makes the page
 (`pkg/export/html`, above); the plugin, the marketplace's second, with its
-own version in `plugin.json` (0.3.1), is at **stage 2**: a skill that
+own version in `plugin.json` (0.3.2), is at **stage 2**: a skill that
 validates, runs the command, reports the page, and improves a page through
 the document's **markdown**, never its HTML. `references/layout.md`
 (region kind to tab and component) and `widgets.md` (the closed YAML of

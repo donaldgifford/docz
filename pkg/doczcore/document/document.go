@@ -50,10 +50,15 @@ type Frontmatter struct {
 // ErrNoFrontmatter is returned when a file has no YAML frontmatter delimiters.
 var ErrNoFrontmatter = errors.New("no YAML frontmatter found")
 
-// ErrUnsupportedLineEndings reports a document whose bytes use CR or CRLF
-// line endings. docz is LF-only (DESIGN-0005 Decision 7), so every line
-// number in the module counts by LF and every write helper refuses a file
-// with a carriage return in it.
+// ErrUnsupportedLineEndings reports a document that holds a carriage return
+// which is not part of a CRLF line ending.
+//
+// docz reads CRLF and works in LF (DESIGN-0030 part 1, amending DESIGN-0005
+// Decision 7): every entry point converts CRLF with [NormalizeLineEndings]
+// first, every line number in the module counts by LF, and every writer
+// returns LF. What is left to refuse is a lone CR, which neither docz nor
+// git reads as the end of a line, and which a line-based splice would
+// carry into the middle of one.
 //
 // It lives here, at the facts layer, because the failure is a fact about
 // bytes rather than about writing them. docwrite.ErrUnsupportedLineEndings
@@ -99,9 +104,14 @@ func ParseFrontmatter(content []byte) (Frontmatter, error) {
 	return fm, nil
 }
 
-// LoadFrontmatter reads path and parses its YAML frontmatter. The raw
-// file bytes are returned alongside the parsed Frontmatter so callers
-// that also want the body (e.g. ScanDocuments) get both in one call.
+// LoadFrontmatter reads path and parses its YAML frontmatter. The file's
+// bytes are returned alongside the parsed Frontmatter so callers that also
+// want the body (e.g. ScanDocuments) get both in one call.
+//
+// The content is the file's with CRLF line endings converted to LF
+// ([NormalizeLineEndings]), so a file checked out by Git for Windows comes
+// back as the bytes git stores and every caller below works in LF
+// (DESIGN-0030 part 1). An LF file comes back byte for byte.
 //
 // Contract:
 //   - Returns (fm, content, nil) when the file is readable and contains
@@ -117,6 +127,9 @@ func LoadFrontmatter(path string) (Frontmatter, []byte, error) {
 	if err != nil {
 		return Frontmatter{}, nil, fmt.Errorf("reading %s: %w", path, err)
 	}
+
+	content = NormalizeLineEndings(content)
+
 	fm, err := ParseFrontmatter(content)
 	if err != nil {
 		return Frontmatter{}, content, err

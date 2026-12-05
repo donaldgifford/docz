@@ -118,8 +118,21 @@ func TestSetStatusBytes(t *testing.T) {
 			err:    docwrite.ErrStatusFieldMissing,
 		},
 		{
-			name:   "CRLF is refused",
-			doc:    "---\r\nstatus: Draft\r\n---\r\n",
+			name:   "CRLF comes back as LF",
+			doc:    "---\r\nstatus: Draft\r\n---\r\nbody\r\n",
+			status: "Accepted",
+			want:   "---\nstatus: Accepted\n---\nbody\n",
+			old:    "Draft",
+		},
+		{
+			name:   "a lone CR is refused",
+			doc:    "---\nstatus: Draft\n---\nbo\rdy\n",
+			status: "Accepted",
+			err:    docwrite.ErrUnsupportedLineEndings,
+		},
+		{
+			name:   "a lone CR in a CRLF document is refused",
+			doc:    "---\r\nstatus: Draft\r\n---\r\nbo\rdy\r\n",
 			status: "Accepted",
 			err:    docwrite.ErrUnsupportedLineEndings,
 		},
@@ -145,6 +158,20 @@ func TestSetStatusBytes(t *testing.T) {
 
 			if err != nil {
 				t.Fatalf("SetStatusBytes: %v", err)
+			}
+
+			// The CRLF twin gives the LF document's output, byte for byte
+			// (DESIGN-0030 part 1).
+			twin := strings.ReplaceAll(strings.ReplaceAll(tt.doc, "\r\n", "\n"), "\n", "\r\n")
+
+			gotTwin, oldTwin, err := docwrite.SetStatusBytes([]byte(twin), tt.status)
+			if err != nil {
+				t.Fatalf("SetStatusBytes(CRLF twin): %v", err)
+			}
+
+			if !bytes.Equal(gotTwin, got) || oldTwin != old {
+				t.Errorf("SetStatusBytes(CRLF twin) = %q, %q; want the LF document's %q, %q",
+					gotTwin, oldTwin, got, old)
 			}
 
 			if string(got) != tt.want {
@@ -272,8 +299,15 @@ func TestSetTaskStateBytes(t *testing.T) {
 			err:     docwrite.ErrLineOutOfRange,
 		},
 		{
-			name:    "CRLF is refused",
-			doc:     "- [ ] first\r\n",
+			name:    "CRLF comes back as LF",
+			doc:     "- [ ] first\r\n- [ ] second\r\n",
+			line:    2,
+			checked: true,
+			want:    "- [ ] first\n- [x] second\n",
+		},
+		{
+			name:    "a lone CR is refused",
+			doc:     "- [ ] first\rmore\n",
 			line:    1,
 			checked: true,
 			err:     docwrite.ErrUnsupportedLineEndings,
@@ -300,6 +334,19 @@ func TestSetTaskStateBytes(t *testing.T) {
 
 			if err != nil {
 				t.Fatalf("SetTaskStateBytes: %v", err)
+			}
+
+			// The CRLF twin gives the LF document's output, byte for byte, for
+			// the same line number (DESIGN-0030 part 1).
+			twin := strings.ReplaceAll(strings.ReplaceAll(tt.doc, "\r\n", "\n"), "\n", "\r\n")
+
+			gotTwin, err := docwrite.SetTaskStateBytes([]byte(twin), tt.line, tt.checked)
+			if err != nil {
+				t.Fatalf("SetTaskStateBytes(CRLF twin): %v", err)
+			}
+
+			if !bytes.Equal(gotTwin, got) {
+				t.Errorf("SetTaskStateBytes(CRLF twin) = %q, want the LF document's %q", gotTwin, got)
 			}
 
 			if string(got) != tt.want {
@@ -428,6 +475,57 @@ func TestRenderEqualsWhatCreateWrites(t *testing.T) {
 					firstDiff(string(rendered.Content), string(written)))
 			}
 		})
+	}
+}
+
+// TestRender_CRLFTemplateOverrideRendersLF pins DESIGN-0030 part 1 for
+// Create: a template override checked out with CRLF renders the document its
+// LF twin does, so nothing docz creates starts life with a carriage return.
+func TestRender_CRLFTemplateOverrideRendersLF(t *testing.T) {
+	t.Parallel()
+
+	const tmpl = "---\nid: {{ .Prefix }}-{{ .Number }}\ntitle: \"{{ .Title }}\"\n" +
+		"status: {{ .Status }}\nauthor: {{ .Author }}\ncreated: {{ .Date }}\n---\n\n" +
+		"# {{ .Prefix }}-{{ .Number }}: {{ .Title }}\n\n## Summary\n"
+
+	render := func(t *testing.T, body string) []byte {
+		t.Helper()
+
+		dir := t.TempDir()
+		if err := os.MkdirAll(filepath.Join(dir, config.TemplatesDir), 0o755); err != nil {
+			t.Fatal(err)
+		}
+
+		path := filepath.Join(dir, config.TemplatesDir, "rfc.md")
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		rendered, err := docwrite.Render(&docwrite.CreateOptions{
+			Type:      "rfc",
+			Title:     "A placeholder title",
+			Author:    "Test Author",
+			Status:    "Draft",
+			Prefix:    "RFC",
+			DocsDir:   dir,
+			CreatedAt: time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC),
+		}, "0001")
+		if err != nil {
+			t.Fatalf("Render: %v", err)
+		}
+
+		return rendered.Content
+	}
+
+	want := render(t, tmpl)
+	got := render(t, strings.ReplaceAll(tmpl, "\n", "\r\n"))
+
+	if !bytes.Equal(got, want) {
+		t.Errorf("Render(CRLF template) = %q, want the LF template's %q", got, want)
+	}
+
+	if bytes.IndexByte(got, '\r') >= 0 {
+		t.Errorf("Render(CRLF template) holds a carriage return: %q", got)
 	}
 }
 

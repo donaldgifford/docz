@@ -151,7 +151,9 @@ func TestExportHTMLFailedPageExitsOne(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if err := os.WriteFile(path, bytes.ReplaceAll(body, []byte("\n"), []byte("\r\n")), 0o600); err != nil {
+	// A carriage return that ends no line is what a page still fails for;
+	// a CRLF document exports (DESIGN-0030 part 1).
+	if err := os.WriteFile(path, append(body, "\na lone\rcarriage return\n"...), 0o600); err != nil {
 		t.Fatal(err)
 	}
 

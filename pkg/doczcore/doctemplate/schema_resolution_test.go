@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
@@ -61,6 +62,24 @@ func TestResolveSchema_LocalOverrideBeatsTheBakedInOne(t *testing.T) {
 
 	if bytes.Equal(got, baked) {
 		t.Error("the override and the baked-in skeleton are identical: the test proves nothing")
+	}
+}
+
+// TestResolveSchema_CRLFOverrideComesBackLF pins DESIGN-0030 part 1 for the
+// skeleton: an override checked out with CRLF is the skeleton git stores.
+func TestResolveSchema_CRLFOverrideComesBackLF(t *testing.T) {
+	t.Parallel()
+
+	want := "<!--docz:objective:start-->\n<!--docz:objective:end-->\n"
+	docsDir := writeSchema(t, "impl", strings.ReplaceAll(want, "\n", "\r\n"))
+
+	got, err := ResolveSchema("impl", docsDir)
+	if err != nil {
+		t.Fatalf("ResolveSchema(impl) = %v, want nil", err)
+	}
+
+	if string(got) != want {
+		t.Errorf("ResolveSchema(CRLF override) = %q, want %q", got, want)
 	}
 }
 

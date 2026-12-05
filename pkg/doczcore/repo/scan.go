@@ -12,16 +12,18 @@ import (
 // Entry is a scanned document with the two facts a DocEntry alone does not
 // carry: which type it belongs to, and where it is.
 //
-// Path is repo-relative, because that is the form every consumer reports —
-// a CLI line, an API response, a Temporal activity result — and computing
-// it means knowing the root. A caller that needs the absolute path joins
-// it back under Repo.Root, which is the direction that cannot be wrong.
+// Path is repo-relative and forward-slashed on every host, because that is
+// the form every consumer reports — a CLI line, an API response, a Temporal
+// activity result — and computing it means knowing the root. A caller that
+// needs the absolute path passes it to Repo.Path, which joins it back under
+// Repo.Root in the host's spelling: the direction that cannot be wrong.
 type Entry struct {
 	document.DocEntry
 
 	// Type is the canonical type name, not the token the caller passed.
 	Type string
-	// Path is the document's path relative to Repo.Root.
+	// Path is the document's path: repo-relative, forward-slashed on every
+	// host.
 	Path string
 }
 

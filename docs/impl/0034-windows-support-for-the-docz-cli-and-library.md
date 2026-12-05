@@ -1,7 +1,7 @@
 ---
 id: IMPL-0034
 title: "Windows support for the docz CLI and library"
-status: Draft
+status: In Progress
 author: Donald Gifford
 created: 2026-12-04
 ---
@@ -25,18 +25,23 @@ created: 2026-12-04
   - [Phase 2: CRLF in, LF out](#phase-2-crlf-in-lf-out)
     - [Tasks](#tasks-1)
     - [Success Criteria](#success-criteria-1)
+    - [Phase 2 results](#phase-2-results)
   - [Phase 3: Forward-slashed paths](#phase-3-forward-slashed-paths)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
+    - [Phase 3 results](#phase-3-results)
   - [Phase 4: Windows green and enforced](#phase-4-windows-green-and-enforced)
     - [Tasks](#tasks-3)
     - [Success Criteria](#success-criteria-3)
+    - [Phase 4 results](#phase-4-results)
   - [Phase 5: The Windows build, the docs, and a beta](#phase-5-the-windows-build-the-docs-and-a-beta)
     - [Tasks](#tasks-4)
     - [Success Criteria](#success-criteria-4)
+    - [Phase 5 results](#phase-5-results)
   - [Phase 6: The install check and the minor](#phase-6-the-install-check-and-the-minor)
     - [Tasks](#tasks-5)
     - [Success Criteria](#success-criteria-5)
+    - [Phase 6 results](#phase-6-results)
 - [File Changes](#file-changes)
 - [Testing Plan](#testing-plan)
 - [Dependencies](#dependencies)
@@ -137,29 +142,29 @@ its failures are the size of Phases 2 to 4.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add a root `.gitattributes` holding `* text=auto eol=lf`. No
+- [x] Add a root `.gitattributes` holding `* text=auto eol=lf`. No
   tracked text file contains a carriage return today (checked
   2026-12-04), so the rule rewrites nothing.
-- [ ] Run `git add --renormalize .` and confirm `git status` is clean.
-- [ ] Run `go test ./test/archive/...` and fix whatever it says about
+- [x] Run `git add --renormalize .` and confirm `git status` is clean.
+- [x] Run `go test ./test/archive/...` and fix whatever it says about
   the new tracked file.
-- [ ] `ci.yml`: add the job `test-go-windows`, named
+- [x] `ci.yml`: add the job `test-go-windows`, named
   `Test Go (Windows)`, on `windows-latest`, with the same `needs` and
   `if` as `test-go`. Steps: checkout, `setup-go` from `go.mod`, then
   `go test ./cmd/... ./pkg/... ./api/...`.
-- [ ] Mark the job `continue-on-error: true`, with a comment naming
+- [x] Mark the job `continue-on-error: true`, with a comment naming
   this document and Phase 4 as where it comes off.
-- [ ] Confirm the checkout on the runner is LF: add a step that fails
+- [x] Confirm the checkout on the runner is LF: add a step that fails
   when `git ls-files --eol` reports any `w/crlf`.
-- [ ] `pkg/doczcore/repo/document_test.go` and `cmd/inspect_test.go`:
+- [x] `pkg/doczcore/repo/document_test.go` and `cmd/inspect_test.go`:
   skip the symlink case when `os.Symlink` fails with a privilege error,
   and only then.
-- [ ] `pkg/doczcore/config/parity_baseline_test.go`: skip the
+- [x] `pkg/doczcore/config/parity_baseline_test.go`: skip the
   unreadable-file case on `windows`, where `os.Chmod` cannot make one.
-- [ ] Record the job's failures in the table under "Phase 1 results"
+- [x] Record the job's failures in the table under "Phase 1 results"
   below: the test, the package, and which of line endings, path
   separator, or something else caused it.
-- [ ] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
+- [x] `.github/CLAUDE.md`: the job, what it leaves out (`internal/`,
   `test/parity`, `test/consumer`, `test/archive`), and why it calls
   `go test` and not `just`.
 
@@ -180,11 +185,21 @@ its failures are the size of Phases 2 to 4.
 
 #### Phase 1 results
 
-Filled in when the phase runs.
+From the job's first run, on pull request #242 on 2026-12-04, with
+Phases 2 and 3 already on the branch. Seven tests failed in three
+packages; thirty packages passed. None was a line-ending failure, and
+every one was the test assuming a host, not the code. The round trip
+did not run, because the unit tests failed first.
 
-| Test | Package | Cause |
-| ---- | ------- | ----- |
-|      |         |       |
+| Test | Package | Cause | Fixed in |
+| ---- | ------- | ----- | -------- |
+| `TestInit_CreatesEverything` | `pkg/doczcore/repo` | Path separator: the expected reported paths were built with `filepath.Join` | `dffd932` |
+| `TestInit_FiresHooks` | `pkg/doczcore/repo` | The same, through the same helper | `dffd932` |
+| `TestExportTemplate_ExplicitDest` | `pkg/doczcore/repo` | Path separator: expected `filepath.Join("out", "adr.md")` | `dffd932` |
+| `TestExportTemplate_ExistingDest` | `pkg/doczcore/repo` | The same | `dffd932` |
+| `TestPathHelpers/Path` | `pkg/doczcore/repo` | Something else: `/elsewhere/docs` is not an absolute path on Windows, so `Path` joined it under the root, correctly | `dffd932` |
+| `TestUnderRoot` | `pkg/wiki` | The same, with `\elsewhere\docs` | `dffd932` |
+| `TestParseBytes_ReadsNoFilesystem` | `pkg/doczcore/config` | Something else: the test set `HOME`, and `os.UserHomeDir` reads `USERPROFILE` on Windows | `dffd932` |
 
 <!--docz:phase:end-->
 
@@ -199,72 +214,72 @@ twin on every host, and no writer produces a mixed file.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `pkg/doczcore/document`: add
+- [x] `pkg/doczcore/document`: add
   `NormalizeLineEndings(b []byte) []byte`. It returns `b` itself when
   it holds no `\r`, and a new slice with every `\r\n` replaced by `\n`
   otherwise. A lone `\r` is left in place.
-- [ ] Unit tests: LF, CRLF, mixed, a lone CR, a CR as the last byte,
+- [x] Unit tests: LF, CRLF, mixed, a lone CR, a CR as the last byte,
   empty and nil input; the input is unchanged; the LF case returns the
   same backing array.
-- [ ] `FuzzNormalizeLineEndings`: the output holds no `\r\n`, and its
+- [x] `FuzzNormalizeLineEndings`: the output holds no `\r\n`, and its
   `\n` count equals the input's.
-- [ ] `document.LoadFrontmatter` returns normalised content, so
+- [x] `document.LoadFrontmatter` returns normalised content, so
   `ScanDocuments`' `DocEntry.Content` is LF. Update both doc comments,
   which say "verbatim" and "raw".
-- [ ] The six type packages (`rfc`, `adr`, `design`, `impl`,
+- [x] The six type packages (`rfc`, `adr`, `design`, `impl`,
   `investigation`, `runbook`): `Parse` normalises first and returns
   `ErrUnsupportedLineEndings` only when a `\r` remains.
-- [ ] `validate.Document` normalises first. `checkFile` reports
+- [x] `validate.Document` normalises first. `checkFile` reports
   `file.crlf` only for a remaining `\r`, with a message that names a
   bare carriage return.
-- [ ] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise
+- [x] `docwrite.SetStatusBytes` and `SetTaskStateBytes` normalise
   first, so their output is the whole document in LF.
-- [ ] `docwrite.Render` normalises the resolved template, so a CRLF
+- [x] `docwrite.Render` normalises the resolved template, so a CRLF
   override under `docs/templates/` renders an LF document.
-- [ ] `doctemplate`: normalise what `ResolveIndexHeader` and
+- [x] `doctemplate`: normalise what `ResolveIndexHeader` and
   `ResolveSchema` read from disk.
-- [ ] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
+- [x] `repo`: `InsertRegions` and `InsertRegionsIn` normalise in
   place of the refusal in `insertRegionsInDoc`; `ValidateDocument` and
   the README read in `Validate` normalise what they read.
-- [ ] `toc.UpdateToC` normalises its input. This is the fix for the
+- [x] `toc.UpdateToC` normalises its input. This is the fix for the
   mixed-ending file in DESIGN-0030's Background.
-- [ ] `index.Splice` normalises an existing README.
-- [ ] `html.Render` and `confluence.Render` normalise first and keep
+- [x] `index.Splice` normalises an existing README.
+- [x] `html.Render` and `confluence.Render` normalise first and keep
   their sentinels for a remaining `\r`.
-- [ ] `content_sha256` is the hash of the normalised bytes. Confirm
+- [x] `content_sha256` is the hash of the normalised bytes. Confirm
   `repo`'s `ContentSHA256` is computed after the read normalises, and
   say so in its doc comment.
-- [ ] CRLF twins: in each type package's corpus test, convert every
+- [x] CRLF twins: in each type package's corpus test, convert every
   fixture to CRLF in memory and assert `Parse` returns a `Doc` equal to
   the LF original's. The same for `validate.Document`, `html.Render`,
   and `confluence.Render` against their existing goldens.
-- [ ] Writer twins: for `SetStatusBytes`, `SetTaskStateBytes`,
+- [x] Writer twins: for `SetStatusBytes`, `SetTaskStateBytes`,
   `UpdateToC`, `index.Splice`, and `InsertRegions`, assert the output
   for the CRLF twin equals the output for the LF original, byte for
   byte.
-- [ ] `repo.Update` over a CRLF document whose ToC is current: it is
+- [x] `repo.Update` over a CRLF document whose ToC is current: it is
   reported unchanged and the file's bytes are untouched.
-- [ ] `repo.Update` over a CRLF document whose ToC is stale: the file
+- [x] `repo.Update` over a CRLF document whose ToC is stale: the file
   is LF afterwards, with no `\r` anywhere.
-- [ ] Rewrite the tests that assert a CRLF rejection (about thirty
+- [x] Rewrite the tests that assert a CRLF rejection (about thirty
   files across `pkg/` and `cmd/`) to assert the lone-CR case. The
   `cmd/` tests are not frozen any more; change only the CRLF cases.
-- [ ] `cmd/status.go`: update `docz status set`'s help text, which
+- [x] `cmd/status.go`: update `docz status set`'s help text, which
   says exit 2 covers "a file with unsupported line endings".
-- [ ] Regenerate goldens with `go test ./... -update` and read the
+- [x] Regenerate goldens with `go test ./... -update` and read the
   diff: only messages that named CRLF may change.
-- [ ] `api/cli/inspect.schema.json` and `validate.schema.json`: say in
+- [x] `api/cli/inspect.schema.json` and `validate.schema.json`: say in
   `content` and `content_sha256`'s descriptions that they describe the
   LF document; bump `$version`.
-- [ ] `just build && just ui gen-review-fixture`, and confirm
+- [x] `just build && just ui gen-review-fixture`, and confirm
   `ui/e2e/fixtures/review-session.json` does not change (its
   documents are LF).
-- [ ] Amend DESIGN-0005 Decision 7 in place, with a pointer to
+- [x] Amend DESIGN-0005 Decision 7 in place, with a pointer to
   DESIGN-0030.
-- [ ] Doc comments: `document.ErrUnsupportedLineEndings`,
+- [x] Doc comments: `document.ErrUnsupportedLineEndings`,
   `docparse.Markers`' note about the write side, each type package's
   "fails for exactly two things", and `docwrite`'s package doc.
-- [ ] `pkg/CLAUDE.md` and `pkg/doczcore/CLAUDE.md`: the rule, the
+- [x] `pkg/CLAUDE.md` and `pkg/doczcore/CLAUDE.md`: the rule, the
   helper, and what a lone CR still does.
 
 <!--docz:tasks:end-->
@@ -290,6 +305,28 @@ twin on every host, and no writer produces a mixed file.
 - `go test ./internal/...` is green with no server code changed.
 
 <!--docz:criteria:end-->
+
+#### Phase 2 results
+
+Checked on 2026-12-04, on macOS, against the branch's build.
+
+| Criterion | Result |
+| --------- | ------ |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `license-check`, `api::lint`, `api::test`, `chart::lint`. `ui::install` needs `NPM_TOKEN`, which this checkout does not have, so the frontend chain ran on pull request #242 instead, where the `UI` and `UI e2e` jobs are green. No file under `ui/` changed |
+| The Background probe | After `docz update` on an all-CRLF document with a stale ToC the file has no `\r` and equals the LF document's result; `docz validate` reports nothing about line endings; `docz status set` exits 0; `docz export html` writes the page |
+| Byte-identical output | `inspect --format json` and `validate --format json` are identical for a CRLF document and its LF twin. `export html --stdout` is identical too once both repositories have the same directory name, which is where the page's site name comes from |
+| `docz validate` writes nothing | The CRLF file's SHA-256 is the same before and after `inspect`, `validate`, and `export html`, and after `docz update` when its ToC is current |
+| A lone `\r` | Still `file.crlf`, and `docz status set` still exits 2 |
+| No test asserts that CRLF is refused | True: each such case now asserts the lone CR, with a CRLF success case beside it |
+| The Windows job's line-ending failures | The job first ran with this phase already on the branch, so there is no before to compare. That run had no line-ending failure |
+| `go test ./internal/...` | Green, and no file under `internal/` changed |
+
+One thing found on the way, and left alone: `go test ./pkg/rfc -update`
+fails about one run in eight, in tests this phase did not touch. Under
+`-update` the golden test rewrites the fixtures the corpus tests are
+reading in parallel. A second run passes, and a run without `-update`
+is not affected.
+
 <!--docz:phase:end-->
 
 ---
@@ -302,31 +339,31 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `repo.RelPath` returns `filepath.ToSlash` of the relative path.
+- [x] `repo.RelPath` returns `filepath.ToSlash` of the relative path.
   A path outside the root is still returned unchanged.
-- [ ] Unit test `RelPath` with inputs built by `filepath.Join`, so the
+- [x] Unit test `RelPath` with inputs built by `filepath.Join`, so the
   Windows job runs the conversion and Linux the no-op. Add one case
   with a literal backslash-separated relative path that runs only on
   `windows`.
-- [ ] Read every `RelPath` caller in `pkg/doczcore/repo` (about
+- [x] Read every `RelPath` caller in `pkg/doczcore/repo` (about
   twenty-five sites) and confirm none passes the result to the
   filesystem without going through `Repo.Path`.
-- [ ] Find paths the library reports without `RelPath`:
+- [x] Find paths the library reports without `RelPath`:
   `pkg/wiki`'s `InitReport` and `NavReport`, and the two exporters'
   reports. Convert any that are repo-relative and host-separated, and
   list in this document any left as they are, with the reason.
-- [ ] Remove the `filepath.ToSlash` calls around `RelPath` in
+- [x] Remove the `filepath.ToSlash` calls around `RelPath` in
   `cmd/create.go` and `cmd/inspect.go`. Leave the two in
   `cmd/export_html.go`, which convert the `--out` directory.
-- [ ] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`
+- [x] `cmd/cli_contract_test.go`: assert no `path`, `dir`, or `out`
   value in any governed output contains a backslash.
-- [ ] `repo`'s package documentation and the `Entry.Path`,
+- [x] `repo`'s package documentation and the `Entry.Path`,
   `DocFindings.Path`, `WriteError.Path`, and `PathError.Path` comments:
   "repo-relative, forward-slashed on every host".
-- [ ] `api/cli/*.schema.json`: the same words in each `path`
+- [x] `api/cli/*.schema.json`: the same words in each `path`
   description; bump each changed file's `$version`.
-- [ ] `just ui gen-cli-check` is green after the schema edits.
-- [ ] `pkg/doczcore/CLAUDE.md` and `cmd/CLAUDE.md`: the rule, and that
+- [x] `just ui gen-cli-check` is green after the schema edits.
+- [x] `pkg/doczcore/CLAUDE.md` and `cmd/CLAUDE.md`: the rule, and that
   an argument is accepted in either spelling.
 
 <!--docz:tasks:end-->
@@ -344,6 +381,48 @@ DESIGN-0030 part 2. On Linux and macOS this phase changes no output.
   in this document as a deliberate exception.
 
 <!--docz:criteria:end-->
+
+#### Phase 3 results
+
+The caller audit (2026-12-04): all twenty-five `RelPath` sites in
+`pkg/doczcore/repo` use the result for a report field, an error, or a
+hook event. Every filesystem call beside them takes the absolute path
+the result was computed from. `validate.Options.Filename` receives the
+relative path and takes `filepath.Base` of it, which reads either
+separator on Windows.
+
+Nothing outside `repo` needed converting. `pkg/wiki`'s `NavEntry.Path`
+and both exporters' `Source` and page paths were already
+forward-slashed.
+
+Paths the library reports that are left as they are:
+
+| Path | Form | Why |
+| ---- | ---- | --- |
+| A path outside the repository root, from `RelPath` | absolute, the host's spelling | There is no repo-relative form of it (DESIGN-0030 part 2.1) |
+| `repo.PathError.Path` | the caller's argument, as given | The error says the repository does not own the path, so it names what was asked for. Its comment says so rather than "repo-relative" |
+| `wiki.InitReport.MkDocsPath` and `IndexPath`, `wiki.NavReport.Path` | absolute, the host's spelling | They are the paths the write used, with the root joined on. `docz wiki` prints them as given, which the v1.2.2 goldens pin |
+| `repo.TypeReport.ToC`'s file paths and `TypeReport.Index.Path` | absolute, the host's spelling | They are `toc`'s and `index`'s own reports, passed through verbatim. A consumer calls `Repo.RelPath` on them, as `cmd/create.go` does |
+| `repo.CreateResult.FilePath` | absolute, the host's spelling | `docwrite.Create`'s result, the path it wrote. `cmd/create.go` reports `RelPath` of it |
+| `html.Report.Out` | absolute, the host's spelling | The output directory as the run resolved it, which may be outside the root. `cmd/export_html.go` makes it relative and forward-slashed for the JSON report |
+
+The criteria, checked on 2026-12-04, on macOS, against the branch's
+build:
+
+| Criterion | Result |
+| --------- | ------ |
+| `just ci` | Every gate but the `ui::` chain is green locally: `lint`, `test`, `test-consumer`, `parity`, `lint-generated`, `validate`, `build`, `api::lint`, `api::test`, `chart::lint`. The `ui::` chain ran on pull request #242, as in Phase 2, and is green there; `just ui gen-cli-check` also runs locally without `ui/node_modules` and is green after the schema edits |
+| No golden changed | `git diff --stat` over `cmd/testdata` and `test/parity` for this phase's commits prints nothing |
+| `just parity` | Green |
+| The Windows job's path-separator failures | The job first ran with this phase already on the branch. Its four path-separator failures were tests still expecting `filepath.Join` spellings, fixed in `dffd932`; the code reported forward slashes |
+| `grep -rn ToSlash cmd/` | Two lines, both in `export_html.go`. `export.go` has none |
+| Every reported path is forward-slashed or listed | The table above |
+
+`$version` moved to 1.1 for `create` and `review` and to 1.2 for
+`export-html`. `inspect` (1.2) and `validate` (1.1) were bumped in
+Phase 2 and have not been released since, so they keep those numbers.
+`list` reports a file name and no path, and did not change.
+
 <!--docz:phase:end-->
 
 ---
@@ -357,27 +436,27 @@ the round trip proves the case a user meets.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Fix each remaining failure from the Phase 1 table, in the test
+- [x] Fix each remaining failure from the Phase 1 table, in the test
   when the test assumed a host and in the code when the code did.
   Mark each row with the commit that fixed it.
-- [ ] A test skipped on Windows carries a comment saying why, and is
+- [x] A test skipped on Windows carries a comment saying why, and is
   listed in this document. None is skipped to make the job pass.
-- [ ] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
+- [x] Add `test/windows/roundtrip.ps1`, following DESIGN-0030 part
   3.3: build `docz.exe`; `git init` a temporary directory with
   `core.autocrlf=true`; `docz init`; `docz create rfc "Probe"`;
   commit; delete `docs/` and check it out again.
-- [ ] The script asserts the checkout is CRLF before it goes on, so a
+- [x] The script asserts the checkout is CRLF before it goes on, so a
   runner that stops converting cannot make it pass by accident.
-- [ ] The script then runs `docz validate --strict`, `docz status set
+- [x] The script then runs `docz validate --strict`, `docz status set
   rfc RFC-0001 Proposed`, `docz update`, `docz inspect RFC-0001
   --format json`, and `docz export html RFC-0001`, failing on the
   first non-zero exit.
-- [ ] The script fails when a JSON `path` contains a backslash, and
+- [x] The script fails when a JSON `path` contains a backslash, and
   when `git diff --stat` shows more than the status line and the ToC.
-- [ ] `ci.yml`: run the script as a `pwsh` step after the unit tests.
-- [ ] Add `test/windows/**` to the `go` path filter.
-- [ ] Remove `continue-on-error` from the job.
-- [ ] `test/CLAUDE.md`: the script, what it proves that the unit
+- [x] `ci.yml`: run the script as a `pwsh` step after the unit tests.
+- [x] Add `test/windows/**` to the `go` path filter.
+- [x] Remove `continue-on-error` from the job.
+- [x] `test/CLAUDE.md`: the script, what it proves that the unit
   tests do not, and how to run it on a Windows machine.
 
 <!--docz:tasks:end-->
@@ -394,6 +473,51 @@ the round trip proves the case a user meets.
 - `just ci` is green.
 
 <!--docz:criteria:end-->
+
+#### Phase 4 results
+
+Checked on 2026-12-04, on macOS and then on pull request #242's
+Windows job.
+
+Tests that skip on Windows, each with a comment at the skip saying why:
+
+| Test | Skips when | Why |
+| ---- | ---------- | --- |
+| `TestInspect_RefusesWhatItDoesNotOwn`, the symlink case (`cmd`) | `os.Symlink` fails with `ERROR_PRIVILEGE_NOT_HELD` | A process without the symlink privilege cannot make the link the case is about. Any other failure fails the test |
+| The symlink case in `pkg/doczcore/repo/document_test.go` | the same | the same |
+| `TestLoad_UnreadableRepoConfigReturnsError` (`pkg/doczcore/config`) | `GOOS` is `windows` | A file mode holds only the read-only bit there, so nothing makes a file unreadable to its owner |
+
+Fixing the Phase 1 table added no skip.
+
+The round trip differs from the task list in two places, both found by
+running it:
+
+- A new RFC is not clean under `docz validate --strict` on any host:
+  its empty alternatives section is `rfc.alternatives.empty`, a
+  warning. The script writes one alternative over the template's
+  placeholder and runs `docz update` before the commit, so the
+  committed document is clean and `--strict` after the checkout is
+  about the checkout.
+- The diff it accepts is exact: one line in the RFC (the status) and
+  one in `docs/rfc/README.md` (the index row). The ToC is current when
+  the document is committed, so it is not in the diff. It reads
+  `git diff --numstat`, because `git status --porcelain` lists a file
+  whose endings alone changed.
+
+It also fails when the RFC still holds a carriage return after docz
+wrote it, and checks `docz create --format json` for a backslash as
+well as `docz inspect`.
+
+The `go` path filter needed no edit: its `test/**` entry covers
+`test/windows/**`.
+
+| Criterion | Result |
+| --------- | ------ |
+| `Test Go (Windows)` green with no `continue-on-error` | Green on #242's second run with the line still in place; the line is removed in the commit after, and that run is the one to read |
+| The round trip is green, and logs the CRLF assertion first | Green under PowerShell 7.4 in a Linux container, against a Linux build, where git converts the same way: `ok: all 6 files under docs/ are checked out CRLF` is logged before the first command on the checkout. On Windows, in #242's second run: green, with `ok: all 6 files under docs/ are checked out CRLF` logged before the first command on the checkout |
+| Every Phase 1 row is fixed or a documented skip | All seven rows are fixed in `dffd932`; none is a skip |
+| `just ci` | As Phase 3: every gate but the `ui::` chain is green locally. `actionlint` passes on `ci.yml` |
+
 <!--docz:phase:end-->
 
 ---
@@ -407,41 +531,44 @@ beta is cut by hand from its merge commit.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `.goreleaser.yml`: add `windows` to the `docz` build's `goos`.
+- [x] `.goreleaser.yml`: add `windows` to the `docz` build's `goos`.
   Leave `docz-api`'s alone.
-- [ ] `.goreleaser.yml`: add `format_overrides` to the `default`
+- [x] `.goreleaser.yml`: add `format_overrides` to the `default`
   archive so `goos: windows` is a `zip`.
-- [ ] Run `goreleaser release --snapshot --clean --skip=sign,publish`
+- [x] Run `goreleaser release --snapshot --clean --skip=sign,publish`
   locally and confirm `dist/` holds `docz_windows_amd64.zip` and
   `docz_windows_arm64.zip`, each with `docz.exe` and nothing else, and
   that `checksums.txt` lists both.
-- [ ] Confirm the `sboms` step writes an SPDX file for each zip.
-- [ ] `.goreleaser.yml` release header: a Windows block (unzip, put
+- [x] Confirm the `sboms` step writes an SPDX file for each zip.
+- [x] `.goreleaser.yml` release header: a Windows block (unzip, put
   `docz.exe` on `PATH`), and a line that docz-review has no Windows
   build and runs under WSL.
-- [ ] `README.md`: a Windows install section with the `mise` line and
+- [x] `README.md`: a Windows install section with the `mise` line and
   the manual steps, the SmartScreen note, and docz-review as WSL-only.
-- [ ] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
+- [x] `plugins/docz` skills: the install wording, and `~/.docz.yaml`
   described as "`.docz.yaml` in your home directory". Bump
   `plugin.json` from 2.1.0.
-- [ ] `plugins/docz-html` skill: add
+- [x] `plugins/docz-html` skill: add
   `PowerShell(docz export html *)` and `PowerShell(docz validate *)`
   to `allowed-tools`; name `start` beside `open` for opening the page.
   Bump `plugin.json` from 0.3.1.
-- [ ] `plugins/docz-review/README.md` and its entry in
+- [x] `plugins/docz-review/README.md` and its entry in
   `.claude-plugin/marketplace.json`: native Windows is not supported;
   run Claude Code, docz, and docz-review inside WSL; set `BROWSER` or
   `DOCZ_REVIEW_BROWSER` there. Bump `plugin.json` from 0.2.0. The
   hooks do not change.
-- [ ] Run `just plugin-eval docz-html` locally after the skill edit
+- [x] Run `just plugin-eval docz-html` locally after the skill edit
   and record the result here.
-- [ ] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
+- [x] `plugins/CLAUDE.md` and `.github/CLAUDE.md`: the Windows
   targets, and that docz-review's `extra_files` stay Linux and macOS.
-- [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
+- [x] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
   the beta, per the beta rule.
 - [ ] After the merge, cut the beta with `just release
   v<next>-beta.1` from the merge commit, and confirm the GitHub
   release lists both Windows zips.
+  **Deferred - human required** (2026-12-04): pull request #242 has to be reviewed and merged first, and
+  a tag is pushed by a person. The tag is `v2.8.0-beta.1`, which is
+  what `charts/docz` now carries.
 
 <!--docz:tasks:end-->
 
@@ -459,6 +586,31 @@ beta is cut by hand from its merge commit.
   the Windows job or by Phase 6's install check.
 
 <!--docz:criteria:end-->
+
+#### Phase 5 results
+
+Checked on 2026-12-04, on macOS.
+
+`goreleaser release --snapshot --clean --skip=sign,publish` (GoReleaser
+2.14.3) wrote `docz_windows_amd64.zip` and `docz_windows_arm64.zip`.
+Each holds `docz.exe` and nothing else, both are in `checksums.txt`,
+and syft wrote an SPDX 2.3 document beside each. No `docz-api` Windows
+archive was built.
+
+Plugin versions: `docz` 2.1.0 to 2.2.0, `docz-html` 0.3.1 to 0.3.2,
+`docz-review` 0.2.0 to 0.2.1. The next docz release is `v2.8.0`, so the
+beta is `v2.8.0-beta.1` and `charts/docz` carries `1.6.0-beta.1` with
+`appVersion` `2.8.0-beta.1`.
+
+| Criterion | Result |
+| --------- | ------ |
+| The `Build` job builds `windows/amd64` and `windows/arm64` | Both are built by the `Build` job on pull request #242 (`docz_windows_amd64_v1`, `docz_windows_arm64_v8.0`), and by the local snapshot |
+| The beta's release page has both zips and no `docz-api` or docz-review Windows asset | **Deferred - human required**: the beta is cut by a person after the merge |
+| `prerelease.yml` is green for the beta tag | **Deferred - human required** |
+| The `plugin` job is green with the three bumps | Locally the three manifests and the marketplace parse, and `bun test plugins/docz-review/tests/` passes (13 tests). The `Plugin` job is green on pull request #242 |
+| `just plugin-eval docz-html` | Run on 2026-12-04 against plugin 0.3.2: eight cases, three runs each with the plugin and three without (48 runs). With the plugin six cases scored 1.00, `ctx-001` 0.89 and `exp-001` 0.92; the mean gain over no plugin was +0.17. **The recipe exited 1**, because those two cases each had one run below 1.00: in `ctx-001` the judge split on `html-is-generated` (one pass, two fails), and in `exp-001` the page was missing after one run that had validated first and reported the path. A run without the plugin missed the same page. Whether either predates the skill edit is not known: no earlier score is recorded to compare with, and it was not looked into |
+| The README names no step that has not been run | Its `mise` line and its zip steps are both what `verify-windows-install.yml` runs (Phase 6). The job has not run yet |
+
 <!--docz:phase:end-->
 
 ---
@@ -472,27 +624,40 @@ beta, and then the release is cut.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add a `verify-windows-install` job to `prerelease.yml` and
+- [x] Add a `verify-windows-install` job to `prerelease.yml` and
   `release.yml`, on `windows-latest`, after the job that publishes the
   release (question 2). It installs `mise`, runs
   `mise use -g github:donaldgifford/docz@<tag>`, and fails unless
   `docz version` prints the tag's version.
-- [ ] The job also runs `docz init` and `docz create rfc "Probe"` in
+- [x] The job also runs `docz init` and `docz create rfc "Probe"` in
   a temporary directory, so the installed binary is shown to run and
   not only to exist.
 - [ ] Run the job against the Phase 5 beta with `workflow_dispatch`
   or a second beta, and record the run here.
+  **Deferred - human required** (2026-12-04): there is no beta yet. The job is on this branch, so
+  `prerelease.yml` runs it for `v2.8.0-beta.1` with no dispatch.
 - [ ] If `mise` does not match the asset, change the archive's
   `name_template` or format, cut another beta, and run again. Record
   what `mise` wanted.
+  **Deferred - human required** (2026-12-04): it depends on the run above.
 - [ ] Bump `charts/docz/Chart.yaml` to the release version.
+  **Deferred - human required** (2026-12-04): the chart carries `1.6.0-beta.1` and `2.8.0-beta.1` until the
+  beta is cut from it. The release pull request sets `1.6.0` and
+  `2.8.0`, with the README regenerated and the two image-tag
+  assertions moved.
 - [ ] Label the pull request `minor`.
+  **Deferred - human required** (2026-12-04): pull request #242 carries `dont-release`, as
+  question 1 has it for Phases 1 to 5. `minor` goes on the release pull
+  request that follows the beta.
 - [ ] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
+  **Deferred - human required** (2026-12-04): after the release.
 - [ ] Copy the three plugins into `donaldgifford/claude-skills`, in a
   pull request there.
+  **Deferred - human required** (2026-12-04): a pull request in another repository, after the release.
 - [ ] Set INV-0039 to `Concluded`, DESIGN-0030 to `Implemented`, and
   this document to `Completed`, in a follow-up pull request.
+  **Deferred - human required** (2026-12-04): after the minor (question 6).
 
 <!--docz:tasks:end-->
 
@@ -506,6 +671,34 @@ beta, and then the release is cut.
 - The three statuses are flipped and `just validate` is green.
 
 <!--docz:criteria:end-->
+
+#### Phase 6 results
+
+Written on 2026-12-04. Nothing in this phase has run.
+
+The check is one reusable workflow, `verify-windows-install.yml`, that
+`prerelease.yml` and `release.yml` each call after their `release` job,
+and that `workflow_dispatch` runs against any tag. A job in each file
+would have been the same forty lines twice. It installs the tag with
+`mise use -g github:donaldgifford/docz@<version>`, holds `docz version`
+to `docz <version> (commit: ...)`, and runs `docz init` and
+`docz create rfc "Probe"`.
+
+It does one thing the task list does not ask for: it downloads
+`docz_windows_amd64.zip` with `gh release download`, unzips it, checks
+it holds `docz.exe` alone, and holds that binary's version line too.
+That is the README's manual path, and Phase 5's last criterion wants
+every step the README names to have been run.
+
+`actionlint` passes on the three workflows.
+
+| Criterion | Result |
+| --------- | ------ |
+| `verify-windows-install` is green on the beta and on the release | **Deferred - human required**: needs the beta, then the release |
+| The minor is published with both Windows zips | **Deferred - human required** |
+| `mise use` on a Windows runner installs the release | **Deferred - human required**: it is what the job checks |
+| The three statuses are flipped and `just validate` is green | **Deferred - human required**: after the minor |
+
 <!--docz:phase:end-->
 
 ---
@@ -547,21 +740,22 @@ beta, and then the release is cut.
 <!--docz:testing:start-->
 ## Testing Plan
 
-- [ ] `NormalizeLineEndings`: table-driven unit tests and a fuzz
+- [x] `NormalizeLineEndings`: table-driven unit tests and a fuzz
   target.
-- [ ] A CRLF twin, generated in the test, for every fixture in the six
+- [x] A CRLF twin, generated in the test, for every fixture in the six
   type packages, `validate`, and both exporters.
-- [ ] A CRLF-in, LF-out equality test for every writer.
-- [ ] No write for a CRLF document with nothing to change.
-- [ ] A lone CR still fails at every entry point that failed before.
-- [ ] `RelPath` tested through `filepath.Join`, on both hosts.
-- [ ] The CLI contract test: no backslash in a governed path.
-- [ ] `go test ./cmd/... ./pkg/... ./api/...` on `windows-latest`.
-- [ ] The PowerShell round trip through a real CRLF checkout.
-- [ ] `goreleaser build --snapshot` for both Windows targets on every
+- [x] A CRLF-in, LF-out equality test for every writer.
+- [x] No write for a CRLF document with nothing to change.
+- [x] A lone CR still fails at every entry point that failed before.
+- [x] `RelPath` tested through `filepath.Join`, on both hosts.
+- [x] The CLI contract test: no backslash in a governed path.
+- [x] `go test ./cmd/... ./pkg/... ./api/...` on `windows-latest`.
+- [x] The PowerShell round trip through a real CRLF checkout.
+- [x] `goreleaser build --snapshot` for both Windows targets on every
   Go pull request.
 - [ ] `mise` installing a published release on a Windows runner.
-- [ ] `just parity` unchanged: the v1.2.2 goldens still replay.
+  **Deferred - human required** (2026-12-04): needs the beta.
+- [x] `just parity` unchanged: the v1.2.2 goldens still replay.
 
 <!--docz:testing:end-->
 

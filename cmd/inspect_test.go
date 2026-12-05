@@ -75,7 +75,7 @@ func inspectJSON(t *testing.T, r *Runner, out *bytes.Buffer, arg string) inspect
 func TestInspect_ResolvesIDAndPaths(t *testing.T) {
 	r, out, root := fixtureRunner(t, "design")
 
-	rel := filepath.Join("docs", "design", "0001-token-refresh-flow.md")
+	rel := "docs/design/0001-token-refresh-flow.md"
 
 	body, err := os.ReadFile(filepath.Join(root, rel))
 	if err != nil {
@@ -87,7 +87,7 @@ func TestInspect_ResolvesIDAndPaths(t *testing.T) {
 	for _, arg := range []string{"DESIGN-0001", rel, filepath.Join(root, rel)} {
 		got := inspectJSON(t, r, out, arg)
 
-		if got.Path != filepath.ToSlash(rel) || got.Type != "design" || got.ID != "DESIGN-0001" {
+		if got.Path != rel || got.Type != "design" || got.ID != "DESIGN-0001" {
 			t.Errorf("inspect(%q) = path %q type %q id %q", arg, got.Path, got.Type, got.ID)
 		}
 
@@ -139,9 +139,7 @@ func TestInspect_RefusesWhatItDoesNotOwn(t *testing.T) {
 			vtestWrite(t, target, "x\n")
 
 			link := filepath.Join(root, "docs", "design", "0009-link.md")
-			if err := os.Symlink(target, link); err != nil {
-				t.Fatal(err)
-			}
+			symlinkOrSkip(t, target, link)
 
 			return link
 		}, 2},
@@ -177,10 +175,10 @@ func TestInspect_DuplicateIDResolvesByPath(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	dup := filepath.Join("docs", "design", "0003-copy.md")
+	dup := "docs/design/0003-copy.md"
 	vtestWrite(t, filepath.Join(root, dup), string(src))
 
-	if got := inspectJSON(t, r, out, dup); got.Path != filepath.ToSlash(dup) {
+	if got := inspectJSON(t, r, out, dup); got.Path != dup {
 		t.Errorf("inspect(%q).Path = %q, want the path asked for", dup, got.Path)
 	}
 }
@@ -210,7 +208,7 @@ func TestInspect_EveryType(t *testing.T) {
 func TestInspect_UnmarkedWithoutFrontmatter(t *testing.T) {
 	r, out, root := fixtureRunner(t, "design")
 
-	rel := filepath.Join("docs", "design", "draft.md")
+	rel := "docs/design/draft.md"
 	vtestWrite(t, filepath.Join(root, rel),
 		"## Overview\n\nText.\n\n## Open Questions\n\n### 1. Which?\n\n- a. This. *(recommendation)*\n- b. That.\n")
 
