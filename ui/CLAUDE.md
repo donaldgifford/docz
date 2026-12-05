@@ -1097,7 +1097,7 @@ build. The private `e2e-docz` recipe is the check.
   reaches only what the frontend bundles from `node_modules`: mermaid's
   prebuilt `dist/mermaid.min.js`, which `just vendor-mermaid` gzips
   for `pkg/export/html`, carries the DOMPurify mermaid was published
-  with (3.4.12 in 12.0.0), and only a mermaid bump changes that. Trivy
+  with (3.4.17 in 12.4.1, #244), and only a mermaid bump changes that. Trivy
   reads `bun.lock`, so it never sees that copy. Fix a transitive
   advisory with an override, never `bun update <pkg>` — that adds a
   direct dependency on a package nothing imports.

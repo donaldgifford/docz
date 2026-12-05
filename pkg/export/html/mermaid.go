@@ -11,14 +11,14 @@ import (
 
 // mermaidVersion is the mermaid the page draws with: the version ui/
 // resolves, so a diagram looks the same on docz-site and on a page.
-const mermaidVersion = "12.0.0"
+const mermaidVersion = "12.4.1"
 
 // mermaidCDN is the pinned URL MermaidCDN loads, and mermaidIntegrity its
 // subresource-integrity hash (sha384 of the published mermaid.min.js).
 const (
 	mermaidCDN       = "https://cdn.jsdelivr.net/npm/mermaid@" + mermaidVersion + "/dist/mermaid.min.js"
 	mermaidCDNOrigin = "https://cdn.jsdelivr.net"
-	mermaidIntegrity = "sha384-xzghz1GQ5u9HCpVskeDPqMsdogD1yvuMQbEK53+wi+G70+6J1AG0L2cfi9PHjDWI"
+	mermaidIntegrity = "sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO"
 )
 
 // mermaidInit draws the page's diagrams in its theme.
