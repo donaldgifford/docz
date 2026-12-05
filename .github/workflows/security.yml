@@ -1,5 +1,8 @@
 ---
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+# Weekly, and on every push to main: an advisory published against a
+# dependency nobody has touched shows up here, not on the next pull request
+# that happens to run ci.yml's Security Scan.
 name: Determine known CVEs through `govulncheck`
 on:
   push:
@@ -9,6 +12,39 @@ on:
     # Mondays at 0000
     - cron: "0 0 * * 1"
 jobs:
+  # The lockfiles, ui/bun.lock above all: GitHub's dependency graph does not
+  # read it, so no Dependabot alert covers ui/'s transitive dependencies
+  # (#243). Same scan as ci.yml's Security Scan. The findings go to the Code
+  # Scanning tab, and the job fails on one so the scheduled run notifies.
+  trivy:
+    name: Scan lockfiles with Trivy
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          # Without this the SARIF report carries every severity.
+          limit-severities-for-sarif: true
+          format: sarif
+          output: trivy.sarif
+          exit-code: "1"
+
+      - name: Upload SARIF file
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4.35.5
+        with:
+          sarif_file: trivy.sarif
+          category: trivy
+
   check-for-vulnerabilities:
     name: Check for vulnerabilities using `govulncheck`
     runs-on: ubuntu-latest

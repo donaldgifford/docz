@@ -137,6 +137,31 @@ From docz-api's own `CLAUDE.md`; where it names `make`, read `just api`.
   check + auto-regen (`git-cliff` via `cliff.toml`; sync commits match
   `^chore.*changelog` and are skipped to stay idempotent), and a required
   semver label (`major`/`minor`/`patch`/`dont-release`) on PRs.
+- **Renovate bumps versions; Dependabot opens security updates only.**
+  Renovate (boop-bot, `renovate.json5`) owns routine bumps.
+  `.github/dependabot.yml` sets `open-pull-requests-limit: 0`, which
+  stops Dependabot's version updates and leaves its security updates
+  on, for `gomod` and `github-actions`: the only ecosystems here it can
+  open one for (Docker, Helm, and Bun have none). Both bots can open a
+  PR for the same advisory (#202 beside #240 for chi); either arrives
+  without a regenerated `CHANGELOG.md`, and Renovate's without a semver
+  label, so it fails those checks until someone adds them.
+  **GitHub's dependency graph does not read `ui/bun.lock`**, only
+  `ui/package.json`'s direct dependencies, so a transitive npm advisory
+  raises no Dependabot alert; Trivy's lockfile scan in `ci.yml` is what
+  catches it (#243). `security.yml` runs the same Trivy scan weekly and
+  on each push to `main`, uploads it to the Code Scanning tab (category
+  `trivy`), and fails on a HIGH or CRITICAL finding, so an advisory
+  against an untouched dependency surfaces within a week.
+- **CodeQL's `go/log-injection` is excluded** in
+  `.github/codeql/codeql-config.yml`. The server logs only through
+  `log/slog` attributes with the JSON or text handler, and both escape a
+  newline in a value, so the query's eighteen findings were false
+  positives. A server package that writes a log line any other way
+  (`fmt.Fprintf`, `log.Printf`) is the reason to take the exclusion out.
+  The forge scaffold's lock files (`.forge-lock.hcl`,
+  `.forge-lock.yaml`) are gone: nothing syncs this repository from a
+  blueprint any more.
 - `release.yml` fires only on `v*` tag push; `goreleaser` consumes
   `.goreleaser.yml` with `GITHUB_TOKEN` (the `GITEA_TOKEN`/`gitea_urls` path is
   stubbed for a future Forgejo mirror).

@@ -891,7 +891,13 @@ the site's `dist/` and its bundle budget never see it. Recipes:
 its token), `just ui test-review` (vitest over `src/review` and
 `src/cli`), `just ui e2e-review` (the chromium spec alone; `just ui e2e`
 runs it too), `just ui gen-cli` / `gen-cli-check`, and
-`just ui gen-review-fixture`.
+`just ui gen-review-fixture`. `e2e` and `e2e-review` both run
+`build:review` first, and both stop before Playwright starts when the
+docz they drive is missing (`build/bin/docz` from `just build`, or
+`DOCZ_REVIEW_DOCZ`; `e2e` also checks `DOCZ_EXPORT_DOCZ` for
+`e2e/export-html.spec.ts`). `just ui ci` makes the same check before
+its first step, so a fresh worktree fails in a second, not after the
+build. The private `e2e-docz` recipe is the check.
 
 - **The CLI contract.** `scripts/gen-cli.ts` turns `../api/cli/*.schema.json`
   into types plus an OPEN copy of each schema (`additionalProperties`
@@ -1081,12 +1087,18 @@ runs it too), `just ui gen-cli` / `gen-cli-check`, and
 - TypeScript is pinned to the 5.9 series: typescript-eslint's parser
   cannot load the TS 7 (native compiler) line. Don't bump the major
   until typescript-eslint supports it.
-- package.json `overrides` holds a `dompurify` floor of `^3.4.13`.
+- package.json `overrides` holds a `dompurify` floor of `^3.5.0`
+  (CVE-2026-144292 is fixed in 3.5.0, #243). It began at `^3.4.13`:
   mermaid asks for `^3.4.12` and GHSA-55q2-fjhq-7xh7 covers `<=3.4.12`;
   it isn't reachable through mermaid (it needs `IN_PLACE` plus an
   element hook that detaches a node — mermaid sanitizes a string and
   only hooks attributes) but this is the sanitizer behind the one
-  `innerHTML` here, so it stays above the advisory. Fix a transitive
+  `innerHTML` here, so it stays above the advisory. The override
+  reaches only what the frontend bundles from `node_modules`: mermaid's
+  prebuilt `dist/mermaid.min.js`, which `just vendor-mermaid` gzips
+  for `pkg/export/html`, carries the DOMPurify mermaid was published
+  with (3.4.17 in 12.4.1, #244), and only a mermaid bump changes that. Trivy
+  reads `bun.lock`, so it never sees that copy. Fix a transitive
   advisory with an override, never `bun update <pkg>` — that adds a
   direct dependency on a package nothing imports.
 - ESLint is flat config (`eslint.config.js`): typescript-eslint

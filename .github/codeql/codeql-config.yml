@@ -12,3 +12,13 @@ paths-ignore:
   # only by the MSW dev and preview builds. Its message handler is MSW's
   # own (js/missing-origin-check); editing it would be undone on upgrade.
   - ui/public/mockServiceWorker.js
+
+query-filters:
+  # Every server log line goes through log/slog with the value as an
+  # attribute, and cmd/docz-api builds only the JSON and text handlers.
+  # Both escape a value: a newline in a header, a path, or an error comes
+  # out as \n inside one quoted string, so a caller cannot forge a line.
+  # The query does not model that and flagged all eighteen such calls.
+  # Revisit if a server package ever writes a log line any other way.
+  - exclude:
+      id: go/log-injection

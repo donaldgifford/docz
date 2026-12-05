@@ -577,7 +577,8 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       # e2e/review-server.spec.ts runs docz-review's real server over the
-      # fixture repository: it needs docz and the built review page.
+      # fixture repository, and e2e/export-html.spec.ts opens pages docz
+      # exports: both need docz. `just ui e2e` builds the review page.
       - name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
@@ -586,9 +587,6 @@ jobs:
       - name: Build docz
         working-directory: .
         run: just build
-
-      - name: Build the review page
-        run: bun run build:review
 
       - name: e2e
         run: just ui e2e
