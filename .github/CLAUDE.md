@@ -106,7 +106,16 @@ From docz-api's own `CLAUDE.md`; where it names `make`, read `just api`.
   **GitHub's dependency graph does not read `ui/bun.lock`**, only
   `ui/package.json`'s direct dependencies, so a transitive npm advisory
   raises no Dependabot alert; Trivy's lockfile scan in `ci.yml` is what
-  catches it (#243), and it runs on a push or PR, not on a schedule.
+  catches it (#243). `security.yml` runs the same Trivy scan weekly and
+  on each push to `main`, uploads it to the Code Scanning tab (category
+  `trivy`), and fails on a HIGH or CRITICAL finding, so an advisory
+  against an untouched dependency surfaces within a week.
+- **CodeQL's `go/log-injection` is excluded** in
+  `.github/codeql/codeql-config.yml`. The server logs only through
+  `log/slog` attributes with the JSON or text handler, and both escape a
+  newline in a value, so the query's eighteen findings were false
+  positives. A server package that writes a log line any other way
+  (`fmt.Fprintf`, `log.Printf`) is the reason to take the exclusion out.
   The forge scaffold's lock files (`.forge-lock.hcl`,
   `.forge-lock.yaml`) are gone: nothing syncs this repository from a
   blueprint any more.
