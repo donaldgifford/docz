@@ -9,6 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(ui)* Dompurify 3.5.1 for CVE-2026-144292
 - *(export)* Mermaid 12.4.1, which bundles DOMPurify 3.4.17
+- *(deps)* Chi 5.4.0 for GHSA-j6qf-3m9c-vwj3
 
 ### Documentation
 
