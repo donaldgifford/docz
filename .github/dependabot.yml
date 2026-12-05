@@ -1,13 +1,21 @@
 ---
 # yaml-language-server: $schema=https://www.schemastore.org/dependabot-2.0.json
-# Security-updates-only mode. Renovate owns routine version bumps
-# (per the `# renovate:` annotations in mise.toml, docker-bake.hcl,
-# etc.); Dependabot's only job here is the GitHub Advisory feed —
-# when GHAS flags a CVE in our dep tree, open a PR.
+# Security updates only. Renovate (renovate.json5) owns routine version
+# bumps; Dependabot's job here is the GitHub Advisory feed: when a
+# Dependabot alert opens for a dependency, it opens the pull request.
 #
 # `open-pull-requests-limit: 0` is the documented switch that disables
 # version updates while keeping security updates enabled:
 # https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates#overriding-the-default-behavior-with-a-configuration-file
+#
+# Only the ecosystems Dependabot can open a security update for are
+# listed. Docker and Helm have version updates but no security updates, so
+# an entry for them would do nothing. ui/ has no entry on purpose: it
+# installs with Bun, Dependabot's `bun` ecosystem has no security updates,
+# and an `npm` entry would rewrite package.json without ui/bun.lock. The
+# dependency graph reads ui/package.json's direct dependencies only, never
+# ui/bun.lock, so a transitive advisory there reaches no Dependabot alert;
+# Trivy's scan of the lockfile in ci.yml is what catches it (#243).
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -20,28 +28,14 @@ updates:
       - dependencies
       - github_actions
     assignees:
-      - ${project_owner}
+      - donaldgifford
     groups:
       actions-security:
         applies-to: security-updates
         patterns: ["*"]
 
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    labels:
-      - security
-      - dependencies
-      - docker
-    assignees:
-      - ${project_owner}
-    groups:
-      docker-security:
-        applies-to: security-updates
-        patterns: ["*"]
-
+  # The root module only. test/consumer resolves docz through a local
+  # replace, so its two indirect requirements follow the root's.
   - package-ecosystem: gomod
     directory: /
     schedule:
@@ -52,7 +46,7 @@ updates:
       - dependencies
       - go
     assignees:
-      - ${project_owner}
+      - donaldgifford
     groups:
       gomod-security:
         applies-to: security-updates
