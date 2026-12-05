@@ -5,6 +5,10 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Bug Fixes
+
+- *(ui)* Dompurify 3.5.1 for CVE-2026-144292
+
 ### Documentation
 
 - Windows support for the docz CLI and library (INV-0039, DESIGN-0030, IMPL-0034)
