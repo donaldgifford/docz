@@ -891,7 +891,13 @@ the site's `dist/` and its bundle budget never see it. Recipes:
 its token), `just ui test-review` (vitest over `src/review` and
 `src/cli`), `just ui e2e-review` (the chromium spec alone; `just ui e2e`
 runs it too), `just ui gen-cli` / `gen-cli-check`, and
-`just ui gen-review-fixture`.
+`just ui gen-review-fixture`. `e2e` and `e2e-review` both run
+`build:review` first, and both stop before Playwright starts when the
+docz they drive is missing (`build/bin/docz` from `just build`, or
+`DOCZ_REVIEW_DOCZ`; `e2e` also checks `DOCZ_EXPORT_DOCZ` for
+`e2e/export-html.spec.ts`). `just ui ci` makes the same check before
+its first step, so a fresh worktree fails in a second, not after the
+build. The private `e2e-docz` recipe is the check.
 
 - **The CLI contract.** `scripts/gen-cli.ts` turns `../api/cli/*.schema.json`
   into types plus an OPEN copy of each schema (`additionalProperties`
