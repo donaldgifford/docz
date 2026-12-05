@@ -17,6 +17,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Miscellaneous Tasks
 
 - *(ui)* Just ui e2e builds the review page and checks for docz first
+- *(ci)* Trim dependabot.yml to what it can do; drop the forge locks
 
 ## [2.7.0] - 2026-12-02
 
