@@ -17,6 +17,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(ui)* Just ui e2e builds the review page and checks for docz first
 - *(ci)* Trim dependabot.yml to what it can do; drop the forge locks
+- *(ci)* Weekly Trivy lockfile scan; exclude CodeQL's go/log-injection
 
 ## [2.7.0] - 2026-12-02
 
