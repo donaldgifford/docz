@@ -13,6 +13,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Windows support for the docz CLI and library (INV-0039, DESIGN-0030, IMPL-0034)
 
+### Miscellaneous Tasks
+
+- *(ui)* Just ui e2e builds the review page and checks for docz first
+
 ## [2.7.0] - 2026-12-02
 
 ### Bug Fixes
