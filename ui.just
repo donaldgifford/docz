@@ -161,14 +161,32 @@ build-review version="":
     (cd dist-review-bin && shasum -a 256 docz-review_* > docz-review_checksums.txt)
     bun review/smoke.ts "dist-review-bin/docz-review_${host_os}_${host_arch}"
 
+# Fails early when a spec's docz binary is missing: build/bin/docz, or the
+# path in the named variable. One message here instead of one per test.
+[private]
+e2e-docz +vars:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for var in {{ vars }}; do
+      bin="${!var:-../build/bin/docz}"
+      if [ ! -x "$bin" ]; then
+        echo "✗ no docz at $bin: run just build, or set $var" >&2
+        exit 1
+      fi
+    done
+
+# The review-server and export-html specs drive a built docz (just build,
+# or DOCZ_REVIEW_DOCZ and DOCZ_EXPORT_DOCZ), and the first also serves the
+# review page from dist-review, which is built here.
 # Playwright e2e against an MSW-enabled preview build (dist-msw/)
-e2e:
+e2e: (e2e-docz "DOCZ_REVIEW_DOCZ" "DOCZ_EXPORT_DOCZ")
+    bun run build:review
     bun run e2e
 
 # Playwright over docz-review alone (chromium): the page against the fake
 # server, then through the real server over the fixture repository, which
 # needs a built docz (just build, or DOCZ_REVIEW_DOCZ)
-e2e-review:
+e2e-review: (e2e-docz "DOCZ_REVIEW_DOCZ")
     bun run build:review
     bunx playwright test e2e/review.spec.ts e2e/review-server.spec.ts
 
@@ -196,5 +214,7 @@ local-down:
     @{{ local_compose }} down
     @echo "✓ docz-site stopped"
 
+# e2e needs a built docz (just build); the check runs first, so a missing
+# one fails before anything else does.
 # CI parity: everything the ci workflow runs, in order
-ci: gen-api gen-cli gen-themes lint fmt-check typecheck test test-server build bundle-budget e2e gen-api-check gen-cli-check gen-themes-check gen-charcoal-check
+ci: (e2e-docz "DOCZ_REVIEW_DOCZ" "DOCZ_EXPORT_DOCZ") gen-api gen-cli gen-themes lint fmt-check typecheck test test-server build bundle-budget e2e gen-api-check gen-cli-check gen-themes-check gen-charcoal-check
