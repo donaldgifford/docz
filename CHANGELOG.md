@@ -23,6 +23,9 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(toc)* UpdateToC no longer writes mixed line endings into a CRLF document
 - *(index)* Splice no longer writes mixed line endings into a CRLF README
+- *(ui)* Dompurify 3.5.1 for CVE-2026-144292
+- *(export)* Mermaid 12.4.1, which bundles DOMPurify 3.4.17
+- *(deps)* Chi 5.4.0 for GHSA-j6qf-3m9c-vwj3
 
 ### Refactor
 
@@ -79,6 +82,9 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(chart)* Bump charts/docz to 1.6.0-beta.1 for v2.8.0-beta.1
 - *(release)* Verify the Windows install after a release
 - *(windows)* Enforce the Windows job
+- *(ui)* Just ui e2e builds the review page and checks for docz first
+- *(ci)* Trim dependabot.yml to what it can do; drop the forge locks
+- *(ci)* Weekly Trivy lockfile scan; exclude CodeQL's go/log-injection
 
 ## [2.7.0] - 2026-12-02
 
