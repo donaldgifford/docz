@@ -5,6 +5,12 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.6.0 for v2.8.0
+
+## [2.8.0-beta.1] - 2026-12-05
+
 ### Features
 
 - *(document)* Add NormalizeLineEndings
