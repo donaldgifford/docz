@@ -117,6 +117,7 @@ nav:
         - 'INV-0037: Nested .docz.yaml files in one repository: monorepo projects in the CLI, API, site, and MCP': investigation/0037-nested-doczyaml-files-in-one-repository-monorepo-projects-in.md
         - 'INV-0038: A relative --repo-root or --config doubles the root: empty reads and misplaced writes': investigation/0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md
         - 'INV-0039: Windows support for the client side': investigation/0039-windows-support-for-the-client-side.md
+        - 'INV-0040: Manual testing of the Windows builds on a Windows 11 Arm VM': investigation/0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md
     - RFCs:
         - Overview: rfc/README.md
     - Runbooks:
