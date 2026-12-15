@@ -563,12 +563,9 @@ beta is cut by hand from its merge commit.
   targets, and that docz-review's `extra_files` stay Linux and macOS.
 - [x] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to
   the beta, per the beta rule.
-- [ ] After the merge, cut the beta with `just release
+- [x] After the merge, cut the beta with `just release
   v<next>-beta.1` from the merge commit, and confirm the GitHub
   release lists both Windows zips.
-  **Deferred - human required** (2026-12-04): pull request #242 has to be reviewed and merged first, and
-  a tag is pushed by a person. The tag is `v2.8.0-beta.1`, which is
-  what `charts/docz` now carries.
 
 <!--docz:tasks:end-->
 
@@ -605,11 +602,11 @@ beta is `v2.8.0-beta.1` and `charts/docz` carries `1.6.0-beta.1` with
 | Criterion | Result |
 | --------- | ------ |
 | The `Build` job builds `windows/amd64` and `windows/arm64` | Both are built by the `Build` job on pull request #242 (`docz_windows_amd64_v1`, `docz_windows_arm64_v8.0`), and by the local snapshot |
-| The beta's release page has both zips and no `docz-api` or docz-review Windows asset | **Deferred - human required**: the beta is cut by a person after the merge |
-| `prerelease.yml` is green for the beta tag | **Deferred - human required** |
+| The beta's release page has both zips and no `docz-api` or docz-review Windows asset | `v2.8.0-beta.1`, cut from `820443a` on 2026-12-06, has `docz_windows_amd64.zip` and `docz_windows_arm64.zip`, each with an SPDX file, all four in `checksums.txt`, and no other Windows asset |
+| `prerelease.yml` is green for the beta tag | Green: [run 47658822007](https://github.com/donaldgifford/docz/actions/runs/47658822007) |
 | The `plugin` job is green with the three bumps | Locally the three manifests and the marketplace parse, and `bun test plugins/docz-review/tests/` passes (13 tests). The `Plugin` job is green on pull request #242 |
 | `just plugin-eval docz-html` | Run on 2026-12-04 against plugin 0.3.2: eight cases, three runs each with the plugin and three without (48 runs). With the plugin six cases scored 1.00, `ctx-001` 0.89 and `exp-001` 0.92; the mean gain over no plugin was +0.17. **The recipe exited 1**, because those two cases each had one run below 1.00: in `ctx-001` the judge split on `html-is-generated` (one pass, two fails), and in `exp-001` the page was missing after one run that had validated first and reported the path. A run without the plugin missed the same page. Whether either predates the skill edit is not known: no earlier score is recorded to compare with, and it was not looked into |
-| The README names no step that has not been run | Its `mise` line and its zip steps are both what `verify-windows-install.yml` runs (Phase 6). The job has not run yet |
+| The README names no step that has not been run | Its `mise` line and its zip steps are both what `verify-windows-install.yml` runs (Phase 6), and both passed on the beta |
 
 <!--docz:phase:end-->
 
@@ -632,23 +629,14 @@ beta, and then the release is cut.
 - [x] The job also runs `docz init` and `docz create rfc "Probe"` in
   a temporary directory, so the installed binary is shown to run and
   not only to exist.
-- [ ] Run the job against the Phase 5 beta with `workflow_dispatch`
+- [x] Run the job against the Phase 5 beta with `workflow_dispatch`
   or a second beta, and record the run here.
-  **Deferred - human required** (2026-12-04): there is no beta yet. The job is on this branch, so
-  `prerelease.yml` runs it for `v2.8.0-beta.1` with no dispatch.
 - [ ] If `mise` does not match the asset, change the archive's
   `name_template` or format, cut another beta, and run again. Record
   what `mise` wanted.
-  **Deferred - human required** (2026-12-04): it depends on the run above.
-- [ ] Bump `charts/docz/Chart.yaml` to the release version.
-  **Deferred - human required** (2026-12-04): the chart carries `1.6.0-beta.1` and `2.8.0-beta.1` until the
-  beta is cut from it. The release pull request sets `1.6.0` and
-  `2.8.0`, with the README regenerated and the two image-tag
-  assertions moved.
-- [ ] Label the pull request `minor`.
-  **Deferred - human required** (2026-12-04): pull request #242 carries `dont-release`, as
-  question 1 has it for Phases 1 to 5. `minor` goes on the release pull
-  request that follows the beta.
+  Not needed: `mise` matched `docz_windows_amd64.zip` as it is named.
+- [x] Bump `charts/docz/Chart.yaml` to the release version.
+- [x] Label the pull request `minor`.
 - [ ] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
   **Deferred - human required** (2026-12-04): after the release.
@@ -674,7 +662,19 @@ beta, and then the release is cut.
 
 #### Phase 6 results
 
-Written on 2026-12-04. Nothing in this phase has run.
+Written on 2026-12-04, and run against the beta on 2026-12-06.
+
+The job's first run was on `v2.8.0-beta.1`, called by `prerelease.yml`
+([run 47658822007](https://github.com/donaldgifford/docz/actions/runs/47658822007)), and it passed.
+`mise use -g github:donaldgifford/docz@2.8.0-beta.1` chose
+`docz_windows_amd64.zip` by its name, with no asset pattern, and
+`docz version` printed `docz 2.8.0-beta.1 (commit: 820443a4)`.
+`docz init` and `docz create rfc "Probe"` ran, and the zip downloaded
+by hand held `docz.exe` alone and printed the same line. The archive's
+`name_template` stays as it is.
+
+The release pull request sets `charts/docz` to `1.6.0` and `2.8.0` and
+carries `minor`.
 
 The check is one reusable workflow, `verify-windows-install.yml`, that
 `prerelease.yml` and `release.yml` each call after their `release` job,
@@ -694,9 +694,9 @@ every step the README names to have been run.
 
 | Criterion | Result |
 | --------- | ------ |
-| `verify-windows-install` is green on the beta and on the release | **Deferred - human required**: needs the beta, then the release |
+| `verify-windows-install` is green on the beta and on the release | Green on the beta. On the release: **deferred - human required**, after the minor is merged |
 | The minor is published with both Windows zips | **Deferred - human required** |
-| `mise use` on a Windows runner installs the release | **Deferred - human required**: it is what the job checks |
+| `mise use` on a Windows runner installs the release | It installs the beta, pinned to its version. `@latest` cannot be shown until `v2.8.0` is the latest release |
 | The three statuses are flipped and `just validate` is green | **Deferred - human required**: after the minor |
 
 <!--docz:phase:end-->
@@ -753,8 +753,7 @@ every step the README names to have been run.
 - [x] The PowerShell round trip through a real CRLF checkout.
 - [x] `goreleaser build --snapshot` for both Windows targets on every
   Go pull request.
-- [ ] `mise` installing a published release on a Windows runner.
-  **Deferred - human required** (2026-12-04): needs the beta.
+- [x] `mise` installing a published release on a Windows runner.
 - [x] `just parity` unchanged: the v1.2.2 goldens still replay.
 
 <!--docz:testing:end-->
