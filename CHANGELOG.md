@@ -3,17 +3,17 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
+## [unreleased]
+
+### Documentation
+
+- *(inv)* Add INV-0040, the manual Windows test plan on an Arm VM
+
 ## [2.8.0] - 2026-12-15
 
 ### Miscellaneous Tasks
 
 - *(chart)* Set charts/docz to 1.6.0 for v2.8.0
-
-## [2.8.0-beta.1] - 2026-12-05
-
-### Documentation
-
-- *(inv)* Add INV-0040, the manual Windows test plan on an Arm VM
 
 ## [2.8.0-beta.1] - 2026-12-05
 
