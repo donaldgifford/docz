@@ -1,7 +1,7 @@
 ---
 id: DESIGN-0030
 title: "Windows support for the docz CLI and library"
-status: Approved
+status: Implemented
 author: Donald Gifford
 created: 2026-12-03
 ---

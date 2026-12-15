@@ -1,7 +1,7 @@
 ---
 id: IMPL-0034
 title: "Windows support for the docz CLI and library"
-status: In Progress
+status: Completed
 author: Donald Gifford
 created: 2026-12-04
 ---
@@ -637,15 +637,15 @@ beta, and then the release is cut.
   Not needed: `mise` matched `docz_windows_amd64.zip` as it is named.
 - [x] Bump `charts/docz/Chart.yaml` to the release version.
 - [x] Label the pull request `minor`.
-- [ ] After the release: confirm the release page has both Windows
+- [x] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
-  **Deferred - human required** (2026-12-04): after the release.
+  Done on 2026-12-15, after a fix to the check; see the results.
 - [ ] Copy the three plugins into `donaldgifford/claude-skills`, in a
   pull request there.
   **Deferred - human required** (2026-12-04): a pull request in another repository, after the release.
-- [ ] Set INV-0039 to `Concluded`, DESIGN-0030 to `Implemented`, and
+- [x] Set INV-0039 to `Concluded`, DESIGN-0030 to `Implemented`, and
   this document to `Completed`, in a follow-up pull request.
-  **Deferred - human required** (2026-12-04): after the minor (question 6).
+  Done on 2026-12-15. INV-0039 was `Concluded` already.
 
 <!--docz:tasks:end-->
 
@@ -692,12 +692,33 @@ every step the README names to have been run.
 
 `actionlint` passes on the three workflows.
 
+**The release, 2026-12-15.** Pull request #252 merged as `d936d7ff` and
+`release.yml` cut `v2.8.0`, which is the latest release and carries
+`docz_windows_amd64.zip` and `docz_windows_arm64.zip`, each with its
+SBOM.
+
+The install check **failed on the tag**
+([run 49613190464](https://github.com/donaldgifford/docz/actions/runs/49613190464)),
+and a second run by hand failed the same way. The fault was in the
+check and not in docz: the `windows-latest` image no longer carries
+`unzip`, which `jdx/mise-action@v4` uses to unpack mise, so the job
+stopped at `Set up mise` before it installed anything. `mise-action`
+v5 unpacks with `Expand-Archive`. With the workflow on `@v5`, run by
+`workflow_dispatch` from the fix's branch against `v2.8.0`
+([run 49615537910](https://github.com/donaldgifford/docz/actions/runs/49615537910)),
+every step passed: mise chose `docz_windows_amd64.zip`, and
+`docz version` printed `docz 2.8.0 (commit: d936d7ff)` from the mise
+install and from the zip.
+
+The other workflows still pin `mise-action@v4`. They run on Linux,
+where the action does not use `unzip`.
+
 | Criterion | Result |
 | --------- | ------ |
-| `verify-windows-install` is green on the beta and on the release | Green on the beta. On the release: **deferred - human required**, after the minor is merged |
-| The minor is published with both Windows zips | **Deferred - human required** |
-| `mise use` on a Windows runner installs the release | It installs the beta, pinned to its version. `@latest` cannot be shown until `v2.8.0` is the latest release |
-| The three statuses are flipped and `just validate` is green | **Deferred - human required**: after the minor |
+| `verify-windows-install` is green on the beta and on the release | Green on the beta. On the release: red in `release.yml`'s own run, from the check's `mise-action@v4`; green by hand against `v2.8.0` with `@v5` |
+| The minor is published with both Windows zips | Met: `v2.8.0`, 2026-12-15 |
+| `mise use` on a Windows runner installs the release | It installs `2.8.0`, pinned to its version. `@latest` itself was not run; `v2.8.0` is the release GitHub marks latest |
+| The three statuses are flipped and `just validate` is green | Met on 2026-12-15 |
 
 <!--docz:phase:end-->
 
