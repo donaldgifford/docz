@@ -59,8 +59,7 @@ permissions in Claude Code.
 <!--docz:context:start-->
 ## Context
 
-**Triggered by:** IMPL-0034, DESIGN-0030, and the open release pull
-request #252.
+**Triggered by:** IMPL-0034, DESIGN-0030, and the release pull request, #252.
 
 Windows support for the CLI and the library merged in pull request #242 and
 shipped in the pre-release `v2.8.0-beta.1` on 2026-12-06. What that work
@@ -78,9 +77,10 @@ What nobody has done is use it. This investigation is the plan for that, on
 a Windows 11 Arm virtual machine in UTM on an Apple Silicon Mac.
 
 **The plan has not been run.** It was written on 2026-12-06 and set aside on
-2026-12-15. The release pull request, #252, is open and labelled `minor`;
-merging it cuts `v2.8.0`. Whether to merge it before this is run is a
-decision for whoever picks either one up.
+2026-12-15. The release pull request, #252, merged the same day and cut
+`v2.8.0` on CI's evidence, so the same two zips are now in the latest
+release and this plan applies to it unchanged, with `v2.8.0` in place of
+the beta's tag.
 
 <!--docz:context:end-->
 
@@ -347,14 +347,13 @@ runner:
 <!--docz:recommendation:start-->
 ## Recommendation
 
-Run sections 3 to 7 before `v2.8.0` is cut, or decide to cut it on CI's
-evidence and run this afterwards. The first is safer for the arm64 build,
-which is the one asset with no evidence behind it.
+Run sections 3 to 7 against `v2.8.0`, which was cut on CI's evidence. The
+arm64 build comes first: it is the one released asset with no evidence
+behind it.
 
-- A bug found here is fixed in a `dont-release` pull request, and a second
-  beta carries it for a re-test.
-- If the arm64 build cannot be shown to work and nobody will test it, drop
-  it from `.goreleaser.yml` instead of shipping it unrun.
+- A bug found here is fixed in a pull request labelled `patch`.
+- If the arm64 build does not work and nobody will fix it, drop it from
+  `.goreleaser.yml` instead of releasing it again unrun.
 - Record what is found under Findings, and set this document to `Concluded`.
 
 <!--docz:recommendation:end-->
@@ -371,7 +370,7 @@ which is the one asset with no evidence behind it.
 - [Pull request #242](https://github.com/donaldgifford/docz/pull/242), the
   Windows work
 - [Pull request #252](https://github.com/donaldgifford/docz/pull/252), the
-  open release pull request for `v2.8.0`
+  release pull request for `v2.8.0`
 - [The `v2.8.0-beta.1` release](https://github.com/donaldgifford/docz/releases/tag/v2.8.0-beta.1)
 - [UTM's Windows guide](https://docs.getutm.app/guides/windows/)
 - [UTM scripting with `utmctl`](https://docs.getutm.app/scripting/scripting/)
