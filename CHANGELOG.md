@@ -13,6 +13,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(impl)* Record the v2.8.0 release and close out IMPL-0034
 
+## [2.8.0] - 2026-12-15
+
 ### Miscellaneous Tasks
 
 - *(chart)* Set charts/docz to 1.6.0 for v2.8.0
