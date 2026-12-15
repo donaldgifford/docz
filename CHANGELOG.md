@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
+## [unreleased]
+
+### Bug Fixes
+
+- *(deps)* Bump Go to 1.26.12, x/net to 0.64.0, and klauspost/compress to 1.20.2
+
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.6.1 for v2.8.1
+
 ## [2.8.0] - 2026-12-15
 
 ### Miscellaneous Tasks
