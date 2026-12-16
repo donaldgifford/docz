@@ -54,6 +54,7 @@ Design docs, plans, and implementation docs can reference investigations by ID
 | INV-0037 | Nested .docz.yaml files in one repository: monorepo projects in the CLI, API, site, and MCP | Concluded | 2026-11-23 | Donald Gifford | [0037-nested-doczyaml-files-in-one-repository-monorepo-projects-in.md](0037-nested-doczyaml-files-in-one-repository-monorepo-projects-in.md) |
 | INV-0038 | A relative --repo-root or --config doubles the root: empty reads and misplaced writes | Concluded | 2026-11-23 | Donald Gifford | [0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md](0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md) |
 | INV-0039 | Windows support for the client side | Concluded | 2026-12-03 | Donald Gifford | [0039-windows-support-for-the-client-side.md](0039-windows-support-for-the-client-side.md) |
+| INV-0040 | Manual testing of the Windows builds on a Windows 11 Arm VM | Open | 2026-12-15 | Donald Gifford | [0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md](0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
 <!-- BEGIN DOCZ AUTO-GENERATED -->
