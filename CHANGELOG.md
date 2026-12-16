@@ -10,6 +10,16 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(inv)* Add INV-0040, the manual Windows test plan on an Arm VM
 - *(inv)* Note in INV-0040 that v2.8.0 was cut
 
+## [2.8.1] - 2026-12-16
+
+### Bug Fixes
+
+- *(deps)* Bump Go to 1.26.12, x/net to 0.64.0, and klauspost/compress to 1.20.2
+
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.6.1 for v2.8.1
+
 ## [2.8.0] - 2026-12-15
 
 ### Miscellaneous Tasks
