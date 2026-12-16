@@ -7,7 +7,7 @@
 // version; the replace is what resolves it.
 module doczconsumer
 
-go 1.26.11
+go 1.26.12
 
 require github.com/donaldgifford/docz/v2 v2.0.0
 
