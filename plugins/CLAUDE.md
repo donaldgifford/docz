@@ -21,7 +21,13 @@ installs from `main`.
   link block are generated there, and `tests/test.sh` is its harness (in
   place of docz-review's Bun suite, which reads `ui/review/`). Its
   marketplace metadata version is bumped and its cards regenerated in the
-  same PR.
+  same PR. **docz-html's `evals/` is not copied**: claude-skills ignores
+  `plugins/*/evals/` as generated output, so the copy leaves the
+  directory out, and the README's Evals section with it. The copy of
+  docz-html's `SKILL.md` also carries a `claudelint:ignore-file` marker
+  under its frontmatter, because the claudelint that repository pins
+  (0.3.1) does not know the `PowerShell` tool; put it back on each
+  resync until that pin moves.
 - **The skills drive the CLI** and ship no template copies: a skill names
   a command and its flags, so a CLI change that renames or removes either
   updates the skill in the same PR. `plugins/docz/example.docz.yaml` is

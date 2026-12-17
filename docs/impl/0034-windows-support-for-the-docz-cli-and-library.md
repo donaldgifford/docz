@@ -640,9 +640,11 @@ beta, and then the release is cut.
 - [x] After the release: confirm the release page has both Windows
   zips and that `verify-windows-install` passed on the release tag.
   Done on 2026-12-15, after a fix to the check; see the results.
-- [ ] Copy the three plugins into `donaldgifford/claude-skills`, in a
+- [x] Copy the three plugins into `donaldgifford/claude-skills`, in a
   pull request there.
-  **Deferred - human required** (2026-12-04): a pull request in another repository, after the release.
+  Done on 2026-12-17 in two pull requests there: #175 resynced `docz`
+  and `docz-review` (claude-skills `v3.6.0`), and #176 added
+  `docz-html`, which had never been copied before.
 - [x] Set INV-0039 to `Concluded`, DESIGN-0030 to `Implemented`, and
   this document to `Completed`, in a follow-up pull request.
   Done on 2026-12-15. INV-0039 was `Concluded` already.
