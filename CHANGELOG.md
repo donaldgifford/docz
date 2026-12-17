@@ -5,8 +5,13 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Bug Fixes
+
+- *(ci)* Bump mise-action to v5 in the Windows install check
+
 ### Documentation
 
+- *(impl)* Record the v2.8.0 release and close out IMPL-0034
 - *(inv)* Add INV-0040, the manual Windows test plan on an Arm VM
 - *(inv)* Note in INV-0040 that v2.8.0 was cut
 
