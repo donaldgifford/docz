@@ -1,0 +1,2119 @@
+<!doctype html>
+<html lang="en" class="js" data-theme="paper" data-doc="INV-0041">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src data: https:">
+<title>INV-0041: An HTML page type for GitHub pull request artifacts</title>
+<!-- docz:theme -->
+<style>/*
+ * The tokens an exported page needs that a theme does not vary: system
+ * font stacks, so a page is one file with nothing to fetch. ui/ never
+ * imports this file; docz-site and the review page bring their own
+ * bundled fonts under the same names.
+ */
+
+:root {
+  --font-sans:
+    -apple-system, system-ui, "Segoe UI", Inter, Roboto, "Helvetica Neue",
+    sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/*
+ * paper: the default theme (DESIGN-0025 §3). A warm off-white or
+ * charcoal page, a rust accent, rounded cards. Ported from the docz-html
+ * skill's palette onto docz's token names; the short names it used map
+ * as --bg -> --color-bg-base, --bg2 -> --color-bg-raised, --bg3 ->
+ * --color-bg-elevated, --ink* -> --color-fg-*, --line ->
+ * --color-border-default, --acc -> --color-accent, --acc2 -> --color-ok,
+ * --acc3 -> --color-link.
+ *
+ * Three blocks: light on the theme selector, dark under data-mode="dark",
+ * and the same dark values for a reader whose system prefers dark when
+ * the page sets no data-mode. theme_test.go holds the three to the same
+ * set of names.
+ *
+ * Admonition backgrounds are each status colour mixed 12% into
+ * --color-bg-base, precomputed as hex so contrast tests can check text
+ * on them: round(base*(1-p) + kind*p) per channel.
+ *
+ * Every text colour holds 4.5:1 on bg-base, bg-raised, and bg-elevated,
+ * and each admonition's label on its tint (ui/src/theme/contrast.test.ts,
+ * IMPL-0028 Phase 6). The skill's palette did not, so the colours that
+ * failed were moved toward black in light and toward white in dark just
+ * far enough to pass; the tints keep the values they were mixed from.
+ */
+
+:root {
+  color-scheme: light;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  --color-bg-base: #f6f5f1;
+  --color-bg-raised: #ffffff;
+  --color-bg-elevated: #edeae2;
+  --color-bg-hover: #e6e2d8;
+  --color-bg-active: #ddd8cc;
+
+  --color-border-hairline: #e7e3d9;
+  --color-border-default: #dcd8cc;
+  --color-border-strong: #c9c3b4;
+
+  --color-fg-primary: #1b1a17;
+  --color-fg-secondary: #5b584f;
+  --color-fg-tertiary: #6c695e;
+  --color-fg-muted: #6c695e;
+  --color-fg-prose: #2b2a26;
+
+  --color-accent: #9e4823;
+  --color-accent-dim: #8f3f1e;
+  --color-accent-bg: rgba(180, 83, 42, 0.1);
+  --color-accent-border: rgba(180, 83, 42, 0.3);
+  --color-on-accent: #ffffff;
+
+  --color-ok: #2f6f5e;
+  --color-link: #3b5c9a;
+  --color-warn: #856108;
+  --color-bad: #a63d3d;
+
+  --color-st-draft: #856108;
+  --color-st-proposed: #3b5c9a;
+  --color-st-active: #2f6f5e;
+  --color-st-accepted: #2f6f5e;
+  --color-st-adopted: #2f6f5e;
+  --color-st-rejected: #a63d3d;
+  --color-st-superseded: #7f539b;
+  --color-st-deprecated: #6c695e;
+
+  --color-adm-note-bg: #e0e3e7;
+  --color-adm-tip-bg: #dee5df;
+  --color-adm-important-bg: #e9e2e8;
+  --color-adm-warning-bg: #efe8d5;
+  --color-adm-caution-bg: #ecdfdb;
+
+  --color-t-rfc: #3b5c9a;
+  --color-t-adr: #8c6110;
+  --color-t-design: #1d7384;
+  --color-t-impl: #a94e27;
+  --color-t-investigation: #6e4fa8;
+  --color-t-mandate: #a63d3d;
+  --color-t-guide: #2f6f5e;
+  --color-t-principle: #2b6e9c;
+  --color-t-policy: #8456a1;
+  --color-t-framework: #277569;
+  --color-t-working: #a94e27;
+  --color-t-runbook: #b03a7d;
+  --color-t-docs: #5b584f;
+
+  --color-hash-0: #3b5c9a;
+  --color-hash-1: #2f6f5e;
+  --color-hash-2: #8c6110;
+  --color-hash-3: #a63d3d;
+  --color-hash-4: #8456a1;
+  --color-hash-5: #277569;
+  --color-hash-6: #a94e27;
+  --color-hash-7: #1d7384;
+
+  /* Code blocks stay dark in both modes, so one highlighting theme
+     serves both. */
+  --color-code-bg: #0f1419;
+  --color-code-fg: #e6edf3;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  --color-bg-base: #15171a;
+  --color-bg-raised: #1d2024;
+  --color-bg-elevated: #262a30;
+  --color-bg-hover: #2c3037;
+  --color-bg-active: #33373e;
+
+  --color-border-hairline: #24272c;
+  --color-border-default: #33373e;
+  --color-border-strong: #454a52;
+
+  --color-fg-primary: #ebe8df;
+  --color-fg-secondary: #b3ae9f;
+  --color-fg-tertiary: #959186;
+  --color-fg-muted: #939188;
+  --color-fg-prose: #d6d2c7;
+
+  --color-accent: #e07a4a;
+  --color-accent-dim: #b35a30;
+  --color-accent-bg: rgba(224, 122, 74, 0.12);
+  --color-accent-border: rgba(224, 122, 74, 0.32);
+  --color-on-accent: #15171a;
+
+  --color-ok: #5fb39b;
+  --color-link: #7f9fe0;
+  --color-warn: #d9a93a;
+  --color-bad: #db7373;
+
+  --color-st-draft: #d9a93a;
+  --color-st-proposed: #7f9fe0;
+  --color-st-active: #5fb39b;
+  --color-st-accepted: #5fb39b;
+  --color-st-adopted: #5fb39b;
+  --color-st-rejected: #db7373;
+  --color-st-superseded: #b78fd6;
+  --color-st-deprecated: #959186;
+
+  --color-adm-note-bg: #222732;
+  --color-adm-tip-bg: #1e2a2a;
+  --color-adm-important-bg: #282531;
+  --color-adm-warning-bg: #2c291e;
+  --color-adm-caution-bg: #2c2124;
+
+  --color-t-rfc: #7f9fe0;
+  --color-t-adr: #d9a93a;
+  --color-t-design: #4fb8cc;
+  --color-t-impl: #e07a4a;
+  --color-t-investigation: #b78fd6;
+  --color-t-mandate: #db7373;
+  --color-t-guide: #5fb39b;
+  --color-t-principle: #6fb0e0;
+  --color-t-policy: #c49ae0;
+  --color-t-framework: #5fc4b4;
+  --color-t-working: #e0904a;
+  --color-t-runbook: #e07ab0;
+  --color-t-docs: #b3ae9f;
+
+  --color-hash-0: #7f9fe0;
+  --color-hash-1: #5fb39b;
+  --color-hash-2: #d9a93a;
+  --color-hash-3: #db7373;
+  --color-hash-4: #b78fd6;
+  --color-hash-5: #5fc4b4;
+  --color-hash-6: #e07a4a;
+  --color-hash-7: #4fb8cc;
+
+  --color-code-bg: #0f1419;
+  --color-code-fg: #e6edf3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+
+    --radius-card: 12px;
+    --radius-control: 8px;
+
+    --color-bg-base: #15171a;
+    --color-bg-raised: #1d2024;
+    --color-bg-elevated: #262a30;
+    --color-bg-hover: #2c3037;
+    --color-bg-active: #33373e;
+
+    --color-border-hairline: #24272c;
+    --color-border-default: #33373e;
+    --color-border-strong: #454a52;
+
+    --color-fg-primary: #ebe8df;
+    --color-fg-secondary: #b3ae9f;
+    --color-fg-tertiary: #959186;
+    --color-fg-muted: #939188;
+    --color-fg-prose: #d6d2c7;
+
+    --color-accent: #e07a4a;
+    --color-accent-dim: #b35a30;
+    --color-accent-bg: rgba(224, 122, 74, 0.12);
+    --color-accent-border: rgba(224, 122, 74, 0.32);
+    --color-on-accent: #15171a;
+
+    --color-ok: #5fb39b;
+    --color-link: #7f9fe0;
+    --color-warn: #d9a93a;
+    --color-bad: #db7373;
+
+    --color-st-draft: #d9a93a;
+    --color-st-proposed: #7f9fe0;
+    --color-st-active: #5fb39b;
+    --color-st-accepted: #5fb39b;
+    --color-st-adopted: #5fb39b;
+    --color-st-rejected: #db7373;
+    --color-st-superseded: #b78fd6;
+    --color-st-deprecated: #959186;
+
+    --color-adm-note-bg: #222732;
+    --color-adm-tip-bg: #1e2a2a;
+    --color-adm-important-bg: #282531;
+    --color-adm-warning-bg: #2c291e;
+    --color-adm-caution-bg: #2c2124;
+
+    --color-t-rfc: #7f9fe0;
+    --color-t-adr: #d9a93a;
+    --color-t-design: #4fb8cc;
+    --color-t-impl: #e07a4a;
+    --color-t-investigation: #b78fd6;
+    --color-t-mandate: #db7373;
+    --color-t-guide: #5fb39b;
+    --color-t-principle: #6fb0e0;
+    --color-t-policy: #c49ae0;
+    --color-t-framework: #5fc4b4;
+    --color-t-working: #e0904a;
+    --color-t-runbook: #e07ab0;
+    --color-t-docs: #b3ae9f;
+
+    --color-hash-0: #7f9fe0;
+    --color-hash-1: #5fb39b;
+    --color-hash-2: #d9a93a;
+    --color-hash-3: #db7373;
+    --color-hash-4: #b78fd6;
+    --color-hash-5: #5fc4b4;
+    --color-hash-6: #e07a4a;
+    --color-hash-7: #4fb8cc;
+
+    --color-code-bg: #0f1419;
+    --color-code-fg: #e6edf3;
+  }
+}
+
+/*
+ * The components of an exported docz page (DESIGN-0025 §2–§4). Colour,
+ * radius, and font only through tokens, never a literal: theme_test.go
+ * fails on a hex, rgb(), hsl(), or named colour here, and on any token a
+ * theme does not define.
+ *
+ * Without JavaScript every panel shows, stacked, and the tab row is
+ * hidden; the runtime adds the `js` class to <html> and the tabs take
+ * over. Print looks like the no-JavaScript page.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg-base);
+  color: var(--color-fg-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Underlined explicitly, not by the browser's default: a host page that
+   embeds a fragment may reset it (Tailwind's preflight does), and a link
+   in body text needs more than its colour (axe link-in-text-block). */
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 1.2em 0 0.4em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin-top: 0.2em;
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 0.98rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.8em;
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li {
+  margin: 0.15em 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border-default);
+  margin: 1.5em 0;
+}
+
+blockquote {
+  margin: 0.8em 0;
+  padding: 0.2em 1em;
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-fg-secondary);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  border: 1px solid var(--color-border-default);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-control);
+  padding: 0.05em 0.4em;
+}
+
+/* Code. Blocks stay dark in every theme and mode. */
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--color-bg-elevated);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-control);
+}
+
+pre {
+  position: relative;
+  margin: 0.6em 0 1em;
+  padding: 12px 14px;
+  overflow: auto;
+  background: var(--color-code-bg);
+  color: var(--color-code-fg);
+  border-radius: var(--radius-control);
+  font: 0.8rem/1.55 var(--font-mono);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+pre .copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-code-bg);
+  color: var(--color-code-fg);
+  font: 0.72rem var(--font-mono);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+pre:hover .copy,
+pre .copy:focus-visible {
+  opacity: 1;
+}
+
+/* Layout */
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+.page-header {
+  padding: 28px 0 14px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.summary {
+  max-width: 760px;
+  margin: 0.4em 0 0.6em;
+  font-size: 1.05rem;
+  color: var(--color-fg-secondary);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.meta .mode-toggle {
+  margin-left: auto;
+}
+
+.inferred {
+  margin: 0.6em 0 0;
+  font-size: 0.85rem;
+  color: var(--color-fg-tertiary);
+}
+
+.btn,
+.mode-toggle {
+  padding: 5px 11px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-fg-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn:hover,
+.mode-toggle:hover {
+  background: var(--color-bg-hover);
+}
+
+html.never .mode-toggle {
+  display: none;
+}
+
+/* Pills: id, status, type, author, date, and the task markers. */
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
+  color: var(--color-fg-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.pill.st-draft {
+  border-color: var(--color-st-draft);
+  color: var(--color-st-draft);
+}
+
+.pill.st-proposed {
+  border-color: var(--color-st-proposed);
+  color: var(--color-st-proposed);
+}
+
+.pill.st-active {
+  border-color: var(--color-st-active);
+  color: var(--color-st-active);
+}
+
+.pill.st-accepted {
+  border-color: var(--color-st-accepted);
+  color: var(--color-st-accepted);
+}
+
+.pill.st-adopted {
+  border-color: var(--color-st-adopted);
+  color: var(--color-st-adopted);
+}
+
+.pill.st-rejected {
+  border-color: var(--color-st-rejected);
+  color: var(--color-st-rejected);
+}
+
+.pill.st-superseded {
+  border-color: var(--color-st-superseded);
+  color: var(--color-st-superseded);
+}
+
+.pill.st-deprecated {
+  border-color: var(--color-st-deprecated);
+  color: var(--color-st-deprecated);
+}
+
+.pill.t-rfc {
+  color: var(--color-t-rfc);
+}
+
+.pill.t-adr {
+  color: var(--color-t-adr);
+}
+
+.pill.t-design {
+  color: var(--color-t-design);
+}
+
+.pill.t-impl {
+  color: var(--color-t-impl);
+}
+
+.pill.t-investigation {
+  color: var(--color-t-investigation);
+}
+
+.pill.t-runbook {
+  color: var(--color-t-runbook);
+}
+
+.pill.ok {
+  border-color: var(--color-ok);
+  color: var(--color-ok);
+}
+
+.pill.warn {
+  border-color: var(--color-warn);
+  color: var(--color-warn);
+}
+
+.pill.bad {
+  border-color: var(--color-bad);
+  color: var(--color-bad);
+}
+
+.pill.accent {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Tabs */
+
+nav.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  padding: 8px 0 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background: var(--color-bg-base);
+  border-bottom: 1px solid var(--color-border-default);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) transparent;
+}
+
+html.never nav.tabs {
+  display: none;
+}
+
+nav.tabs button {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-fg-secondary);
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+nav.tabs button:hover {
+  color: var(--color-fg-primary);
+}
+
+nav.tabs button[aria-selected="true"] {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-raised);
+  color: var(--color-fg-primary);
+  font-weight: 600;
+}
+
+nav.tabs button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The fade on an overflowed edge. A mask reads only alpha, so any
+   opaque token serves. */
+nav.tabs.more {
+  mask-image: linear-gradient(
+    90deg,
+    var(--color-fg-primary) calc(100% - 56px),
+    transparent
+  );
+}
+
+nav.tabs.more.mid {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-fg-primary) 56px,
+    var(--color-fg-primary) calc(100% - 56px),
+    transparent
+  );
+}
+
+nav.tabs.more.end {
+  mask-image: none;
+}
+
+nav.tabs.more.mid.end {
+  mask-image: linear-gradient(90deg, transparent, var(--color-fg-primary) 56px);
+}
+
+section.panel {
+  padding-top: 22px;
+}
+
+html section.panel {
+  display: none;
+}
+
+html section.panel.on {
+  display: block;
+}
+
+.panel-title {
+  margin-top: 0;
+}
+
+html .panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.heading-list {
+  margin: 0 0 1.2em;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.85rem;
+}
+
+.heading-list a {
+  color: var(--color-fg-secondary);
+  text-decoration: none;
+}
+
+.heading-list a:hover {
+  color: var(--color-link);
+}
+
+.empty {
+  color: var(--color-fg-muted);
+  font-style: italic;
+}
+
+/* Cards and grids */
+
+.grid {
+  display: grid;
+  gap: 12px;
+  margin: 0.6em 0 1em;
+}
+
+.g2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.g3 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  padding: 14px 16px;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card.ok {
+  border-top: 3px solid var(--color-ok);
+}
+
+.card.bad {
+  border-top: 3px solid var(--color-bad);
+}
+
+.card.neutral {
+  border-top: 3px solid var(--color-border-strong);
+}
+
+.card.accent {
+  border-color: var(--color-accent);
+}
+
+.card-label {
+  margin: 0 0 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-tertiary);
+}
+
+/* Callouts: GitHub alerts, decisions, criteria, rollbacks. */
+
+.callout {
+  margin: 0.8em 0 1em;
+  padding: 10px 14px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--color-bg-raised);
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-title {
+  margin: 0 0 0.3em;
+  font-weight: 600;
+}
+
+.callout.note {
+  border-color: var(--color-link);
+  background: var(--color-adm-note-bg);
+}
+
+.callout.tip,
+.callout.ok {
+  border-color: var(--color-ok);
+  background: var(--color-adm-tip-bg);
+}
+
+.callout.important {
+  border-color: var(--color-st-superseded);
+  background: var(--color-adm-important-bg);
+}
+
+.callout.warning {
+  border-color: var(--color-warn);
+  background: var(--color-adm-warning-bg);
+}
+
+.callout.caution,
+.callout.bad {
+  border-color: var(--color-bad);
+  background: var(--color-adm-caution-bg);
+}
+
+/* Expandables: open questions, scenarios. */
+
+details.expand {
+  margin: 8px 0;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+details.expand > summary {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+details.expand > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.expand > summary::after {
+  content: "+";
+  color: var(--color-fg-tertiary);
+  font-family: var(--font-mono);
+}
+
+details.expand[open] > summary::after {
+  content: "\2013";
+}
+
+details.expand > .body {
+  padding: 0 14px 12px;
+}
+
+.option {
+  margin: 4px 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-control);
+}
+
+.option.recommended {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-bg);
+}
+
+.resolution {
+  margin: 0.6em 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--color-ok);
+  background: var(--color-adm-tip-bg);
+}
+
+/* Definition lists: a runbook scenario's symptom, alert, and cause. */
+
+dl {
+  margin: 0.4em 0 1em;
+}
+
+dt {
+  color: var(--color-fg-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0.1em 0 0.6em;
+}
+
+/* Tables */
+
+.table-wrap {
+  margin: 0.6em 0 1em;
+  overflow-x: auto;
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+th,
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--color-border-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  color: var(--color-fg-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+td.high {
+  background: var(--color-adm-caution-bg);
+}
+
+td.medium {
+  background: var(--color-adm-warning-bg);
+}
+
+td.low {
+  background: var(--color-adm-tip-bg);
+}
+
+/* IMPL phases */
+
+.phase {
+  margin: 0 0 14px;
+}
+
+.phase-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+
+.phase-head h3 {
+  margin: 0;
+}
+
+.progress {
+  margin-left: auto;
+  color: var(--color-fg-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.bar {
+  height: 6px;
+  margin: 8px 0 10px;
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+  border-radius: 3px;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--color-ok);
+}
+
+ul.tasks {
+  margin: 0.4em 0 0.8em;
+  padding: 0;
+  list-style: none;
+}
+
+ul.tasks li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 6px;
+  align-items: start;
+  margin: 3px 0;
+}
+
+ul.tasks ul.tasks {
+  grid-column: 2;
+}
+
+ul.tasks li[data-state="done"] > .text {
+  color: var(--color-fg-tertiary);
+}
+
+ul.tasks input {
+  margin-top: 0.3em;
+  accent-color: var(--color-ok);
+}
+
+.note {
+  display: block;
+  color: var(--color-fg-secondary);
+  font-size: 0.86rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+html.never .filters {
+  display: none;
+}
+
+.filters button {
+  padding: 4px 11px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
+  background: var(--color-bg-raised);
+  color: var(--color-fg-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--color-fg-primary);
+  background: var(--color-fg-primary);
+  color: var(--color-bg-base);
+}
+
+[data-task-filter="open"] ul.tasks li[data-state="done"],
+[data-task-filter="done"] ul.tasks li:not([data-state="done"]) {
+  display: none;
+}
+
+/* Runbook steps */
+
+ol.steps {
+  margin: 0.4em 0 1em;
+  padding-left: 1.6em;
+}
+
+ol.steps > li {
+  margin: 0.5em 0;
+  padding-left: 0.3em;
+}
+
+ol.steps > li::marker {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.step-id {
+  margin-right: 6px;
+  color: var(--color-fg-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.expected {
+  margin: 0.3em 0 0;
+  color: var(--color-fg-secondary);
+  font-size: 0.9rem;
+}
+
+.expected b {
+  color: var(--color-ok);
+}
+
+/* An investigation's answer */
+
+.verdict {
+  margin: 0.6em 0 1em;
+  padding: 14px 16px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-raised);
+}
+
+.verdict.yes {
+  border-color: var(--color-ok);
+}
+
+.verdict.no {
+  border-color: var(--color-bad);
+}
+
+.verdict.partial {
+  border-color: var(--color-warn);
+}
+
+.verdict > :last-child {
+  margin-bottom: 0;
+}
+
+/* Diagrams: the source shows until mermaid draws, and stays when it
+   cannot. */
+
+pre.mermaid {
+  background: var(--color-bg-raised);
+  color: var(--color-fg-secondary);
+  border: 1px solid var(--color-border-default);
+}
+
+pre.mermaid[data-processed="true"] {
+  padding: 12px;
+  text-align: center;
+}
+
+.diagram-error {
+  color: var(--color-bad);
+  font-size: 0.85rem;
+}
+
+/* Widgets: docz-flow, docz-stepper, docz-scorecard (DESIGN-0025 §6).
+   The fallback shows until the runtime draws; without JavaScript, or when
+   the island fails, it is all there is. */
+
+figure.widget {
+  margin: 1em 0 1.4em;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-raised);
+}
+
+figure.widget > figcaption {
+  margin: 0 0 8px;
+  color: var(--color-fg-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html.never .widget-mount,
+.widget.drawn > .widget-fallback {
+  display: none;
+}
+
+.widget-fallback > :last-child {
+  margin-bottom: 0;
+}
+
+.widget-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.widget-canvas svg .mono {
+  font-family: var(--font-mono);
+}
+
+.widget-canvas g.stage {
+  cursor: pointer;
+}
+
+.widget-canvas g.stage:focus {
+  outline: none;
+}
+
+.widget-canvas g.stage:focus-visible rect {
+  stroke: var(--color-fg-primary);
+  stroke-width: 2;
+}
+
+.widget-detail {
+  margin-top: 10px;
+}
+
+.widget-detail h4 {
+  margin: 0 0 0.3em;
+}
+
+.widget-detail > :last-child {
+  margin-bottom: 0;
+}
+
+.widget-choices,
+.widget-steps,
+.widget-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+
+.widget-nav {
+  margin: 10px 0 0;
+}
+
+.widget-choices button,
+.widget-steps button {
+  padding: 4px 11px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 999px;
+  background: var(--color-bg-base);
+  color: var(--color-fg-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.widget-choices button[aria-pressed="true"],
+.widget-steps button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.widget-steps button.fail {
+  border-color: var(--color-bad);
+  color: var(--color-bad);
+}
+
+.widget-steps button.fail[aria-pressed="true"] {
+  background: var(--color-bad);
+  color: var(--color-on-accent);
+}
+
+.widget-steps button.dead {
+  opacity: 0.55;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.widget-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-base);
+  color: var(--color-fg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.widget-score {
+  margin: 0 0 10px;
+}
+
+tr.unmeasured td {
+  color: var(--color-fg-tertiary);
+}
+
+/* Footer */
+
+.page-footer {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-default);
+  color: var(--color-fg-tertiary);
+  font-size: 0.8rem;
+}
+
+.page-footer code {
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+/* Small screens, motion, print */
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .meta .mode-toggle {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  nav.tabs,
+  .mode-toggle,
+  .filters,
+  pre .copy {
+    display: none !important;
+  }
+
+  html section.panel {
+    display: block;
+    break-before: page;
+  }
+
+  html .panel-title {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  details.expand > .body {
+    display: block;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}
+</style>
+<!-- /docz:theme -->
+<style>
+/* Artifact mockup (INV-0041): tabs from radio inputs, no script. */
+nav.tabs label {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--color-fg-secondary);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+nav.tabs label:hover { color: var(--color-fg-primary); }
+nav.tabs label:has(input:checked) {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-raised);
+  color: var(--color-fg-primary);
+  font-weight: 600;
+}
+nav.tabs label:has(input:focus-visible) {
+  outline: 2px solid var(--color-fg-primary);
+  outline-offset: -2px;
+}
+nav.tabs input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wrap:has(#t-overview:checked) #p-overview,
+.wrap:has(#t-approach:checked) #p-approach,
+.wrap:has(#t-findings:checked) #p-findings,
+.wrap:has(#t-conclusion:checked) #p-conclusion,
+.wrap:has(#t-open-questions:checked) #p-open-questions,
+.wrap:has(#t-references:checked) #p-references {
+  display: block;
+}
+.meta .artifact-commit { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="page-header">
+<p class="eyebrow">docz · Investigation</p>
+<h1>An HTML page type for GitHub pull request artifacts</h1>
+<p class="summary">GitHub pull requests now have an <strong>Artifacts</strong> tab that holds Markdown or
+HTML documents, each tied to a commit. Can docz produce a page that works
+there, and what is the smallest thing docz has to add to do it?</p>
+<div class="meta">
+<span class="pill">INV-0041</span>
+<span class="pill st-active">Open</span>
+<span class="pill">Donald Gifford</span>
+<span class="pill">2026-12-17</span>
+<span class="pill artifact-commit">PR #258 at <code>e944e84</code></span>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections">
+<label><input type="radio" name="docz-tab" id="t-overview" checked>Overview</label>
+<label><input type="radio" name="docz-tab" id="t-approach">Approach</label>
+<label><input type="radio" name="docz-tab" id="t-findings">Findings</label>
+<label><input type="radio" name="docz-tab" id="t-conclusion">Conclusion</label>
+<label><input type="radio" name="docz-tab" id="t-open-questions">Open questions</label>
+<label><input type="radio" name="docz-tab" id="t-references">References</label>
+</nav>
+<section class="panel" id="p-overview">
+<h2 class="panel-title">Overview</h2>
+<h3 id="question">Question</h3>
+<p>Three parts, each with a concrete answer:</p>
+<ol>
+<li><strong>Does the page docz already makes work as an artifact?</strong>
+<code>docz export html</code> writes one self-contained page per document. Does
+that page render in the Artifacts tab as it is (tabs, mode toggle,
+widgets, mermaid), or does GitHub's frame block something it needs?</li>
+<li><strong>If it does not, what is the artifact page?</strong> A fourth template
+beside <code>page.html.tmpl</code>, <code>fragment.html.tmpl</code>, and <code>wrap.html.tmpl</code>,
+with the same layout by region kind and whatever the frame allows.</li>
+<li><strong>What gets published, and by what?</strong> The documents a pull request
+adds or changes, or a new kind of report written for the pull request
+(a code tour, an assessment). And whether docz publishes it, or
+prints the page and leaves publishing to <code>gh pr-artifact</code>.</li>
+</ol>
+<h3 id="hypothesis">Hypothesis</h3>
+<p><strong>Part 1: mostly, but not the mermaid pages.</strong> GitHub's own sample
+artifacts carry inline styles and inline event handlers, so the frame
+runs some script. The docz page keeps everything inline and asks no
+other origin for anything, which is the shape an embedded document has
+to have. Expect the tabs and widgets to work. Expect three things to
+fail or need care: a page that embeds mermaid is 5.9 MB, five times the
+largest sample; the page's own <code>Content-Security-Policy</code> meta tag may be
+ignored or may fight the frame's; and remembering the mode and the open
+tab uses <code>localStorage</code> and <code>history.replaceState</code>, which a sandboxed
+frame usually refuses.</p>
+<p><strong>Part 2: a small variant, not a new renderer.</strong> The artifact page is
+the existing page with a different skeleton: mermaid as source or as a
+drawing made before publishing, the mode taken from
+<code>prefers-color-scheme</code> alone, links opening outside the frame, and a
+line naming the commit the page describes. <code>Render</code> and the layout stay
+as they are.</p>
+<p><strong>Part 3: changed documents first, published by <code>gh</code>.</strong> The first use is
+a pull request that adds or changes a document under <code>docs/</code>: one
+artifact per document, named by its id, tied to the head commit. docz
+prints the page and <code>gh pr-artifact publish</code> sends it, in CI or from
+the docz-html skill. A new report type is a second question, and a
+harder one, because a report about a pull request is not a document
+that lives under <code>docs/</code>.</p>
+<h3 id="context">Context</h3>
+<p><strong>Triggered by:</strong> a post by Vinicius Lourenço (2026-12-17) showing an
+HTML report that explains a code change, quoting GitHub's announcement
+that pull request artifacts are in public preview (changelog,
+2026-12-15).</p>
+<p>An artifact is a named Markdown or HTML document on a pull request. It
+is shown in the Artifacts tab, not in the conversation. People, apps,
+workflows, and agents can publish one, and each version can be tied to a
+commit so a reader knows which state of the change it describes.
+GitHub's examples are a visual diff, a code tour, a performance report,
+an architecture diagram, and Copilot's review summary.</p>
+<p>docz already has most of an answer. docz-html (DESIGN-0025, IMPL-0028)
+turns one document into one standalone page: a tab per region, phase
+cards, question cards, three widgets, mermaid, and the repository's
+theme, with nothing fetched from anywhere. That page was designed to be
+handed to someone as a file. An artifact is the same idea with a fixed
+place to put the file: beside the diff that added the document.</p>
+<p>It matters for docz's own workflow. Every design here arrives as a pull
+request that adds a markdown file, and a reviewer reads raw markdown in
+the diff or checks the branch out. docz-review covers the author's side
+before the pull request exists. Nothing covers the reviewer's side on
+GitHub.</p>
+<p>docz-api is read-only (2026-10-15) and stays out of this: publishing an
+artifact is a write to GitHub, so it belongs to the CLI, CI, or a
+plugin.</p>
+
+</section>
+<section class="panel" id="p-approach">
+<h2 class="panel-title" id="approach">Approach</h2>
+<ol>
+<li>Read GitHub's changelog, the how-to and reference pages, the REST
+reference, the <code>gh-pr-artifact</code> README, and the sample repository.
+(Done; Observations 1 and 2.)</li>
+<li>Read the sample pull request's artifacts through the API and look at
+what the HTML ones are made of. (Done; Observation 3.)</li>
+<li>Export four docz documents and compare the pages with the samples.
+(Done; Observations 4 and 5.)</li>
+<li>Build a mockup of a page that runs no script, from an exported page
+and nothing new in docz. (Done; Observation 6.)</li>
+<li>Spike A, the page as it is: enable the preview and publish the
+mockup and one page of each kind to this document's own pull
+request, 258, through the REST API: an investigation (text tabs), an
+IMPL (phase cards and the task filter), and a design with open
+questions and diagrams, mermaid embedded. (Done; Observation 7.)</li>
+<li>A probe page that reports what the frame keeps and allows.
+(Done; Observation 8.)</li>
+<li>Spike C, the variant: change only what Spike A shows is broken, in
+the exported pages, and publish them again. What had to change is
+the list for the artifact template. (Done; Observation 9.)</li>
+<li>Spike B, the limits: publish bodies of growing size until one is
+refused, to find the body limit, and note the 429 behaviour. (Not
+run; 5.9 MB is accepted.)</li>
+<li>Decide Part 3 from what the spikes cost: whether publishing changed
+documents is a CI recipe, a CLI command, or a skill step, and whether
+a report type is worth a design of its own.</li>
+</ol>
+<h3 id="environment">Environment</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version / Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub pull request artifacts</td>
+<td>public preview, announced 2026-12-15</td>
+</tr>
+<tr>
+<td>REST API version</td>
+<td><code>2026-03-10</code></td>
+</tr>
+<tr>
+<td>GitHub CLI</td>
+<td>2.103.3, publishing with <code>gh api</code>; <code>gh-pr-artifact</code> not installed</td>
+</tr>
+<tr>
+<td>Spike</td>
+<td>pull request 258 of this repository at e944e84, artifacts 1 to 8</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Firefox on macOS, GitHub in its dark theme, 2026-12-18</td>
+</tr>
+<tr>
+<td>GitHub MCP Server</td>
+<td>artifacts need v2.3.0 and the <code>pull_request_artifacts</code> feature</td>
+</tr>
+<tr>
+<td>docz</td>
+<td><code>main</code> at 56d9f70 (after v2.8.1)</td>
+</tr>
+<tr>
+<td>Sample read</td>
+<td><code>github/pr-artifacts-getting-started</code> pull request 1, 2026-12-17</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+<section class="panel" id="p-findings">
+<h2 class="panel-title" id="findings">Findings</h2>
+<ul class="heading-list">
+<li><a href="#observation-1-an-artifact-is-a-named-versioned-document-and-html-is-one-of-two-types">Observation 1: an artifact is a named, versioned document, and HTML is one of two types</a></li>
+<li><a href="#observation-2-github-does-not-document-how-an-html-artifact-is-drawn">Observation 2: GitHub does not document how an HTML artifact is drawn</a></li>
+<li><a href="#observation-3-the-samples-are-self-contained-mostly-css-driven-and-up-to-1-mb">Observation 3: the samples are self-contained, mostly CSS-driven, and up to 1 MB</a></li>
+<li><a href="#observation-4-the-docz-page-is-the-right-shape-and-depends-on-one-inline-script">Observation 4: the docz page is the right shape and depends on one inline script</a></li>
+<li><a href="#observation-5-mermaid-has-no-good-mode-for-an-artifact-today">Observation 5: mermaid has no good mode for an artifact today</a></li>
+<li><a href="#observation-6-a-mockup-with-no-script-keeps-the-tabs">Observation 6: a mockup with no script keeps the tabs</a></li>
+<li><a href="#observation-7-as-exported-a-page-loses-its-colours-and-its-tabs">Observation 7: as exported, a page loses its colours and its tabs</a></li>
+<li><a href="#observation-8-the-frame-drops-what-is-on-html-and-body-and-runs-no-script-element">Observation 8: the frame drops what is on html and body, and runs no script element</a></li>
+<li><a href="#observation-9-with-nothing-on-html-the-page-is-themed-and-the-no-script-page-has-its-tabs">Observation 9: with nothing on html, the page is themed, and the no-script page has its tabs</a></li>
+<li><a href="#observation-10-what-is-not-yet-measured">Observation 10: what is not yet measured</a></li>
+</ul>
+<div class="card" id="observation-1-an-artifact-is-a-named-versioned-document-and-html-is-one-of-two-types">
+<p class="card-label">Observation 1: an artifact is a named, versioned document, and HTML is one of two types</p>
+<p>From the REST reference and the extension's README:</p>
+<ul>
+<li>Two types: <code>generic</code> (Markdown) and <code>embedded_html</code>. The type is set
+at creation and cannot change. The extension picks it from the file
+extension.</li>
+<li><code>PUT /repos/{owner}/{repo}/pulls/{n}/artifacts/{name}</code> creates the
+caller's artifact of that name or replaces it, so publishing is an
+upsert by name and safe to repeat. Each write is a new version, and an
+earlier version can be restored.</li>
+<li>Every update of an HTML artifact must send <code>type: embedded_html</code>
+again; leaving it out is a 409.</li>
+<li>A name is up to 231 characters of letters, numbers, spaces, periods,
+hyphens, and underscores. A name of digits only is read as a number,
+so <code>0041</code> is a bad name and <code>INV-0041</code> is a good one.</li>
+<li>A version is tied to the pull request's head commit by default, to a
+full commit id on request, or to none. The Artifacts tab shows the
+versions for the current head plus the ones tied to no commit.</li>
+<li>Only Markdown artifacts take attachments (images to 10 MB, video to
+100 MB, 50 files a command). <strong>An HTML artifact is one string</strong>, so
+every image, style, and script has to be inside it.</li>
+<li>Writing needs write access to the repository. A workflow's
+<code>GITHUB_TOKEN</code> can publish. Reading needs authentication even on a
+public repository.</li>
+<li>The preview is switched on per user under Feature preview.</li>
+</ul>
+</div>
+<div class="card" id="observation-2-github-does-not-document-how-an-html-artifact-is-drawn">
+<p class="card-label">Observation 2: GitHub does not document how an HTML artifact is drawn</p>
+<p>None of the changelog, the how-to, the reference page, the REST
+reference, the extension's README, or the sample repository says how
+<code>embedded_html</code> is rendered. There is nothing on the frame's sandbox,
+whether script runs, a content security policy, whether a request to
+another origin is allowed, storage, or a size limit on the body. The
+REST reference lists a 422 for validation and spam detection and a 429
+for throttled writes, and gives no numbers.</p>
+<p>Those are the facts Part 1 turns on, and they have to be measured.</p>
+</div>
+<div class="card" id="observation-3-the-samples-are-self-contained-mostly-css-driven-and-up-to-1-mb">
+<p class="card-label">Observation 3: the samples are self-contained, mostly CSS-driven, and up to 1 MB</p>
+<p>The sample pull request has five artifacts. Read through the API
+(<code>commit_oid=all</code>):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Type</th>
+<th>Body</th>
+<th><code>&lt;script&gt;</code></th>
+<th>Inline handlers</th>
+<th>Images</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copilot Code Review</td>
+<td><code>generic</code></td>
+<td>4,673</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Assessment</td>
+<td><code>generic</code></td>
+<td>1,658</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Visual Diff</td>
+<td><code>embedded_html</code></td>
+<td>1,066,770</td>
+<td>0</td>
+<td>44 <code>onclick</code>, 4 <code>oninput</code></td>
+<td>12 JPEG <code>data:</code> URLs</td>
+</tr>
+<tr>
+<td>Code Tour</td>
+<td><code>embedded_html</code></td>
+<td>19,892</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PR Collision Detector</td>
+<td><code>embedded_html</code></td>
+<td>15,313</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What that shows:</p>
+<ul>
+<li><strong>None of the three has a <code>&lt;script&gt;</code> element.</strong> The code tour and the
+collision detector get tabs and expanders from radio inputs with
+<code>:checked</code>, <code>:has()</code>, <code>:target</code>, and <code>&lt;details&gt;</code>. Only the visual
+diff runs script, as <code>onclick</code> and <code>oninput</code> attributes that set CSS
+custom properties.</li>
+<li>Each has one <code>&lt;style&gt;</code> element, no stylesheet link, no font, and no
+request to another origin. The only URLs are <code>href</code>s to github.com.</li>
+<li>Each takes its mode from <code>color-scheme: light dark</code> and
+<code>prefers-color-scheme</code>. None stores anything.</li>
+<li>None carries a <code>Content-Security-Policy</code> meta tag.</li>
+<li>A body of 1.07 MB is accepted.</li>
+</ul>
+<p>This is evidence about what GitHub's own authors chose, not about what
+the frame allows. Inline handlers in a published sample suggest inline
+script runs. Three samples with no <code>&lt;script&gt;</code> element suggest a reason
+to avoid one, or only a habit.</p>
+</div>
+<div class="card" id="observation-4-the-docz-page-is-the-right-shape-and-depends-on-one-inline-script">
+<p class="card-label">Observation 4: the docz page is the right shape and depends on one inline script</p>
+<p>Four documents exported with <code>docz export html</code>:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Page size</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-0034</td>
+<td>94,015</td>
+<td>text tabs</td>
+</tr>
+<tr>
+<td>IMPL-0028</td>
+<td>108,722</td>
+<td>phase cards, task filter</td>
+</tr>
+<tr>
+<td>DESIGN-0025</td>
+<td>5,890,649</td>
+<td>has diagrams; mermaid embedded</td>
+</tr>
+<tr>
+<td>DESIGN-0025, <code>--mermaid source</code></td>
+<td>130,631</td>
+<td>diagrams left as source</td>
+</tr>
+<tr>
+<td>ADR-0004</td>
+<td>5,871,134</td>
+<td>has a diagram; mermaid embedded</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The page is one file with one style and one script, images as
+<code>data:</code> URLs, and no request to any origin. That matches the samples.</li>
+<li>Every interaction is in <code>pkg/theme/runtime.js</code> (1,145 lines): the
+tabs, the mode toggle, the IMPL task filter, the widgets. The samples
+do the same jobs in CSS.</li>
+<li><strong>With script off the page still reads.</strong> The theme hides the tab bar
+and the mode toggle under <code>html.never</code> and shows every panel one
+after another, a widget shows its fallback, and the mode follows
+<code>prefers-color-scheme</code>. So the worst case in GitHub's frame is one
+long page, not a broken one.</li>
+<li>The page sets its own policy in a meta tag: <code>default-src 'none'</code>,
+inline style and script, <code>img-src data: https:</code>. The samples set
+none. Whether a meta policy inside GitHub's frame is honoured, added
+to the frame's, or ignored is not known.</li>
+<li><code>localStorage</code> is already wrapped in <code>try</code>/<code>catch</code> (&quot;storage is
+optional&quot;), so a frame that refuses storage loses the remembered mode
+and nothing else. <code>history.replaceState</code> and <code>location.hash</code> are
+guarded by a <code>useHash</code> option but not by a <code>try</code>.</li>
+<li>A page without a diagram is about a tenth the size of the largest
+sample. A page with one is 5.5 times it, and the difference is the
+mermaid bundle inlined uncompressed (1.7 MB gzipped in the binary).</li>
+</ul>
+</div>
+<div class="card" id="observation-5-mermaid-has-no-good-mode-for-an-artifact-today">
+<p class="card-label">Observation 5: mermaid has no good mode for an artifact today</p>
+<p><code>--mermaid embed</code> makes a 5.9 MB page, which may be over a limit nobody
+has published. <code>--mermaid cdn</code> loads from jsDelivr, which a frame that
+blocks other origins refuses, and which the samples avoid. <code>--mermaid source</code> shows the diagram's text. An architecture diagram is one of
+GitHub's named uses for an artifact, so the artifact page wants a
+fourth mode: the diagram drawn to SVG before publishing and inlined.
+INV-0034 Observation 6 found the same gap from the terminal side: docz
+has no mermaid renderer in Go, and drawing needs a JavaScript runtime.</p>
+</div>
+<div class="card" id="observation-6-a-mockup-with-no-script-keeps-the-tabs">
+<p class="card-label">Observation 6: a mockup with no script keeps the tabs</p>
+<p><a href="https://github.com/donaldgifford/docz/blob/main/docs/investigation/assets/0041-artifact-page-mockup.html" target="_blank" rel="noopener noreferrer"><code>assets/0041-artifact-page-mockup.html</code></a>
+is this document as an artifact page. It is <code>docz export html INV-0041</code>
+with five edits made to the output by a throwaway script, and no change
+to docz, its templates, or its dependencies:</p>
+<ol>
+<li>The <code>&lt;script&gt;</code> element is removed, and <code>script-src</code> with it from the
+page's policy, so the page cannot run script at all.</li>
+<li><code>&lt;html&gt;</code> carries the theme's <code>js</code> class statically, which is what
+turns the stacked panels into tabs.</li>
+<li>Each tab button becomes a <code>&lt;label&gt;</code> holding a radio input, and one
+added rule per tab shows its panel:
+<code>.wrap:has(#t-findings:checked) #p-findings</code>. The labels take the
+buttons' styles. Arrow keys move between tabs, as they do between
+radios.</li>
+<li>The mode toggle is replaced by a pill naming the pull request and
+commit. The number and commit in the mockup are examples.</li>
+<li>Every <code>http</code> link gets <code>target=&quot;_blank&quot;</code> and
+<code>rel=&quot;noopener noreferrer&quot;</code>.</li>
+</ol>
+<p>The result is about two thirds the size of the exported page (63 KB
+against 94 KB for this document as it now stands), and in
+Chrome 2026-12-18 the six tabs switch and the page follows the system's
+dark mode from the tokens' <code>prefers-color-scheme</code> block. What it gives
+up is everything else the runtime does: the tab is not in the URL or
+remembered, there is no mode toggle, a widget shows its fallback, and
+the IMPL task filter is gone.</p>
+<p>Observation 8 found that GitHub drops the attributes on <code>&lt;html&gt;</code>, so
+the mockup as committed carries a sixth edit: the theme's tokens are
+selected by <code>:root</code> and not <code>:root[data-theme=&quot;paper&quot;]</code>, and the rules
+under <code>html.js</code> apply without the class.</p>
+</div>
+<div class="card" id="observation-7-as-exported-a-page-loses-its-colours-and-its-tabs">
+<p class="card-label">Observation 7: as exported, a page loses its colours and its tabs</p>
+<p>Four pages went onto pull request 258 as <code>embedded_html</code> artifacts,
+each tied to the head commit:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Page</th>
+<th>Size</th>
+<th>What GitHub showed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>the no-script mockup</td>
+<td>55 KB</td>
+<td>not themed, panels stacked</td>
+</tr>
+<tr>
+<td>2</td>
+<td>INV-0041 as exported</td>
+<td>86 KB</td>
+<td>not themed, panels stacked</td>
+</tr>
+<tr>
+<td>3</td>
+<td>IMPL-0028 as exported</td>
+<td>109 KB</td>
+<td>not themed, panels stacked</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DESIGN-0025, mermaid embedded</td>
+<td>5.9 MB</td>
+<td>not themed, panels stacked, diagrams as source</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&quot;Not themed&quot; is specific: the fonts, sizes, and spacing applied, and
+every colour, border, and background was missing, so the page was
+black on white inside GitHub's dark page. There was no tab bar and no
+mode toggle, and every panel followed the last.</p>
+<p>Two facts about the API came out of publishing:</p>
+<ul>
+<li>The 5.9 MB body was accepted, so the limit is above that.</li>
+<li>A <code>PUT</code> with no <code>commit_oid</code> makes a version tied to no commit. The
+extension is what resolves the head commit; a caller of the API has
+to send it.</li>
+</ul>
+<p>The Artifacts tab shows an artifact in a frame under a bar that says
+&quot;Previewing runs this code, which may send its contents to external
+sites&quot;, with a switch between the source and the preview and a button
+that opens the preview in a dialog. The dialog scrolls inside itself.</p>
+</div>
+<div class="card" id="observation-8-the-frame-drops-what-is-on-html-and-body-and-runs-no-script-element">
+<p class="card-label">Observation 8: the frame drops what is on html and body, and runs no script element</p>
+<p>Artifact 5 is a probe: a page whose rows turn to &quot;yes&quot; by CSS alone,
+and a second table a script fills in. What it showed:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;style&gt;</code> in the head, and one in the body</td>
+<td>applied</td>
+</tr>
+<tr>
+<td>attribute, class, and <code>lang</code> on <code>&lt;html&gt;</code></td>
+<td>all dropped</td>
+</tr>
+<tr>
+<td>attribute and class on <code>&lt;body&gt;</code></td>
+<td>both dropped</td>
+</tr>
+<tr>
+<td>custom property set on <code>:root</code></td>
+<td>kept</td>
+</tr>
+<tr>
+<td><code>:has()</code></td>
+<td>works</td>
+</tr>
+<tr>
+<td><code>id</code> and <code>data-</code> attributes on other elements</td>
+<td>kept</td>
+</tr>
+<tr>
+<td><code>prefers-color-scheme</code></td>
+<td><code>dark</code>, with GitHub in its dark theme</td>
+</tr>
+<tr>
+<td>image from a <code>data:</code> URL</td>
+<td>shown</td>
+</tr>
+<tr>
+<td>image from <code>https://avatars.githubusercontent.com</code></td>
+<td>blocked</td>
+</tr>
+<tr>
+<td><code>&lt;script&gt;</code> in the head, and one in the body</td>
+<td>neither ran</td>
+</tr>
+<tr>
+<td><code>&lt;noscript&gt;</code> content</td>
+<td>not shown</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>That explains Observation 7 in full. The theme's tokens are selected by
+<code>:root[data-theme=&quot;paper&quot;]</code>, so with the attribute gone every
+<code>var(--color-…)</code> is undefined and only the rules that use no token
+apply. The tabs need the runtime, which did not run, and the theme
+hides the tab bar unless <code>&lt;html&gt;</code> has the <code>js</code> class.</p>
+<p>Removing the attributes from <code>&lt;html&gt;</code> in an exported page and opening
+it from disk reproduces the page GitHub showed exactly.</p>
+<p>The mockup failed for the same reason and not for its own: it set the
+<code>js</code> class on <code>&lt;html&gt;</code>, which was dropped.</p>
+</div>
+<div class="card" id="observation-9-with-nothing-on-html-the-page-is-themed-and-the-no-script-page-has-its-tabs">
+<p class="card-label">Observation 9: with nothing on html, the page is themed, and the no-script page has its tabs</p>
+<p>Three more artifacts, each an earlier one with only the dependence on
+<code>&lt;html&gt;</code> removed (tokens under plain <code>:root</code>; the runtime starting
+without <code>data-doc</code>; for the mockup, the <code>html.js</code> rules applying
+without the class):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Page</th>
+<th>What GitHub showed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>IMPL-0028, patched</td>
+<td>paper's dark theme, pills, scope cards; no tab bar, panels stacked</td>
+</tr>
+<tr>
+<td>7</td>
+<td>the no-script mockup, patched</td>
+<td>paper's dark theme, the tab bar, the commit pill</td>
+</tr>
+<tr>
+<td>8</td>
+<td>DESIGN-0025 mermaid embedded, patched</td>
+<td>paper's dark theme; no tab bar, panels stacked</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>The mockup is the page that works.</strong> Artifact 7 looks as it does
+opened from disk.</li>
+<li><strong>The exported page with script is a themed long page.</strong> The runtime
+never starts, so 6 and 8 have no tabs, no toggle, no drawn widget,
+and no drawn diagram. What they show is the theme's own no-script
+layout, which reads well.</li>
+<li><strong>Embedding mermaid buys nothing.</strong> The 5.8 MB of script in artifact
+8 is never run.</li>
+<li>The theme's <code>prefers-color-scheme</code> block is enough for the mode; no
+toggle is needed.</li>
+</ul>
+</div>
+<div class="card" id="observation-10-what-is-not-yet-measured">
+<p class="card-label">Observation 10: what is not yet measured</p>
+<ul>
+<li>Whether an inline handler (<code>onclick</code>) runs. GitHub's visual diff
+sample uses them, and the probe has a button for it that was not
+clicked.</li>
+<li>Whether the frame follows GitHub's light and dark setting or the
+operating system's. Both were dark.</li>
+<li>Whether clicking a tab in artifact 7 switches the panel inside the
+frame. The tab bar drew; a click was not recorded.</li>
+<li>Where a link goes when clicked: inside the frame, the top window, or
+a new tab, and whether a fragment link scrolls.</li>
+<li>Whether <code>position: sticky</code> holds in the inline frame and in the
+dialog.</li>
+<li>The largest body the API accepts, above 5.9 MB.</li>
+<li>What removes the <code>&lt;script&gt;</code> elements: a sanitiser or a policy on the
+frame. The probe set no policy of its own.</li>
+<li>Whether Chrome and Safari show the same.</li>
+</ul>
+</div>
+
+</section>
+<section class="panel" id="p-conclusion">
+<h2 class="panel-title" id="conclusion">Conclusion</h2>
+<div class="verdict yes"><p class="card-label">Answer</p><p>Yes, with a variant of the page. The page as exported does</p></div>
+<ul>
+<li><strong>Part 1, no.</strong> GitHub keeps a page's styles and body, drops every
+attribute on <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code>, and runs no <code>&lt;script&gt;</code> element.
+docz's page hangs its colour tokens and its runtime's start on
+<code>&lt;html&gt;</code> attributes and draws its tabs by script, so as exported it
+arrives without colours or tabs (Observations 7 and 8).</li>
+<li><strong>Part 2, a script-free skeleton.</strong> The artifact page is the same
+render with three differences: tokens under plain <code>:root</code>, nothing
+read from <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, and tabs from radio inputs and
+<code>:has()</code>. That page was published and renders in paper's theme with
+its tab bar (Observation 9). It is smaller than the exported page,
+since it carries no runtime.</li>
+<li><strong>Part 3, still open.</strong> The mechanics fit: an artifact is replaced by
+name and tied to a commit, a document id is a valid name, and a body
+of 5.9 MB is accepted. What to publish and what publishes it are the
+open questions below.</li>
+</ul>
+<p>What the artifact page cannot have without script: a mode toggle, the
+tab in the URL, drawn widgets, the IMPL task filter, and drawn mermaid
+diagrams. The mode follows <code>prefers-color-scheme</code>, a widget shows its
+fallback, and a diagram is its source unless it is drawn to SVG before
+publishing.</p>
+<h3 id="recommendation">Recommendation</h3>
+<ol>
+<li>Write a design for an artifact page in <code>pkg/export/html</code>: the same
+<code>Render</code> and layout, a skeleton with no <code>&lt;script&gt;</code> element, tabs
+from radio inputs, and the commit in the header. The spike's edits
+in Observations 6 and 9 are its list of changes.</li>
+<li>Move the theme's tokens off <code>:root[data-theme]</code> for that page, or
+for every page. A page that works with nothing on <code>&lt;html&gt;</code> is also
+a page that survives any other host that rewrites the document.</li>
+<li>Settle the unmeasured items in Observation 10 first where they are
+one click: inline handlers, tab clicks, links, and the light theme.
+If inline handlers run, a mode toggle is possible without a
+<code>&lt;script&gt;</code> element.</li>
+<li>Treat diagrams as their own step. Source text is the first release;
+SVG drawn at export time is the improvement, and embedding mermaid
+is ruled out for this page (question 4, option c).</li>
+<li>Publish with a recipe and a CI job before adding a command: the page
+on standard output, sent with <code>gh pr-artifact publish</code> or one
+<code>gh api</code> call that names the commit.</li>
+<li>Leave the report type (a code tour or an assessment written as a
+docz document) for its own investigation. It asks where a document
+that describes one pull request lives, which the rule that a
+built-in is a structured type under <code>docs/</code> does not answer.</li>
+</ol>
+
+</section>
+<section class="panel" id="p-open-questions">
+<h2 class="panel-title" id="open-questions">Open questions</h2>
+<details class="expand" id="1-what-does-docz-publish-first" open>
+<summary>1. What does docz publish first?</summary>
+<div class="body">
+<ul>
+<li class="option">a. The documents a pull request adds or changes, one artifact each,
+named by document id.</li>
+<li class="option">b. One artifact for the pull request: an index page with a tab per
+changed document.</li>
+<li class="option">c. A report type written for the pull request.</li>
+</ul>
+</div>
+</details>
+<details class="expand" id="2-who-publishes" open>
+<summary>2. Who publishes?</summary>
+<div class="body">
+<ul>
+<li class="option">a. <code>gh pr-artifact</code>, from a CI job and from the docz-html skill. docz
+only prints the page.</li>
+<li class="option">b. A <code>docz export</code> subcommand that calls the REST API with a token
+from the environment, as the Confluence export does.</li>
+</ul>
+</div>
+</details>
+<details class="expand" id="3-is-the-artifact-page-a-new-template-or-a-mode-of-the-existing-one" open>
+<summary>3. Is the artifact page a new template or a mode of the existing one?</summary>
+<div class="body">
+<ul>
+<li class="option">a. A flag on <code>docz export html</code>, as <code>--fragment</code> is.</li>
+<li class="option">b. A fourth template with a skeleton that needs no script.</li>
+</ul>
+</div>
+</details>
+<details class="expand" id="4-what-does-a-page-do-with-a-diagram" open>
+<summary>4. What does a page do with a diagram?</summary>
+<div class="body">
+<ul>
+<li class="option">a. Leave it as source.</li>
+<li class="option">b. Inline an SVG drawn at export time, which needs a JavaScript
+runtime where the export runs.</li>
+<li class="option">c. Embed mermaid when the body limit allows it.</li>
+</ul>
+</div>
+</details>
+
+</section>
+<section class="panel" id="p-references">
+<h2 class="panel-title" id="references">References</h2>
+<ul>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/docs/design/0025-docz-html-standalone-html-pages-from-docz-documents-and-one.md" target="_blank" rel="noopener noreferrer">DESIGN-0025</a>: docz-html, §2 rendering one document, §7 mermaid, §8 links and images</li>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/docs/impl/0028-docz-html-pkgtheme-the-skill-docz-export-html-and-the-review.md" target="_blank" rel="noopener noreferrer">IMPL-0028</a>: docz-html's implementation</li>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/docs/design/0024-docz-review-a-blocking-review-page-for-agent-written-documents.md" target="_blank" rel="noopener noreferrer">DESIGN-0024</a>: docz-review, the author's side of a review</li>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/docs/investigation/0034-a-terminal-viewer-for-docz-documents-docz-htmls-page-as-a-cli.md" target="_blank" rel="noopener noreferrer">INV-0034</a>: Observation 6, mermaid has no Go renderer</li>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/docs/investigation/assets/0041-artifact-page-mockup.html" target="_blank" rel="noopener noreferrer"><code>assets/0041-artifact-page-mockup.html</code></a>: the mockup in Observation 6</li>
+<li><a href="https://github.com/donaldgifford/docz/blob/main/pkg/export/html" target="_blank" rel="noopener noreferrer"><code>pkg/export/html</code></a>: <code>templates/</code>, <code>render.go</code>, <code>mermaid.go</code>; <a href="https://github.com/donaldgifford/docz/blob/main/pkg/theme" target="_blank" rel="noopener noreferrer"><code>pkg/theme</code></a>: <code>runtime.js</code></li>
+<li><a href="https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/" target="_blank" rel="noopener noreferrer">Pull request artifacts in public preview</a>, GitHub changelog, 2026-12-15</li>
+<li><a href="https://docs.github.com/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request" target="_blank" rel="noopener noreferrer">Adding artifacts to a pull request</a> and the <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts" target="_blank" rel="noopener noreferrer">reference page</a></li>
+<li><a href="https://docs.github.com/en/rest/pulls/artifacts" target="_blank" rel="noopener noreferrer">REST API: pull request artifacts</a></li>
+<li><a href="https://github.com/github/gh-pr-artifact" target="_blank" rel="noopener noreferrer">github/gh-pr-artifact</a>, the GitHub CLI extension</li>
+<li><a href="https://github.com/github/pr-artifacts-getting-started" target="_blank" rel="noopener noreferrer">github/pr-artifacts-getting-started</a>, the sample repository; its <a href="https://github.com/github/pr-artifacts-getting-started/pull/1" target="_blank" rel="noopener noreferrer">pull request 1</a> carries the five artifacts in Observation 3</li>
+<li><a href="https://github.com/orgs/community/discussions/214960" target="_blank" rel="noopener noreferrer">Community discussion 214960</a>, feedback on the preview</li>
+<li><a href="https://x.com/vinii_joga10/status/2133395756333842768" target="_blank" rel="noopener noreferrer">The post that prompted this</a>, Vinicius Lourenço, 2026-12-17</li>
+</ul>
+
+</section>
+<footer class="page-footer">
+From <code>docs/investigation/0041-an-html-page-type-for-github-pull-request-artifacts.md</code>, sha256 <code>bf348fcdbdf66f7a141651f729539b7c23d84aa1fd5436e1d88acdf31fec7b6e</code>. Rendered by docz 2.8.1.
+</footer>
+</div>
+</body>
+</html>
