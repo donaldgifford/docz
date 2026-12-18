@@ -25,7 +25,10 @@ created: 2026-12-17
   - [Observation 4: the docz page is the right shape and depends on one inline script](#observation-4-the-docz-page-is-the-right-shape-and-depends-on-one-inline-script)
   - [Observation 5: mermaid has no good mode for an artifact today](#observation-5-mermaid-has-no-good-mode-for-an-artifact-today)
   - [Observation 6: a mockup with no script keeps the tabs](#observation-6-a-mockup-with-no-script-keeps-the-tabs)
-  - [Observation 7: what is not yet measured](#observation-7-what-is-not-yet-measured)
+  - [Observation 7: as exported, a page loses its colours and its tabs](#observation-7-as-exported-a-page-loses-its-colours-and-its-tabs)
+  - [Observation 8: the frame drops what is on html and body, and runs no script element](#observation-8-the-frame-drops-what-is-on-html-and-body-and-runs-no-script-element)
+  - [Observation 9: with nothing on html, the page is themed, and the no-script page has its tabs](#observation-9-with-nothing-on-html-the-page-is-themed-and-the-no-script-page-has-its-tabs)
+  - [Observation 10: what is not yet measured](#observation-10-what-is-not-yet-measured)
 - [Conclusion](#conclusion)
 - [Recommendation](#recommendation)
 - [Open Questions](#open-questions)
@@ -134,19 +137,20 @@ plugin.
    (Done; Observations 4 and 5.)
 4. Build a mockup of a page that runs no script, from an exported page
    and nothing new in docz. (Done; Observation 6.)
-5. Spike A, the page as it is: enable the preview, open a draft pull
-   request on a scratch repository, and publish the mockup and one page
-   of each kind with `gh pr-artifact publish`: an investigation (text tabs), an IMPL
-   (phase cards and the task filter), a design with open questions, a
-   page with each widget, and a page with a diagram in each mermaid
-   mode. Record for each what renders, what the console says, and what
-   the frame's `sandbox` and response headers are.
-6. Spike B, the limits: publish bodies of growing size until one is
-   refused, to find the body limit, and note the 429 behaviour.
-7. Spike C, the variant: change only what Spike A shows is broken, by
-   hand in one exported page, and publish it again. What had to change
-   is the list for the artifact template.
-8. Decide Part 3 from what the spikes cost: whether publishing changed
+5. Spike A, the page as it is: enable the preview and publish the
+   mockup and one page of each kind to this document's own pull
+   request, 258, through the REST API: an investigation (text tabs), an
+   IMPL (phase cards and the task filter), and a design with open
+   questions and diagrams, mermaid embedded. (Done; Observation 7.)
+6. A probe page that reports what the frame keeps and allows.
+   (Done; Observation 8.)
+7. Spike C, the variant: change only what Spike A shows is broken, in
+   the exported pages, and publish them again. What had to change is
+   the list for the artifact template. (Done; Observation 9.)
+8. Spike B, the limits: publish bodies of growing size until one is
+   refused, to find the body limit, and note the 429 behaviour. (Not
+   run; 5.9 MB is accepted.)
+9. Decide Part 3 from what the spikes cost: whether publishing changed
    documents is a CI recipe, a CLI command, or a skill step, and whether
    a report type is worth a design of its own.
 <!--docz:approach:end-->
@@ -158,7 +162,9 @@ plugin.
 | --------- | --------------- |
 | GitHub pull request artifacts | public preview, announced 2026-12-15 |
 | REST API version | `2026-03-10` |
-| GitHub CLI | 2.103.3; `gh-pr-artifact` not installed yet |
+| GitHub CLI | 2.103.3, publishing with `gh api`; `gh-pr-artifact` not installed |
+| Spike | pull request 258 of this repository at e944e84, artifacts 1 to 8 |
+| Browser | Firefox on macOS, GitHub in its dark theme, 2026-12-18 |
 | GitHub MCP Server | artifacts need v2.3.0 and the `pull_request_artifacts` feature |
 | docz | `main` at 56d9f70 (after v2.8.1) |
 | Sample read | `github/pr-artifacts-getting-started` pull request 1, 2026-12-17 |
@@ -304,68 +310,172 @@ to docz, its templates, or its dependencies:
 5. Every `http` link gets `target="_blank"` and
    `rel="noopener noreferrer"`.
 
-The result is about 55 KB against 87 KB for the exported page, and in
+The result is about two thirds the size of the exported page (63 KB
+against 94 KB for this document as it now stands), and in
 Chrome 2026-12-18 the six tabs switch and the page follows the system's
 dark mode from the tokens' `prefers-color-scheme` block. What it gives
 up is everything else the runtime does: the tab is not in the URL or
 remembered, there is no mode toggle, a widget shows its fallback, and
-the IMPL task filter is gone. Opened from disk, it says nothing about
-GitHub's frame; Spike A still has to publish it.
+the IMPL task filter is gone.
 
-### Observation 7: what is not yet measured
+Observation 8 found that GitHub drops the attributes on `<html>`, so
+the mockup as committed carries a sixth edit: the theme's tokens are
+selected by `:root` and not `:root[data-theme="paper"]`, and the rules
+under `html.js` apply without the class.
 
-- Whether a `<script>` element runs in the frame, and under what
-  sandbox flags.
-- Whether the frame adds a content security policy, and what happens to
-  the page's own.
-- The largest body the API accepts.
-- Whether storage, `history`, and fragment links work inside the frame.
-- How tall the frame is, and whether a long page scrolls inside it or
-  grows it. The page's sticky header and tab bar depend on that.
-- Where a link goes when clicked: inside the frame, the top window, or
-  a new tab.
+### Observation 7: as exported, a page loses its colours and its tabs
+
+Four pages went onto pull request 258 as `embedded_html` artifacts,
+each tied to the head commit:
+
+| Artifact | Page | Size | What GitHub showed |
+| --- | --- | --- | --- |
+| 1 | the no-script mockup | 55 KB | not themed, panels stacked |
+| 2 | INV-0041 as exported | 86 KB | not themed, panels stacked |
+| 3 | IMPL-0028 as exported | 109 KB | not themed, panels stacked |
+| 4 | DESIGN-0025, mermaid embedded | 5.9 MB | not themed, panels stacked, diagrams as source |
+
+"Not themed" is specific: the fonts, sizes, and spacing applied, and
+every colour, border, and background was missing, so the page was
+black on white inside GitHub's dark page. There was no tab bar and no
+mode toggle, and every panel followed the last.
+
+Two facts about the API came out of publishing:
+
+- The 5.9 MB body was accepted, so the limit is above that.
+- A `PUT` with no `commit_oid` makes a version tied to no commit. The
+  extension is what resolves the head commit; a caller of the API has
+  to send it.
+
+The Artifacts tab shows an artifact in a frame under a bar that says
+"Previewing runs this code, which may send its contents to external
+sites", with a switch between the source and the preview and a button
+that opens the preview in a dialog. The dialog scrolls inside itself.
+
+### Observation 8: the frame drops what is on html and body, and runs no script element
+
+Artifact 5 is a probe: a page whose rows turn to "yes" by CSS alone,
+and a second table a script fills in. What it showed:
+
+| Check | Result |
+| --- | --- |
+| `<style>` in the head, and one in the body | applied |
+| attribute, class, and `lang` on `<html>` | all dropped |
+| attribute and class on `<body>` | both dropped |
+| custom property set on `:root` | kept |
+| `:has()` | works |
+| `id` and `data-` attributes on other elements | kept |
+| `prefers-color-scheme` | `dark`, with GitHub in its dark theme |
+| image from a `data:` URL | shown |
+| image from `https://avatars.githubusercontent.com` | blocked |
+| `<script>` in the head, and one in the body | neither ran |
+| `<noscript>` content | not shown |
+
+That explains Observation 7 in full. The theme's tokens are selected by
+`:root[data-theme="paper"]`, so with the attribute gone every
+`var(--color-…)` is undefined and only the rules that use no token
+apply. The tabs need the runtime, which did not run, and the theme
+hides the tab bar unless `<html>` has the `js` class.
+
+Removing the attributes from `<html>` in an exported page and opening
+it from disk reproduces the page GitHub showed exactly.
+
+The mockup failed for the same reason and not for its own: it set the
+`js` class on `<html>`, which was dropped.
+
+### Observation 9: with nothing on html, the page is themed, and the no-script page has its tabs
+
+Three more artifacts, each an earlier one with only the dependence on
+`<html>` removed (tokens under plain `:root`; the runtime starting
+without `data-doc`; for the mockup, the `html.js` rules applying
+without the class):
+
+| Artifact | Page | What GitHub showed |
+| --- | --- | --- |
+| 6 | IMPL-0028, patched | paper's dark theme, pills, scope cards; no tab bar, panels stacked |
+| 7 | the no-script mockup, patched | paper's dark theme, the tab bar, the commit pill |
+| 8 | DESIGN-0025 mermaid embedded, patched | paper's dark theme; no tab bar, panels stacked |
+
+- **The mockup is the page that works.** Artifact 7 looks as it does
+  opened from disk.
+- **The exported page with script is a themed long page.** The runtime
+  never starts, so 6 and 8 have no tabs, no toggle, no drawn widget,
+  and no drawn diagram. What they show is the theme's own no-script
+  layout, which reads well.
+- **Embedding mermaid buys nothing.** The 5.8 MB of script in artifact
+  8 is never run.
+- The theme's `prefers-color-scheme` block is enough for the mode; no
+  toggle is needed.
+
+### Observation 10: what is not yet measured
+
+- Whether an inline handler (`onclick`) runs. GitHub's visual diff
+  sample uses them, and the probe has a button for it that was not
+  clicked.
 - Whether the frame follows GitHub's light and dark setting or the
-  operating system's.
+  operating system's. Both were dark.
+- Whether clicking a tab in artifact 7 switches the panel inside the
+  frame. The tab bar drew; a click was not recorded.
+- Where a link goes when clicked: inside the frame, the top window, or
+  a new tab, and whether a fragment link scrolls.
+- Whether `position: sticky` holds in the inline frame and in the
+  dialog.
+- The largest body the API accepts, above 5.9 MB.
+- What removes the `<script>` elements: a sanitiser or a policy on the
+  frame. The probe set no policy of its own.
+- Whether Chrome and Safari show the same.
 <!--docz:findings:end-->
 
 <!--docz:conclusion:start-->
 ## Conclusion
 
-**Answer:** Inconclusive until the spikes run.
+**Answer:** Yes, with a variant of the page. The page as exported does
+not work.
 
-What reading alone settles:
+- **Part 1, no.** GitHub keeps a page's styles and body, drops every
+  attribute on `<html>` and `<body>`, and runs no `<script>` element.
+  docz's page hangs its colour tokens and its runtime's start on
+  `<html>` attributes and draws its tabs by script, so as exported it
+  arrives without colours or tabs (Observations 7 and 8).
+- **Part 2, a script-free skeleton.** The artifact page is the same
+  render with three differences: tokens under plain `:root`, nothing
+  read from `<html>` or `<body>`, and tabs from radio inputs and
+  `:has()`. That page was published and renders in paper's theme with
+  its tab bar (Observation 9). It is smaller than the exported page,
+  since it carries no runtime.
+- **Part 3, still open.** The mechanics fit: an artifact is replaced by
+  name and tied to a commit, a document id is a valid name, and a body
+  of 5.9 MB is accepted. What to publish and what publishes it are the
+  open questions below.
 
-- The mechanics fit. An artifact is a named document that is replaced
-  by name and tied to a commit, and docz documents have stable ids and
-  a command that prints one self-contained page each.
-- The docz page is closer to an artifact than to anything else it has
-  been used for. It is already one file that asks nothing of the
-  network.
-- Two things are likely to need a variant whatever the spikes say:
-  mermaid, and a header line naming the commit.
-- If script turns out to be blocked, the fallback is cheap. The mockup
-  keeps the tabs with radio inputs and about forty lines of CSS, and
-  the page as exported already degrades to one long page.
-
-What it does not settle is Part 1, because GitHub has not said how the
-frame treats script, policy, storage, or size.
+What the artifact page cannot have without script: a mode toggle, the
+tab in the URL, drawn widgets, the IMPL task filter, and drawn mermaid
+diagrams. The mode follows `prefers-color-scheme`, a widget shows its
+fallback, and a diagram is its source unless it is drawn to SVG before
+publishing.
 <!--docz:conclusion:end-->
 
 <!--docz:recommendation:start-->
 ## Recommendation
 
-Provisional, to be revised when Spikes A to C are in:
-
-1. Run Spike A before designing anything. It is an afternoon, and it
-   decides whether Part 2 is a template or a flag.
-2. If the page works as it is, ship the smallest thing: a documented
-   recipe, `docz export html <id> --mermaid source --stdout` piped to
-   `gh pr-artifact publish --name <id>`, and a CI job in this repository
-   that publishes each document a pull request adds or changes.
-3. If it does not, write a design for an artifact page in
-   `pkg/export/html`: the same `Render`, a skeleton that needs no
-   `<script>` element for tabs, and a mermaid mode that inlines SVG.
-4. Leave the report type (a code tour or an assessment written as a
+1. Write a design for an artifact page in `pkg/export/html`: the same
+   `Render` and layout, a skeleton with no `<script>` element, tabs
+   from radio inputs, and the commit in the header. The spike's edits
+   in Observations 6 and 9 are its list of changes.
+2. Move the theme's tokens off `:root[data-theme]` for that page, or
+   for every page. A page that works with nothing on `<html>` is also
+   a page that survives any other host that rewrites the document.
+3. Settle the unmeasured items in Observation 10 first where they are
+   one click: inline handlers, tab clicks, links, and the light theme.
+   If inline handlers run, a mode toggle is possible without a
+   `<script>` element.
+4. Treat diagrams as their own step. Source text is the first release;
+   SVG drawn at export time is the improvement, and embedding mermaid
+   is ruled out for this page (question 4, option c).
+5. Publish with a recipe and a CI job before adding a command: the page
+   on standard output, sent with `gh pr-artifact publish` or one
+   `gh api` call that names the commit.
+6. Leave the report type (a code tour or an assessment written as a
    docz document) for its own investigation. It asks where a document
    that describes one pull request lives, which the rule that a
    built-in is a structured type under `docs/` does not answer.
