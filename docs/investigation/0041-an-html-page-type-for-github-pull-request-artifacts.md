@@ -28,7 +28,8 @@ created: 2026-12-17
   - [Observation 7: as exported, a page loses its colours and its tabs](#observation-7-as-exported-a-page-loses-its-colours-and-its-tabs)
   - [Observation 8: the frame drops what is on html and body, and runs no script element](#observation-8-the-frame-drops-what-is-on-html-and-body-and-runs-no-script-element)
   - [Observation 9: with nothing on html, the page is themed, and the no-script page has its tabs](#observation-9-with-nothing-on-html-the-page-is-themed-and-the-no-script-page-has-its-tabs)
-  - [Observation 10: what is not yet measured](#observation-10-what-is-not-yet-measured)
+  - [Observation 10: a diagram drawn before publishing shows, and the tabs switch](#observation-10-a-diagram-drawn-before-publishing-shows-and-the-tabs-switch)
+  - [Observation 11: what is not yet measured](#observation-11-what-is-not-yet-measured)
 - [Conclusion](#conclusion)
 - [Recommendation](#recommendation)
 - [Open Questions](#open-questions)
@@ -163,7 +164,7 @@ plugin.
 | GitHub pull request artifacts | public preview, announced 2026-12-15 |
 | REST API version | `2026-03-10` |
 | GitHub CLI | 2.103.3, publishing with `gh api`; `gh-pr-artifact` not installed |
-| Spike | pull request 258 of this repository at e944e84, artifacts 1 to 8 |
+| Spike | pull request 258 of this repository, artifacts 1 to 10 |
 | Browser | Firefox on macOS, GitHub in its dark theme, 2026-12-18 |
 | GitHub MCP Server | artifacts need v2.3.0 and the `pull_request_artifacts` feature |
 | docz | `main` at 56d9f70 (after v2.8.1) |
@@ -412,15 +413,39 @@ without the class):
   behaves. A link with `target="_blank"` and one without were not
   compared. A reader has no sign that a link needs the modifier.
 
-### Observation 10: what is not yet measured
+### Observation 10: a diagram drawn before publishing shows, and the tabs switch
+
+Artifacts 9 and 10 are DESIGN-0025 as a no-script page with its three
+diagrams drawn ahead of time. The exported page, mermaid embedded, was
+opened in headless Chrome, which ran the mermaid docz vendors; the
+three `<svg>` elements were taken from that page's DOM and put into the
+no-script page in place of the source, with the source kept under a
+collapsed "Diagram source".
+
+| Artifact | Diagram is | Size | What GitHub showed |
+| --- | --- | --- | --- |
+| 9 | an inline `<svg>` element | 173 KB | drawn |
+| 10 | an `<img>` with a base64 `data:image/svg+xml` URL | 198 KB | drawn |
+
+- **Both forms draw**, so GitHub keeps inline SVG and shows an SVG
+  image from a `data:` URL. Against 5.9 MB for the page that embeds
+  mermaid and never runs it, the page is about 3% of the size.
+- **Clicking a tab switches the panel.** The radio inputs and `:has()`
+  work inside the frame, not only on first paint.
+- A diagram drawn ahead of time has one mode's colours. These were
+  drawn dark and sit on a dark page; on a light page they would not
+  follow. Drawing each diagram twice and showing one by
+  `prefers-color-scheme` is the CSS-only answer.
+- Drawing needs a browser or another JavaScript runtime where the
+  export runs. docz has no mermaid renderer in Go (Observation 5).
+
+### Observation 11: what is not yet measured
 
 - Whether an inline handler (`onclick`) runs. GitHub's visual diff
   sample uses them, and the probe has a button for it that was not
   clicked.
 - Whether the frame follows GitHub's light and dark setting or the
   operating system's. Both were dark.
-- Whether clicking a tab in artifact 7 switches the panel inside the
-  frame. The tab bar drew; a click was not recorded.
 - Whether a fragment link scrolls the frame. Links to other pages are
   settled: Observation 9.
 - Whether `position: sticky` holds in the inline frame and in the
@@ -446,8 +471,8 @@ not work.
   render with three differences: tokens under plain `:root`, nothing
   read from `<html>` or `<body>`, and tabs from radio inputs and
   `:has()`. That page was published and renders in paper's theme with
-  its tab bar (Observation 9). It is smaller than the exported page,
-  since it carries no runtime.
+  its tab bar, and its tabs switch (Observations 9 and 10). It is
+  smaller than the exported page, since it carries no runtime.
 - **Part 3, still open.** The mechanics fit: an artifact is replaced by
   name and tied to a commit, a document id is a valid name, and a body
   of 5.9 MB is accepted. What to publish and what publishes it are the
@@ -455,9 +480,10 @@ not work.
 
 What the artifact page cannot have without script: a mode toggle, the
 tab in the URL, drawn widgets, the IMPL task filter, and drawn mermaid
-diagrams. Its links open only with a command-click. The mode follows `prefers-color-scheme`, a widget shows its
-fallback, and a diagram is its source unless it is drawn to SVG before
-publishing.
+diagrams. Its links open only with a command-click. The mode follows
+`prefers-color-scheme`, a widget shows its fallback, and a diagram is
+its source unless it is drawn to SVG before publishing, which works
+(Observation 10).
 <!--docz:conclusion:end-->
 
 <!--docz:recommendation:start-->
@@ -470,8 +496,8 @@ publishing.
 2. Move the theme's tokens off `:root[data-theme]` for that page, or
    for every page. A page that works with nothing on `<html>` is also
    a page that survives any other host that rewrites the document.
-3. Settle the unmeasured items in Observation 10 first where they are
-   one click: inline handlers, tab clicks, links, and the light theme.
+3. Settle the unmeasured items in Observation 11 first where they are
+   one click: inline handlers and the light theme.
    If inline handlers run, a mode toggle is possible without a
    `<script>` element.
 4. Decide what the page does about links, since a click on one does
@@ -479,9 +505,11 @@ publishing.
    shown beside the link text, or both. A document's references are
    most of its links, and they are to other documents the same pull
    request may publish as artifacts.
-5. Treat diagrams as their own step. Source text is the first release;
-   SVG drawn at export time is the improvement, and embedding mermaid
-   is ruled out for this page (question 4, option c).
+5. Treat diagrams as their own step. Source text is the first release.
+   SVG drawn at export time is shown to work and is the improvement;
+   what it costs is a JavaScript runtime at export time and a second
+   drawing for the other mode. Embedding mermaid is ruled out for this
+   page (question 4, option c).
 6. Publish with a recipe and a CI job before adding a command: the page
    on standard output, sent with `gh pr-artifact publish` or one
    `gh api` call that names the commit.
