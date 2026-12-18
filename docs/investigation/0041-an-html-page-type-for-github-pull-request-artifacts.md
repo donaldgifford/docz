@@ -406,6 +406,11 @@ without the class):
   8 is never run.
 - The theme's `prefers-color-scheme` block is enough for the mode; no
   toggle is needed.
+- **A click on a link does nothing.** A link opens only with a
+  command-click, which opens it in a new browser tab. That is how a
+  sandboxed frame without permission to navigate or open windows
+  behaves. A link with `target="_blank"` and one without were not
+  compared. A reader has no sign that a link needs the modifier.
 
 ### Observation 10: what is not yet measured
 
@@ -416,8 +421,8 @@ without the class):
   operating system's. Both were dark.
 - Whether clicking a tab in artifact 7 switches the panel inside the
   frame. The tab bar drew; a click was not recorded.
-- Where a link goes when clicked: inside the frame, the top window, or
-  a new tab, and whether a fragment link scrolls.
+- Whether a fragment link scrolls the frame. Links to other pages are
+  settled: Observation 9.
 - Whether `position: sticky` holds in the inline frame and in the
   dialog.
 - The largest body the API accepts, above 5.9 MB.
@@ -450,7 +455,7 @@ not work.
 
 What the artifact page cannot have without script: a mode toggle, the
 tab in the URL, drawn widgets, the IMPL task filter, and drawn mermaid
-diagrams. The mode follows `prefers-color-scheme`, a widget shows its
+diagrams. Its links open only with a command-click. The mode follows `prefers-color-scheme`, a widget shows its
 fallback, and a diagram is its source unless it is drawn to SVG before
 publishing.
 <!--docz:conclusion:end-->
@@ -469,13 +474,18 @@ publishing.
    one click: inline handlers, tab clicks, links, and the light theme.
    If inline handlers run, a mode toggle is possible without a
    `<script>` element.
-4. Treat diagrams as their own step. Source text is the first release;
+4. Decide what the page does about links, since a click on one does
+   nothing: a line in the footer saying to command-click, the address
+   shown beside the link text, or both. A document's references are
+   most of its links, and they are to other documents the same pull
+   request may publish as artifacts.
+5. Treat diagrams as their own step. Source text is the first release;
    SVG drawn at export time is the improvement, and embedding mermaid
    is ruled out for this page (question 4, option c).
-5. Publish with a recipe and a CI job before adding a command: the page
+6. Publish with a recipe and a CI job before adding a command: the page
    on standard output, sent with `gh pr-artifact publish` or one
    `gh api` call that names the commit.
-6. Leave the report type (a code tour or an assessment written as a
+7. Leave the report type (a code tour or an assessment written as a
    docz document) for its own investigation. It asks where a document
    that describes one pull request lives, which the rule that a
    built-in is a structured type under `docs/` does not answer.
