@@ -15,6 +15,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(inv)* Add INV-0040, the manual Windows test plan on an Arm VM
 - *(inv)* Note in INV-0040 that v2.8.0 was cut
 - *(impl)* Record the claude-skills copy of the three plugins
+- An HTML page type for GitHub pull request artifacts (INV-0041)
 
 ## [2.8.1] - 2026-12-16
 
