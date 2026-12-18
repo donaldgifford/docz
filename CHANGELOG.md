@@ -17,6 +17,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Record the claude-skills copy of the three plugins
 - An HTML page type for GitHub pull request artifacts (INV-0041)
 - Record the artifact spike on pull request 258 in INV-0041
+- Links in an artifact open only with a command-click (INV-0041)
 
 ## [2.8.1] - 2026-12-16
 
