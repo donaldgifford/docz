@@ -9,6 +9,12 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(plugins)* Support docz and docz-html in Codex
 - *(ingest)* Name the empty-repository and no-manifest outcomes
+- *(ingest)* Judge a repository's config before reading its files
+- *(store)* Record ingest outcomes, and hide removed repositories
+- *(repocheck)* Find docz repositories the webhooks missed
+- *(adminapi)* List every docz repository's ingest, and act on it
+- *(ui)* The ingest status page
+- *(chart)* Grant scopes and trust issuers without MCP
 
 ### Bug Fixes
 
@@ -31,6 +37,11 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Settle IMPL-0035's questions, add the config schema follow-up
 - *(impl)* IMPL-0035 Phase 1, conclude INV-0041
 - *(impl)* IMPL-0035 Phase 2
+- *(doctemplate)* Say what access: means for a private repository
+- *(impl)* IMPL-0035 Phase 3
+- *(impl)* IMPL-0035 Phase 4
+- *(impl)* IMPL-0035 Phase 5
+- *(impl)* IMPL-0035 Phase 6
 
 ### Performance
 
@@ -44,6 +55,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(chart)* Set charts/docz to 1.6.2 for v2.8.2
 - *(chart)* Set charts/docz to 1.6.3 for v2.8.3
+- *(release)* Prepare v2.9.0-beta.1
 
 ## [2.8.1] - 2026-12-16
 
