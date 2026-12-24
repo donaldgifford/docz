@@ -24,6 +24,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(design)* DESIGN-0031, a repository ingest page
 - *(design)* Record the answers for DESIGN-0031 and INV-0041
 - *(design)* Settle DESIGN-0031 questions 12 and 13
+- *(impl)* IMPL-0035, missed repositories and the ingest page
 
 ## [2.8.1] - 2026-12-16
 
