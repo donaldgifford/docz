@@ -48,6 +48,16 @@ func (s *Store) UpsertInstallation(ctx context.Context, in InstallationInput) er
 	return nil
 }
 
+// EnsureInstallation inserts an installation when it is missing and leaves an
+// existing row alone. Use it where the account is inferred, as from a push; use
+// UpsertInstallation where GitHub states it.
+func (s *Store) EnsureInstallation(ctx context.Context, in InstallationInput) error {
+	if err := s.q.EnsureInstallation(ctx, EnsureInstallationParams(in)); err != nil {
+		return fmt.Errorf("ensure installation %d: %w", in.ID, err)
+	}
+	return nil
+}
+
 // DeleteInstallation removes an installation row. The ON DELETE CASCADE on
 // repos (and transitively doc_types and documents) wipes every subordinate row
 // in one statement. To also purge the search index, collect the installation's

@@ -45,6 +45,7 @@ const (
 type webhookStore interface {
 	RecordDelivery(ctx context.Context, deliveryID, event string) (bool, error)
 	UpsertInstallation(ctx context.Context, in store.InstallationInput) error
+	EnsureInstallation(ctx context.Context, in store.InstallationInput) error
 	DeleteInstallation(ctx context.Context, id int64) error
 	ListRepoIDsByInstallation(ctx context.Context, installationID int64) ([]int64, error)
 	GetRepo(ctx context.Context, owner, name string) (store.Repo, error)
