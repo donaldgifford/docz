@@ -343,7 +343,7 @@ for people:
 | `config_unparseable` | `invalid_config` | `.docz.yaml` is not valid YAML, then the parser's error with its line. |
 | `config_invalid` | `invalid_config` | `.docz.yaml` has a value docz does not accept, then the first problem `Validate` finds. It stops at one, so fixing it can uncover another. |
 | `config_incomplete` | `invalid_config` | `.docz.yaml` has no `types:` block, or whichever is missing, and docz needs it. The config may be from an older docz. Names the block and shows what to add. |
-| `access_missing` | `invalid_config` | This repository is private and its `.docz.yaml` has no `access:` block, so docz cannot tell who may read it. Shows the block to add. |
+| `access_missing` | `invalid_config` | This repository is private and its `.docz.yaml` has no `access:` block that names a scope, so docz cannot tell who may read it. Shows the block to add. |
 | `config_missing` | `failed` | Registered, but its `.docz.yaml` is gone. docz still serves the last ingest. |
 | `github_denied` | `failed` | GitHub refused the request (401, 403, or 404), with the status. |
 | `github_unavailable` | `failed` | GitHub did not answer, or answered with a 5xx or a rate limit. |
@@ -370,8 +370,9 @@ defaults:
 | `types` | every repository | 0 of 76 |
 | `access` | private repositories | 26 of 27 |
 
-- Any `access:` block will do, `public:read` included. The rule is that
-  someone chose who may read a private repository, not what they chose.
+- The `access:` block must name at least one scope. `public:read` will
+  do: the rule is that someone chose who may read a private repository,
+  not what they chose. An empty block does not say, so it does not count.
 - The other blocks stay optional. Requiring `index` or `wiki` would
   refuse repositories docz-api ingests correctly.
 - The rule applies to **every** ingest, whatever started it. If it were

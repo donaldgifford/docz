@@ -42,6 +42,7 @@ created: 2026-12-24
   - [Phase 8: Chart, runbooks, beta, and release](#phase-8-chart-runbooks-beta-and-release)
     - [Tasks](#tasks-7)
     - [Success Criteria](#success-criteria-7)
+- [Follow-up: a schema for .docz.yaml](#follow-up-a-schema-for-doczyaml)
 - [File Changes](#file-changes)
 - [Testing Plan](#testing-plan)
 - [Dependencies](#dependencies)
@@ -91,7 +92,8 @@ finds the ones it already lost, says why, and ingests them.
 ### Out of Scope
 
 - Any check that runs by itself.
-- A versioned schema for `.docz.yaml` (question 3).
+- A versioned schema for `.docz.yaml`. It is the fast follow at the end
+  of this document.
 - Admin tools in MCP, and any write to GitHub.
 - Reacting at once when a public repository becomes private. The rule
   applies at its next ingest.
@@ -117,7 +119,8 @@ tasks are checked off and its success criteria are met.
 | 8 | Chart, runbooks, beta, release | `minor` |
 
 Phases 1 and 2 are useful alone and change nothing a reader sees. Phases
-3 to 8 change behaviour and reach users together (question 1).
+3 to 8 change behaviour and are one pull request, with a commit or more
+per phase (question 1).
 
 Rules for every phase:
 
@@ -264,7 +267,8 @@ the ingest and the check both call.
   `config_incomplete`, `access_missing`), a message for people, and the
   original error wrapped.
 - [ ] Require `docs_dir` and `types` for every repository, and `access`
-  for a private one (question 4). The message shows the lines to add.
+  with at least one scope for a private one. `access: {}` and an empty
+  `scopes:` do not count. The message shows the lines to add.
 - [ ] `RepoSnapshot.Private`, set by `resolveHead` from the answer it
   already gets.
 - [ ] Split `RepoFetcher.Fetch` in two, the config and then the files, so
@@ -567,8 +571,9 @@ Everything needed to run it, tried on the homelab before the release.
   repository needs `access:`, a removed one is hidden and not deleted, and
   everyone is an admin without a login.
 - [ ] Add an `access:` block to the three private repositories the
-  homelab serves (question 5).
-- [ ] Cut a beta (question 2), with the chart's version and `appVersion`
+  homelab serves, with `scopes: [public:read]`, in a pull request to each
+  for review.
+- [ ] Cut a beta, with the chart's version and `appVersion`
   set to it.
 - [ ] On the homelab: grant the scope, sign in again, and run a check.
   Compare its counts with INV-0041's.
@@ -582,6 +587,8 @@ Everything needed to run it, tried on the homelab before the release.
   versions.
 - [ ] Merge with the label `minor`, and check the images, the chart, and
   the release notes.
+- [ ] Open the issue for the `.docz.yaml` schema and create its design
+  document, with what the check found on the homelab (see Follow-up).
 - [ ] Set DESIGN-0031 to Implemented and this document to Completed, and
   close #262.
 
@@ -600,6 +607,35 @@ Everything needed to run it, tried on the homelab before the release.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
+
+---
+
+## Follow-up: a schema for .docz.yaml
+
+A fast follow, started as soon as the `minor` is out. It gets its own
+design and plan, and is not needed for this one to be complete.
+
+**Why.** `.docz.yaml` has no version and no schema. A missing block is
+filled in without a word, so neither the CLI nor docz-api can tell an old
+config from a short one, and a release that changes the format cannot warn
+anyone. Phase 3's list of required blocks stands in for it until then.
+
+**What the design has to settle:**
+
+- How a config says which version it is, and what one with no version
+  means. Every config today has none.
+- One schema that the CLI, docz-api, and docz-site all check, so that
+  they agree.
+- What is a warning and what is an error, and how long a block or a type
+  that was removed, such as `plan`, only warns.
+- How a config is brought up to date: a command, or a message that shows
+  the change.
+
+**What it replaces here:** the required blocks in `CheckConfig`. The
+reasons on the page stay as they are.
+
+**What it starts from:** the errors and warnings the check records on the
+homelab in Phase 8.
 
 ---
 
@@ -668,7 +704,7 @@ Each phase lists its own tests. These hold across all of them:
 <!--docz:open-questions:start-->
 ## Open Questions
 
-For each, **a** is the recommendation.
+All settled on 2026-12-24.
 
 ### 1. How are the phases split into pull requests?
 
@@ -683,6 +719,8 @@ For each, **a** is the recommendation.
 - c. Everything in one `minor`, Phases 1 and 2 included. One release, and
   repositories go on being lost until it ships.
 
+> **Resolved 2026-12-24: (a).**
+
 ### 2. Is there a beta before the `minor`?
 
 - **a. Yes, a beta on the homelab.** *(recommendation)* The check, the
@@ -690,6 +728,8 @@ For each, **a** is the recommendation.
   and this release changes what happens when a repository is removed.
 - b. No. Release the `minor` and fix what the homelab shows with a
   `patch`.
+
+> **Resolved 2026-12-24: (a).**
 
 ### 3. When is the `.docz.yaml` schema designed?
 
@@ -700,6 +740,9 @@ For each, **a** is the recommendation.
 - b. Its own design now, built before Phase 3, so that Phase 3 uses it
   and no list is written. The page waits for it.
 - c. A ninth phase here.
+
+> **Resolved 2026-12-24: (a).** A fast follow: see
+> [Follow-up](#follow-up-a-schema-for-doczyaml).
 
 ### 4. Does an empty `access:` block count?
 
@@ -712,6 +755,8 @@ For each, **a** is the recommendation.
 - b. Yes, as the design says. The block is there, so someone thought
   of it.
 
+> **Resolved 2026-12-24: (a).** DESIGN-0031 is updated to match.
+
 ### 5. What goes in the `access:` block of the three private repositories already served?
 
 Everyone who can sign in to the homelab can read them today.
@@ -722,6 +767,8 @@ Everyone who can sign in to the homelab can read them today.
 - b. A narrower scope that you name, granted to a group in the scope map.
 - c. You do it yourself, before the beta.
 
+> **Resolved 2026-12-24: (a).**
+
 ### 6. How many worker slots are there during "Ingest all"?
 
 There are two, shared by ingests, exports, and checks.
@@ -731,6 +778,8 @@ There are two, shared by ingests, exports, and checks.
 - b. Raise it to four. Faster, with twice the memory and database
   connections in use.
 - c. Make it a setting, two by default.
+
+> **Resolved 2026-12-24: (a).**
 
 <!--docz:open-questions:end-->
 
