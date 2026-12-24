@@ -1,10 +1,9 @@
 ---
 name: docz
-description: >
-  Documentation lifecycle management with the docz CLI — RFCs, ADRs,
-  design docs, implementation plans, investigations, and runbooks.
-when_to_use: >
-  Creating, organizing, validating, or reviewing project documentation.
+description: >-
+  Documentation lifecycle management with the docz CLI — RFCs, ADRs, design
+  docs, implementation plans, investigations, and runbooks. Use when
+  creating, organizing, validating, or reviewing project documentation.
   Triggers on: docz, ADR, RFC, DESIGN doc, IMPL doc, INV doc, runbook,
   architecture decision record, "create a doc", "document this decision",
   "write a proposal", "validate the docs", "export the docs".
@@ -134,6 +133,8 @@ docz export html ADR-0004 --stdout
 
 - `docz:doc-recommender` — recommend the right doc type given a description of the work
 - `docz:doc-reviewer` — review a draft document for completeness and clarity
+
+If your client does not offer these agents, read `../../agents/doc-recommender.md` or `../../agents/doc-reviewer.md`, relative to this skill's directory, and follow it yourself. A review changes no files.
 
 ## Skills
 

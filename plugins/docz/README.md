@@ -29,6 +29,25 @@ or from [claude-skills](https://github.com/donaldgifford/claude-skills), which c
 /plugin install docz@donaldgifford-claude-skills
 ```
 
+### Codex
+
+The same marketplace works in [Codex](https://developers.openai.com/codex/):
+
+```bash
+codex plugin marketplace add donaldgifford/docz
+codex plugin add docz@docz
+```
+
+Codex puts the plugin's name in front of each skill's own, so
+`docz:create` is listed as `docz:docz:create`. Asking in plain language
+works too. Where Codex does not offer the plugin's two agents, the `docz`
+skill reads their instructions instead.
+
+Start a new session after installing. To update, run `codex plugin
+marketplace upgrade docz` and add the plugin again; to remove it, `codex
+plugin remove docz@docz`. Install it from one marketplace only, docz's or
+claude-skills', so no skill is listed twice.
+
 docz's marketplace also carries **docz-html** (a document as one standalone HTML page) and **docz-review** (a browser review of the documents queued in a turn).
 
 ## Skills

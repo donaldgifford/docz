@@ -1,10 +1,10 @@
 ---
 name: docz:list
-description: >
+description: >-
   List docz documents in the current repository, filtered by type or status.
-when_to_use: >
-  "what RFCs do we have", "show me open investigations", "list our ADRs",
-  "what docs exist", "show accepted decisions", "what's in Draft status".
+  Use when the user asks "what RFCs do we have", "show me open
+  investigations", "list our ADRs", "what docs exist", "show accepted
+  decisions", or "what's in Draft status".
 argument-hint: "[type] [status]"
 ---
 

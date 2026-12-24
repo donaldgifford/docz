@@ -1,13 +1,12 @@
 ---
 name: docz:create
-description: >
+description: >-
   Create a new docz document using the CLI — ADR, RFC, design doc,
-  investigation, implementation plan, or runbook.
-when_to_use: >
+  investigation, implementation plan, or runbook. Use when the user says
   "create an ADR for", "write up an RFC about", "start an investigation
-  into", "document this decision", "write a proposal for", "create a
-  design doc", "track implementation of", "open an investigation",
-  "write a runbook for".
+  into", "document this decision", "write a proposal for", "create a design
+  doc", "track implementation of", "open an investigation", or "write a
+  runbook for".
 allowed-tools: Bash(docz *)
 argument-hint: "<type> <title>"
 ---

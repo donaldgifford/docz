@@ -1,7 +1,10 @@
 ---
 name: docz:rust-docz
-description: Generate Rust API documentation (cargo doc) for the current crate or workspace and integrate with the docz wiki or website.
-when_to_use: User says "generate Rust API docs", "publish rustdoc to the wiki", "set up rust-docz", "/docz:rust-docz", or invokes the skill from a Cargo project.
+description: >-
+  Generate Rust API documentation (cargo doc) for the current crate or
+  workspace and integrate with the docz wiki or website. Use when the user
+  says "generate Rust API docs", "publish rustdoc to the wiki", "set up
+  rust-docz", "/docz:rust-docz", or invokes the skill from a Cargo project.
 allowed-tools: Read, Write, Bash(cargo:*), Bash(rustdoc:*)
 argument-hint: "[--output <dir>] [--crate <name>] [--public-only]"
 paths: "Cargo.toml"

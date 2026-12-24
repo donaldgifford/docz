@@ -631,6 +631,13 @@ jobs:
       - name: Set up just
         uses: extractions/setup-just@v4
 
+      # Listing skills needs no login, so the job has no OpenAI credential.
+      - name: Install Codex
+        run: npm install --global @openai/codex@0.180.0
+
+      - name: Check that Codex finds every skill
+        run: just plugin-codex
+
       # The hooks run ui/review/main.ts from source, which needs ui's
       # dependencies and the generated CLI schemas.
       - name: Install ui dependencies

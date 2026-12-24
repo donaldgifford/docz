@@ -27,6 +27,13 @@ path of a Windows browser under `/mnt/c/`). This path is documented and
 has not been tested. The `docz` CLI itself, and the `docz` and
 `docz-html` plugins, run on native Windows.
 
+**Codex is not supported yet.** The marketplace offers the plugin there
+and it installs, but Codex does not run a plugin's hooks until you trust
+them, and the review has not been tested there. Until the hooks run,
+`docz-review arm` names a document and queues nothing. `docz` and
+`docz-html` do work in Codex. See
+[issue 259](https://github.com/donaldgifford/docz/issues/259).
+
 ## Install
 
 Install the binary and docz with mise. Both come from the same

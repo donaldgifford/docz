@@ -1,12 +1,11 @@
 ---
 name: docz:show
-description: >
-  Show the resolved template for a docz document type.
-when_to_use: >
-  User wants to understand the structure of a doc type before creating one.
-  "show me the RFC template", "what sections does an IMPL doc have", "what
-  does an ADR look like", "show me the investigation template", "what goes
-  in a design doc".
+description: >-
+  Show the resolved template for a docz document type. Use when the user
+  wants to understand the structure of a doc type before creating one: "show
+  me the RFC template", "what sections does an IMPL doc have", "what does an
+  ADR look like", "show me the investigation template", "what goes in a
+  design doc".
 argument-hint: "<type>"
 ---
 

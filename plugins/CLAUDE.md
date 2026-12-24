@@ -40,6 +40,17 @@ installs from `main`.
 - **CI** (the `plugin` job) checks every `plugin.json` has a name, version,
   and description, and that every marketplace source exists. markdownlint
   does not run over `plugins/`.
+- **Codex reads the same marketplace** and the same `plugin.json` files
+  (issue #259), so there is no Codex manifest and nothing to generate.
+  What it does differently: it ignores `when_to_use`, so a skill's trigger
+  phrases go in `description`; it substitutes no `$ARGUMENTS`; it is not known
+  to load plugin agents, so the `docz` skill points at their files; it lists a skill as `<plugin>:<name>`; and it runs no
+  plugin hook until the user trusts it. **docz-review is not supported
+  there** until its hooks have been tested. `just plugin-codex`
+  (`plugins/tests/codex.test.ts`, also in the `plugin` job, which pins the
+  Codex version) installs every plugin into a temporary `CODEX_HOME` and
+  compares what Codex lists with the `SKILL.md` files here; it needs
+  `codex` on `PATH` and no login.
 - **Windows** (DESIGN-0030 part 5, IMPL-0034 Phase 5). `docz` and
   `docz-html` work on native Windows, since they only run the `docz` CLI,
   which has a Windows build from v2.8.0 (`docz_windows_amd64.zip` and
@@ -103,7 +114,7 @@ created. It is three pieces, and `ui/CLAUDE.md` has the detail.
 docz-html (DESIGN-0025, IMPL-0028) turns one docz document into one
 standalone HTML page in docz's theme. `docz export html` makes the page
 (`pkg/export/html`, above); the plugin, the marketplace's second, with its
-own version in `plugin.json` (0.3.2), is at **stage 2**: a skill that
+own version in `plugin.json` (0.3.3), is at **stage 2**: a skill that
 validates, runs the command, reports the page, and improves a page through
 the document's **markdown**, never its HTML. `references/layout.md`
 (region kind to tab and component) and `widgets.md` (the closed YAML of
