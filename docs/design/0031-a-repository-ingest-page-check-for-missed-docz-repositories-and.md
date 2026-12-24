@@ -380,9 +380,11 @@ defaults:
 - A registered private repository without the block becomes
   `invalid_config` at its next ingest and goes on serving its previous
   one (question 12). There are three on the homelab.
-- `docz init` does not write an `access:` block. It should write one
-  commented out, saying a private repository needs it, so that the
-  choice is still made by a person.
+- `docz init` already writes an active `access:` block with
+  `public:read`, so a repository started with a current docz passes this
+  rule without anyone choosing. Its comment now says what that means for
+  a private repository. The configs without a block are from an older
+  docz. (An earlier version of this design said `docz init` wrote none.)
 - This list lives in docz-api until `.docz.yaml` has a schema.
 
 ### 4. Recording every ingest
@@ -686,8 +688,8 @@ This works with MCP off, as long as a trusted issuer is configured.
 
 ### Command line
 
-`docz-api -onboard` stays as it is. `docz init` gains a commented
-`access:` block.
+`docz-api -onboard` stays as it is. The `access:` block `docz init`
+writes gains a comment about private repositories.
 
 ### Library
 

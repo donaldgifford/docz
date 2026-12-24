@@ -283,32 +283,36 @@ the ingest and the check both call.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/ingest/config.go`: `CheckConfig(raw, private)` returns
+- [x] `internal/ingest/config.go`: `CheckConfig(raw, private)` returns
   the config, its warnings, and an error. `Run` calls it in place of
   `loadConfig` and `Validate`.
-- [ ] Find the blocks a file really has by decoding it to a map, before
+- [x] Find the blocks a file really has by decoding it to a map, before
   defaults are applied.
-- [ ] `ConfigError`, with a code (`config_unparseable`, `config_invalid`,
+- [x] `ConfigError`, with a code (`config_unparseable`, `config_invalid`,
   `config_incomplete`, `access_missing`), a message for people, and the
-  original error wrapped.
-- [ ] Require `docs_dir` and `types` for every repository, and `access`
+  original error wrapped. The type is declared in
+  `internal/queue/errors.go`, because the worker reads its code and
+  `internal/ingest` imports that package.
+- [x] Require `docs_dir` and `types` for every repository, and `access`
   with at least one scope for a private one. `access: {}` and an empty
   `scopes:` do not count. The message shows the lines to add.
-- [ ] `RepoSnapshot.Private`, set by `resolveHead` from the answer it
-  already gets.
-- [ ] Split `RepoFetcher.Fetch` in two, the config and then the files, so
+- [x] `RepoHead.Private`, set by `resolveHead` from the answer it
+  already gets. It is on the new `RepoHead` and not on `RepoSnapshot`,
+  since the config is judged before there is a snapshot.
+- [x] Split `RepoFetcher.Fetch` in two, the config and then the files, so
   that `Run` judges the config before any document is fetched. A refused
   config then costs four requests and not a whole repository.
-- [ ] `internal/queue/worker.go`: a `ConfigError` returns
+- [x] `internal/queue/worker.go`: a `ConfigError` returns
   `asynq.SkipRetry` and logs its code.
-- [ ] `docz_yaml.tmpl`: a commented `access:` block that says a private
-  repository needs one and what `public:read` means. Regenerate the
+- [x] `docz_yaml.tmpl`: the `access:` block's comment says a private
+  repository needs one and what `public:read` means. The block itself was
+  already there and active, which this plan had wrong, and stays so. Regenerate the
   goldens that hold the file, except the parity ones, which are never
   re-captured: a difference there is recorded as a permitted one.
-- [ ] Unit tests: a table of configs, private and public, with the code
+- [x] Unit tests: a table of configs, private and public, with the code
   each gives, including an empty `types:`, `access: {}`, and duplicate
   keys.
-- [ ] Check every fixture in `test/` and `internal/` that an ingest reads,
+- [x] Check every fixture in `test/` and `internal/` that an ingest reads,
   and give a private one an `access:` block.
 
 <!--docz:tasks:end-->
@@ -323,6 +327,13 @@ the ingest and the check both call.
   nothing private written down: 0 public ones refused, and 26 private
   ones refused, each with `access_missing`.
 - `docz init` in an empty directory still gives a config that validates.
+
+#### Phase 3 results
+
+Measured on 2026-12-24 over the 76 configs, with nothing private kept:
+all 49 public ones pass, and of the 27 private ones 26 are refused, each
+with `access_missing`. That matches what DESIGN-0031 counted. A new
+`docz init` validates, and no golden held the template's comment.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
@@ -689,7 +700,7 @@ homelab in Phase 8.
 | `internal/oauth/server.go`, `token.go` | Modify | 6 | Never grant `docz:admin` |
 | `cmd/docz-api/main.go`, `authn.go`, `runner.go` | Modify | 3 to 6 | Wiring |
 | `api/openapi.yaml` | Modify | 6 | 1.9.0 |
-| `pkg/doczcore/doctemplate/templates/docz_yaml.tmpl` | Modify | 3 | A commented `access:` block |
+| `pkg/doczcore/doctemplate/templates/docz_yaml.tmpl` | Modify | 3 | The `access:` block's comment |
 | `ui/src/routes/admin-repos.tsx` | Create | 7 | The page |
 | `ui/src/app/router.tsx`, `AppShell.tsx` | Modify | 7 | The route and the sidebar entry |
 | `ui/src/lib/session.ts`, `ui/src/api/fetcher.ts` | Modify | 7 | `isAdmin`, `ForbiddenError` |
