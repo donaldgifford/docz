@@ -23,6 +23,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(investigation)* INV-0041, repositories docz-api never ingests
 - *(design)* DESIGN-0031, a repository ingest page
 - *(design)* Record the answers for DESIGN-0031 and INV-0041
+- *(design)* Settle DESIGN-0031 questions 12 and 13
 
 ## [2.8.1] - 2026-12-16
 
