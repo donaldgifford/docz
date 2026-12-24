@@ -84,6 +84,10 @@ func AnonymousMiddleware() func(http.Handler) http.Handler {
 			Subject:  AnonymousSubject,
 			Login:    AnonymousSubject,
 		},
+		// Without a login there is nobody to tell apart, so everyone is an
+		// admin (DESIGN-0031 §7). Which repositories it reads is not decided
+		// by scopes.
+		Scopes: []string{auth.ScopeAdmin},
 	}
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

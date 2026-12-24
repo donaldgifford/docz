@@ -58,18 +58,6 @@ func (s *Store) EnsureInstallation(ctx context.Context, in InstallationInput) er
 	return nil
 }
 
-// DeleteRepo removes one repo by owner/name (CASCADE wipes its doc_types and
-// documents) and returns the deleted repo's id so the caller can purge the same
-// documents from the search index. A missing repo surfaces as pgx.ErrNoRows for
-// the caller to treat as already-absent.
-func (s *Store) DeleteRepo(ctx context.Context, owner, name string) (int64, error) {
-	id, err := s.q.DeleteRepoByOwnerName(ctx, DeleteRepoByOwnerNameParams{Owner: owner, Name: name})
-	if err != nil {
-		return 0, fmt.Errorf("delete repo %s/%s: %w", owner, name, err)
-	}
-	return id, nil
-}
-
 // RecordDelivery records a webhook delivery id for idempotency. It returns
 // isNew=true when the delivery was newly inserted and false when it was already
 // present (a replayed or duplicate delivery), so the webhook handler can treat

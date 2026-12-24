@@ -165,22 +165,23 @@ func splitTrimmed(raw string) []string {
 
 // validateMCP checks the MCP, OAuth, and authorization settings. The scope
 // map, the rate limit, the TTLs, and a signing key that is set are judged
-// whenever present; the issuer, the key, and the site URL are required only
-// while MCP is on, and the key and the site only with a login to consent
-// through (DESIGN-0023 question 4).
+// whenever present. The issuer gives the audience every token names, so it is
+// required while any token is accepted; the key and the site URL are required
+// only while MCP is on with a login to consent through (DESIGN-0023 question 4).
 func validateMCP(errs *[]string, c *Config) {
 	validateMCPBounds(errs, c)
 	validateOAuth(errs, &c.OAuth)
 
-	if !c.MCP.Enabled {
+	if !c.AcceptsTokens() {
 		return
 	}
 
 	if err := validateIssuerURL(c.OAuth.Issuer, false); err != nil {
-		*errs = append(*errs, fmt.Sprintf("OAUTH_ISSUER: %v when MCP_ENABLED is set (defaults to AUTH_REDIRECT_BASE)", err))
+		*errs = append(*errs, fmt.Sprintf(
+			"OAUTH_ISSUER: %v when MCP_ENABLED or OAUTH_TRUSTED_ISSUERS is set (defaults to AUTH_REDIRECT_BASE)", err))
 	}
 
-	if c.AuthDisabled() {
+	if !c.MCP.Enabled || c.AuthDisabled() {
 		return
 	}
 

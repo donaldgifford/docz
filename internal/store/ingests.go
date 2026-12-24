@@ -167,11 +167,107 @@ func (s *Store) ListHiddenRepoIDs(ctx context.Context) ([]int64, error) {
 // ListTrackedRepos returns every repository with a docz config that docz-api
 // knows of, ingested or not, hidden ones included. It is for admins only.
 func (s *Store) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, error) {
-	rows, err := s.q.ListTrackedRepos(ctx)
+	rows, err := s.q.ListTrackedRepos(ctx, ListTrackedReposParams{})
 	if err != nil {
 		return nil, fmt.Errorf("list tracked repos: %w", err)
 	}
 	return rows, nil
+}
+
+// GetTrackedRepo returns one of the repositories ListTrackedRepos lists, or
+// ErrNotFound.
+func (s *Store) GetTrackedRepo(ctx context.Context, owner, name string) (ListTrackedReposRow, error) {
+	rows, err := s.q.ListTrackedRepos(ctx, ListTrackedReposParams{Owner: textOrNull(owner), Name: textOrNull(name)})
+	if err != nil {
+		return ListTrackedReposRow{}, fmt.Errorf("get tracked repo %s/%s: %w", owner, name, err)
+	}
+	if len(rows) == 0 {
+		return ListTrackedReposRow{}, ErrNotFound
+	}
+	return rows[0], nil
+}
+
+// QueuedIngest is a repository marked as queued, and what the mark replaced.
+type QueuedIngest struct {
+	InstallationID int64
+	Owner, Name    string
+
+	was    ListTrackedReposRow
+	marked pgtype.Timestamptz // not valid when nothing was replaced
+}
+
+// QueueIngest marks a tracked repository as queued, before its job is enqueued:
+// afterwards, the mark could land on top of what the job wrote. It returns
+// ErrNotFound for a repository docz-api does not track. One whose ingest is
+// waiting or running is left as it is.
+func (s *Store) QueueIngest(ctx context.Context, owner, name string) (*QueuedIngest, error) {
+	was, err := s.GetTrackedRepo(ctx, owner, name)
+	if err != nil {
+		return nil, err
+	}
+	q := &QueuedIngest{InstallationID: was.InstallationID, Owner: owner, Name: name, was: was}
+	q.marked, err = s.q.MarkIngestQueued(ctx, MarkIngestQueuedParams{
+		Owner: owner, Name: name, InstallationID: was.InstallationID,
+	})
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return nil, fmt.Errorf("queue ingest of %s/%s: %w", owner, name, err)
+	}
+	return q, nil
+}
+
+// UnqueueIngest puts back the state QueueIngest replaced, for a job that could
+// not be enqueued.
+func (s *Store) UnqueueIngest(ctx context.Context, q *QueuedIngest) error {
+	if !q.marked.Valid {
+		return nil
+	}
+	if err := s.q.UnmarkIngestQueued(ctx, UnmarkIngestQueuedParams{
+		Owner: q.Owner, Name: q.Name, MarkedAt: q.marked,
+		State: q.was.State, Reason: q.was.Reason, Message: q.was.Message,
+	}); err != nil {
+		return fmt.Errorf("unqueue ingest of %s/%s: %w", q.Owner, q.Name, err)
+	}
+	return nil
+}
+
+// ErrStillVisible is RemoveRepo's refusal: only a repository the GitHub App can
+// no longer see may be removed.
+var ErrStillVisible = errors.New("repository is not in the state not_visible")
+
+// RemoveRepo deletes a repository the App can no longer see, with everything
+// ingested from it, and returns its id so the caller can purge the search index:
+// 0 when it was never ingested. The state is judged under a lock, in the
+// transaction that deletes. It returns ErrNotFound for a repository docz-api
+// does not track, and ErrStillVisible for one in any other state.
+func (s *Store) RemoveRepo(ctx context.Context, owner, name string) (repoID int64, err error) {
+	err = s.inTx(ctx, func(q *Queries) error {
+		state, err := q.LockIngestState(ctx, LockIngestStateParams{Owner: owner, Name: name})
+		if errors.Is(err, pgx.ErrNoRows) {
+			// A registered repository without a row of its own reads as ingested.
+			if _, err := q.GetRepoByOwnerName(ctx, GetRepoByOwnerNameParams{Owner: owner, Name: name}); err != nil {
+				if errors.Is(err, pgx.ErrNoRows) {
+					return ErrNotFound
+				}
+				return err
+			}
+			return ErrStillVisible
+		}
+		if err != nil {
+			return err
+		}
+		if IngestState(state) != IngestNotVisible {
+			return ErrStillVisible
+		}
+		repoID, err = q.DeleteRepoByOwnerName(ctx, DeleteRepoByOwnerNameParams{Owner: owner, Name: name})
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return err
+		}
+		return q.DeleteRepoIngest(ctx, DeleteRepoIngestParams{Owner: owner, Name: name})
+	})
+	if err != nil {
+		return 0, fmt.Errorf("remove repo %s/%s: %w", owner, name, err)
+	}
+	return repoID, nil
 }
 
 // maxMessage bounds a recorded message. One from a config can quote the file it

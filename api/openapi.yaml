@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: docz-api
-  version: 1.8.0
+  version: 1.9.0
   description: |
     HTTP contract for docz-api's `/api/v1` read and search surface, plus the
     site auth endpoints and the GitHub webhook receiver. Hand-authored and kept
@@ -26,6 +26,10 @@ tags:
       docz-api's own authorization server and the consent endpoints
       (DESIGN-0023 §5), present only while `MCP_ENABLED` is true and a
       login exists.
+  - name: admin
+    description: |
+      Where every repository's ingest stands, and the actions on it
+      (DESIGN-0031). Each operation needs the `docz:admin` scope.
 security:
   - sessionCookie: []
   - bearerToken: []
@@ -385,6 +389,122 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+  /api/v1/admin/repos:
+    get:
+      tags: [admin]
+      operationId: listAdminRepos
+      summary: List every repository with a docz config, ingested or not.
+      description: |
+        Every repository docz-api knows to have a docz config, whatever the
+        caller may read, and the latest check. It opens no document. Not
+        paged. It starts nothing: only `POST /api/v1/admin/repos/check`
+        looks for repositories.
+      responses:
+        "200":
+          description: The repositories, by owner and name, and the latest check.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminRepoList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/admin/repos/check:
+    post:
+      tags: [admin]
+      operationId: startRepoCheck
+      summary: Look for docz repositories docz-api has not ingested.
+      description: |
+        Starts a check in the background, or returns the one in progress. It
+        compares what the GitHub App can see with what docz-api serves,
+        and records each repository that has a `.docz.yaml` with the reason it
+        is not ingested. It ingests nothing. Poll
+        `GET /api/v1/admin/repos` for its progress.
+      responses:
+        "202":
+          description: The check in progress.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepoCheck"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/admin/repos/ingest:
+    post:
+      tags: [admin]
+      operationId: ingestAllRepos
+      summary: Ingest every repository in the state `not_ingested`.
+      description: |
+        Queues the same ingest a push does for each of them. A repository in
+        any other state is left alone: an invalid config or a failure needs a
+        look first.
+      responses:
+        "202":
+          description: How many were queued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IngestAllResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /api/v1/admin/repos/{owner}/{name}/ingest:
+    parameters:
+      - $ref: "#/components/parameters/Owner"
+      - $ref: "#/components/parameters/Name"
+    post:
+      tags: [admin]
+      operationId: ingestRepo
+      summary: Ingest one repository, again or for the first time.
+      description: |
+        Queues the same ingest a push does. A request while one is waiting
+        joins it, and one while it is running has no effect. `404` for a
+        repository docz-api does not know to have a docz config: a check is
+        how one gets in.
+      responses:
+        "202":
+          description: The repository, now queued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminRepo"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/admin/repos/{owner}/{name}:
+    parameters:
+      - $ref: "#/components/parameters/Owner"
+      - $ref: "#/components/parameters/Name"
+    delete:
+      tags: [admin]
+      operationId: removeRepo
+      summary: Delete a repository the GitHub App can no longer see.
+      description: |
+        Deletes everything ingested from it, from the database and the search
+        index. Nothing in GitHub changes. Only a repository in the state
+        `not_visible` can be removed; any other is a `409`.
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: The App can still see the repository.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/v1/auth/session:
     get:
       tags: [auth]
@@ -742,11 +862,12 @@ components:
         An OAuth 2.1 access token (DESIGN-0023): a JWT minted by docz-api's
         authorization server or by an issuer in `OAUTH_TRUSTED_ISSUERS`, with
         `aud` set to `<OAUTH_ISSUER>/mcp`. Accepted on every `/api/v1`
-        operation beside the cookie and on `/mcp`, only while `MCP_ENABLED`
-        is true; otherwise the header is ignored and the cookie decides. A
-        token that fails verification is a `401` carrying
-        `WWW-Authenticate: Bearer resource_metadata="<OAUTH_ISSUER>/.well-known/oauth-protected-resource", scope="public:read"`,
-        and a bad token never falls through to the cookie. The token's
+        operation beside the cookie while `MCP_ENABLED` is true or
+        `OAUTH_TRUSTED_ISSUERS` is set, docz-api's own only with the first;
+        otherwise the header is ignored and the cookie decides. A
+        token that fails verification is a `401`, carrying
+        `WWW-Authenticate: Bearer resource_metadata="<OAUTH_ISSUER>/.well-known/oauth-protected-resource", scope="public:read"`
+        while `MCP_ENABLED` is true, and a bad token never falls through to the cookie. The token's
         `scope` (or `scp`) claim is the principal's scopes.
   parameters:
     AuthorizationID:
@@ -815,6 +936,15 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: |
+        The caller does not hold `docz:admin`, or holds only a token docz-api
+        itself issued, which is never an admin's. Also a browser request from
+        another origin.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
     Redirect:
       description: A 302 redirect; the target is carried in the Location header.
       headers:
@@ -843,6 +973,164 @@ components:
           type: string
           description: Human-readable error message.
           example: repo not found
+    AdminRepoList:
+      description: Every tracked repository, and the latest check.
+      type: object
+      additionalProperties: false
+      required: [check, repos]
+      properties:
+        check:
+          description: The latest check, or null before the first one.
+          anyOf:
+            - $ref: "#/components/schemas/RepoCheck"
+            - type: "null"
+        repos:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminRepo"
+    AdminRepo:
+      description: One repository with a docz config, and where its ingest stands.
+      type: object
+      additionalProperties: false
+      required: [owner, name, state, registered, visible, hidden, private, archived, reason, message, warnings, public_read,
+        doc_count, last_ingested_at, last_attempt_at, checked_at, updated_at]
+      properties:
+        owner:
+          type: string
+          example: acme
+        name:
+          type: string
+          example: platform
+        state:
+          type: string
+          enum: [not_ingested, invalid_config, queued, running, ingested, failed, not_visible]
+          description: |
+            What happened last. Whether docz-api serves the repository is
+            `registered` and `hidden`: one whose latest ingest failed still
+            serves the one before.
+          example: not_ingested
+        registered:
+          type: boolean
+          description: Ingested at least once, so docz-api holds its documents.
+        visible:
+          type: boolean
+          description: The GitHub App could see it when docz-api last looked.
+        hidden:
+          type: boolean
+          description: Kept, and shown to no reader until its next ingest.
+        private:
+          type: boolean
+          description: Private or internal on GitHub.
+        archived:
+          type: boolean
+          description: Archived on GitHub.
+        reason:
+          type: string
+          enum: ["", never_ingested, visible_again, config_unparseable, config_invalid, config_incomplete, access_missing,
+            config_missing, github_denied, github_unavailable, repo_too_large, removed, unreachable, internal]
+          description: Why the state needs attention; empty when it does not.
+          example: never_ingested
+        message:
+          type: string
+          description: |
+            The reason for a person to read, up to 2 KB. It can quote the
+            repository's `.docz.yaml`, so show it as text and never as markup.
+        warnings:
+          type: array
+          description: What docz would warn about in the config, whatever the state.
+          items:
+            type: string
+        public_read:
+          type: boolean
+          description: Its `access.scopes` holds `public:read`, so everyone who can sign in may read it.
+        doc_count:
+          type: integer
+          format: int64
+          description: Documents held from its last ingest.
+        last_ingested_at:
+          type: [string, "null"]
+          format: date-time
+          description: When an ingest last succeeded.
+        last_attempt_at:
+          type: [string, "null"]
+          format: date-time
+          description: When an ingest last started or ended.
+        checked_at:
+          type: [string, "null"]
+          format: date-time
+          description: When a check last read its config.
+        updated_at:
+          type: [string, "null"]
+          format: date-time
+          description: When the state was last written; null for a repository last ingested before states were kept.
+    RepoCheck:
+      description: One look for docz repositories docz-api has not ingested.
+      type: object
+      additionalProperties: false
+      required: [id, status, requested_by, started_at, finished_at, message, counts]
+      properties:
+        id:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum: [running, succeeded, partial, failed]
+          description: |
+            `partial` found what it could: part of GitHub's answer was
+            missing, and `message` says which.
+          example: succeeded
+        requested_by:
+          type: string
+          description: Who asked for it.
+          example: octocat
+        started_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: [string, "null"]
+          format: date-time
+          description: Null while it runs.
+        message:
+          type: string
+          description: What went wrong; empty when nothing did.
+        counts:
+          $ref: "#/components/schemas/RepoCheckCounts"
+    RepoCheckCounts:
+      description: A check's progress while it runs, and its result afterwards.
+      type: object
+      additionalProperties: false
+      required: [visible, registered, probed, with_config, errors]
+      properties:
+        visible:
+          type: integer
+          format: int32
+          description: Repositories the App can see.
+        registered:
+          type: integer
+          format: int32
+          description: Repositories docz-api holds documents of.
+        probed:
+          type: integer
+          format: int32
+          description: The others, whose config was looked for.
+        with_config:
+          type: integer
+          format: int32
+          description: Of those probed, the ones that have a `.docz.yaml`.
+        errors:
+          type: integer
+          format: int32
+          description: Of those probed, the ones that could not be read.
+    IngestAllResult:
+      description: The result of asking for every repository that was not ingested.
+      type: object
+      additionalProperties: false
+      required: [queued]
+      properties:
+        queued:
+          type: integer
+          description: How many ingests were queued.
+          example: 45
     RepoSummary:
       description: A repository in a listing, without its doc types.
       type: object
@@ -1333,9 +1621,11 @@ components:
           description: |
             The scopes the principal holds (DESIGN-0023 §7): `public:read`
             plus whatever `AUTHZ_SCOPE_MAP` grants for a cookie session, the
-            token's `scope` claim for a bearer, and empty for the anonymous
-            identity, which sees every repository. A repository is visible
-            when its `access.scopes` holds any of them.
+            token's `scope` claim for a bearer, and `docz:admin` for the
+            anonymous identity, which sees every repository. A repository is
+            visible when its `access.scopes` holds any of them. `docz:admin`
+            opens the `admin` operations and no repository; a token docz-api
+            issued never has it.
           items:
             type: string
           example: ['public:read']

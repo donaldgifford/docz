@@ -80,8 +80,13 @@ func (s *Store) UnfinishedCheck(ctx context.Context) (RepoCheck, error) {
 	return check, nil
 }
 
-// LatestCheck returns the newest check, or pgx.ErrNoRows before the first.
+// LatestCheck returns the newest check, or pgx.ErrNoRows before the first. One
+// left behind by a process that died is failed first, so that nobody waits for
+// it.
 func (s *Store) LatestCheck(ctx context.Context) (RepoCheck, error) {
+	if err := s.q.FailInterruptedChecks(ctx); err != nil {
+		return RepoCheck{}, fmt.Errorf("fail interrupted checks: %w", err)
+	}
 	check, err := s.q.GetLatestCheck(ctx)
 	if err != nil {
 		return RepoCheck{}, fmt.Errorf("get latest check: %w", err)

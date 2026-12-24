@@ -13,6 +13,9 @@ import (
 	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 )
 
+// ScopeAdmin is the scope the admin endpoints ask for; see auth.ScopeAdmin.
+const ScopeAdmin = auth.ScopeAdmin
+
 // ScopesFor computes a person's scopes (DESIGN-0023 §7): public:read, which
 // every principal holds, plus whatever the scope map grants for
 // `<provider>:group:<g>` over the identity's groups and for

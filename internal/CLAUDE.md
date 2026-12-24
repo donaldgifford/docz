@@ -187,6 +187,25 @@ enqueues no ingest.
   installations, paged listings, renames, both GraphQL queries, and failures by
   path. Use it rather than a new stub transport.
 
+## The admin endpoints
+
+`internal/adminapi` (DESIGN-0031, IMPL-0035 Phase 6) is `/api/v1/admin/repos`,
+mounted through `Handler.Mount`'s extras. Who gets in is in
+`internal/oauth/CLAUDE.md`.
+
+- They report on every tracked repository, whatever the caller may read, and
+  must never return anything from inside a document.
+- **`QueueIngest` marks before the job is enqueued**, because the worker could
+  otherwise finish first and be overwritten; `UnqueueIngest` puts the old
+  state back if the enqueue fails, unless something was written since.
+- **`RemoveRepo` is the only code that deletes a `repos` row.** It judges the
+  state under a row lock in the transaction that deletes, so a repository seen
+  again a moment before is a 409. A search index that then cannot be purged is
+  logged and not an error: nothing can reach what is left in it.
+- Work after an accepted change uses a context the caller cannot cancel.
+- `cmd/docz-api/routes.go` (`newSurface`) builds every route, so a test can
+  serve what the server serves.
+
 ## Renovate
 
 - `go.mod` updates are PR'd by Renovate's Go module manager.

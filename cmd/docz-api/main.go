@@ -20,21 +20,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/chi/v5/middleware"
-
 	"github.com/donaldgifford/docz/v2/api"
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/authhttp"
 	"github.com/donaldgifford/docz/v2/internal/config"
 	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
 	"github.com/donaldgifford/docz/v2/internal/queue"
 	"github.com/donaldgifford/docz/v2/internal/search"
 	"github.com/donaldgifford/docz/v2/internal/session"
 	"github.com/donaldgifford/docz/v2/internal/store"
 	"github.com/donaldgifford/docz/v2/internal/telemetry"
-	"github.com/donaldgifford/docz/v2/internal/webhook"
 	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
 )
 
@@ -235,55 +228,10 @@ func runServer(
 		"worker_concurrency", workerConcurrency,
 	)
 
-	router := newRouter([]namedChecker{
-		{name: "postgres", check: st.Ping},
-		{name: "meilisearch", check: searchClient.Health},
-		{name: "redis", check: queueClient.Ping},
+	router := newSurface(cfg, &surfaceDeps{
+		store: st, search: searchClient, queue: queueClient, sessions: sessionStore,
+		tokens: tokens, authServer: authServer, providers: providers,
 	})
-	// The Prometheus scrape endpoint sits alongside the probes, outside the auth
-	// gate (pull-based, typically scraped on the internal network).
-	if cfg.Telemetry.MetricsEnabled {
-		router.Handle("/metrics", telemetry.MetricsHandler())
-	}
-	// The /api/v1 gate: authentication (a bearer, the cookie, or the anonymous
-	// principal) composed over the authorize seam, which resolves the allowed
-	// repositories from the principal's scopes. See buildGate.
-	gate := buildGate(cfg, st, sessionStore, tokens)
-	// With MCP on, /mcp is mounted here and the /api/v1 gate gains the
-	// token-only rate limiter (DESIGN-0023 §8).
-	gate = mountMCP(router, cfg, st, searchClient, gate)
-	authHandler := authhttp.New(
-		auth.NewRegistry(providers), sessionStore, st, []byte(cfg.Session.Secret.Reveal()),
-	)
-	// The read/search API plus the two session-gated auth endpoints share the
-	// gate, as do the consent endpoints when the authorization server is on.
-	extras := []func(chi.Router){authHandler.MountAPI}
-	if authServer != nil {
-		extras = append(extras, authServer.MountAPI)
-	}
-	httpapi.NewHandlerWithSearch(st, searchClient).
-		WithConfluenceExport(confluenceClient != nil).
-		Mount(router, gate, extras...)
-	if authServer != nil {
-		// The metadata documents and the three OAuth endpoints are public by
-		// definition: the client has no token yet.
-		authServer.MountPublic(router)
-		slog.Info("authorization server mounted", "issuer", cfg.OAuth.Issuer, "consent", cfg.OAuth.SiteURL+"/oauth/consent")
-	}
-	if !cfg.AuthDisabled() {
-		// /auth/login and /auth/callback are public (state is their CSRF guard).
-		// Under none-mode there is no provider to redirect to, so the routes are
-		// left unmounted and 404 — the absent-route precedent from search.
-		authHandler.MountPublic(router)
-	}
-
-	// The GitHub webhook receiver sits outside /api/v1 and the auth gate: it is
-	// authenticated by its HMAC signature, not a session. It inherits the
-	// router's RequestID + Recoverer middleware and enqueues onto the same queue.
-	webhookHandler := webhook.New(
-		[]byte(cfg.GitHub.WebhookSecret.Reveal()), st, queueClient,
-	)
-	router.Post("/webhooks/github", webhookHandler.ServeHTTP)
 
 	return serveWithWorker(cfg.HTTP.Addr, router, worker, queueClient)
 }
@@ -404,26 +352,6 @@ func newLogger(cfg config.LogConfig) (*slog.Logger, error) {
 	default:
 		return nil, fmt.Errorf("invalid log format %q", cfg.Format)
 	}
-}
-
-// newRouter builds the base chi router with the liveness and readiness probes.
-// The /api/v1 read routes are mounted onto it by the caller so they sit behind
-// the authorize middleware while the probes stay open.
-func newRouter(checkers []namedChecker) chi.Router {
-	r := chi.NewRouter()
-	r.Use(middleware.RequestID)
-	// RequestLogger + Instrument sit outside Recoverer so a recovered panic is
-	// still logged and metered as a 500; probe paths are skipped inside them.
-	r.Use(telemetry.RequestLogger(slog.Default()))
-	r.Use(telemetry.Instrument())
-	r.Use(middleware.Recoverer)
-	r.Get("/healthz", handleHealthz)
-	r.Get("/readyz", handleReadyz(checkers))
-	// The OpenAPI contract is public (outside the /api/v1 auth gate) so consumers
-	// like the docz-site can fetch the machine contract without a session. There
-	// is no /docs UI page (IMPL-0002 OQ-3d); this raw spec is the only surface.
-	r.Get("/openapi.yaml", handleOpenAPISpec)
-	return r
 }
 
 // handleOpenAPISpec serves the embedded OpenAPI contract (api.Spec) verbatim,

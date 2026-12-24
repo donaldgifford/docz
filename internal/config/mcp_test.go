@@ -209,6 +209,32 @@ func TestLoadMCPInvalid(t *testing.T) {
 	}
 }
 
+// A trusted issuer's tokens are accepted without MCP, and need an issuer for
+// their audience, but no key, site, or login.
+func TestLoadTrustedIssuerWithoutMCP(t *testing.T) {
+	env := validEnv()
+	env["OAUTH_TRUSTED_ISSUERS"] = "https://keycloak.example/realms/docz"
+	env["OAUTH_ISSUER"] = "https://docz-api.example"
+	cfg, err := load(t, env)
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if !cfg.AcceptsTokens() || cfg.MCP.Enabled || cfg.OAuth.Audience() != "https://docz-api.example/mcp" {
+		t.Errorf("AcceptsTokens = %v, MCP = %v, audience = %q", cfg.AcceptsTokens(), cfg.MCP.Enabled, cfg.OAuth.Audience())
+	}
+
+	env["OAUTH_ISSUER"] = "http://docz-api.example"
+	if _, err := load(t, env); err == nil || !strings.Contains(err.Error(), "OAUTH_ISSUER: must be https") {
+		t.Errorf("Load with an http issuer = %v, want it refused", err)
+	}
+
+	delete(env, "OAUTH_TRUSTED_ISSUERS")
+	cfg, err = load(t, env)
+	if err != nil || cfg.AcceptsTokens() {
+		t.Errorf("Load with neither = accepts %v, %v; the issuer is unused, so not judged", cfg.AcceptsTokens(), err)
+	}
+}
+
 func TestLoadMCPSigningKeyIsRedacted(t *testing.T) {
 	cfg, err := load(t, mcpEnv(t))
 	if err != nil {
@@ -240,6 +266,10 @@ func TestParseScopeMap(t *testing.T) {
 		{name: "a write scope", raw: "github:group:a=impl:write", wantErr: `action "write" is reserved`},
 		{name: "the export's scope", raw: "github:group:a=confluence:write", wantErr: "a mapping cannot grant a write action"},
 		{name: "a bad audience", raw: "github:group:a=My_Team:read", wantErr: "must match"},
+		{name: "admin", raw: "github:login:a=docz:admin; keycloak:group:b=team:read,docz:admin"},
+		{name: "admin of something else", raw: "github:group:a=team:admin", wantErr: `action "admin"`},
+		{name: "write as docz", raw: "github:group:a=docz:write", wantErr: `action "write" is reserved`},
+		{name: "admin spelled otherwise", raw: "github:group:a=docz:Admin", wantErr: "docz:Admin"},
 	}
 
 	for _, tt := range tests {

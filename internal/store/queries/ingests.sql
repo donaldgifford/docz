@@ -66,7 +66,8 @@ SELECT id FROM repos WHERE hidden_at IS NOT NULL ORDER BY id;
 -- Every repository with a docz config that docz-api knows of: the registered
 -- ones, the ones a check or an ingest recorded, and those that are both. A
 -- registered repository with no row of its own was ingested before rows were
--- kept, or its last one could not be written, and reads as ingested.
+-- kept, or its last one could not be written, and reads as ingested. With an
+-- owner and a name, only that one.
 SELECT COALESCE(r.id, 0)::bigint                              AS repo_id,
        COALESCE(r.owner, i.owner)::text                       AS owner,
        COALESCE(r.name, i.name)::text                         AS name,
@@ -89,7 +90,34 @@ SELECT COALESCE(r.id, 0)::bigint                              AS repo_id,
        i.updated_at
 FROM repos r
 FULL OUTER JOIN repo_ingests i ON i.owner = r.owner AND i.name = r.name
+WHERE (sqlc.narg('owner')::text IS NULL OR COALESCE(r.owner, i.owner) = sqlc.narg('owner')::text)
+  AND (sqlc.narg('name')::text IS NULL OR COALESCE(r.name, i.name) = sqlc.narg('name')::text)
 ORDER BY 2, 3;
+
+-- name: MarkIngestQueued :one
+-- An admin asked for an ingest. One that is waiting or running already says so,
+-- and returns no row.
+INSERT INTO repo_ingests AS i (owner, name, installation_id, state)
+VALUES ($1, $2, $3, 'queued')
+ON CONFLICT (owner, name) DO UPDATE SET
+    state      = 'queued',
+    reason     = '',
+    message    = '',
+    updated_at = now()
+WHERE i.state NOT IN ('queued', 'running')
+RETURNING i.updated_at;
+
+-- name: UnmarkIngestQueued :exec
+-- Puts back what MarkIngestQueued replaced, unless something was written since.
+UPDATE repo_ingests
+SET state = @state, reason = @reason, message = @message, updated_at = now()
+WHERE owner = @owner AND name = @name AND state = 'queued' AND updated_at = @marked_at;
+
+-- name: LockIngestState :one
+SELECT state FROM repo_ingests WHERE owner = $1 AND name = $2 FOR UPDATE;
+
+-- name: DeleteRepoIngest :exec
+DELETE FROM repo_ingests WHERE owner = $1 AND name = $2;
 
 -- name: InsertRepoCheck :one
 -- Starts a check, or returns no row when one is unfinished: the partial unique

@@ -165,6 +165,92 @@ func TestHideInstallation(t *testing.T) {
 	}
 }
 
+func TestQueueIngest(t *testing.T) {
+	const (
+		inst  = int64(513)
+		owner = "queueing"
+	)
+	ctx := t.Context()
+	seedInstallation(t, inst)
+	register(t, testStore, inst, owner, "no-row")
+	record(t, &IngestOutcome{
+		InstallationID: inst, Owner: owner, Name: "new", State: IngestNotIngested, Reason: ReasonNeverIngested,
+		Message: "never", Config: &ConfigFacts{SHA: "c1"},
+	})
+	record(t, &IngestOutcome{InstallationID: inst, Owner: owner, Name: "busy", State: IngestRunning, Config: &ConfigFacts{SHA: "c1"}})
+
+	if _, err := testStore.QueueIngest(ctx, owner, "unknown"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("QueueIngest of an unknown repository = %v, want ErrNotFound", err)
+	}
+	for name, was := range map[string]string{"new": "not_ingested", "no-row": "ingested", "busy": "running"} {
+		before := tracked(t, owner)[name]
+		q, err := testStore.QueueIngest(ctx, owner, name)
+		if err != nil || q.InstallationID != inst {
+			t.Fatalf("QueueIngest(%s) = %+v, %v", name, q, err)
+		}
+		if got := tracked(t, owner)[name]; name != "busy" && (got.State != "queued" || got.Reason != "" || got.Message != "") {
+			t.Errorf("%s after QueueIngest = %+v, want queued", name, got)
+		} else if name == "busy" && got.State != was {
+			t.Errorf("%s = %s, want a running ingest left alone", name, got.State)
+		}
+		if err := testStore.UnqueueIngest(ctx, q); err != nil {
+			t.Fatalf("UnqueueIngest(%s): %v", name, err)
+		}
+		if got := tracked(t, owner)[name]; got.State != was || got.Reason != before.Reason || got.Message != before.Message {
+			t.Errorf("%s after UnqueueIngest = %+v, want what it was: %+v", name, got, before)
+		}
+	}
+
+	// What the worker wrote since is not undone.
+	q, err := testStore.QueueIngest(ctx, owner, "new")
+	if err != nil {
+		t.Fatal(err)
+	}
+	record(t, &IngestOutcome{InstallationID: inst, Owner: owner, Name: "new", State: IngestFailed, Reason: ReasonInternal})
+	if err := testStore.UnqueueIngest(ctx, q); err != nil {
+		t.Fatal(err)
+	}
+	if got := tracked(t, owner)["new"].State; got != "failed" {
+		t.Errorf("state = %s, want the newer failed kept", got)
+	}
+}
+
+func TestRemoveRepo(t *testing.T) {
+	const (
+		inst  = int64(514)
+		owner = "removing"
+	)
+	ctx := t.Context()
+	seedInstallation(t, inst)
+	gone := register(t, testStore, inst, owner, "gone")
+	register(t, testStore, inst, owner, "no-row")
+	register(t, testStore, inst, owner, "failing")
+	record(t, &IngestOutcome{InstallationID: inst, Owner: owner, Name: "failing", State: IngestFailed})
+	if _, err := testStore.HideRepo(ctx, owner, "gone", ReasonRemoved, "gone"); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, want := range map[string]error{"no-row": ErrStillVisible, "failing": ErrStillVisible, "unknown": ErrNotFound} {
+		if _, err := testStore.RemoveRepo(ctx, owner, name); !errors.Is(err, want) {
+			t.Errorf("RemoveRepo(%s) = %v, want %v", name, err, want)
+		}
+	}
+	id, err := testStore.RemoveRepo(ctx, owner, "gone")
+	if err != nil || id != gone {
+		t.Fatalf("RemoveRepo(gone) = %d, %v, want %d", id, err, gone)
+	}
+	hashes, err := testStore.q.ListDocumentHashes(ctx, gone)
+	if err != nil || len(hashes) != 0 {
+		t.Errorf("documents after a remove = %d, %v, want none", len(hashes), err)
+	}
+	if rows := tracked(t, owner); len(rows) != 2 {
+		t.Errorf("tracked = %v, want the other two only", rows)
+	}
+	if _, err := testStore.RemoveRepo(ctx, owner, "gone"); !errors.Is(err, ErrNotFound) {
+		t.Errorf("a second RemoveRepo = %v, want ErrNotFound", err)
+	}
+}
+
 // listed reports whether readers can find the repository, and fails the test
 // when the three ways of asking disagree.
 func listed(t *testing.T, id int64) bool {

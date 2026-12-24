@@ -12,6 +12,20 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const deleteRepoIngest = `-- name: DeleteRepoIngest :exec
+DELETE FROM repo_ingests WHERE owner = $1 AND name = $2
+`
+
+type DeleteRepoIngestParams struct {
+	Owner string `json:"owner"`
+	Name  string `json:"name"`
+}
+
+func (q *Queries) DeleteRepoIngest(ctx context.Context, arg DeleteRepoIngestParams) error {
+	_, err := q.db.Exec(ctx, deleteRepoIngest, arg.Owner, arg.Name)
+	return err
+}
+
 const deleteUnregisteredIngest = `-- name: DeleteUnregisteredIngest :execrows
 DELETE FROM repo_ingests i
 WHERE i.owner = $1 AND i.name = $2
@@ -289,8 +303,15 @@ SELECT COALESCE(r.id, 0)::bigint                              AS repo_id,
        i.updated_at
 FROM repos r
 FULL OUTER JOIN repo_ingests i ON i.owner = r.owner AND i.name = r.name
+WHERE ($1::text IS NULL OR COALESCE(r.owner, i.owner) = $1::text)
+  AND ($2::text IS NULL OR COALESCE(r.name, i.name) = $2::text)
 ORDER BY 2, 3
 `
+
+type ListTrackedReposParams struct {
+	Owner pgtype.Text `json:"owner"`
+	Name  pgtype.Text `json:"name"`
+}
 
 type ListTrackedReposRow struct {
 	RepoID         int64              `json:"repo_id"`
@@ -318,9 +339,10 @@ type ListTrackedReposRow struct {
 // Every repository with a docz config that docz-api knows of: the registered
 // ones, the ones a check or an ingest recorded, and those that are both. A
 // registered repository with no row of its own was ingested before rows were
-// kept, or its last one could not be written, and reads as ingested.
-func (q *Queries) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, error) {
-	rows, err := q.db.Query(ctx, listTrackedRepos)
+// kept, or its last one could not be written, and reads as ingested. With an
+// owner and a name, only that one.
+func (q *Queries) ListTrackedRepos(ctx context.Context, arg ListTrackedReposParams) ([]ListTrackedReposRow, error) {
+	rows, err := q.db.Query(ctx, listTrackedRepos, arg.Owner, arg.Name)
 	if err != nil {
 		return nil, err
 	}
@@ -358,6 +380,49 @@ func (q *Queries) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, 
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockIngestState = `-- name: LockIngestState :one
+SELECT state FROM repo_ingests WHERE owner = $1 AND name = $2 FOR UPDATE
+`
+
+type LockIngestStateParams struct {
+	Owner string `json:"owner"`
+	Name  string `json:"name"`
+}
+
+func (q *Queries) LockIngestState(ctx context.Context, arg LockIngestStateParams) (string, error) {
+	row := q.db.QueryRow(ctx, lockIngestState, arg.Owner, arg.Name)
+	var state string
+	err := row.Scan(&state)
+	return state, err
+}
+
+const markIngestQueued = `-- name: MarkIngestQueued :one
+INSERT INTO repo_ingests AS i (owner, name, installation_id, state)
+VALUES ($1, $2, $3, 'queued')
+ON CONFLICT (owner, name) DO UPDATE SET
+    state      = 'queued',
+    reason     = '',
+    message    = '',
+    updated_at = now()
+WHERE i.state NOT IN ('queued', 'running')
+RETURNING i.updated_at
+`
+
+type MarkIngestQueuedParams struct {
+	Owner          string `json:"owner"`
+	Name           string `json:"name"`
+	InstallationID int64  `json:"installation_id"`
+}
+
+// An admin asked for an ingest. One that is waiting or running already says so,
+// and returns no row.
+func (q *Queries) MarkIngestQueued(ctx context.Context, arg MarkIngestQueuedParams) (pgtype.Timestamptz, error) {
+	row := q.db.QueryRow(ctx, markIngestQueued, arg.Owner, arg.Name, arg.InstallationID)
+	var updated_at pgtype.Timestamptz
+	err := row.Scan(&updated_at)
+	return updated_at, err
 }
 
 const markRepoMissing = `-- name: MarkRepoMissing :many
@@ -496,6 +561,34 @@ DELETE FROM repo_checks WHERE id NOT IN (SELECT id FROM repo_checks ORDER BY id 
 
 func (q *Queries) PruneRepoChecks(ctx context.Context) error {
 	_, err := q.db.Exec(ctx, pruneRepoChecks)
+	return err
+}
+
+const unmarkIngestQueued = `-- name: UnmarkIngestQueued :exec
+UPDATE repo_ingests
+SET state = $1, reason = $2, message = $3, updated_at = now()
+WHERE owner = $4 AND name = $5 AND state = 'queued' AND updated_at = $6
+`
+
+type UnmarkIngestQueuedParams struct {
+	State    string             `json:"state"`
+	Reason   string             `json:"reason"`
+	Message  string             `json:"message"`
+	Owner    string             `json:"owner"`
+	Name     string             `json:"name"`
+	MarkedAt pgtype.Timestamptz `json:"marked_at"`
+}
+
+// Puts back what MarkIngestQueued replaced, unless something was written since.
+func (q *Queries) UnmarkIngestQueued(ctx context.Context, arg UnmarkIngestQueuedParams) error {
+	_, err := q.db.Exec(ctx, unmarkIngestQueued,
+		arg.State,
+		arg.Reason,
+		arg.Message,
+		arg.Owner,
+		arg.Name,
+		arg.MarkedAt,
+	)
 	return err
 }
 
