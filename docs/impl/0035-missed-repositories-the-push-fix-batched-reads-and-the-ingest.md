@@ -349,40 +349,41 @@ because of a webhook.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Migration `add_repo_ingests`: `repo_ingests`, `repo_checks` with
+- [x] Migration `add_repo_ingests`: `repo_ingests`, `repo_checks` with
   its partial unique index, and `repos.hidden_at`, as in DESIGN-0031's
   data model. The down migration deletes hidden repositories first.
-- [ ] `internal/store/queries/ingests.sql`, then `sqlc generate`. The
+- [x] `internal/store/queries/ingests.sql`, then `sqlc generate`. The
   list joins `repos` and `repo_ingests` both ways, so a registered
   repository with no row reads as `ingested`.
-- [ ] `internal/queue`: an `OutcomeRecorder` interface the worker calls
+- [x] `internal/queue`: an `OutcomeRecorder` interface the worker calls
   with `running`, then the result. An error from it is logged at Warn and
-  goes no further.
-- [ ] `internal/queue/outcome.go`: turn an error into a state, a reason,
+  goes no further. Between two attempts the row reads `queued`, with the
+  reason the last one failed.
+- [x] `internal/queue/outcome.go`: turn an error into a state, a reason,
   and a message. Only a config error's text is shown as it is. Cut
   messages at 2 KB on a character boundary.
-- [ ] Write no row for `ErrNoManifest` or `ErrEmptyRepository` unless the
+- [x] Write no row for `ErrNoManifest` or `ErrEmptyRepository` unless the
   repository is registered, where the first is `config_missing`.
-- [ ] `ReconcileRepo` clears `hidden_at`.
-- [ ] `internal/webhook`: `removed` and `deleted` set `hidden_at` and
+- [x] `ReconcileRepo` clears `hidden_at`.
+- [x] `internal/webhook`: `removed` and `deleted` set `hidden_at` and
   record `not_visible` with the reason `removed`. Stop deleting the
   installation row and purging the index.
-- [ ] A repository that was never ingested has nothing to keep: the same
+- [x] A repository that was never ingested has nothing to keep: the same
   events drop its `repo_ingests` row.
-- [ ] Leave hidden repositories out of `ListRepos` and
+- [x] Leave hidden repositories out of `ListRepos` and
   `ListRepoIDsForScopes`.
-- [ ] `resolveRepo` in `internal/httpapi` and `repo` in `internal/mcp`:
+- [x] `resolveRepo` in `internal/httpapi` and `repo` in `internal/mcp`:
   answer "not found" for a hidden repository themselves. The allowed list
   is cached for `AUTHZ_CACHE_TTL`, and hiding must not wait for it.
-- [ ] Drop hidden repositories from search results the same way, by
+- [x] Drop hidden repositories from search results the same way, by
   asking the store for the hidden ids when a search runs.
-- [ ] Stop the Confluence export for a hidden repository.
-- [ ] Unit tests: every error to its reason, and that no `internal`
+- [x] Stop the Confluence export for a hidden repository.
+- [x] Unit tests: every error to its reason, and that no `internal`
   message holds the original text.
-- [ ] Integration tests: hidden, then every read endpoint, search, and
+- [x] Integration tests: hidden, then every read endpoint, search, and
   every MCP tool return nothing, with a warm cache; added again, ingested,
   and all of them return it.
-- [ ] Rewrite the webhook and store tests for removal, which expect a
+- [x] Rewrite the webhook and store tests for removal, which expect a
   delete.
 
 <!--docz:tasks:end-->
