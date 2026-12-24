@@ -22,6 +22,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Record the claude-skills copy of the three plugins
 - *(investigation)* INV-0041, repositories docz-api never ingests
 - *(design)* DESIGN-0031, a repository ingest page
+- *(design)* Record the answers for DESIGN-0031 and INV-0041
 
 ## [2.8.1] - 2026-12-16
 
