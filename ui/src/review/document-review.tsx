@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { StatusPill } from "@/components/badges";
 import { DocSurface } from "@/components/doc-surface";
 import { renderMarkdown } from "@/markdown/processor";
@@ -13,7 +14,7 @@ import {
   useAnnotationPaint,
   useSelectionAnchor,
 } from "@/review/annotations";
-import { ConfirmDialog, ReviewButton, StateBadge } from "@/review/controls";
+import { ReviewButton, StateBadge } from "@/review/controls";
 import { compareRounds, markChangedRegions, RoundDiff } from "@/review/diff";
 import {
   canApprove,

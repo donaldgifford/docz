@@ -2,6 +2,7 @@ import { http, HttpResponse } from "msw";
 import { setupWorker } from "msw/browser";
 
 import { getDoczApiMock } from "@/api/__generated__/docz-api.msw";
+import { adminHandlers } from "@/mocks/admin";
 import { demoOrgHandlers } from "@/mocks/fixtures";
 
 // e2e hook: MSW intercepts in-page before Playwright ever sees the
@@ -14,6 +15,30 @@ const force401 = http.all("*/api/v1/*", () => {
   }
   return undefined; // fall through to the fixtures
 });
+
+// The ingest page is an admin's, and the demo session is a reader's.
+// Under this flag the session holds docz:admin; without it docz-api's
+// admin endpoints refuse, as they do for a reader. For e2e, and to see
+// the page in `just dev-msw`.
+const ADMIN_FLAG = "docz:e2e:admin";
+const isAdminDemo = () => sessionStorage.getItem(ADMIN_FLAG) === "1";
+const adminSession = http.get("*/api/v1/auth/session", () =>
+  isAdminDemo()
+    ? HttpResponse.json({
+        provider: "github",
+        subject: "1138",
+        via: "cookie",
+        scopes: ["docz:admin", "public:read"],
+        login: "donaldgifford",
+        email: "donald@demo.docz",
+      })
+    : undefined,
+);
+const refuseReader = http.all("*/api/v1/admin/*", () =>
+  isAdminDemo()
+    ? undefined
+    : HttpResponse.json({ error: "forbidden" }, { status: 403 }),
+);
 
 // e2e hook: a rendering-pipeline fixture (alert + code chrome + two
 // mermaid diagrams with hostile labels) served only under its flag,
@@ -82,6 +107,9 @@ const renderingDoc = http.get(
 export const worker = setupWorker(
   force401,
   renderingDoc,
+  adminSession,
+  refuseReader,
+  ...adminHandlers(),
   ...demoOrgHandlers,
   ...getDoczApiMock(),
 );

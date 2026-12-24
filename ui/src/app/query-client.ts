@@ -2,6 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 
 import {
   BadRequestError,
+  ForbiddenError,
   NotFoundError,
   SessionRequiredError,
 } from "@/api/fetcher";
@@ -15,11 +16,12 @@ export function createQueryClient(): QueryClient {
         staleTime: 30_000,
         refetchOnWindowFocus: false,
         retry: (failureCount, error) => {
-          // 400/401/404 are stable answers, not transient faults —
+          // 400/401/403/404 are stable answers, not transient faults —
           // asking again gets the same reply.
           if (
             error instanceof BadRequestError ||
             error instanceof SessionRequiredError ||
+            error instanceof ForbiddenError ||
             error instanceof NotFoundError
           ) {
             return false;

@@ -542,32 +542,32 @@ Who may use it, and the five endpoints.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `ui/src/lib/session.ts`: `isAdmin`, true for a session holding the
+- [x] `ui/src/lib/session.ts`: `isAdmin`, true for a session holding the
   scope. `classifySession` drops the session when there is no login, so
   carry its scopes through.
-- [ ] `ForbiddenError` in `ui/src/api/fetcher.ts` for a 403, not retried,
+- [x] `ForbiddenError` in `ui/src/api/fetcher.ts` for a 403, not retried,
   and a panel for it that does not send anyone to the login page.
-- [ ] The route `admin/repos` in `router.tsx`, its own chunk. `admin` is
+- [x] The route `admin/repos` in `router.tsx`, its own chunk. `admin` is
   now a reserved word: say so there and in `ui/CLAUDE.md`.
-- [ ] The sidebar entry "Ingest status", drawn only for an admin.
-- [ ] `ui/src/routes/admin-repos.tsx`: the summary, the two filters, and
+- [x] The sidebar entry "Ingest status", drawn only for an admin.
+- [x] `ui/src/routes/admin-repos.tsx`: the summary, the two filters, and
   the table, from the design system's parts. The filter is in the URL.
-- [ ] A row's details: the whole message, the warnings, and a link to
+- [x] A row's details: the whole message, the warnings, and a link to
   `.docz.yaml` on GitHub. Show messages as text, never as markup.
-- [ ] Buttons by state: Ingest, Retry, Re-ingest, Remove. Disabled while
+- [x] Buttons by state: Ingest, Retry, Re-ingest, Remove. Disabled while
   queued or running.
-- [ ] Dialogs for "Ingest all" and Remove. Remove names the repository
+- [x] Dialogs for "Ingest all" and Remove. Remove names the repository
   and how many documents go.
-- [ ] Ask again every two seconds while a check or an ingest is running,
+- [x] Ask again every two seconds while a check or an ingest is running,
   stop when none is, and stop while the tab is hidden.
-- [ ] Announce the end of a check to screen readers, and keep focus where
+- [x] Announce the end of a check to screen readers, and keep focus where
   it was when the table refreshes.
-- [ ] Below 768px, a card for each repository in place of the table.
-- [ ] Mock data for all seven states, no check yet, a running check, a
+- [x] Below 768px, a card for each repository in place of the table.
+- [x] Mock data for all seven states, no check yet, a running check, a
   partial one, and a failed one.
-- [ ] Unit tests for each of those, the filters, the dialogs, a 409 on
+- [x] Unit tests for each of those, the filters, the dialogs, a 409 on
   Remove, and a direct visit without the scope.
-- [ ] Add the page to the axe sweep, light and dark, and one Playwright
+- [x] Add the page to the axe sweep, light and dark, and one Playwright
   flow: check, ingest one, see it leave "Needs attention".
 
 <!--docz:tasks:end-->

@@ -103,7 +103,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   system's: `SidebarProvider`, `ShellSidebar`, and beside it
   `TopBarLayout` over the `Outlet`.
   The sidebar holds the docz mark (a link home), `Browse` (Directory,
-  Repositories), `Pinned` (the deployment's nav links, absent when
+  Repositories, and for an admin Ingest status), `Pinned` (the deployment's nav links, absent when
   there are none), on a repository's routes that repository's groups,
   and the session at its foot. The top bar holds `SidebarTrigger`, the
   route's breadcrumbs, `SearchTrigger` (opens the palette), and
@@ -363,13 +363,14 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   (`BadRequestError` 400 — spec 1.5.0, currently only an unrecognized
   `sort`, which the generated unions make unreachable from our own code
   so in practice it means a hand-edited URL — `SessionRequiredError`
-  401, `NotFoundError` 404, `SessionUnavailableError` 503 — transient,
+  401, `ForbiddenError` 403 — signed in and not allowed, so never a
+  redirect to `/login` — `NotFoundError` 404, `SessionUnavailableError` 503 — transient,
   NEVER a logout — `ApiError` rest). Match on these classes in UI code;
   never `fetch` the API directly.
   Success returns orval's `{ data, status, headers }` envelope —
   narrow on `status === 200` before touching `.data`. Query defaults
-  live in `src/app/query-client.ts` (no retry on 400/401/404 — all
-  three are stable answers, so asking again gets the same reply).
+  live in `src/app/query-client.ts` (no retry on 400/401/403/404 —
+  all are stable answers, so asking again gets the same reply).
 - Tests: Vitest + Testing Library in jsdom (`vitest.config.ts`).
   `src/test/setup.ts` starts one MSW node server from the generated
   handlers with `onUnhandledRequest: "error"` — override per-test with
@@ -697,6 +698,29 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   anywhere and `/login` swaps to the auth-disabled panel (buttons
   render immediately; swap only on confirmed anonymous). None-mode is
   detected from the session response alone — no config, no storage.
+  `isAdmin(state)` beside it is the `docz:admin` scope, held with a
+  login or without one, which is why `anonymous` carries its scopes. It
+  decides what is drawn and nothing else: docz-api checks every request.
+- **The ingest page** (`src/routes/admin-repos.tsx`, DESIGN-0031 §9) is
+  `/admin/repos`, so **`admin` is a reserved word** beside `login` and
+  `oauth`: a GitHub owner of that name has no home in the site. What it
+  makes of docz-api's answer is in `src/lib/adminRepos.ts`, one
+  repository's parts in `src/components/admin-repo-parts.tsx` (the
+  table's cells and the cards below 768px are the same parts), and its
+  mock data and a small stateful docz-api in `src/mocks/admin.ts`.
+  - The table's `COLUMNS` is a module constant, and a row's button takes
+    the page's callbacks from `RepoActionsContext`. Columns built in the
+    render would remount every cell on each two-second refresh, and the
+    focus would be lost with them.
+  - A button that is off uses `ActionButton` (`focusableWhenDisabled`),
+    not a bare `disabled`, which drops the focus. When the row that held
+    it leaves the filter, `RepoList` moves the focus to the list.
+  - It asks again every two seconds only while `isUnsettled`. A `queued`
+    or `running` row older than an hour is not believed, because its job
+    can be lost with the queue.
+  - A `message` quotes the repository's own config: text, never markup.
+  - The demo session is a reader's. `sessionStorage` `docz:e2e:admin` =
+    `1` makes it an admin's, in e2e and in `just ui dev-msw`.
 - Nav pins (DESIGN-0002): `DOCZ_NAV_LINKS` (JSON `[{label, href}]`)
   resolves in `server/serve.ts` — label `/^[\w .&+-]{1,24}$/`, hrefs
   same-origin app paths in printable ASCII with NO HTML-significant
@@ -1145,7 +1169,7 @@ build. The private `e2e-docz` recipe is the check.
   deployable dist/ never contains MSW). MSW answers requests in-page
   before Playwright can intercept — drive error journeys through
   sessionStorage flags read by browser-worker-only overrides in
-  src/mocks/browser.ts (`docz:e2e:force-401`). The flip side: MSW's
+  src/mocks/browser.ts (`docz:e2e:force-401`, `docz:e2e:admin`). The flip side: MSW's
   worker BYPASSES document navigations, so those (e.g. the
   `/auth/login` anchor hop) are mocked with Playwright `page.route` —
   in ONE fulfill; Playwright doesn't re-route browser-followed

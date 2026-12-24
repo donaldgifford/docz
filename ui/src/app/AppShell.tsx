@@ -15,6 +15,7 @@ import {
 import { TopBarLayout } from "@donaldgifford/design-system/shell/top-bar";
 import {
   IconBook2,
+  IconDatabaseImport,
   IconFolders,
   IconListSearch,
   type TablerIcon,
@@ -39,14 +40,15 @@ import { useAppearance } from "@/lib/appearance";
 import { peekReturnTo, takeReturnTo } from "@/lib/authReturn";
 import { refreshMermaidTheme } from "@/lib/diagram-theme";
 import { enabledNavLinks } from "@/lib/navLinks";
+import { isAdmin } from "@/lib/session";
 
 /*
  * The frame every route but /login and /oauth/consent renders in
  * (DESIGN-0028 §6): the design system's sidebar, full height, and
  * beside it its top bar over the route.
  *
- *   sidebar   the docz mark; Browse (Directory, Repositories); Pinned,
- *             the deployment's nav links, absent when there are none;
+ *   sidebar   the docz mark; Browse (Directory, Repositories, and for
+ *             an admin Ingest status); Pinned, the deployment's nav links, absent when there are none;
  *             on a repository's routes that repository's groups
  *             (repo-sidebar.tsx); the session at its foot.
  *   top bar   the sidebar's trigger, the route's breadcrumbs (a slot a
@@ -202,6 +204,14 @@ export function AppShell() {
             icon={IconFolders}
             active={pathname === "/repos"}
           />
+          {isAdmin(session) && (
+            <NavRow
+              label="Ingest status"
+              to="/admin/repos"
+              icon={IconDatabaseImport}
+              active={pathname === "/admin/repos"}
+            />
+          )}
         </ShellSidebarGroup>
         {pins.length > 0 && (
           <ShellSidebarGroup label="Pinned">
