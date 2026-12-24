@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"log/slog"
 	"testing"
 
 	"github.com/hibiken/asynq"
+	"github.com/jackc/pgx/v5"
 
 	"github.com/donaldgifford/docz/v2/internal/store"
 )
@@ -81,6 +84,72 @@ func TestHandleIngestTransientErrorRetries(t *testing.T) {
 	// A transient error must NOT carry SkipRetry so asynq retries it.
 	if errors.Is(err, asynq.SkipRetry) {
 		t.Errorf("transient error should not carry SkipRetry: %v", err)
+	}
+}
+
+// fakeRepos answers GetRepo with a fixed error; nil means registered.
+type fakeRepos struct{ err error }
+
+func (f fakeRepos) GetRepo(context.Context, string, string) (store.Repo, error) {
+	return store.Repo{}, f.err
+}
+
+func TestFinishWithoutIngest(t *testing.T) {
+	noManifest := fmt.Errorf("fetch acme/docs: %w", ErrNoManifest)
+	empty := fmt.Errorf("fetch acme/docs: %w", ErrEmptyRepository)
+	unknown := fakeRepos{err: pgx.ErrNoRows}
+
+	tests := []struct {
+		name  string
+		err   error
+		last  bool
+		repos repoGetter
+		want  bool
+		level slog.Level // of the one line, when want is true
+	}{
+		{"no manifest, first attempt", noManifest, false, unknown, true, slog.LevelInfo},
+		{"no manifest, last attempt", noManifest, true, unknown, true, slog.LevelInfo},
+		{"no manifest, registered", noManifest, false, fakeRepos{}, true, slog.LevelWarn},
+		{"no manifest, no lookup", noManifest, false, nil, true, slog.LevelInfo},
+		{"empty, first attempt", empty, false, unknown, false, 0},
+		{"empty, last attempt", empty, true, unknown, true, slog.LevelInfo},
+		{"other error, last attempt", errors.New("boom"), true, unknown, false, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := captureLogs(t)
+			w := &Worker{repos: tt.repos}
+			job := &IngestJob{Owner: "acme", Name: "docs", Reason: "push"}
+
+			if got := w.finishWithoutIngest(t.Context(), job, tt.err, tt.last); got != tt.want {
+				t.Fatalf("finishWithoutIngest(%v, last=%v) = %v, want %v", tt.err, tt.last, got, tt.want)
+			}
+			if !tt.want {
+				if len(rec.records) != 0 {
+					t.Errorf("records = %+v, want none", rec.records)
+				}
+				return
+			}
+			got := rec.only(t)
+			if got.level != tt.level || got.attrs["repo"] != "acme/docs" {
+				t.Errorf("record = %+v, want level %v for acme/docs", got, tt.level)
+			}
+		})
+	}
+}
+
+func TestHandleIngestExpectedStates(t *testing.T) {
+	job := &IngestJob{InstallationID: 1, Owner: "acme", Name: "docs", Reason: "repo_added"}
+
+	w := &Worker{ingestor: &fakeIngestor{err: ErrNoManifest}}
+	if err := w.handleIngest(t.Context(), makeTask(t, job)); err != nil {
+		t.Errorf("handleIngest without a manifest = %v, want nil so asynq finishes the task", err)
+	}
+
+	w = &Worker{ingestor: &fakeIngestor{err: ErrEmptyRepository}}
+	err := w.handleIngest(t.Context(), makeTask(t, job))
+	if !errors.Is(err, ErrEmptyRepository) || errors.Is(err, asynq.SkipRetry) {
+		t.Errorf("handleIngest of an empty repository = %v, want a retryable ErrEmptyRepository", err)
 	}
 }
 

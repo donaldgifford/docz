@@ -124,8 +124,10 @@ func observeHTTP(method, route string, status int, dur time.Duration) {
 	httpDuration.WithLabelValues(method, route).Observe(dur.Seconds())
 }
 
-// ObserveIngest records one completed ingest job. status is "success" or
-// "failure". It is called by the queue worker after each job.
+// ObserveIngest records one completed ingest job. status is "success",
+// "failure", or "skipped" for a repository with nothing to ingest: no manifest,
+// or no commit by the last attempt. It is called by the queue worker after each
+// job, and once per failed attempt.
 func ObserveIngest(reason, status string, dur time.Duration) {
 	ingestJobs.WithLabelValues(reason, status).Inc()
 	ingestDuration.WithLabelValues(reason).Observe(dur.Seconds())

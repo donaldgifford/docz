@@ -3,6 +3,7 @@ package queue
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"strings"
 	"testing"
@@ -158,6 +159,17 @@ func TestLogIngestFailureReportsRepoAndError(t *testing.T) {
 	}
 	if !strings.Contains(got.attrs["err"], "boom") {
 		t.Errorf("err = %q, want it to contain %q", got.attrs["err"], "boom")
+	}
+}
+
+func TestLogIngestFailureEmptyRepositoryIsInfo(t *testing.T) {
+	rec := captureLogs(t)
+	job := &IngestJob{Owner: "acme", Name: "docs", Reason: "repo_added"}
+
+	logIngestFailure(context.Background(), makeTask(t, job), fmt.Errorf("fetch: %w", ErrEmptyRepository))
+
+	if got := rec.only(t); got.level != slog.LevelInfo {
+		t.Errorf("level = %v, want Info: an empty repository is not a fault", got.level)
 	}
 }
 

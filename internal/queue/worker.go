@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/hibiken/asynq"
+	"github.com/jackc/pgx/v5"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
@@ -30,7 +31,8 @@ const delayedTaskCheckInterval = time.Second
 // Ingestor is the narrow surface the worker needs to run one ingest. It matches
 // ingest.Service.Run; the production implementation (in the composition root)
 // builds a per-installation GitHub client per job. Declared here (consumer
-// side) so the worker is testable with a fake.
+// side) so the worker is testable with a fake. Its error wraps ErrNoManifest or
+// ErrEmptyRepository when the repository has nothing to ingest yet.
 type Ingestor interface {
 	Run(ctx context.Context, installationID int64, owner, name string) (store.ReconcileResult, error)
 }
@@ -41,6 +43,14 @@ type Exporter interface {
 	Run(ctx context.Context, repoID int64) (export.Result, error)
 }
 
+// repoGetter tells the worker whether a repository is registered.
+// *store.Store satisfies it.
+type repoGetter interface {
+	GetRepo(ctx context.Context, owner, name string) (store.Repo, error)
+}
+
+var _ repoGetter = (*store.Store)(nil)
+
 // Worker runs the asynq server that drains ingest and export jobs. Callers
 // Start it (non-blocking) and Shutdown it (drains in-flight jobs). The pointer
 // receiver is required: Worker holds *asynq.Server, which must not be copied.
@@ -48,6 +58,7 @@ type Worker struct {
 	srv      *asynq.Server
 	ingestor Ingestor
 	exporter Exporter
+	repos    repoGetter // nil when the worker cannot look repositories up
 }
 
 // queueWeights serves ingest twice as often as export, so an export never
@@ -78,6 +89,13 @@ func NewWorker(redisURL string, concurrency int, ing Ingestor, exp Exporter) (*W
 		ErrorHandler:             asynq.ErrorHandlerFunc(logTaskFailure),
 	})
 	return &Worker{srv: srv, ingestor: ing, exporter: exp}, nil
+}
+
+// WithRepos lets the worker tell a repository that lost its manifest, whose last
+// ingest is still served, from one that never had any. Call it before Start.
+func (w *Worker) WithRepos(repos repoGetter) *Worker {
+	w.repos = repos
+	return w
 }
 
 // Start registers the handlers and starts the asynq server (non-blocking).
@@ -126,6 +144,16 @@ func (w *Worker) handleIngest(ctx context.Context, task *asynq.Task) error {
 	start := time.Now()
 	res, err := w.ingestor.Run(ctx, job.InstallationID, job.Owner, job.Name)
 	if err != nil {
+		if w.finishWithoutIngest(ctx, job, err, isLastAttempt(ctx)) {
+			telemetry.ObserveIngest(job.Reason, "skipped", time.Since(start))
+			return nil
+		}
+		if errors.Is(err, ErrEmptyRepository) {
+			// Not a failure yet: asynq retries it and logIngestFailure reports the
+			// attempt. The job is counted once, when it ends.
+			return fmt.Errorf("ingest %s: %w", job.repoLabel(), err)
+		}
+
 		// The returned error reaches asynq, which hands it to the ErrorHandler
 		// registered in NewWorker (logIngestFailure) — asynq itself never logs it
 		// (INV-0007 F1). That hook owns the log line for every attempt, so this
@@ -211,6 +239,54 @@ func observeExport(reason string, res *export.Result, d time.Duration) {
 	} {
 		telemetry.ObserveExportPages(action, n)
 	}
+}
+
+// finishWithoutIngest reports whether err ends the job with nothing ingested
+// and nothing wrong (INV-0041), and logs why. A missing manifest does so at
+// once, since the push that adds one enqueues the repository again. An empty
+// repository does so only on the last attempt: its first push tends to follow
+// within the retries, and until then the job stays alive to catch it.
+func (w *Worker) finishWithoutIngest(ctx context.Context, job *IngestJob, err error, last bool) bool {
+	attrs := []any{"repo", job.repoLabel(), "reason", job.Reason}
+
+	switch {
+	case errors.Is(err, ErrNoManifest):
+		if w.registered(ctx, job) {
+			slog.WarnContext(ctx, "registered repository has lost its .docz.yaml; still serving its last ingest", attrs...)
+		} else {
+			slog.InfoContext(ctx, "repository has no .docz.yaml; nothing to ingest", attrs...)
+		}
+		return true
+	case errors.Is(err, ErrEmptyRepository) && last:
+		slog.InfoContext(ctx, "repository is still empty; nothing to ingest", attrs...)
+		return true
+	default:
+		return false
+	}
+}
+
+// registered reports whether job's repository has a row. It only picks a log
+// level, so a failed lookup is reported and treated as "no".
+func (w *Worker) registered(ctx context.Context, job *IngestJob) bool {
+	if w.repos == nil {
+		return false
+	}
+	_, err := w.repos.GetRepo(ctx, job.Owner, job.Name)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		slog.WarnContext(ctx, "could not look up the repository", "repo", job.repoLabel(), "err", err)
+	}
+	return err == nil
+}
+
+// isLastAttempt reports whether asynq will archive the task if this attempt
+// fails. Outside an asynq handler it is false.
+func isLastAttempt(ctx context.Context) bool {
+	retried, ok := asynq.GetRetryCount(ctx)
+	if !ok {
+		return false
+	}
+	maxRetries, ok := asynq.GetMaxRetry(ctx)
+	return ok && retried >= maxRetries
 }
 
 // isFailure is the asynq Config.IsFailure predicate: a context cancellation
