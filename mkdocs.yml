@@ -41,6 +41,7 @@ nav:
         - 'DESIGN-0028: docz-site and docz-review''s page on the shared design-system package': design/0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md
         - 'DESIGN-0029: Projects: nested .docz.yaml files in one repository': design/0029-projects-nested-doczyaml-files-in-one-repository.md
         - 'DESIGN-0030: Windows support for the docz CLI and library': design/0030-windows-support-for-the-docz-cli-and-library.md
+        - 'DESIGN-0031: A repository ingest page: check for missed docz repositories and re-ingest them': design/0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md
     - Implementation Plans:
         - Overview: impl/README.md
         - 'IMPL-0001: docz CLI Implementation': impl/0001-docz-cli-implementation.md
@@ -76,6 +77,7 @@ nav:
         - 'IMPL-0032: The repo-guardian-look shell, the reader''s document pane from pkg/export/html, and per-type accents': impl/0032-the-repo-guardian-look-shell-the-readers-document-pane.md
         - 'IMPL-0033: docz-site and docz-review''s page onto the design-system package, in nine phases': impl/0033-docz-site-and-docz-reviews-page-onto-the-design-system-package.md
         - 'IMPL-0034: Windows support for the docz CLI and library': impl/0034-windows-support-for-the-docz-cli-and-library.md
+        - 'IMPL-0035: Missed repositories: the push fix, batched reads, and the ingest page': impl/0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md
     - Investigations:
         - Overview: investigation/README.md
         - 'INV-0001: Wiki Init Template and Init Enabled Fix': investigation/0001-wiki-init-template-and-init-enabled-fix.md
@@ -118,6 +120,7 @@ nav:
         - 'INV-0038: A relative --repo-root or --config doubles the root: empty reads and misplaced writes': investigation/0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md
         - 'INV-0039: Windows support for the client side': investigation/0039-windows-support-for-the-client-side.md
         - 'INV-0040: Manual testing of the Windows builds on a Windows 11 Arm VM': investigation/0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md
+        - 'INV-0041: A repository docz-api first sees without a manifest is never ingested': investigation/0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md
     - RFCs:
         - Overview: rfc/README.md
     - Runbooks:

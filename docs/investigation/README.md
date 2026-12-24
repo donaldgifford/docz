@@ -55,6 +55,7 @@ Design docs, plans, and implementation docs can reference investigations by ID
 | INV-0038 | A relative --repo-root or --config doubles the root: empty reads and misplaced writes | Concluded | 2026-11-23 | Donald Gifford | [0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md](0038-a-relative-repo-root-or-config-doubles-the-root-empty-reads-and.md) |
 | INV-0039 | Windows support for the client side | Concluded | 2026-12-03 | Donald Gifford | [0039-windows-support-for-the-client-side.md](0039-windows-support-for-the-client-side.md) |
 | INV-0040 | Manual testing of the Windows builds on a Windows 11 Arm VM | Open | 2026-12-15 | Donald Gifford | [0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md](0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md) |
+| INV-0041 | A repository docz-api first sees without a manifest is never ingested | In Progress | 2026-12-24 | Donald Gifford | [0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md](0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
 <!-- BEGIN DOCZ AUTO-GENERATED -->
