@@ -39,6 +39,13 @@ and an exhausted task blocked every future trigger for that repo. INV-0007
   `.docz.yaml`, enqueued as `push_unknown`. It writes the installation with
   `EnsureInstallation`, which never overwrites the account an installation event
   recorded.
+- **Every attempt's end is recorded** in `repo_ingests` (`outcome.go`,
+  IMPL-0035 Phase 4) for docz-site's Ingest status page. A `ConfigError` is
+  not retried, since only a new commit can fix one. A failed attempt with
+  retries left goes back to `queued` and keeps its reason, and the last one
+  is `failed`. A click on Ingest during that wait joins the scheduled retry
+  and does not bring it forward. `check.go` runs the check for missed
+  repositories in the same worker slots (`internal/repocheck/CLAUDE.md`).
 - **The GitHub App is verified at boot, not by a probe.** `githubapp.SelfCheck`
   mints the App JWT and calls `GET /app`, logging the authenticated slug.
   **Only a 401 fails startup** (`ErrCredentialsRejected`), plus a malformed PEM,

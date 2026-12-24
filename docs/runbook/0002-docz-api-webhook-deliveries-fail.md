@@ -284,6 +284,10 @@ access to the repository
 3. Resolve: fix the cause at its source. Fix the `.docz.yaml` and push, or
    grant the App access to the repository. A new push re-enqueues the
    ingest.
+4. Resolve: if the repository was never ingested, or there is nothing to
+   push, use docz-site's Ingest status page.
+   [RUNBOOK-0005](0005-find-and-ingest-missed-repositories.md) has the
+   steps, the same with `curl`, and `-onboard` for when nobody can sign in.
 
 <!--docz:steps:end-->
 <!--docz:scenario:end-->
@@ -327,6 +331,8 @@ delivery is all it takes
 <!--docz:references:start-->
 ## References
 
+- [RUNBOOK-0005](0005-find-and-ingest-missed-repositories.md): find and
+  ingest the repositories whose deliveries were missed
 - [The Tailscale operator in front of docz-api](../../deploy/tailscale-operator.md):
   the Funnel edge and its tailnet policy
 - [INV-0007](../archive/api/investigation/0007-ingest-failures-are-silent-and-block-re-ingestion.md):

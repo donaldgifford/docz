@@ -39,7 +39,9 @@ docz-{{ . }}:
 {{- if include "docz.api.authDisabled" . }}
 
 WARNING: auth.providers is "none", so login is off. The read API is open to
-anyone who can reach the site or the API Service.
+anyone who can reach the site or the API Service, and every one of them is an
+admin: they can start checks and ingests, and remove a repository the GitHub
+App can no longer see.
 {{- else }}
 
 api.config.authRedirectBase must be the SITE's public URL

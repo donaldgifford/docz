@@ -63,7 +63,9 @@ curl -s localhost:8080/readyz          # postgres, redis, meilisearch all ok
 curl -s localhost:8080/api/v1/repos    # your onboarded repos, no cookie needed
 ```
 
-**This leaves the read API open to anyone who can reach it.** Use it on a
+**This leaves the read API open to anyone who can reach it, and makes every
+one of them an admin** (see
+[Admins](#admins-and-repositories-that-were-missed)). Use it on a
 private network or a local stack, never on a public endpoint.
 
 When ingestion is proven, add login: set `AUTH_PROVIDERS` to your provider(s),
@@ -122,7 +124,13 @@ AUTHZ_SCOPE_MAP=keycloak:group:docz-admins=docz:admin;github:login:octocat=docz:
 curl -X POST -H "Authorization: Bearer $TOKEN" https://docz.example.com/api/v1/admin/repos/check
 ```
 
-A check only looks. Nothing is ingested, hidden, or removed on a schedule.
+A check only looks. Nothing is ingested or removed on a schedule, and a check
+runs only when someone asks for one.
+
+[RUNBOOK-0005](../../docs/runbook/0005-find-and-ingest-missed-repositories.md)
+walks through the page, the same with `curl`, and what each reason means.
+`docz-api -onboard owner/name@<installationID>` still works, and is for when
+nobody can sign in.
 
 ## GitHub App setup (ingestion)
 

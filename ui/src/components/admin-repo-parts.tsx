@@ -93,7 +93,10 @@ export function RepoName({ repo }: { repo: AdminRepo }) {
 function Summary({ repo }: { repo: AdminRepo }) {
   switch (repo.state) {
     case "queued":
-      return "Waiting for a worker.";
+      // Between attempts the message is why the last one failed.
+      return repo.message === ""
+        ? "Waiting for a worker."
+        : `Trying again. ${repo.message}`;
     case "running":
       return "Being ingested now.";
     case "ingested":

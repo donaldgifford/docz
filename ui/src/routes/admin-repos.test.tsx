@@ -195,6 +195,17 @@ describe("the list", () => {
     ).toBeInTheDocument();
   });
 
+  it("says that a queued one is trying again, and why", async () => {
+    const { waiting } = DEMO_ADMIN_REPOS;
+    serve({
+      repos: [fresh({ ...waiting, message: "GitHub did not answer." })],
+    });
+    mountAt(`${PAGE}?show=all`);
+    expect(
+      await screen.findByText("Trying again. GitHub did not answer."),
+    ).toBeInTheDocument();
+  });
+
   it("opens a row to its message, its warnings, and its config", async () => {
     const markup = '<img src="x" onerror="alert(1)">';
     serve({

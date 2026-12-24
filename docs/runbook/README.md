@@ -46,5 +46,6 @@ Runbooks ship disabled. Turn them on with `types.runbook.enabled: true` in
 | RUNBOOK-0002 | docz-api webhook deliveries fail | Draft | 2026-10-01 | Donald Gifford | [0002-docz-api-webhook-deliveries-fail.md](0002-docz-api-webhook-deliveries-fail.md) |
 | RUNBOOK-0003 | Enable Confluence export on docz-api | Active | 2026-10-07 | Donald Gifford | [0003-enable-confluence-export-on-docz-api.md](0003-enable-confluence-export-on-docz-api.md) |
 | RUNBOOK-0004 | Enable MCP on docz-api | Active | 2026-10-17 | Donald Gifford | [0004-enable-mcp-on-docz-api.md](0004-enable-mcp-on-docz-api.md) |
+| RUNBOOK-0005 | Find and ingest missed repositories | Draft | 2026-12-24 | Donald Gifford | [0005-find-and-ingest-missed-repositories.md](0005-find-and-ingest-missed-repositories.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->

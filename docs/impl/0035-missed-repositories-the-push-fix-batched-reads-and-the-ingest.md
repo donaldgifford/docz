@@ -28,6 +28,7 @@ created: 2026-12-24
   - [Phase 3: Config rules](#phase-3-config-rules)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
+    - [Phase 3 results](#phase-3-results)
   - [Phase 4: Recorded outcomes, and hiding](#phase-4-recorded-outcomes-and-hiding)
     - [Tasks](#tasks-3)
     - [Success Criteria](#success-criteria-3)
@@ -581,6 +582,9 @@ Who may use it, and the five endpoints.
 - The whole flow works from the keyboard.
 - `just ui ci` passes, and the first load's size does not grow by more
   than the sidebar entry.
+  - Measured: 172.5 KB before and 173.2 KB after, gzipped, of a budget of
+    177.6. About 0.3 KB of it is the generated client, one module that
+    every page shares and so the only admin code a reader downloads.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
