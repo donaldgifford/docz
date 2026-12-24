@@ -78,6 +78,7 @@ func (c *Client) FetchHead(ctx context.Context, owner, name string) (*ingest.Rep
 	if head.ConfigYAML, err = c.fetchBlob(ctx, owner, name, cfg.SHA); err != nil {
 		return nil, fmt.Errorf("fetch %s: %w", doczConfigFile, err)
 	}
+	head.ConfigSHA = cfg.SHA
 	return head, nil
 }
 

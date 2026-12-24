@@ -24,7 +24,6 @@ import (
 
 	"github.com/donaldgifford/docz/v2/internal/ingest"
 	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
 	"github.com/donaldgifford/docz/v2/internal/webhook"
 )
 
@@ -52,7 +51,7 @@ type fetcherIngestor struct{ fetcher ingest.RepoFetcher }
 
 func (f fetcherIngestor) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	return ingest.NewService(testStore, f.fetcher, nil).Run(ctx, installationID, owner, name)
 }
 
@@ -147,13 +146,13 @@ func TestE2EMissedRepository(t *testing.T) {
 	if err != nil {
 		t.Fatalf("worker: %v", err)
 	}
-	if err := worker.WithRepos(testStore).Start(); err != nil {
+	if err := worker.WithOutcomes(testStore).Start(); err != nil {
 		t.Fatalf("start worker: %v", err)
 	}
 	t.Cleanup(worker.Shutdown)
 
 	secret := []byte("e2e")
-	hook := webhook.New(secret, testStore, client, nil)
+	hook := webhook.New(secret, testStore, client)
 	inst := &github.Installation{
 		ID:      github.Ptr(instID),
 		Account: &github.User{Login: github.Ptr(fixtureOwner), Type: github.Ptr("Organization")},

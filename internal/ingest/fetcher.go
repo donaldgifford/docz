@@ -48,8 +48,9 @@ type RepoHead struct {
 	// Private is GitHub's visibility, which decides whether an access: block is
 	// required.
 	Private bool
-	// ConfigYAML is the raw bytes of .docz.yaml.
+	// ConfigYAML is the raw bytes of .docz.yaml, and ConfigSHA its blob sha.
 	ConfigYAML []byte
+	ConfigSHA  string
 	// Files is every file in the repository.
 	Files []FileRef
 }

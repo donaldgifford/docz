@@ -33,7 +33,7 @@ var _ queue.Ingestor = (*ingestRunner)(nil)
 // owner/name through the full fetch → parse → reconcile → index pipeline.
 func (r *ingestRunner) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	ghClient, err := githubapp.NewClient(
 		r.github.AppID,
 		[]byte(r.github.PrivateKey.Reveal()),
@@ -41,7 +41,7 @@ func (r *ingestRunner) Run(
 		installationID,
 	)
 	if err != nil {
-		return store.ReconcileResult{}, fmt.Errorf("build github client for installation %d: %w", installationID, err)
+		return queue.IngestResult{}, fmt.Errorf("build github client for installation %d: %w", installationID, err)
 	}
 	svc := ingest.NewService(r.store, ghClient, r.indexer)
 	if r.exporter != nil {

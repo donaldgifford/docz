@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"path"
 	"path/filepath"
+	"slices"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -85,32 +86,31 @@ func (s *Service) WithExporter(e Exporter) *Service {
 // webhook path.
 func (s *Service) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
-	var zero store.ReconcileResult
-
+) (res queue.IngestResult, err error) {
 	ctx, span := tracer.Start(ctx, "ingest.run", trace.WithAttributes(
 		attribute.String("repo", owner+"/"+name),
 		attribute.Int64("installation_id", installationID),
 	))
 	defer span.End()
 
-	snap, cfg, err := s.fetchChecked(ctx, owner, name)
+	snap, cfg, facts, err := s.fetchChecked(ctx, owner, name)
+	res.Config = facts
 	if err != nil {
-		return zero, fmt.Errorf("fetch %s/%s: %w", owner, name, err)
+		return res, fmt.Errorf("fetch %s/%s: %w", owner, name, err)
 	}
 
 	configSnap, err := json.Marshal(cfg)
 	if err != nil {
-		return zero, fmt.Errorf("marshal config snapshot for %s/%s: %w", owner, name, err)
+		return res, fmt.Errorf("marshal config snapshot for %s/%s: %w", owner, name, err)
 	}
 
 	docTypes, err := buildDocTypes(&cfg)
 	if err != nil {
-		return zero, fmt.Errorf("doc types for %s/%s: %w", owner, name, err)
+		return res, fmt.Errorf("doc types for %s/%s: %w", owner, name, err)
 	}
 	documents, err := buildDocuments(&cfg, snap.Blobs)
 	if err != nil {
-		return zero, fmt.Errorf("documents for %s/%s: %w", owner, name, err)
+		return res, fmt.Errorf("documents for %s/%s: %w", owner, name, err)
 	}
 	apiLanding, apiDocs := apiFields(&cfg)
 
@@ -137,16 +137,16 @@ func (s *Service) Run(
 		Pages:     buildPages(&cfg, snap.Blobs),
 	}
 
-	result, err := s.reconcile(ctx, in)
+	res.ReconcileResult, err = s.reconcile(ctx, in)
 	if err != nil {
-		return zero, fmt.Errorf("reconcile %s/%s: %w", owner, name, err)
+		return res, fmt.Errorf("reconcile %s/%s: %w", owner, name, err)
 	}
 
 	// Postgres is the source of truth and has committed; mirror the change set
 	// into the search index best-effort (see indexSearch).
-	s.indexSearch(ctx, owner, name, &result)
-	s.enqueueExport(ctx, owner, name, &cfg, &result)
-	return result, nil
+	s.indexSearch(ctx, owner, name, &res.ReconcileResult)
+	s.enqueueExport(ctx, owner, name, &cfg, &res.ReconcileResult)
+	return res, nil
 }
 
 // enqueueExport asks for a Confluence export of the repository just
@@ -168,10 +168,11 @@ func (s *Service) enqueueExport(
 
 // fetchChecked fetches the repo under a child span, judging its config before
 // any document is read. It returns the raw error (Run wraps it with repo
-// context), a *ConfigError when the config is refused.
+// context), a *ConfigError when the config is refused. facts is nil until the
+// config has been read.
 func (s *Service) fetchChecked(
 	ctx context.Context, owner, name string,
-) (snap *RepoSnapshot, cfg doczcfg.Config, err error) {
+) (snap *RepoSnapshot, cfg doczcfg.Config, facts *store.ConfigFacts, err error) {
 	ctx, span := tracer.Start(ctx, "ingest.fetch")
 	defer span.End()
 	defer func() {
@@ -182,12 +183,18 @@ func (s *Service) fetchChecked(
 
 	head, err := s.fetcher.FetchHead(ctx, owner, name)
 	if err != nil {
-		return nil, cfg, err
+		return nil, cfg, nil, err
 	}
 
 	cfg, warnings, err := CheckConfig(head.ConfigYAML, head.Private)
+	facts = &store.ConfigFacts{
+		SHA:        head.ConfigSHA,
+		Private:    head.Private,
+		PublicRead: err == nil && slices.Contains(accessScopes(&cfg), doczcfg.ScopePublicRead),
+		Warnings:   warnings,
+	}
 	if err != nil {
-		return nil, cfg, err
+		return nil, cfg, facts, err
 	}
 	for _, w := range warnings {
 		slog.Warn("docz config warning", "repo", owner+"/"+name, "warning", w)
@@ -195,9 +202,9 @@ func (s *Service) fetchChecked(
 
 	snap, err = s.fetcher.FetchFiles(ctx, head)
 	if err != nil {
-		return nil, cfg, err
+		return nil, cfg, facts, err
 	}
-	return snap, cfg, nil
+	return snap, cfg, facts, nil
 }
 
 // reconcile runs the store transaction under a child span. It returns the raw

@@ -17,7 +17,7 @@ import (
 // fakeIngestor records Run calls and returns a fixed result/error.
 type fakeIngestor struct {
 	calls  []ingestCall
-	result store.ReconcileResult
+	result IngestResult
 	err    error
 }
 
@@ -28,7 +28,7 @@ type ingestCall struct {
 
 func (f *fakeIngestor) Run(
 	_ context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (IngestResult, error) {
 	f.calls = append(f.calls, ingestCall{installationID: installationID, owner: owner, name: name})
 	return f.result, f.err
 }
@@ -44,7 +44,7 @@ func makeTask(t *testing.T, job *IngestJob) *asynq.Task {
 }
 
 func TestHandleIngestSuccess(t *testing.T) {
-	ing := &fakeIngestor{result: store.ReconcileResult{DocsUpserted: 3}}
+	ing := &fakeIngestor{result: IngestResult{ReconcileResult: store.ReconcileResult{DocsUpserted: 3}}}
 	w := &Worker{ingestor: ing}
 
 	job := &IngestJob{InstallationID: 42, Owner: "acme", Name: "platform", Reason: "test"}
@@ -87,29 +87,47 @@ func TestHandleIngestTransientErrorRetries(t *testing.T) {
 	}
 }
 
-// fakeRepos answers GetRepo with a fixed error; nil means registered.
-type fakeRepos struct{ err error }
+// fakeOutcomes records what the worker reports. getErr answers GetRepo: nil means
+// registered. recordErr fails every write.
+type fakeOutcomes struct {
+	getErr, recordErr error
+	recorded          []store.IngestOutcome
+	forgotten         []string
+}
 
-func (f fakeRepos) GetRepo(context.Context, string, string) (store.Repo, error) {
-	return store.Repo{}, f.err
+func (f *fakeOutcomes) GetRepo(context.Context, string, string) (store.Repo, error) {
+	return store.Repo{}, f.getErr
+}
+
+func (f *fakeOutcomes) RecordIngest(ctx context.Context, o *store.IngestOutcome) error {
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	f.recorded = append(f.recorded, *o)
+	return f.recordErr
+}
+
+func (f *fakeOutcomes) ForgetIngest(_ context.Context, owner, name string) error {
+	f.forgotten = append(f.forgotten, owner+"/"+name)
+	return f.recordErr
 }
 
 func TestFinishWithoutIngest(t *testing.T) {
 	noManifest := fmt.Errorf("fetch acme/docs: %w", ErrNoManifest)
 	empty := fmt.Errorf("fetch acme/docs: %w", ErrEmptyRepository)
-	unknown := fakeRepos{err: pgx.ErrNoRows}
+	unknown := &fakeOutcomes{getErr: pgx.ErrNoRows}
 
 	tests := []struct {
 		name  string
 		err   error
 		last  bool
-		repos repoGetter
+		repos OutcomeRecorder
 		want  bool
 		level slog.Level // of the one line, when want is true
 	}{
 		{"no manifest, first attempt", noManifest, false, unknown, true, slog.LevelInfo},
 		{"no manifest, last attempt", noManifest, true, unknown, true, slog.LevelInfo},
-		{"no manifest, registered", noManifest, false, fakeRepos{}, true, slog.LevelWarn},
+		{"no manifest, registered", noManifest, false, &fakeOutcomes{}, true, slog.LevelWarn},
 		{"no manifest, no lookup", noManifest, false, nil, true, slog.LevelInfo},
 		{"empty, first attempt", empty, false, unknown, false, 0},
 		{"empty, last attempt", empty, true, unknown, true, slog.LevelInfo},
@@ -118,7 +136,7 @@ func TestFinishWithoutIngest(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			rec := captureLogs(t)
-			w := &Worker{repos: tt.repos}
+			w := &Worker{outcomes: tt.repos}
 			job := &IngestJob{Owner: "acme", Name: "docs", Reason: "push"}
 
 			if got := w.finishWithoutIngest(t.Context(), job, tt.err, tt.last); got != tt.want {

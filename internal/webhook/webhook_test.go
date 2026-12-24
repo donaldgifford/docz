@@ -28,24 +28,24 @@ var testSecret = []byte("webhook-shared-secret")
 // --- fakes ---------------------------------------------------------------
 
 // fakeStore records calls so a test can assert what the handler persisted. Its
-// repos map backs both GetRepo and DeleteRepo; a missing key surfaces as
-// pgx.ErrNoRows, mirroring the real store.
+// repos map backs both GetRepo and HideRepo; a missing key surfaces as
+// pgx.ErrNoRows or as nothing hidden, mirroring the real store.
 type fakeStore struct {
-	deliveries    map[string]bool
-	recordErr     error
-	upserts       []store.InstallationInput
-	ensured       []store.InstallationInput
-	deletedInsts  []int64
-	repoIDsByInst map[int64][]int64
-	repos         map[string]store.Repo
-	deletedRepos  []string
+	deliveries  map[string]bool
+	recordErr   error
+	upserts     []store.InstallationInput
+	ensured     []store.InstallationInput
+	hiddenInsts []int64
+	repos       map[string]store.Repo
+	hiddenRepos []string
+	hideReason  store.IngestReason
+	hideErr     error
 }
 
 func newFakeStore() *fakeStore {
 	return &fakeStore{
-		deliveries:    map[string]bool{},
-		repoIDsByInst: map[int64][]int64{},
-		repos:         map[string]store.Repo{},
+		deliveries: map[string]bool{},
+		repos:      map[string]store.Repo{},
 	}
 }
 
@@ -70,13 +70,11 @@ func (f *fakeStore) EnsureInstallation(_ context.Context, in store.InstallationI
 	return nil
 }
 
-func (f *fakeStore) DeleteInstallation(_ context.Context, id int64) error {
-	f.deletedInsts = append(f.deletedInsts, id)
-	return nil
-}
-
-func (f *fakeStore) ListRepoIDsByInstallation(_ context.Context, installationID int64) ([]int64, error) {
-	return f.repoIDsByInst[installationID], nil
+func (f *fakeStore) HideInstallation(
+	_ context.Context, id int64, reason store.IngestReason, _ string,
+) (int, error) {
+	f.hiddenInsts, f.hideReason = append(f.hiddenInsts, id), reason
+	return len(f.repos), f.hideErr
 }
 
 func (f *fakeStore) GetRepo(_ context.Context, owner, name string) (store.Repo, error) {
@@ -86,15 +84,13 @@ func (f *fakeStore) GetRepo(_ context.Context, owner, name string) (store.Repo, 
 	return store.Repo{}, pgx.ErrNoRows
 }
 
-func (f *fakeStore) DeleteRepo(_ context.Context, owner, name string) (int64, error) {
+func (f *fakeStore) HideRepo(
+	_ context.Context, owner, name string, reason store.IngestReason, _ string,
+) (bool, error) {
 	key := owner + "/" + name
-	repo, ok := f.repos[key]
-	if !ok {
-		return 0, pgx.ErrNoRows
-	}
-	f.deletedRepos = append(f.deletedRepos, key)
-	delete(f.repos, key)
-	return repo.ID, nil
+	f.hiddenRepos, f.hideReason = append(f.hiddenRepos, key), reason
+	_, ok := f.repos[key]
+	return ok, f.hideErr
 }
 
 // fakeEnqueuer collects enqueued jobs.
@@ -108,14 +104,6 @@ func (f *fakeEnqueuer) EnqueueIngest(_ context.Context, job *queue.IngestJob) er
 		return f.err
 	}
 	f.jobs = append(f.jobs, job)
-	return nil
-}
-
-// fakePurger records the repo ids purged from the search index.
-type fakePurger struct{ repoIDs []int64 }
-
-func (f *fakePurger) DeleteRepoDocuments(_ context.Context, repoID int64) error {
-	f.repoIDs = append(f.repoIDs, repoID)
 	return nil
 }
 
@@ -161,15 +149,14 @@ func newRequest(event, delivery string, body []byte, sig string) *http.Request {
 // returning the recorder and the wired fakes for assertions.
 func serve(
 	t *testing.T, st *fakeStore, event, delivery string, body []byte,
-) (*httptest.ResponseRecorder, *fakeEnqueuer, *fakePurger) {
+) (*httptest.ResponseRecorder, *fakeEnqueuer) {
 	t.Helper()
 	enq := &fakeEnqueuer{}
-	purger := &fakePurger{}
-	h := New(testSecret, st, enq, purger)
+	h := New(testSecret, st, enq)
 	req := newRequest(event, delivery, body, signBody(t, testSecret, body))
 	rr := httptest.NewRecorder()
 	h.ServeHTTP(rr, req)
-	return rr, enq, purger
+	return rr, enq
 }
 
 func pushBody(t *testing.T, instID int64, name, defaultBranch, ref string, changed ...string) []byte {
@@ -259,7 +246,7 @@ func TestServeHTTPRejectsBadSignature(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			st := newFakeStore()
 			enq := &fakeEnqueuer{}
-			h := New(testSecret, st, enq, &fakePurger{})
+			h := New(testSecret, st, enq)
 			req := newRequest("push", "d-1", body, tc.sig)
 			rr := httptest.NewRecorder()
 
@@ -286,7 +273,7 @@ func TestServeHTTPReplayedDeliveryIsNoOp(t *testing.T) {
 	body := pushBody(t, 1, "widgets", "main", "refs/heads/main", "docs/rfc/RFC-0001.md")
 
 	enq := &fakeEnqueuer{}
-	h := New(testSecret, st, enq, &fakePurger{})
+	h := New(testSecret, st, enq)
 	sig := signBody(t, testSecret, body)
 
 	first := httptest.NewRecorder()
@@ -312,7 +299,7 @@ func TestServeHTTPPushEnqueuesOnRelevantChange(t *testing.T) {
 	st.repos["acme/widgets"] = store.Repo{ID: 7, DocsDir: "docs"}
 	body := pushBody(t, 99, "widgets", "main", "refs/heads/main", "docs/rfc/RFC-0002.md")
 
-	rr, enq, _ := serve(t, st, "push", "d-push", body)
+	rr, enq := serve(t, st, "push", "d-push", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
@@ -338,7 +325,7 @@ func TestServeHTTPPushAdditionalDocEnqueues(t *testing.T) {
 	}
 	body := pushBody(t, 99, "widgets", "main", "refs/heads/main", "CONTRIBUTING.md")
 
-	rr, enq, _ := serve(t, st, "push", "d-push-extra", body)
+	rr, enq := serve(t, st, "push", "d-push-extra", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
@@ -370,7 +357,7 @@ func TestServeHTTPPushSkips(t *testing.T) {
 			}
 			body := pushBody(t, 1, "widgets", "main", tc.ref, tc.changed)
 
-			rr, enq, _ := serve(t, st, "push", "d-"+tc.name, body)
+			rr, enq := serve(t, st, "push", "d-"+tc.name, body)
 
 			if rr.Code != http.StatusAccepted {
 				t.Errorf("status = %d, want 202", rr.Code)
@@ -412,7 +399,7 @@ func TestServeHTTPPushUnknownRepo(t *testing.T) {
 				Commits:      tc.commits,
 			})
 
-			rr, enq, _ := serve(t, st, "push", "d-"+tc.name, body)
+			rr, enq := serve(t, st, "push", "d-"+tc.name, body)
 
 			if rr.Code != http.StatusAccepted {
 				t.Fatalf("status = %d, want 202", rr.Code)
@@ -444,7 +431,7 @@ func TestServeHTTPInstallationCreatedOnboards(t *testing.T) {
 	st := newFakeStore()
 	body := installationBody(t, "created", 55, "acme", "acme/widgets", "acme/gadgets")
 
-	rr, enq, _ := serve(t, st, "installation", "d-install", body)
+	rr, enq := serve(t, st, "installation", "d-install", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
@@ -464,19 +451,15 @@ func TestServeHTTPInstallationCreatedOnboards(t *testing.T) {
 
 func TestServeHTTPInstallationDeletedOffboards(t *testing.T) {
 	st := newFakeStore()
-	st.repoIDsByInst[55] = []int64{3, 4}
 	body := installationBody(t, "deleted", 55, "acme")
 
-	rr, _, purger := serve(t, st, "installation", "d-uninstall", body)
+	rr, _ := serve(t, st, "installation", "d-uninstall", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
 	}
-	if len(st.deletedInsts) != 1 || st.deletedInsts[0] != 55 {
-		t.Errorf("deletedInsts = %v, want [55]", st.deletedInsts)
-	}
-	if len(purger.repoIDs) != 2 || purger.repoIDs[0] != 3 || purger.repoIDs[1] != 4 {
-		t.Errorf("purged repo ids = %v, want [3 4]", purger.repoIDs)
+	if !slices.Equal(st.hiddenInsts, []int64{55}) || st.hideReason != store.ReasonRemoved {
+		t.Errorf("hidden installations = %v (%s), want [55] (removed)", st.hiddenInsts, st.hideReason)
 	}
 }
 
@@ -491,7 +474,7 @@ func TestServeHTTPInstallationReposAdded(t *testing.T) {
 		RepositoriesAdded: []*github.Repository{{FullName: github.Ptr("acme/newrepo")}},
 	})
 
-	rr, enq, _ := serve(t, st, "installation_repositories", "d-added", body)
+	rr, enq := serve(t, st, "installation_repositories", "d-added", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
@@ -513,16 +496,13 @@ func TestServeHTTPInstallationReposRemoved(t *testing.T) {
 		RepositoriesRemoved: []*github.Repository{{FullName: github.Ptr("acme/oldrepo")}},
 	})
 
-	rr, _, purger := serve(t, st, "installation_repositories", "d-removed", body)
+	rr, _ := serve(t, st, "installation_repositories", "d-removed", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Fatalf("status = %d, want 202", rr.Code)
 	}
-	if len(st.deletedRepos) != 1 || st.deletedRepos[0] != "acme/oldrepo" {
-		t.Errorf("deletedRepos = %v, want [acme/oldrepo]", st.deletedRepos)
-	}
-	if len(purger.repoIDs) != 1 || purger.repoIDs[0] != 9 {
-		t.Errorf("purged repo ids = %v, want [9]", purger.repoIDs)
+	if !slices.Equal(st.hiddenRepos, []string{"acme/oldrepo"}) || st.hideReason != store.ReasonRemoved {
+		t.Errorf("hidden repos = %v (%s), want [acme/oldrepo] (removed)", st.hiddenRepos, st.hideReason)
 	}
 }
 
@@ -530,7 +510,7 @@ func TestServeHTTPUnhandledEventAccepted(t *testing.T) {
 	st := newFakeStore()
 	body := mustJSON(t, &github.PingEvent{Zen: github.Ptr("Non-blocking is better than blocking.")})
 
-	rr, enq, _ := serve(t, st, "ping", "d-ping", body)
+	rr, enq := serve(t, st, "ping", "d-ping", body)
 
 	if rr.Code != http.StatusAccepted {
 		t.Errorf("status = %d, want 202", rr.Code)
@@ -738,7 +718,7 @@ func TestServeHTTPLogsUnparseableVerifiedPayload(t *testing.T) {
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
 	body := []byte(`{"ref": not-valid-json`)
-	h := New(testSecret, newFakeStore(), &fakeEnqueuer{}, &fakePurger{})
+	h := New(testSecret, newFakeStore(), &fakeEnqueuer{})
 	req := newRequest("push", "d-parse", body, signBody(t, testSecret, body))
 	rr := httptest.NewRecorder()
 
@@ -768,7 +748,7 @@ func TestServeHTTPLogsBodyReadFailure(t *testing.T) {
 	slog.SetDefault(slog.New(counter))
 	t.Cleanup(func() { slog.SetDefault(prev) })
 
-	h := New(testSecret, newFakeStore(), &fakeEnqueuer{}, &fakePurger{})
+	h := New(testSecret, newFakeStore(), &fakeEnqueuer{})
 	req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/webhooks/github", failingBody{})
 	req.Header.Set("X-GitHub-Event", "push")
 	req.Header.Set("X-GitHub-Delivery", "d-readfail")

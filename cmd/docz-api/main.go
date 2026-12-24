@@ -228,7 +228,7 @@ func runServer(
 		closeQueueClient(queueClient)
 		return fmt.Errorf("building queue worker: %w", err)
 	}
-	worker.WithRepos(st)
+	worker.WithOutcomes(st)
 	if serr := worker.Start(); serr != nil {
 		closeQueueClient(queueClient)
 		return fmt.Errorf("starting queue worker: %w", serr)
@@ -293,7 +293,7 @@ func runServer(
 	// authenticated by its HMAC signature, not a session. It inherits the
 	// router's RequestID + Recoverer middleware and enqueues onto the same queue.
 	webhookHandler := webhook.New(
-		[]byte(cfg.GitHub.WebhookSecret.Reveal()), st, queueClient, searchClient,
+		[]byte(cfg.GitHub.WebhookSecret.Reveal()), st, queueClient,
 	)
 	router.Post("/webhooks/github", webhookHandler.ServeHTTP)
 

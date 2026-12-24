@@ -31,7 +31,7 @@ and an exhausted task blocked every future trigger for that repo. INV-0007
   re-exported by `internal/ingest`, which imports this package.
   `finishWithoutIngest` ends the job with a nil error and the metric status
   `skipped`: a missing manifest at once (Info, or Warn when the repository is
-  registered and so still served, which is what `WithRepos` is for), an empty
+  registered and so still served, which is what `WithOutcomes` is for), an empty
   repository on its last attempt only. Its earlier attempts keep their retries,
   log at Info, and are not counted, since the chart's alert fires on `failure`.
   What brings such a repository back is `handleUnknownPush` in

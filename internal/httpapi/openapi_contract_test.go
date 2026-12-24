@@ -145,16 +145,18 @@ func (fakeWebhookStore) UpsertInstallation(context.Context, store.InstallationIn
 func (fakeWebhookStore) EnsureInstallation(context.Context, store.InstallationInput) error {
 	return nil
 }
-func (fakeWebhookStore) DeleteInstallation(context.Context, int64) error { return nil }
-
-func (fakeWebhookStore) ListRepoIDsByInstallation(context.Context, int64) ([]int64, error) {
-	return nil, nil
-}
 
 func (fakeWebhookStore) GetRepo(context.Context, string, string) (store.Repo, error) {
 	return store.Repo{}, nil
 }
-func (fakeWebhookStore) DeleteRepo(context.Context, string, string) (int64, error) { return 0, nil }
+
+func (fakeWebhookStore) HideRepo(context.Context, string, string, store.IngestReason, string) (bool, error) {
+	return false, nil
+}
+
+func (fakeWebhookStore) HideInstallation(context.Context, int64, store.IngestReason, string) (int, error) {
+	return 0, nil
+}
 
 // fakeEnqueuer satisfies the webhook handler's enqueuer; ingest jobs are dropped.
 type fakeEnqueuer struct{}
@@ -404,7 +406,7 @@ func contractHandler(authDisabled bool) http.Handler {
 		authServer.MountPublic(r)
 	}
 	// The webhook receiver sits outside the gate — its HMAC signature is the auth.
-	wh := webhook.New([]byte(contractWebhookSecret), fakeWebhookStore{}, fakeEnqueuer{}, nil)
+	wh := webhook.New([]byte(contractWebhookSecret), fakeWebhookStore{}, fakeEnqueuer{})
 	r.Post("/webhooks/github", wh.ServeHTTP)
 	return r
 }

@@ -27,6 +27,18 @@ func (a AllowedRepos) Contains(id int64) bool {
 // ctxKey is the unexported context key type for the allowed-repo set.
 type ctxKey struct{}
 
+// Without returns the set less ids. The result is never nil, because a search
+// reads a nil set as "no restriction".
+func (a AllowedRepos) Without(ids []int64) AllowedRepos {
+	out := make(AllowedRepos, 0, len(a))
+	for _, id := range a {
+		if !slices.Contains(ids, id) {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
 // ContextWithAllowed returns ctx carrying repos as the allowed set, as
 // Middleware would have injected it: the entry for a caller that is not an
 // HTTP request, such as a test driving the MCP server over an in-memory

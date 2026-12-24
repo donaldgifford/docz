@@ -43,5 +43,5 @@ WHERE user_id = $1 AND client_id = $2 AND revoked_at IS NULL;
 -- The repositories any of the given scopes unlocks (DESIGN-0023 §7): the
 -- JSONB ?| operator is true when the array holds any of the strings.
 SELECT id FROM repos
-WHERE access_scopes ?| @scopes::text[]
+WHERE access_scopes ?| @scopes::text[] AND hidden_at IS NULL
 ORDER BY id;

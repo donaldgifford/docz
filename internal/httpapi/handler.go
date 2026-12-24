@@ -24,6 +24,7 @@ import (
 type StoreReader interface {
 	ListRepos(ctx context.Context) ([]store.Repo, error)
 	GetRepo(ctx context.Context, owner, name string) (store.Repo, error)
+	ListHiddenRepoIDs(ctx context.Context) ([]int64, error)
 	GetDocTypesForRepo(ctx context.Context, repoID int64) ([]store.DocType, error)
 	ListDocumentsByType(ctx context.Context, repoID int64, typeName string) ([]store.ListDocumentsByTypeRow, error)
 	GetDocumentByID(ctx context.Context, repoID int64, docID string) (store.GetDocumentByIDRow, error)
@@ -102,8 +103,9 @@ func (h *Handler) Mount(r chi.Router, gate func(http.Handler) http.Handler, extr
 }
 
 // resolveRepo loads the URL's repo and enforces the allowed-repo set, writing a
-// 404 (for both missing and unauthorized repos, to hide existence) and
-// returning ok=false when the caller should stop.
+// 404 (for missing, hidden, and unauthorized repos alike, to hide existence) and
+// returning ok=false when the caller should stop. A hidden repo is checked here
+// as well as left out of the allowed set, because that set is cached.
 func (h *Handler) resolveRepo(w http.ResponseWriter, r *http.Request) (store.Repo, bool) {
 	owner := chi.URLParam(r, "owner")
 	name := chi.URLParam(r, "name")
@@ -117,7 +119,7 @@ func (h *Handler) resolveRepo(w http.ResponseWriter, r *http.Request) (store.Rep
 		serverError(w, "get repo", err)
 		return store.Repo{}, false
 	}
-	if !authorize.FromContext(r.Context()).Contains(repo.ID) {
+	if repo.HiddenAt.Valid || !authorize.FromContext(r.Context()).Contains(repo.ID) {
 		writeError(w, http.StatusNotFound, "repo not found")
 		return store.Repo{}, false
 	}

@@ -58,28 +58,6 @@ func (s *Store) EnsureInstallation(ctx context.Context, in InstallationInput) er
 	return nil
 }
 
-// DeleteInstallation removes an installation row. The ON DELETE CASCADE on
-// repos (and transitively doc_types and documents) wipes every subordinate row
-// in one statement. To also purge the search index, collect the installation's
-// repo ids via ListRepoIDsByInstallation before calling this.
-func (s *Store) DeleteInstallation(ctx context.Context, id int64) error {
-	if err := s.q.DeleteInstallation(ctx, id); err != nil {
-		return fmt.Errorf("delete installation %d: %w", id, err)
-	}
-	return nil
-}
-
-// ListRepoIDsByInstallation returns the ids of every repo under an installation.
-// It is called before DeleteInstallation so the caller can purge each repo's
-// documents from the search index once the CASCADE has removed the rows.
-func (s *Store) ListRepoIDsByInstallation(ctx context.Context, installationID int64) ([]int64, error) {
-	ids, err := s.q.ListRepoIDsByInstallation(ctx, installationID)
-	if err != nil {
-		return nil, fmt.Errorf("list repo ids for installation %d: %w", installationID, err)
-	}
-	return ids, nil
-}
-
 // DeleteRepo removes one repo by owner/name (CASCADE wipes its doc_types and
 // documents) and returns the deleted repo's id so the caller can purge the same
 // documents from the search index. A missing repo surfaces as pgx.ErrNoRows for

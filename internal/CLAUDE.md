@@ -138,6 +138,30 @@ repository must also name a scope under `access:`. A refusal is a
 new commit can fix it. A test fixture an ingest reads therefore needs a
 `types:` block.
 
+## Hidden repositories and recorded outcomes
+
+IMPL-0035 Phase 4. A `removed` or `deleted` webhook sets `repos.hidden_at` and
+deletes nothing; only an admin's Remove deletes a `repos` row, and the next
+successful ingest (`UpsertRepo`) clears the column.
+
+- **Hidden means gone for every reader.** `ListRepos` and
+  `ListRepoIDsForScopes` leave hidden rows out, but the allowed set they build
+  is cached for `AUTHZ_CACHE_TTL`, so `resolveRepo` (`internal/httpapi`) and
+  `repo` (`internal/mcp`) check `HiddenAt` themselves, and both searches
+  subtract `ListHiddenRepoIDs` on every query. A new way to read a repository
+  needs the same check. `TestE2EHiddenRepository` walks the OpenAPI document
+  and the MCP tool list with a cache that never expires, and fails on a route or
+  tool it does not know.
+- `GetRepo` still returns a hidden row: the webhook and the worker need it.
+- **`repo_ingests`** is a report of where each repository's ingest stands, for
+  the admin page. The worker writes it (`internal/queue/outcome.go`): a failed
+  write is logged and never fails the ingest, and nothing reads it to decide
+  access. A repository nobody has seen a docz config in gets no row
+  (`RecordIngest` with a nil `Config`).
+- Only a `ConfigError`'s text is stored as it is. Every other error becomes a
+  reason and a fixed sentence, because the raw text can hold a query or an
+  address.
+
 ## Renovate
 
 - `go.mod` updates are PR'd by Renovate's Go module manager.

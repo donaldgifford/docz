@@ -7,6 +7,7 @@ import (
 	"slices"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/hibiken/asynq"
 	"github.com/jackc/pgx/v5"
@@ -247,6 +248,30 @@ func TestRun_DisabledAndRefused(t *testing.T) {
 				t.Errorf("wrote %v", w)
 			}
 		})
+	}
+}
+
+// A repository the App can no longer see is published nowhere, and the record of
+// its last export stays as it was.
+func TestRun_HiddenRepoIsNotExported(t *testing.T) {
+	t.Parallel()
+
+	cfg := fixtureConfig()
+	st := &fakeStore{in: fixtureInputs(t, &cfg)}
+	st.in.Repo.HiddenAt = pgtype.Timestamptz{Time: time.Now(), Valid: true}
+	site := confluencetest.New("DOCZ", "OTHER")
+
+	res, err := newService(st, site).Run(t.Context(), 7)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if res.Status != StatusDisabled || res.Reason == "" || len(st.states) != 0 {
+		t.Errorf("result %+v, states %v; want disabled with a reason and nothing recorded", res, st.states)
+	}
+
+	if w := site.Writes(); len(w) != 0 {
+		t.Errorf("wrote %v", w)
 	}
 }
 

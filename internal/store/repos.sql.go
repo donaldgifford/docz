@@ -31,7 +31,7 @@ func (q *Queries) DeleteRepoByOwnerName(ctx context.Context, arg DeleteRepoByOwn
 }
 
 const getRepoByOwnerName = `-- name: GetRepoByOwnerName :one
-SELECT id, installation_id, owner, name, default_branch, docs_dir, config_snapshot, last_synced_sha, last_synced_at, changelog_md, changelog_sha, created_at, updated_at, index_md, index_sha, changelog_file, api_landing_page, api_additional_docs, access_scopes FROM repos WHERE owner = $1 AND name = $2
+SELECT id, installation_id, owner, name, default_branch, docs_dir, config_snapshot, last_synced_sha, last_synced_at, changelog_md, changelog_sha, created_at, updated_at, index_md, index_sha, changelog_file, api_landing_page, api_additional_docs, access_scopes, hidden_at FROM repos WHERE owner = $1 AND name = $2
 `
 
 type GetRepoByOwnerNameParams struct {
@@ -62,40 +62,16 @@ func (q *Queries) GetRepoByOwnerName(ctx context.Context, arg GetRepoByOwnerName
 		&i.ApiLandingPage,
 		&i.ApiAdditionalDocs,
 		&i.AccessScopes,
+		&i.HiddenAt,
 	)
 	return i, err
 }
 
-const listRepoIDsByInstallation = `-- name: ListRepoIDsByInstallation :many
-SELECT id FROM repos WHERE installation_id = $1
-`
-
-// Repo ids under an installation, collected before DeleteInstallation removes
-// the rows so the search index can be purged for each.
-func (q *Queries) ListRepoIDsByInstallation(ctx context.Context, installationID int64) ([]int64, error) {
-	rows, err := q.db.Query(ctx, listRepoIDsByInstallation, installationID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []int64{}
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		items = append(items, id)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
 const listRepos = `-- name: ListRepos :many
-SELECT id, installation_id, owner, name, default_branch, docs_dir, config_snapshot, last_synced_sha, last_synced_at, changelog_md, changelog_sha, created_at, updated_at, index_md, index_sha, changelog_file, api_landing_page, api_additional_docs, access_scopes FROM repos ORDER BY owner, name
+SELECT id, installation_id, owner, name, default_branch, docs_dir, config_snapshot, last_synced_sha, last_synced_at, changelog_md, changelog_sha, created_at, updated_at, index_md, index_sha, changelog_file, api_landing_page, api_additional_docs, access_scopes, hidden_at FROM repos WHERE hidden_at IS NULL ORDER BY owner, name
 `
 
+// A hidden repository is gone for readers (DESIGN-0031 §5).
 func (q *Queries) ListRepos(ctx context.Context) ([]Repo, error) {
 	rows, err := q.db.Query(ctx, listRepos)
 	if err != nil {
@@ -125,6 +101,7 @@ func (q *Queries) ListRepos(ctx context.Context) ([]Repo, error) {
 			&i.ApiLandingPage,
 			&i.ApiAdditionalDocs,
 			&i.AccessScopes,
+			&i.HiddenAt,
 		); err != nil {
 			return nil, err
 		}
@@ -160,6 +137,7 @@ ON CONFLICT (owner, name) DO UPDATE SET
     api_landing_page    = EXCLUDED.api_landing_page,
     api_additional_docs = EXCLUDED.api_additional_docs,
     access_scopes       = EXCLUDED.access_scopes,
+    hidden_at           = NULL,
     updated_at          = now()
 RETURNING id
 `

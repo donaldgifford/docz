@@ -154,9 +154,10 @@ Subscribe to:
 **Installation** and **Installation repositories** events are delivered to every
 GitHub App automatically (no checkbox): installing the app or adding repos to an
 installation onboards and enqueues an ingest per repo; uninstalling or removing
-a repo offboards it (rows deleted, search index purged). A repo without a
-`.docz.yaml` at HEAD fails its ingest and is logged — add the manifest and push
-to onboard it.
+a repo hides it from every reader and deletes nothing, and its next ingest
+shows it again. A repo without a `.docz.yaml` at HEAD is skipped and logged —
+add the manifest and push to onboard it. A private repo's `.docz.yaml` must also
+name a scope under `access:`, or its ingest is refused.
 
 ### Keys and identifiers
 

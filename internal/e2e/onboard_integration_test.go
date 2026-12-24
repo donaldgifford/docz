@@ -92,7 +92,7 @@ func (f staticFetcher) FetchFiles(context.Context, *ingest.RepoHead) (*ingest.Re
 func headOf(snap *ingest.RepoSnapshot, owner, name string) *ingest.RepoHead {
 	return &ingest.RepoHead{
 		Owner: owner, Name: name, HeadSHA: snap.HeadSHA, DefaultBranch: snap.DefaultBranch,
-		ConfigYAML: snap.ConfigYAML,
+		ConfigYAML: snap.ConfigYAML, ConfigSHA: "config-" + snap.HeadSHA,
 	}
 }
 
@@ -141,7 +141,7 @@ func onboard(t *testing.T, name string, instID int64, snap *ingest.RepoSnapshot)
 	if err != nil {
 		t.Fatalf("ingest %s/%s: %v", fixtureOwner, name, err)
 	}
-	return res
+	return res.ReconcileResult
 }
 
 // getJSON GETs path against the real mux and decodes the body into dst.

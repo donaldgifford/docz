@@ -24,7 +24,6 @@ import (
 
 	"github.com/donaldgifford/docz/v2/internal/export"
 	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
 )
 
 // redisURL points at the shared Redis container started in TestMain.
@@ -75,9 +74,9 @@ type countingIngestor struct{ count atomic.Int64 }
 
 func (c *countingIngestor) Run(
 	_ context.Context, _ int64, _, _ string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	c.count.Add(1)
-	return store.ReconcileResult{}, nil
+	return queue.IngestResult{}, nil
 }
 
 // slowIngestor signals when a job starts and marks completion after a delay, so
@@ -90,11 +89,11 @@ type slowIngestor struct {
 
 func (s *slowIngestor) Run(
 	_ context.Context, _ int64, _, _ string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	close(s.started)
 	time.Sleep(s.delay)
 	s.completed.Store(true)
-	return store.ReconcileResult{}, nil
+	return queue.IngestResult{}, nil
 }
 
 // waitForCount polls until ing reaches want or the deadline passes.
@@ -225,9 +224,9 @@ type failingIngestor struct {
 
 func (f *failingIngestor) Run(
 	_ context.Context, _ int64, _, _ string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	f.attempts.Add(1)
-	return store.ReconcileResult{}, f.err
+	return queue.IngestResult{}, f.err
 }
 
 // logRecorder is a slog.Handler capturing records for assertions. The
@@ -505,7 +504,7 @@ type exportingIngestor struct {
 
 func (e *exportingIngestor) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	res, err := e.countingIngestor.Run(ctx, installationID, owner, name)
 	if err != nil {
 		return res, err
