@@ -1101,6 +1101,12 @@ build. The private `e2e-docz` recipe is the check.
   reads `bun.lock`, so it never sees that copy. Fix a transitive
   advisory with an override, never `bun update <pkg>` — that adds a
   direct dependency on a package nothing imports.
+- The other floors in `overrides`: `es-toolkit` `^1.53.1`
+  (CVE-2026-144776; through mermaid and recharts) and `parse5` `^8.1.1`
+  (CVE-2026-133245, `>=7.0.0 <8.1.1`; through jsdom and hast-util-raw).
+  hast-util-raw takes parse5 8 from 9.2.2, so keep it at or above that:
+  9.1.0 asks for parse5 7, which has no patched release, and Trivy did
+  not report that copy.
 - ESLint is flat config (`eslint.config.js`): typescript-eslint
   strict + stylistic type-checked (projectService), react-hooks flat
   recommended, jsx-a11y, eslint-config-prettier last. Generated dir is
