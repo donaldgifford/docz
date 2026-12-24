@@ -1,12 +1,11 @@
 ---
 name: docz:status
-description: >
+description: >-
   Set a docz document's status with `docz status set`, validated against the
-  type's configured lifecycle.
-when_to_use: >
-  "mark ADR-0003 accepted", "set RFC-0002 to Proposed", "this design is
-  implemented now", "supersede ADR-0005", "close out the investigation",
-  "change the status of", "move the IMPL to completed".
+  type's configured lifecycle. Use when the user says "mark ADR-0003
+  accepted", "set RFC-0002 to Proposed", "this design is implemented now",
+  "supersede ADR-0005", "close out the investigation", "change the status
+  of", or "move the IMPL to completed".
 allowed-tools: Bash(docz *)
 argument-hint: "<type> <id> <status>"
 ---

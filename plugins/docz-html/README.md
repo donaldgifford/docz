@@ -1,8 +1,8 @@
 # docz-html
 
-A Claude Code skill that turns a docz document (an RFC, ADR, design,
-IMPL, investigation, or runbook) into one standalone HTML page: a
-header with the summary and status, a tab per section, cards, callouts,
+A skill for Claude Code and Codex that turns a docz document (an RFC,
+ADR, design, IMPL, investigation, or runbook) into one standalone HTML
+page: a header with the summary and status, a tab per section, cards, callouts,
 phase progress, and the light/dark toggle, in docz's own theme. The
 page is one file with no network requests, so it opens from disk, an
 email attachment, or a chat upload.
@@ -20,6 +20,23 @@ Claude Code:
 /plugin marketplace add donaldgifford/docz
 /plugin install docz-html@docz
 ```
+
+### Codex
+
+The same marketplace works in [Codex](https://developers.openai.com/codex/):
+
+```bash
+codex plugin marketplace add donaldgifford/docz
+codex plugin add docz-html@docz
+```
+
+Codex lists the skill as `docz-html:docz-html`. Start a new session
+after installing. To update, run `codex plugin marketplace upgrade docz`
+and add the plugin again; to remove it, `codex plugin remove
+docz-html@docz`. Install it from one marketplace only, docz's or
+claude-skills', so the skill is not listed twice.
+
+### Requirements
 
 The skill runs `docz export html`, so docz v2.4.0 or later must be on
 the `PATH`.

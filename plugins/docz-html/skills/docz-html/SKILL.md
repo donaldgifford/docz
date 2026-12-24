@@ -16,8 +16,10 @@ repository can open: no network, no build step, the theme inlined.
 `docz export html` makes the page; this skill decides when to make one
 and how to make it read better.
 
-The document is `$ARGUMENTS` (an id like `DESIGN-0025` or a path under
-`docs/`). The theme is the repository's: `.docz.yaml`'s `html.theme`
+The document is the one the user named, in the request or as the skill's
+first argument: an id like `DESIGN-0025` or a path under `docs/`. If they
+named none and the conversation does not make it plain, ask which. The
+theme is the repository's: `.docz.yaml`'s `html.theme`
 (`paper` when it names none), which `docz export html` reads by itself,
 so pass no flag for it. A second argument naming a theme (`charcoal`,
 `classic`, or `paper`), or a user asking for one, is a one-off: pass

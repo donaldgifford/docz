@@ -1,10 +1,10 @@
 ---
 name: docz:update
-description: >
-  Regenerate docz README index tables after edits.
-when_to_use: >
+description: >-
+  Regenerate docz README index tables after edits. Use when the user says
   "update the doc indexes", "regenerate the README tables", "sync the doc
-  index", "update docz", "the README tables are stale", "refresh the index".
+  index", "update docz", "the README tables are stale", or "refresh the
+  index".
 ---
 
 # Docz Update

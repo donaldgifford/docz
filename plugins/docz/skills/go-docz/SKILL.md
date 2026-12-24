@@ -1,7 +1,10 @@
 ---
 name: docz:go-docz
-description: Generate Go API documentation (pkg.go.dev-style) for the current module and integrate with the docz wiki or website.
-when_to_use: User says "generate Go API docs", "publish godoc to the wiki", "set up go-docz", "/docz:go-docz", or invokes the skill from a Go module.
+description: >-
+  Generate Go API documentation (pkg.go.dev-style) for the current module
+  and integrate with the docz wiki or website. Use when the user says
+  "generate Go API docs", "publish godoc to the wiki", "set up go-docz",
+  "/docz:go-docz", or invokes the skill from a Go module.
 allowed-tools: Read, Write, Bash(go:*), Bash(godoc:*), Bash(pkgsite:*)
 argument-hint: "[--output <dir>] [--module <name>] [--public-only]"
 paths: "go.mod"

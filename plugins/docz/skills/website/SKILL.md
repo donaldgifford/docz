@@ -1,7 +1,10 @@
 ---
 name: docz:website
-description: Scaffold a public-facing documentation website — MkDocs Material (default), Docusaurus, or Zensical.
-when_to_use: User says "set up a docs website", "scaffold docusaurus", "build a dev portal", "/docz:website init <platform>", or "publish a docs site".
+description: >-
+  Scaffold a public-facing documentation website — MkDocs Material
+  (default), Docusaurus, or Zensical. Use when the user says "set up a docs
+  website", "scaffold docusaurus", "build a dev portal", "/docz:website init
+  <platform>", or "publish a docs site".
 allowed-tools: Read, Write, Bash(docz:*), Bash(npm:*), Bash(mkdocs:*), Bash(gh:*)
 argument-hint: "init|update <platform>"
 ---

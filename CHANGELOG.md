@@ -5,6 +5,10 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Features
+
+- *(plugins)* Support docz and docz-html in Codex
+
 ### Bug Fixes
 
 - *(ci)* Bump mise-action to v5 in the Windows install check

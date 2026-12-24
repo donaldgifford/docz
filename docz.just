@@ -197,6 +197,11 @@ parity-capture:
 plugin-eval plugin *args: build
     @PATH="{{ absolute_path(bin_dir) }}:$PATH" claude plugin eval plugins/{{ plugin }} --scaffold --trust-plugin --no-publish --allow-tools "Bash(docz *)" Edit {{ args }}
 
+# Check that Codex installs every plugin and lists every skill (needs codex)
+[group('test')]
+plugin-codex:
+    @bun test ./plugins/tests/codex.test.ts
+
 # ─── Corpus validation (IMPL-0018 Phase 5) ─────────────────────────
 #
 # Non-strict on purpose (DESIGN-0015, IMPL-0018 Open Question 7): errors fail

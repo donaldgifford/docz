@@ -1,7 +1,11 @@
 ---
 name: docz:wiki
-description: Scaffold and maintain a documentation wiki for the repo across multiple platforms — MkDocs (default), Backstage TechDocs, GitHub wiki, Forgejo wiki.
-when_to_use: User says "set up the wiki", "init mkdocs", "wire up Backstage TechDocs", "sync to GitHub wiki", "/docz:wiki init <platform>", or "rebuild the nav".
+description: >-
+  Scaffold and maintain a documentation wiki for the repo across multiple
+  platforms — MkDocs (default), Backstage TechDocs, GitHub wiki, Forgejo
+  wiki. Use when the user says "set up the wiki", "init mkdocs", "wire up
+  Backstage TechDocs", "sync to GitHub wiki", "/docz:wiki init <platform>",
+  or "rebuild the nav".
 allowed-tools: Read, Write, Bash(docz:*), Bash(mkdocs:*), Bash(gh:*)
 argument-hint: "init|update <platform>"
 ---

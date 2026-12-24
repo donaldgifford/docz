@@ -310,8 +310,8 @@ YAML against a closed schema, readable as-is on GitHub or in Confluence;
 an invalid block shows as its source with the error. The schemas are in
 [`plugins/docz-html/skills/docz-html/references/widgets.md`](plugins/docz-html/skills/docz-html/references/widgets.md).
 
-The `docz-html` Claude Code plugin (`/plugin install docz-html@docz`)
-drives the command and suggests changes to the markdown when a page would
+The `docz-html` plugin for Claude Code (`/plugin install docz-html@docz`)
+and Codex (`codex plugin add docz-html@docz`) drives the command and suggests changes to the markdown when a page would
 read better.
 
 ### `docz wiki init` Flags
