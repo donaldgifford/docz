@@ -12,6 +12,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Bug Fixes
 
 - *(ci)* Bump mise-action to v5 in the Windows install check
+- *(ui)* Es-toolkit 1.54.0 and parse5 8.1.1 for two advisories
 
 ### Documentation
 
