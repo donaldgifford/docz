@@ -8,11 +8,14 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Features
 
 - *(plugins)* Support docz and docz-html in Codex
+- *(ingest)* Name the empty-repository and no-manifest outcomes
 
 ### Bug Fixes
 
 - *(ci)* Bump mise-action to v5 in the Windows install check
 - *(ui)* Es-toolkit 1.54.0 and parse5 8.1.1 for two advisories
+- *(webhook)* Ingest an unknown repository when a push brings its manifest
+- *(queue)* Finish quietly when there is nothing to ingest
 
 ### Documentation
 
@@ -26,6 +29,15 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(design)* Settle DESIGN-0031 questions 12 and 13
 - *(impl)* IMPL-0035, missed repositories and the ingest page
 - *(impl)* Settle IMPL-0035's questions, add the config schema follow-up
+- *(impl)* IMPL-0035 Phase 1, conclude INV-0041
+
+### Testing
+
+- *(e2e)* A repository first seen empty is ingested by a later push
+
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.6.2 for v2.8.2
 
 ## [2.8.1] - 2026-12-16
 
