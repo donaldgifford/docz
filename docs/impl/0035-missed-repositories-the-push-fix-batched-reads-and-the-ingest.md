@@ -411,45 +411,47 @@ from a test.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/githubapp/app.go`: an App-level client made the way
+- [x] `internal/githubapp/app.go`: an App-level client made the way
   `SelfCheck` makes one, with `ListInstallations`, and per installation
   `ListRepositories`. Both follow every page.
-- [ ] A listing is complete only when every page was read and the count
+- [x] A listing is complete only when every page was read and the count
   equals GitHub's `total_count`.
-- [ ] `ReadConfigs`: the root `.docz.yaml` of up to 50 repositories in
+- [x] `ReadConfigs`: the root `.docz.yaml` of up to 50 repositories in
   one request, from Phase 2's reader, four requests at a time.
-- [ ] `internal/repocheck/check.go`: list, compare without regard to
+- [x] `internal/repocheck/check.go`: list, compare without regard to
   case, read, judge with `CheckConfig`, record. The GitHub and store
   sides are narrow interfaces, for fakes.
-- [ ] Never read the config of a registered repository, and never
+- [x] Never read the config of a registered repository, and never
   enqueue an ingest.
-- [ ] Do not write over a row that is queued, running, or retrying,
-  unless it is over an hour old, and do not write one for a repository
-  registered since the check began. One SQL statement each, not a read
+- [x] Do not write over a row that is queued, running, or retrying,
+  unless it is over an hour old, nor over one written since the check
+  began, and do not write one for a repository registered since then. One SQL statement each, not a read
   and then a write.
-- [ ] `failed` stays `failed` while the config's SHA is the same, so a
+- [x] `failed` stays `failed` while the config's SHA is the same, so a
   check does not erase a reason.
-- [ ] Drop the row of an unregistered repository whose config is gone or
+- [x] Drop the row of an unregistered repository whose config is gone or
   that is no longer visible, only for complete listings.
-- [ ] `internal/repocheck/gone.go`: the two looks. A look needs a
+- [x] `internal/repocheck/gone.go`: the two looks. A look needs a
   complete listing, an App that is not suspended, and a 404 for the
   repository itself. The first sets `missing_since`; one at least ten
   minutes later sets `hidden_at`. Anything else is not a look. Being seen
-  clears `missing_since`.
-- [ ] A repository that answers under another name gives that name in
+  clears `missing_since`. A hidden repository that is seen again reads
+  `not_ingested` with the reason `visible_again`, which DESIGN-0031 did not
+  have: only an ingest shows it, and a check starts none.
+- [x] A repository that answers under another name gives that name in
   the message.
-- [ ] `internal/queue/check.go`: `check:repos`, fixed task id, queue
+- [x] `internal/queue/check.go`: `check:repos`, fixed task id, queue
   `check` with weight 1, ten-minute timeout, no retries, in the pattern of
   `export.go`.
-- [ ] Update the check's counts as it goes, at most once a second.
-- [ ] End it `succeeded`, `partial`, or `failed` as in DESIGN-0031's
+- [x] Update the check's counts as it goes, at most once a second.
+- [x] End it `succeeded`, `partial`, or `failed` as in DESIGN-0031's
   table. Mark one with no end after 15 minutes `failed`, "interrupted".
   Keep the newest 20.
-- [ ] The two check metrics, and one Info line at the end.
-- [ ] Unit tests for every row of the failure table, and for gone:
+- [x] The two check metrics, and one Info line at the end.
+- [x] Unit tests for every row of the failure table, and for gone:
   one look, two too close, two far enough apart, a timeout, a 403, a 5xx,
   a short listing, a suspended App, a rename, seen again.
-- [ ] Integration tests: two checks at once make one; an ingest that
+- [x] Integration tests: two checks at once make one; an ingest that
   finishes during a check keeps its row.
 
 <!--docz:tasks:end-->

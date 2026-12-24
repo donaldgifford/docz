@@ -350,6 +350,7 @@ for people:
 | `repo_too_large` | `failed` | GitHub cut the file listing short, so the ingest stopped. |
 | `removed` | `not_visible` | Removed from the GitHub App, or the App was uninstalled. Hidden from readers. Its last ingest is kept. |
 | `unreachable` | `not_visible` | The App can no longer see it. Says whether it is hidden yet, or renamed and to what. |
+| `visible_again` | `not_ingested` | The App can see it again, and it is still hidden. Ingest it to show it to readers. |
 | `internal` | `failed` | docz-api's own fault. The page gives the time to look up in the logs, and not the error. |
 
 - The first reason is worded as "probably" on purpose. The check sees
