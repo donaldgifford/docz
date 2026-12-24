@@ -12,24 +12,53 @@ import (
 	"github.com/donaldgifford/docz/v2/internal/queue"
 )
 
-// The states a RepoFetcher reports as errors although nothing went wrong. Fetch
-// wraps them; the queue's worker finishes the job quietly on either. They are
+// The states a RepoFetcher reports as errors although nothing went wrong.
+// FetchHead wraps them; the queue's worker finishes the job quietly on either. They are
 // the queue's own values, since this package imports that one.
 var (
 	// ErrNoManifest: the default branch has no root .docz.yaml.
 	ErrNoManifest = queue.ErrNoManifest
 	// ErrEmptyRepository: the repository has no commit yet.
 	ErrEmptyRepository = queue.ErrEmptyRepository
+	// ErrTreeTooLarge: GitHub cut the file listing short.
+	ErrTreeTooLarge = queue.ErrTreeTooLarge
 )
 
 // RepoFetcher retrieves a snapshot of one repo's docz content at HEAD. The
 // concrete implementation lives in internal/githubapp; tests use an in-memory
 // fake. The snapshot carries raw bytes so ingest never touches the network
-// again after Fetch returns.
+// again after FetchFiles returns.
 type RepoFetcher interface {
-	// Fetch returns the snapshot at HEAD, or an error wrapping ErrNoManifest or
-	// ErrEmptyRepository when there is no docz content to take one of.
-	Fetch(ctx context.Context, owner, name string) (*RepoSnapshot, error)
+	// FetchHead returns the config and the file listing at HEAD, or an error
+	// wrapping ErrNoManifest or ErrEmptyRepository when there is no docz content.
+	FetchHead(ctx context.Context, owner, name string) (*RepoHead, error)
+	// FetchFiles reads the files head's config asks for. It is separate so that
+	// a config docz-api refuses costs no file reads.
+	FetchFiles(ctx context.Context, head *RepoHead) (*RepoSnapshot, error)
+}
+
+// RepoHead is one repo at a single HEAD sha before any document is read: its
+// config, and the files there are.
+type RepoHead struct {
+	Owner, Name string
+	// HeadSHA is the resolved HEAD commit sha of the default branch.
+	HeadSHA string
+	// DefaultBranch is the repo's default branch name (e.g. "main").
+	DefaultBranch string
+	// Private is GitHub's visibility, which decides whether an access: block is
+	// required.
+	Private bool
+	// ConfigYAML is the raw bytes of .docz.yaml.
+	ConfigYAML []byte
+	// Files is every file in the repository.
+	Files []FileRef
+}
+
+// FileRef names one file at HEAD.
+type FileRef struct {
+	Path string
+	SHA  string // the git blob sha
+	Size int
 }
 
 // RepoSnapshot is the raw, fetched state of one repo at a single HEAD sha. All

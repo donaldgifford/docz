@@ -152,14 +152,11 @@ func numbered(n int) map[string][]byte {
 	return files
 }
 
-// treeEntries lists files as the tree would.
-func treeEntries(files map[string][]byte) []*github.TreeEntry {
-	entries := make([]*github.TreeEntry, 0, len(files))
+// fileRefs lists files as FetchHead would.
+func fileRefs(files map[string][]byte) []ingest.FileRef {
+	entries := make([]ingest.FileRef, 0, len(files))
 	for p, content := range files {
-		entries = append(entries, &github.TreeEntry{
-			Path: github.Ptr(p), Type: github.Ptr("blob"),
-			SHA: github.Ptr(gitBlobSHA(content)), Size: github.Ptr(len(content)),
-		})
+		entries = append(entries, ingest.FileRef{Path: p, SHA: gitBlobSHA(content), Size: len(content)})
 	}
 	return entries
 }
@@ -185,7 +182,7 @@ func TestReadBlobsBatches(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			repo := &fakeRepo{files: tt.files}
 
-			got, err := repo.client(t).readBlobs(t.Context(), "acme", "docs", treeEntries(tt.files))
+			got, err := repo.client(t).readBlobs(t.Context(), "acme", "docs", fileRefs(tt.files))
 			if err != nil {
 				t.Fatalf("readBlobs: %v", err)
 			}
@@ -259,7 +256,7 @@ func TestReadBlobsFallsBack(t *testing.T) {
 			repo := tt.repo
 			repo.files = files
 
-			got, err := repo.client(t).readBlobs(t.Context(), "acme", "docs", treeEntries(files))
+			got, err := repo.client(t).readBlobs(t.Context(), "acme", "docs", fileRefs(files))
 			if err != nil {
 				t.Fatalf("readBlobs: %v", err)
 			}
@@ -277,7 +274,7 @@ func TestReadBlobsFallsBack(t *testing.T) {
 }
 
 func TestReadBlobsMissingEverywhere(t *testing.T) {
-	entry := treeEntries(map[string][]byte{"docs/rfc/0001-gone.md": []byte("gone")})
+	entry := fileRefs(map[string][]byte{"docs/rfc/0001-gone.md": []byte("gone")})
 
 	_, err := (&fakeRepo{}).client(t).readBlobs(t.Context(), "acme", "docs", entry)
 
@@ -292,7 +289,7 @@ func TestReadBlobsSendsVariables(t *testing.T) {
 	repo := &fakeRepo{files: files}
 	const hostile = `docs"){id}}#`
 
-	if _, err := repo.client(t).readBlobs(t.Context(), "acme", hostile, treeEntries(files)); err != nil {
+	if _, err := repo.client(t).readBlobs(t.Context(), "acme", hostile, fileRefs(files)); err != nil {
 		t.Fatalf("readBlobs: %v", err)
 	}
 	if strings.Contains(repo.lastQuery, hostile) || strings.Contains(repo.lastQuery, "acme") {
@@ -323,11 +320,11 @@ func TestFetchSameSnapshotEitherWay(t *testing.T) {
 	batched := &fakeRepo{files: files}
 	single := &fakeRepo{files: files, graphqlStatus: http.StatusBadGateway}
 
-	got, err := batched.client(t).Fetch(t.Context(), "acme", "docs")
+	got, err := fetchAll(t.Context(), batched.client(t), "acme", "docs")
 	if err != nil {
 		t.Fatalf("Fetch in batches: %v", err)
 	}
-	want, err := single.client(t).Fetch(t.Context(), "acme", "docs")
+	want, err := fetchAll(t.Context(), single.client(t), "acme", "docs")
 	if err != nil {
 		t.Fatalf("Fetch one at a time: %v", err)
 	}

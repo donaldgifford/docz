@@ -153,6 +153,24 @@ func TestHandleIngestExpectedStates(t *testing.T) {
 	}
 }
 
+func TestHandleIngestConfigErrorIsFinal(t *testing.T) {
+	cfgErr := &ConfigError{Code: AccessMissing, Message: "private"}
+	w := &Worker{ingestor: &fakeIngestor{err: fmt.Errorf("fetch: %w", cfgErr)}}
+	job := &IngestJob{Owner: "acme", Name: "docs", Reason: "push"}
+
+	err := w.handleIngest(t.Context(), makeTask(t, job))
+
+	if !errors.Is(err, asynq.SkipRetry) || !errors.Is(err, cfgErr) {
+		t.Errorf("handleIngest = %v, want SkipRetry and the config error", err)
+	}
+
+	rec := captureLogs(t)
+	logIngestFailure(t.Context(), makeTask(t, job), err)
+	if got := rec.only(t); got.attrs["code"] != "access_missing" {
+		t.Errorf("code = %q, want access_missing", got.attrs["code"])
+	}
+}
+
 func TestIsFailureIgnoresCancellation(t *testing.T) {
 	if isFailure(context.Canceled) {
 		t.Error("context.Canceled should not count as a failure")

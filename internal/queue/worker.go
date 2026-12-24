@@ -161,6 +161,11 @@ func (w *Worker) handleIngest(ctx context.Context, task *asynq.Task) error {
 		span.RecordError(err)
 		span.SetStatus(codes.Error, err.Error())
 		telemetry.ObserveIngest(job.Reason, "failure", time.Since(start))
+		var cfgErr *ConfigError
+		if errors.As(err, &cfgErr) {
+			// The same file fails the same way. The push that fixes it enqueues.
+			return fmt.Errorf("ingest %s: %w: %w", job.repoLabel(), asynq.SkipRetry, err)
+		}
 		return fmt.Errorf("ingest %s: %w", job.repoLabel(), err)
 	}
 

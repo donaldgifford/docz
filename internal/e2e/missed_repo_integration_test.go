@@ -35,12 +35,16 @@ type growingRepo struct {
 	snap     atomic.Pointer[ingest.RepoSnapshot]
 }
 
-func (g *growingRepo) Fetch(context.Context, string, string) (*ingest.RepoSnapshot, error) {
+func (g *growingRepo) FetchHead(_ context.Context, owner, name string) (*ingest.RepoHead, error) {
 	g.attempts.Add(1)
 	if snap := g.snap.Load(); snap != nil {
-		return snap, nil
+		return headOf(snap, owner, name), nil
 	}
 	return nil, ingest.ErrEmptyRepository
+}
+
+func (g *growingRepo) FetchFiles(context.Context, *ingest.RepoHead) (*ingest.RepoSnapshot, error) {
+	return g.snap.Load(), nil
 }
 
 // fetcherIngestor runs the real ingest pipeline over a fixed fetcher.
@@ -177,7 +181,7 @@ func TestE2EMissedRepository(t *testing.T) {
 	}
 
 	repo.snap.Store(&ingest.RepoSnapshot{
-		HeadSHA: "head1", DefaultBranch: "main", ConfigYAML: []byte("docs_dir: docs\n"),
+		HeadSHA: "head1", DefaultBranch: "main", ConfigYAML: []byte("docs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n"),
 		Blobs: []ingest.BlobEntry{{
 			Path: "docs/rfc/0001-intro.md", GitSHA: "s1", Content: doc("RFC-0001", "Intro", "# Intro"),
 		}},

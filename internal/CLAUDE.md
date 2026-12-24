@@ -128,6 +128,16 @@ batch that failed, is read again with one REST request, so GraphQL can only
 make an ingest faster. `.docz.yaml` itself is read over REST, first. Values go in
 query variables, never in the query text.
 
+## What a `.docz.yaml` needs before it is ingested
+
+`ingest.CheckConfig` is the one place that decides (IMPL-0035 Phase 3), and
+`Run` calls it before it reads any document. `docs_dir` and `types` must be in
+the file itself, since `ParseBytes` would fill them in, and a private
+repository must also name a scope under `access:`. A refusal is a
+`queue.ConfigError` with a code; the worker does not retry one, because only a
+new commit can fix it. A test fixture an ingest reads therefore needs a
+`types:` block.
+
 ## Renovate
 
 - `go.mod` updates are PR'd by Renovate's Go module manager.

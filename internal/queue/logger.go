@@ -103,6 +103,10 @@ func logIngestFailure(ctx context.Context, task *asynq.Task, err error) {
 		slog.InfoContext(ctx, "repository is empty; will look again", attrs...)
 		return
 	}
+	var cfgErr *ConfigError
+	if errors.As(err, &cfgErr) {
+		attrs = append(attrs, "code", string(cfgErr.Code))
+	}
 	slog.ErrorContext(ctx, "ingest job attempt failed", attrs...)
 }
 

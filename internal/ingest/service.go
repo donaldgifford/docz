@@ -94,21 +94,9 @@ func (s *Service) Run(
 	))
 	defer span.End()
 
-	snap, err := s.fetchSnapshot(ctx, owner, name)
+	snap, cfg, err := s.fetchChecked(ctx, owner, name)
 	if err != nil {
 		return zero, fmt.Errorf("fetch %s/%s: %w", owner, name, err)
-	}
-
-	cfg, err := loadConfig(snap.ConfigYAML)
-	if err != nil {
-		return zero, fmt.Errorf("config for %s/%s: %w", owner, name, err)
-	}
-	warnings, err := cfg.Validate()
-	if err != nil {
-		return zero, fmt.Errorf("invalid .docz.yaml for %s/%s: %w", owner, name, err)
-	}
-	for _, w := range warnings {
-		slog.Warn("docz config warning", "repo", owner+"/"+name, "warning", w)
 	}
 
 	configSnap, err := json.Marshal(cfg)
@@ -178,17 +166,38 @@ func (s *Service) enqueueExport(
 	}
 }
 
-// fetchSnapshot fetches the repo snapshot under a child span. It returns the
-// raw fetcher error (Run wraps it with repo context).
-func (s *Service) fetchSnapshot(ctx context.Context, owner, name string) (*RepoSnapshot, error) {
+// fetchChecked fetches the repo under a child span, judging its config before
+// any document is read. It returns the raw error (Run wraps it with repo
+// context), a *ConfigError when the config is refused.
+func (s *Service) fetchChecked(
+	ctx context.Context, owner, name string,
+) (snap *RepoSnapshot, cfg doczcfg.Config, err error) {
 	ctx, span := tracer.Start(ctx, "ingest.fetch")
 	defer span.End()
-	snap, err := s.fetcher.Fetch(ctx, owner, name)
+	defer func() {
+		if err != nil {
+			recordSpanError(span, err)
+		}
+	}()
+
+	head, err := s.fetcher.FetchHead(ctx, owner, name)
 	if err != nil {
-		recordSpanError(span, err)
-		return nil, err
+		return nil, cfg, err
 	}
-	return snap, nil
+
+	cfg, warnings, err := CheckConfig(head.ConfigYAML, head.Private)
+	if err != nil {
+		return nil, cfg, err
+	}
+	for _, w := range warnings {
+		slog.Warn("docz config warning", "repo", owner+"/"+name, "warning", w)
+	}
+
+	snap, err = s.fetcher.FetchFiles(ctx, head)
+	if err != nil {
+		return nil, cfg, err
+	}
+	return snap, cfg, nil
 }
 
 // reconcile runs the store transaction under a child span. It returns the raw

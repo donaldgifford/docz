@@ -24,7 +24,7 @@ func confluenceConfig(enabled bool) string {
 		on = "true"
 	}
 
-	return "---\ndocs_dir: docs\nsync:\n  confluence:\n    enabled: " + on +
+	return "---\ndocs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n  adr:\n    enabled: true\n  design:\n    enabled: true\n  impl:\n    enabled: true\n  investigation:\n    enabled: true\nsync:\n  confluence:\n    enabled: " + on +
 		"\n    site: " + confluencetest.DefaultURL + "\n    space: DOCZ\n    folder: widgets\n"
 }
 
