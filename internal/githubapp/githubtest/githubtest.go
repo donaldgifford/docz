@@ -221,11 +221,14 @@ func (s *Server) listRepositories(w http.ResponseWriter, r *http.Request) {
 
 // page cuts one page out of all, and links to the next one.
 func (s *Server) page(w http.ResponseWriter, r *http.Request, all []any) []any {
-	size, number := int(atoi(r.URL.Query().Get("per_page"))), int(atoi(r.URL.Query().Get("page")))
-	if size == 0 {
+	size, err := strconv.Atoi(r.URL.Query().Get("per_page"))
+	if err != nil || size <= 0 {
 		size = 30
 	}
-	number = max(number, 1)
+	number, err := strconv.Atoi(r.URL.Query().Get("page"))
+	if err != nil || number <= 0 {
+		number = 1
+	}
 	from, to := min((number-1)*size, len(all)), min(number*size, len(all))
 	if to < len(all) {
 		w.Header().Set("Link", fmt.Sprintf(`<%s%s?per_page=%d&page=%d>; rel="next"`, s.URL, r.URL.Path, size, number+1))
