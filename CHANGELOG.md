@@ -30,6 +30,11 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* IMPL-0035, missed repositories and the ingest page
 - *(impl)* Settle IMPL-0035's questions, add the config schema follow-up
 - *(impl)* IMPL-0035 Phase 1, conclude INV-0041
+- *(impl)* IMPL-0035 Phase 2
+
+### Performance
+
+- *(githubapp)* Read a repository's files in GraphQL batches
 
 ### Testing
 
@@ -38,6 +43,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Miscellaneous Tasks
 
 - *(chart)* Set charts/docz to 1.6.2 for v2.8.2
+- *(chart)* Set charts/docz to 1.6.3 for v2.8.3
 
 ## [2.8.1] - 2026-12-16
 
