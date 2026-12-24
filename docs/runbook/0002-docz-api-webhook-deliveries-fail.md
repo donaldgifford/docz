@@ -268,8 +268,10 @@ access to the repository
 
 1. Diagnose: confirm the push was one docz-api acts on. Only a push to the
    default branch that touches `.docz.yaml`, `docs/`, or a watched file
-   enqueues an ingest. A push for a repository that was never onboarded
-   logs `push for unknown repo; skipping until onboarded`.
+   enqueues an ingest. A push for a repository docz-api does not know enqueues an ingest
+   only when it adds or changes the root `.docz.yaml` on the default
+   branch. Any other logs `push for unknown repo without a manifest
+   change; skipping` at debug.
 2. Diagnose: read the failed attempts. Each one logs its cause.
 
    ```sh

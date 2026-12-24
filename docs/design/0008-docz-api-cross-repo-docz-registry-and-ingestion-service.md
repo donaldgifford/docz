@@ -322,7 +322,12 @@ chain as follows:
 enumerates the installation's repos (`GET /installation/repositories`), and for
 each repo checks for a root `.docz.yaml`. If present, it inserts an
 `installations` row and a `repos` row and enqueues a full ingest. If absent, the
-repo is recorded but marked unconfigured (no docz manifest) and skipped.
+repo is not recorded. The push that later adds a `.docz.yaml` to the default
+branch enqueues it.
+
+> **Changed by [INV-0041](../investigation/0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md).**
+> This section used to say that a repository without a manifest is recorded and
+> marked unconfigured. That was never built, and such repositories were lost.
 
 **Webhook HMAC verification.** Every inbound webhook is verified before any
 work:

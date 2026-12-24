@@ -1,7 +1,7 @@
 ---
 id: INV-0041
 title: "A repository docz-api first sees without a manifest is never ingested"
-status: In Progress
+status: Concluded
 author: Donald Gifford
 created: 2026-12-24
 ---
