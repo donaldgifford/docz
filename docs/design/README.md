@@ -64,5 +64,6 @@ docz create design "Your Design Title"
 | DESIGN-0028 | docz-site and docz-review's page on the shared design-system package | Draft | 2026-11-23 | Donald Gifford | [0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md](0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md) |
 | DESIGN-0029 | Projects: nested .docz.yaml files in one repository | Draft | 2026-11-23 | Donald Gifford | [0029-projects-nested-doczyaml-files-in-one-repository.md](0029-projects-nested-doczyaml-files-in-one-repository.md) |
 | DESIGN-0030 | Windows support for the docz CLI and library | Implemented | 2026-12-03 | Donald Gifford | [0030-windows-support-for-the-docz-cli-and-library.md](0030-windows-support-for-the-docz-cli-and-library.md) |
+| DESIGN-0031 | A repository ingest page: check for missed docz repositories and re-ingest them | Draft | 2026-12-24 | Donald Gifford | [0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md](0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->

@@ -28,6 +28,9 @@ created: 2026-12-24
   - [7. Both expected states can be recognised](#7-both-expected-states-can-be-recognised)
   - [8. The design covered this and the implementation dropped it](#8-the-design-covered-this-and-the-implementation-dropped-it)
   - [9. A push must also make sure of the installation row](#9-a-push-must-also-make-sure-of-the-installation-row)
+  - [10. 68 docz repositories are missing, and a check finds them in seconds](#10-68-docz-repositories-are-missing-and-a-check-finds-them-in-seconds)
+  - [11. None of the 68 is held back by its config](#11-none-of-the-68-is-held-back-by-its-config)
+  - [12. Nothing in docz-api records why a repository is missing](#12-nothing-in-docz-api-records-why-a-repository-is-missing)
 - [Conclusion](#conclusion)
 - [Recommendation](#recommendation)
 - [Open Questions](#open-questions)
@@ -52,8 +55,8 @@ skipped.
    ingest the first time it saw it?
 3. How many repositories does it affect, and are the skipped pushes
    noise from repositories that do not use docz?
-4. What is the smallest change that gets a repository in once its
-   default branch has a valid `.docz.yaml`, with no manual step?
+4. What gets these repositories in, and lets an operator see which are
+   missing and why, without running `-onboard` for each one?
 
 <!--docz:question:end-->
 
@@ -98,6 +101,13 @@ way to start one.
 5. Call `Client.Fetch` against a fake GitHub that answers 409, to see
    whether the error can be recognised by type.
 
+6. Do by hand what an on-demand check would do: list the account's
+   repositories, take away those docz-api lists, and ask each of the
+   rest for a root `.docz.yaml`.
+7. Run the real ingest (`ingest.Service.Run`, against GitHub, with a
+   store and an index that write nothing) on every repository step 6
+   found, to see which would fail and why.
+
 No code was changed. Private repositories are counted here, not named.
 
 <!--docz:approach:end-->
@@ -111,6 +121,7 @@ No code was changed. Private repositories are counted here, not named.
 | Deployment | docz-api 2.8.1, up 74 days; `AUTH_PROVIDERS=keycloak` |
 | Pod logs | 2026-12-17 14:16 to 2026-12-24 UTC |
 | Loki logs | from 2026-11-24 UTC; nothing older is kept |
+| Account check | 2026-12-24, with a personal token, not the App's |
 | Ingest queue | `maxRetry` 5, about ten minutes from first to last attempt |
 
 <!--docz:environment:end-->
@@ -161,9 +172,8 @@ repositories:
 | No (test fixtures) | 2 |
 
 All 291 are for repositories with no row, so **22 docz repositories are
-missing from this registry**, against 7 it lists to a signed-in client.
-Eight of the 22 are private, and seven of
-those have no `access:` block (question 1).
+missing from this registry**. They are only the ones that were pushed to
+that week; finding 10 has the full count.
 
 - 17 of the 22 committed their manifest before this deployment existed.
   GitHub does not resend installation events, so a new database starts
@@ -250,6 +260,64 @@ defensively for this reason. A push payload carries the installation's
 id but not its account, so the account comes from the repository's
 owner, as `-onboard` takes it from the name.
 
+### 10. 68 docz repositories are missing, and a check finds them in seconds
+
+| Step | Count | Time |
+| --- | --- | --- |
+| Repositories the account can see | 217 | 2.1 s |
+| Of those, listed by docz-api | 7 | |
+| With a root `.docz.yaml` | 75 | 9.6 s |
+| **With one, and missing from docz-api** | **68** | |
+
+The second step is one request per repository, eight at a time. Of the
+75, 26 are private, four are archived, and none is a fork. A repository
+with no `.docz.yaml` and an empty repository both answer 404, so one
+request settles either case.
+
+The seven are what docz-api shows a signed-in client, and that list
+leaves out repositories the client may not read. It does not affect the
+68: all of them resolve to `public:read`, so they would be listed if
+they were registered.
+
+The count was made with a personal token. The App sees only the
+repositories it is installed on, which may be fewer.
+
+### 11. None of the 68 is held back by its config
+
+An older `.docz.yaml` that lacks a block docz-api needs was a likely
+second cause. It is not one today. The real ingest ran against all 68:
+
+| Result | Repositories |
+| --- | --- |
+| Would ingest | 68 |
+| Would fail | 0 |
+| Would ingest with a warning | 48 |
+
+- `config.ParseBytes` fills every absent block with its default, so
+  **no block is required**. The file has no schema version either, so
+  docz-api cannot tell an old config from a short one.
+- The warning is the same for all 48: the config still declares `plan`,
+  a built-in type until v2, so it is read as a custom type.
+- What does stop an ingest is YAML that does not parse, or a value
+  `Validate` rejects: an empty `docs_dir`, an enabled type with no
+  statuses, two types claiming one alias, or a bad `access`, `api`,
+  `changelog`, or `sync` block.
+
+So all 68 need nothing but an ingest. Together they hold 922 documents
+and took 330 seconds one after another, or about three minutes for the
+worker, which runs two at a time.
+
+A config error can still happen, and today it is only in the logs. The
+error, or the warning, belongs somewhere an operator will look.
+
+### 12. Nothing in docz-api records why a repository is missing
+
+`repos` holds only successful ingests. A failure is in the task's record
+in Redis until it is cleared, and in the logs until they expire. A
+repository whose event was missed has no trace beyond the skipped-push
+line. Answering "what is missing, and why" took the pod's logs, Loki,
+GitHub's API, and a throwaway script.
+
 <!--docz:findings:end-->
 
 <!--docz:conclusion:start-->
@@ -262,111 +330,116 @@ its title.
 2. **Scope:** any repository without a `.docz.yaml` within about ten
    minutes of first contact, empty or not. A new database probably has
    the same effect on every repository already installed.
-3. **Size:** 22 docz repositories are missing from the running registry.
-   The hypothesis that the skipped pushes are mostly noise is refuted:
-   22 of the 24 repositories behind them use docz.
-4. **Fix:** let a push to the default branch ingest an unknown
-   repository, and treat "empty" and "no manifest" as normal outcomes
-   rather than failures. Neither half works well alone (findings 4
-   and 6).
+3. **Size:** 68 of the account's 75 docz repositories are missing. The
+   hypothesis that the skipped pushes are mostly noise is refuted: 22 of
+   the 24 repositories behind them use docz.
+4. **State of the 68:** all would ingest today without an error. An old
+   config is not what keeps any of them out.
+5. **Fix:** two parts. A push that adds a `.docz.yaml` should ingest an
+   unknown repository, which closes the race. What was already missed
+   needs a check an operator runs when they want to, which lists the
+   docz repositories docz-api does not have, says why, and ingests them
+   on request.
 
 <!--docz:conclusion:end-->
 
 <!--docz:recommendation:start-->
 ## Recommendation
 
-One `patch` pull request, small enough to need no design document:
+**1. Close the race, as a `patch`, first.**
 
-1. **`internal/webhook`**: for an unknown repository, a push to the
-   default branch upserts the installation and enqueues an ingest, with
-   a reason of its own (`push_unknown`) so logs and metrics tell it
-   apart. A push to any other branch is skipped at Debug.
-2. **`internal/ingest` and `internal/githubapp`**: two sentinels, for an
-   empty repository and for a missing manifest.
-3. **`internal/queue`**: the worker logs either one once at Info, counts
-   it as `skipped`, and finishes the job without a retry. A broken
-   `.docz.yaml` is still an error and still retried.
-4. **Tests**: replace the "unknown repo" skip case, and add an
-   integration test for the whole sequence: added while empty, then a
-   push with a manifest, then listed.
-5. **Check it live** on `blood-vmm`: after deploying, one push to its
-   `main` should bring it in.
+- `internal/webhook`: for an unknown repository, a push to the default
+  branch that adds or changes `.docz.yaml` upserts the installation and
+  enqueues an ingest with its own reason, `push_unknown`. Any other push
+  from an unknown repository is still skipped.
+- `internal/githubapp`: two sentinel errors, for an empty repository and
+  for a missing manifest.
+- `internal/queue`: the worker logs either one once at Info, counts it
+  as `skipped`, and finishes without a retry.
+- Tests: split the "unknown repo" skip case in two, and add an
+  integration test for the whole sequence: added while empty, then a
+  push with a manifest, then listed.
 
-The repositories already missing come in at their next push to the
-default branch. One that is never pushed to again stays out, which
-question 3 covers.
+**2. Build the check and its page.**
+[DESIGN-0031](../design/0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md)
+has the detail. In short:
 
-**Answer question 1 before this ships.** The fix makes 22 repositories
-eligible at once, and seven private ones would be readable by every
-signed-in reader.
+- An admin presses a button or calls the API. docz-api compares the
+  repositories the App can see with the ones in its database, and asks
+  only the difference for a `.docz.yaml`.
+- Those that have one are recorded with a reason. Those that do not are
+  counted and forgotten.
+- The page shows every docz repository with its ingest status, and a
+  button to ingest or re-ingest it.
+- Nothing runs on a schedule, and nothing is ingested without a click.
 
-Not part of this: a repository that is already registered and then
-deletes its `.docz.yaml` keeps serving its last ingest. Step 3 should
-log that case at Warn, so making the skip quiet does not hide it.
+Part 1 does not bring back the 68, because their configs are already
+committed. Part 2 does.
+
+**Leave `blood-vmm` as it is** until part 2 is deployed. It is the live
+test: the check should list it and one click should ingest it.
+
+Not part of either: a registered repository that deletes its
+`.docz.yaml` keeps serving its last ingest. Part 1 should log that case
+at Warn, so making the skip quiet does not hide it.
 
 <!--docz:recommendation:end-->
 
 <!--docz:open-questions:start-->
 ## Open Questions
 
+Questions 1, 3, and 5 were settled on 2026-12-24 while reviewing the
+first draft. Two remain, both about the `patch`. The questions about the
+page are in DESIGN-0031.
+
 ### 1. Should every installed repository with a manifest be registered?
 
-A registered repository is visible to whoever holds one of its
-`access.scopes`. With no `access:` block that is `public:read`, which
-every signed-in reader holds, **whether or not the repository is private
-on GitHub**. Seven of the eight private repositories found here have no
-such block. Under `AUTH_PROVIDERS=none` every registered repository is
-visible to anyone who can reach the server.
+- a. Yes, automatically. Installing the App and committing a
+  `.docz.yaml` is the opt-in.
+- b. No. Keep an explicit list and only ingest a repository on it.
+- c. List every one that is missing, and let an admin ingest it.
 
-- **a. Yes. Installing the App and committing a `.docz.yaml` is the
-  opt-in.** *(recommendation)* It is what DESIGN-0008 says and what
-  already happens to a repository added with its manifest in place. Add
-  an `access:` block first to any private repository that should not be
-  readable by everyone who can sign in.
-- b. No. Keep an explicit list or a setting, and only ingest a
-  repository on it. Choose this if some of the 22 were left out on
-  purpose.
-- c. Yes for public repositories; a private one also needs an `access:`
-  block. Safer by default, but a new rule that would also have to apply
-  to a private repository added with its manifest in place.
+> **Resolved 2026-12-24: (c).** Every repository with a docz config is
+> tracked, private or not. New ones still register themselves; the ones
+> that were missed wait for a click.
 
 ### 2. Which pushes from an unknown repository enqueue an ingest?
 
-- **a. Any push to the default branch.** *(recommendation)* It also
-  recovers the repositories already missing, on their next push, for
-  about ten cheap jobs a day here.
-- b. Only a push that changes `.docz.yaml`. Fewer jobs, but it recovers
-  none of the 22, `blood-vmm` included, until someone edits that file.
-- c. Any default-branch push, after a pre-check for `.docz.yaml` in the
-  webhook handler. This puts a GitHub call in a handler that makes none
-  today, to save two requests in the worker.
+- **a. A default-branch push that adds or changes `.docz.yaml`.**
+  *(recommendation)* It closes the race at its source, costs nothing for
+  a repository without docz, and leaves the ones already missed to the
+  check.
+- b. Any push to the default branch. Also brings the 68 back one at a
+  time as they are pushed to, for about ten cheap jobs a day here, but
+  without anyone choosing it.
+- c. None. Leave every missed repository to the check. The race stays,
+  and someone has to know to press the button.
 
 ### 3. How do repositories that are never pushed to again come in?
 
-- **a. Leave them to `-onboard`, and see what is still missing after the
-  fix has run for a week.** *(recommendation)*
-- b. Add a command that lists each installation's repositories and
-  enqueues them all. It also fills a new database in one step, and is
-  the natural follow-up if a. leaves gaps.
-- c. Do the same on a schedule inside the server. It would also cover
-  missed webhooks, at the cost of a second path to keep correct.
+- a. Leave them to `-onboard`.
+- b. A check an admin runs on demand, from the site or the API.
+- c. The same on a schedule inside the server.
+
+> **Resolved 2026-12-24: (b).** Never on a schedule.
 
 ### 4. How should an empty repository's first ingest end?
 
 - **a. Finish quietly with no retry, as for a missing manifest.**
-  *(recommendation)* The first push brings it in. A push that arrives
-  during the one-second attempt is lost until the next one.
+  *(recommendation)* The first push that carries a `.docz.yaml` brings it
+  in. A push that lands during the one-second attempt is lost, and the
+  check finds it.
 - b. Keep the retries for the 409 only, logged at Info. It closes that
   gap for a repository created and pushed to in one go, and costs five
   more requests per empty repository.
 
 ### 5. Should an unconfigured repository be recorded, as designed?
 
-- **a. No. Amend DESIGN-0008 to match.** *(recommendation)* With
-  question 2 answered a., the row would only save a lookup, and it needs
-  a migration and a filter in every reader of `repos`.
-- b. Yes, with a `configured` flag. It would let the site show installed
-  repositories that have no docz yet, if that is wanted.
+- a. No. Amend DESIGN-0008 to match.
+- b. Yes, with a `configured` flag.
+
+> **Resolved 2026-12-24: (a).** Only repositories with a docz config are
+> recorded. The rest are counted when a check runs, and not stored.
 
 <!--docz:open-questions:end-->
 
@@ -374,6 +447,8 @@ visible to anyone who can reach the server.
 ## References
 
 - [Issue #262](https://github.com/donaldgifford/docz/issues/262)
+- [DESIGN-0031](../design/0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md),
+  the check and its page
 - [DESIGN-0008](../design/0008-docz-api-cross-repo-docz-registry-and-ingestion-service.md),
   "GitHub App setup and onboarding"
 - [docz-api's build history](../archive/api/build-history.md), Phase 5

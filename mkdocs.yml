@@ -41,6 +41,7 @@ nav:
         - 'DESIGN-0028: docz-site and docz-review''s page on the shared design-system package': design/0028-docz-site-and-docz-reviews-page-on-the-shared-design-system.md
         - 'DESIGN-0029: Projects: nested .docz.yaml files in one repository': design/0029-projects-nested-doczyaml-files-in-one-repository.md
         - 'DESIGN-0030: Windows support for the docz CLI and library': design/0030-windows-support-for-the-docz-cli-and-library.md
+        - 'DESIGN-0031: A repository ingest page: check for missed docz repositories and re-ingest them': design/0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md
     - Implementation Plans:
         - Overview: impl/README.md
         - 'IMPL-0001: docz CLI Implementation': impl/0001-docz-cli-implementation.md
