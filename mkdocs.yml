@@ -77,6 +77,7 @@ nav:
         - 'IMPL-0032: The repo-guardian-look shell, the reader''s document pane from pkg/export/html, and per-type accents': impl/0032-the-repo-guardian-look-shell-the-readers-document-pane.md
         - 'IMPL-0033: docz-site and docz-review''s page onto the design-system package, in nine phases': impl/0033-docz-site-and-docz-reviews-page-onto-the-design-system-package.md
         - 'IMPL-0034: Windows support for the docz CLI and library': impl/0034-windows-support-for-the-docz-cli-and-library.md
+        - 'IMPL-0035: Missed repositories: the push fix, batched reads, and the ingest page': impl/0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md
     - Investigations:
         - Overview: investigation/README.md
         - 'INV-0001: Wiki Init Template and Init Enabled Fix': investigation/0001-wiki-init-template-and-init-enabled-fix.md
