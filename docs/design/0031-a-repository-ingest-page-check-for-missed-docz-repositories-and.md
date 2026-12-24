@@ -824,8 +824,8 @@ not know, and remove the hidden repositories, because it would show them.
 <!--docz:open-questions:start-->
 ## Open Questions
 
-Questions 1 to 11 were settled on 2026-12-24. Two follow from the answers
-and are open: 12 and 13.
+All settled on 2026-12-24. Questions 12 and 13 came out of the answers to
+4 and 9.
 
 ### 1. How is an admin named?
 
@@ -879,7 +879,9 @@ sign in can read it.
   safest, but a new rule that would have to apply to webhooks as well.
 
 > **Resolved 2026-12-24: (c).** A config error, for every ingest. 26 of
-> the 27 private configs have no such block today.
+> the 27 private configs have no such block today. All but three of those
+> are missing from docz-api anyway, and now the page lists them and says
+> what to add.
 
 ### 5. Should an old config with missing blocks be an error?
 
@@ -990,6 +992,8 @@ The rule from question 4 reaches them at their next ingest.
   them, and a private repository can stay readable without anyone having
   chosen it.
 
+> **Resolved 2026-12-24: (a).**
+
 ### 13. Should the App's own removal events hide instead of delete?
 
 Today, removing a repository from the App, or uninstalling the App,
@@ -1001,6 +1005,8 @@ deletes its content at once.
   in the database until someone removes it.
 - b. No. Keep deleting on those events, since someone did it on purpose,
   and hide only what a check finds missing.
+
+> **Resolved 2026-12-24: (a).**
 
 <!--docz:open-questions:end-->
 
