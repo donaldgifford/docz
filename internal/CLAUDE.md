@@ -117,6 +117,17 @@ progresses:
   Config value receivers are heavy — `AuthEnabled` uses a pointer receiver on
   purpose (gocritic `hugeParam`); don't flip it back to a value receiver.
 
+## Reading from GitHub
+
+`internal/githubapp` lists a repository over REST (repo, ref, recursive tree)
+and reads its files over GraphQL in batches (`blobs.go`, IMPL-0035 Phase 2):
+50 files or 2 MB each, by git SHA and never by path. Each text is hashed and
+compared with the tree's SHA, because GraphQL gives text and silently alters a
+file that is not UTF-8. Anything short of an exact match, and every file of a
+batch that failed, is read again with one REST request, so GraphQL can only
+make an ingest faster. `.docz.yaml` itself is read over REST, first. Values go in
+query variables, never in the query text.
+
 ## Renovate
 
 - `go.mod` updates are PR'd by Renovate's Go module manager.
