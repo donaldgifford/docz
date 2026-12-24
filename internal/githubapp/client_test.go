@@ -2,6 +2,7 @@ package githubapp
 
 import (
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"io"
 	"maps"
@@ -469,8 +470,62 @@ func TestFetchErrorsWithoutConfig(t *testing.T) {
 	}
 	c := &Client{gh: gh}
 
-	if _, err := c.Fetch(t.Context(), "acme", "platform"); err == nil {
-		t.Fatal("Fetch without .docz.yaml = nil error, want an error")
+	if _, err := c.Fetch(t.Context(), "acme", "platform"); !errors.Is(err, ingest.ErrNoManifest) {
+		t.Fatalf("Fetch without .docz.yaml = %v, want ErrNoManifest", err)
+	}
+}
+
+// statusTransport answers any path containing match with status and hands the
+// rest to next.
+type statusTransport struct {
+	match  string
+	status int
+	next   http.RoundTripper
+}
+
+func (s statusTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	if !strings.Contains(r.URL.Path, s.match) {
+		return s.next.RoundTrip(r)
+	}
+	return &http.Response{
+		StatusCode: s.status,
+		Body:       io.NopCloser(strings.NewReader(`{"message":"Git Repository is empty."}`)),
+		Header:     jsonHeader(),
+		Request:    r,
+	}, nil
+}
+
+func TestFetchEmptyRepository(t *testing.T) {
+	tests := []struct {
+		name   string
+		match  string
+		status int
+		want   bool
+	}{
+		{"409 on the ref", "/git/ref", http.StatusConflict, true},
+		{"409 on the tree", "/git/trees/", http.StatusConflict, true},
+		{"404 on the ref", "/git/ref", http.StatusNotFound, false},
+		{"500 on the tree", "/git/trees/", http.StatusInternalServerError, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			gh, err := github.NewClient(github.WithTransport(statusTransport{
+				match: tt.match, status: tt.status, next: stubTransport{tree: `{"tree":[]}`},
+			}))
+			if err != nil {
+				t.Fatalf("NewClient: %v", err)
+			}
+
+			_, err = (&Client{gh: gh}).Fetch(t.Context(), "acme", "platform")
+
+			if got := errors.Is(err, ingest.ErrEmptyRepository); got != tt.want {
+				t.Errorf("errors.Is(%v, ErrEmptyRepository) = %v, want %v", err, got, tt.want)
+			}
+			var apiErr *github.ErrorResponse
+			if !errors.As(err, &apiErr) || apiErr.Response.StatusCode != tt.status {
+				t.Errorf("err = %v, want GitHub's %d kept in the chain", err, tt.status)
+			}
+		})
 	}
 }
 
