@@ -303,7 +303,9 @@ second cause. It is not one today. The real ingest ran against all 68:
   statuses, two types claiming one alias, or a bad `access`, `api`,
   `changelog`, or `sync` block.
 
-So all 68 need nothing but an ingest. Together they hold 922 documents
+So all 68 need nothing but an ingest under today's rules. (DESIGN-0031
+adds one: a private repository must have an `access:` block, and most do
+not.) Together they hold 922 documents
 and took 330 seconds one after another, or about three minutes for the
 worker, which runs two at a time.
 
@@ -354,8 +356,10 @@ its title.
   from an unknown repository is still skipped.
 - `internal/githubapp`: two sentinel errors, for an empty repository and
   for a missing manifest.
-- `internal/queue`: the worker logs either one once at Info, counts it
-  as `skipped`, and finishes without a retry.
+- `internal/queue`: a missing manifest is logged once at Info, counted as
+  `skipped`, and finished without a retry. An empty repository keeps its
+  five retries, about ten minutes, each logged at Info and not as an
+  error; the last one is counted as `skipped` too.
 - Tests: split the "unknown repo" skip case in two, and add an
   integration test for the whole sequence: added while empty, then a
   push with a manifest, then listed.
@@ -388,9 +392,8 @@ at Warn, so making the skip quiet does not hide it.
 <!--docz:open-questions:start-->
 ## Open Questions
 
-Questions 1, 3, and 5 were settled on 2026-12-24 while reviewing the
-first draft. Two remain, both about the `patch`. The questions about the
-page are in DESIGN-0031.
+All five were settled on 2026-12-24. The questions about the page are in
+DESIGN-0031.
 
 ### 1. Should every installed repository with a manifest be registered?
 
@@ -415,6 +418,8 @@ page are in DESIGN-0031.
 - c. None. Leave every missed repository to the check. The race stays,
   and someone has to know to press the button.
 
+> **Resolved 2026-12-24: (a).**
+
 ### 3. How do repositories that are never pushed to again come in?
 
 - a. Leave them to `-onboard`.
@@ -432,6 +437,9 @@ page are in DESIGN-0031.
 - b. Keep the retries for the 409 only, logged at Info. It closes that
   gap for a repository created and pushed to in one go, and costs five
   more requests per empty repository.
+
+> **Resolved 2026-12-24: (b).** An empty repository keeps its retries, at
+> Info. A missing manifest still finishes at once.
 
 ### 5. Should an unconfigured repository be recorded, as designed?
 
