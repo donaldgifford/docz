@@ -599,43 +599,47 @@ Everything needed to run it, tried on the homelab before the release.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Chart: `AUTHZ_SCOPE_MAP` whenever `api.authz.scopeMap` is set, and
+- [x] Chart: `AUTHZ_SCOPE_MAP` whenever `api.authz.scopeMap` is set, and
   `OAUTH_ISSUER` and `OAUTH_TRUSTED_ISSUERS` whenever trusted issuers are.
   The signing key and the site URL stay tied to MCP.
-- [ ] Chart tests for MCP on and off, with and without each. Regenerate
+- [x] Chart tests for MCP on and off, with and without each. Regenerate
   its README with `just chart docs`.
-- [ ] `values.yaml` and both READMEs: with `AUTH_PROVIDERS=none`, anyone
+- [x] `values.yaml` and both READMEs: with `AUTH_PROVIDERS=none`, anyone
   who can reach the server is an admin, and what that lets them do.
-- [ ] A new runbook, "Find and ingest missed repositories": granting the
+- [x] A new runbook, "Find and ingest missed repositories": granting the
   scope, the page, the same with `curl`, and what each reason means.
-- [ ] Runbook 0002 and `deploy/api/README.md`: point to it, and keep
+- [x] Runbook 0002 and `deploy/api/README.md`: point to it, and keep
   `-onboard` for when nobody can sign in.
-- [ ] `CLAUDE.md` for `internal/queue`, `internal/oauth`, and `ui`, and a
+- [x] `CLAUDE.md` for `internal/queue`, `internal/oauth`, and `ui`, and a
   new one for `internal/repocheck`.
-- [ ] Release notes for the three changes in behaviour: a private
+- [x] Release notes for the three changes in behaviour: a private
   repository needs `access:`, a removed one is hidden and not deleted, and
-  everyone is an admin without a login.
-- [ ] Add an `access:` block to the three private repositories the
+  everyone is an admin without a login. They are in the pull request.
+- [x] Add an `access:` block to the three private repositories the
   homelab serves, with `scopes: [public:read]`, in a pull request to each
-  for review.
+  for review. Opened on 2026-12-24; merging them is yours.
 - [ ] Cut a beta, with the chart's version and `appVersion`
-  set to it.
+  set to it. The branch carries chart `1.7.0-beta.1` and
+  `2.9.0-beta.1`, so `just release v2.9.0-beta.1` can tag its head.
+  **Deferred - human required:** pushing the tag publishes.
 - [ ] On the homelab: grant the scope, sign in again, and run a check.
-  Compare its counts with INV-0041's.
+  Compare its counts with INV-0041's. **Deferred - human required.**
 - [ ] Press Ingest on `blood-vmm` and see it in the directory.
+  **Deferred - human required.**
 - [ ] Press "Ingest all", and note how long it takes and whether anything
-  failed.
+  failed. **Deferred - human required.**
 - [ ] Take a test repository away from the App. See it hidden at once,
   listed on the page, and back after it is added again. Then take it away
-  once more and press Remove.
+  once more and press Remove. **Deferred - human required.**
 - [ ] Record the results below, fix what they show, and set the final
-  versions.
+  versions. **Deferred - human required.**
 - [ ] Merge with the label `minor`, and check the images, the chart, and
-  the release notes.
+  the release notes. **Deferred - human required.**
 - [ ] Open the issue for the `.docz.yaml` schema and create its design
   document, with what the check found on the homelab (see Follow-up).
+  **Deferred:** it starts from the homelab's results.
 - [ ] Set DESIGN-0031 to Implemented and this document to Completed, and
-  close #262.
+  close #262. **Deferred:** once the release is out.
 
 <!--docz:tasks:end-->
 
@@ -723,11 +727,11 @@ homelab in Phase 8.
 
 Each phase lists its own tests. These hold across all of them:
 
-- [ ] The full sequence from INV-0041, end to end, stays in CI.
-- [ ] The leak test runs in every phase from 4 on.
-- [ ] No test reaches GitHub. Fakes answer for REST and GraphQL.
-- [ ] No fixture, log, or document names a private repository.
-- [ ] The parity goldens are not re-captured, and the CLI's JSON contract
+- [x] The full sequence from INV-0041, end to end, stays in CI.
+- [x] The leak test runs in every phase from 4 on.
+- [x] No test reaches GitHub. Fakes answer for REST and GraphQL.
+- [x] No fixture, log, or document names a private repository.
+- [x] The parity goldens are not re-captured, and the CLI's JSON contract
   does not change.
 
 <!--docz:testing:end-->
