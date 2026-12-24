@@ -478,40 +478,42 @@ Who may use it, and the five endpoints.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/authorize`: the constant `ScopeAdmin`, `docz:admin`. It
-  stays out of `pkg/`, whose scope grammar is unchanged.
-- [ ] `ParseScopeMap` accepts that one literal. `docz:write`,
+- [x] `internal/authorize`: the constant `ScopeAdmin`, `docz:admin`. It
+  stays out of `pkg/`, whose scope grammar is unchanged. (The literal is
+  in `internal/auth`, since `config`, `session`, and `oauth` need it and
+  cannot import `authorize`.)
+- [x] `ParseScopeMap` accepts that one literal. `docz:write`,
   `team:admin`, and `docz:admin` in a repository's `access.scopes` are
   still refused.
-- [ ] `internal/oauth`: leave it out of the scopes given to
+- [x] `internal/oauth`: leave it out of the scopes given to
   `NewMetadata`, which is also what limits consent. Drop it again when a
   token is issued or refreshed.
-- [ ] `internal/session`: the anonymous session holds `docz:admin`.
-- [ ] `buildTokenAuth`: build the verifier when MCP is enabled or a
+- [x] `internal/session`: the anonymous session holds `docz:admin`.
+- [x] `buildTokenAuth`: build the verifier when MCP is enabled or a
   trusted issuer is set. With MCP off, leave out docz-api's own key and
   the pointer to the metadata document, which is not served.
-- [ ] `validateMCP`: a trusted issuer needs a valid `OAUTH_ISSUER`, with
+- [x] `validateMCP`: a trusted issuer needs a valid `OAUTH_ISSUER`, with
   MCP on or off, since it gives the audience.
-- [ ] A token issued by docz-api never passes the admin gate, whatever
+- [x] A token issued by docz-api never passes the admin gate, whatever
   scope it claims.
-- [ ] `internal/adminapi`: the gate, `http.CrossOriginProtection`, and the
+- [x] `internal/adminapi`: the gate, `http.CrossOriginProtection`, and the
   handlers, mounted through `Handler.Mount`'s extra routes.
-- [ ] `GET /admin/repos`; `POST /admin/repos/check`, which returns the
+- [x] `GET /admin/repos`; `POST /admin/repos/check`, which returns the
   running check if there is one; `POST /admin/repos/ingest` for
   `not_ingested` only; `POST` and `DELETE` for one repository.
-- [ ] Mark a repository `queued` before enqueueing, and put the old state
+- [x] Mark a repository `queued` before enqueueing, and put the old state
   back if that fails.
-- [ ] `DELETE` answers 409 unless the state is `not_visible`, decided in
+- [x] `DELETE` answers 409 unless the state is `not_visible`, decided in
   the same transaction that deletes, then purges the search index.
-- [ ] Every change logs the caller, the action, and the repository.
-- [ ] `api/openapi.yaml` 1.9.0: the `admin` tag, the five operations with
+- [x] Every change logs the caller, the action, and the repository.
+- [x] `api/openapi.yaml` 1.9.0: the `admin` tag, the five operations with
   their 401, 403, 404, and 409, and closed schemas with enums for states
   and reasons. Then `just ui gen-api`.
-- [ ] The caller table in DESIGN-0031 section 7 as a test, row by row,
+- [x] The caller table in DESIGN-0031 section 7 as a test, row by row,
   with MCP on and off and with each kind of token.
-- [ ] A test that `scopes_supported`, a consent, a token, and a refreshed
+- [x] A test that `scopes_supported`, a consent, a token, and a refreshed
   token never hold `docz:admin`, for a person who does.
-- [ ] A test that walks the spec's `admin` operations and expects 403 for
+- [x] A test that walks the spec's `admin` operations and expects 403 for
   a reader on each.
 
 <!--docz:tasks:end-->

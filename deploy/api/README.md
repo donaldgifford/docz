@@ -91,9 +91,38 @@ made with `openssl ecparam -name prime256v1 -genkey -noout`) and
 `DOCZ_SITE_URL` (where consent happens) are required with a login provider,
 `OAUTH_ISSUER` defaults to `AUTH_REDIRECT_BASE`, and `OAUTH_TRUSTED_ISSUERS`
 lists the external issuers (Keycloak, Okta, OpenBao) whose JWTs are accepted.
+The issuers' tokens are accepted on `/api/v1` with MCP off too, and then
+`OAUTH_ISSUER` must be an `https` origin, since it gives their audience.
 `AUTHZ_SCOPE_MAP` maps IdP groups or logins to scopes beyond `public:read`
 and applies whether or not MCP is on; `MCP_RATE_LIMIT`, `OAUTH_ACCESS_TTL`,
 `OAUTH_REFRESH_TTL`, and `AUTHZ_CACHE_TTL` have defaults. See `.env.example`.
+
+## Admins, and repositories that were missed
+
+A repository added to the GitHub App before it had a `.docz.yaml` can be
+missed. The admin endpoints (`/api/v1/admin/repos`, and docz-site's
+`/admin/repos`) show every repository with a docz config and where its ingest
+stands, look for missed ones when asked, and ingest, re-ingest, or remove them.
+They need the scope `docz:admin`:
+
+```sh
+AUTHZ_SCOPE_MAP=keycloak:group:docz-admins=docz:admin;github:login:octocat=docz:admin
+```
+
+- **Nobody is an admin by default**, and the page is not linked for anyone else.
+- **Under `AUTH_PROVIDERS=none` everyone is.** Anyone who can reach such a
+  server can see the names of its private docz repositories, start ingests, and
+  remove a repository the App can no longer see.
+- docz-api never puts `docz:admin` in a token it issues, so approving an MCP
+  client cannot make it an admin. A token from an issuer in
+  `OAUTH_TRUSTED_ISSUERS` that carries the scope is accepted, with MCP on or
+  off, which is how a script starts a check:
+
+```sh
+curl -X POST -H "Authorization: Bearer $TOKEN" https://docz.example.com/api/v1/admin/repos/check
+```
+
+A check only looks. Nothing is ingested, hidden, or removed on a schedule.
 
 ## GitHub App setup (ingestion)
 

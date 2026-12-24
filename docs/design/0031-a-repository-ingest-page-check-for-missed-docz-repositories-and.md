@@ -654,12 +654,16 @@ over two tables.
       "doc_count": 0,
       "last_ingested_at": null,
       "last_attempt_at": null,
-      "checked_at": "2026-12-24T18:02:20Z"
+      "checked_at": "2026-12-24T18:02:20Z",
+      "updated_at": "2026-12-24T18:02:20Z"
     }
   ]
 }
 ```
 
+- `updated_at` is when the state was last written, so that the page can tell a
+  repository that has been `queued` for hours, whose job was lost, from one that
+  is about to run.
 - `check` is null until the first one. While one runs, its `status` is
   `running` and its counts go up.
 - A single ingest returns its repository's row. "Ingest all" returns
