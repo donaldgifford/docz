@@ -50,6 +50,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Testing
 
 - *(e2e)* A repository first seen empty is ingested by a later push
+- *(githubapp)* Parse the fake GitHub's page numbers as int
 
 ### Miscellaneous Tasks
 
