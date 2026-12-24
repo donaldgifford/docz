@@ -562,3 +562,72 @@ func TestBurstIsOneIngestAndOneExport(t *testing.T) {
 		t.Errorf("ingests %d, exports %d; want 1 and 1", i, e)
 	}
 }
+
+// slowChecker counts runs, each of which waits to be let go.
+type slowChecker struct {
+	count atomic.Int64
+	start chan struct{}
+	done  chan struct{}
+	err   error
+}
+
+func (c *slowChecker) Run(context.Context) error {
+	c.count.Add(1)
+	c.start <- struct{}{}
+	<-c.done
+	return c.err
+}
+
+// Two admins asking at once are one job; a check that failed is not retried, and
+// does not keep the next one from running.
+func TestCheckRunsOnceAndAgainWhenAsked(t *testing.T) {
+	client, err := queue.NewClient(redisURL, time.Hour) // the debounce is an ingest's
+	if err != nil {
+		t.Fatalf("new client: %v", err)
+	}
+	checker := &slowChecker{start: make(chan struct{}, 9), done: make(chan struct{}), err: errors.New("db down")}
+	worker, err := queue.NewWorker(redisURL, 2, &countingIngestor{}, nil)
+	if err != nil {
+		t.Fatalf("new worker: %v", err)
+	}
+	if err := worker.WithChecker(checker).Start(); err != nil {
+		t.Fatalf("start worker: %v", err)
+	}
+	t.Cleanup(func() {
+		worker.Shutdown()
+		if cerr := client.Close(); cerr != nil {
+			t.Logf("close client: %v", cerr)
+		}
+	})
+	running := func() {
+		t.Helper()
+		select {
+		case <-checker.start:
+		case <-time.After(5 * time.Second):
+			t.Fatal("the check did not start")
+		}
+	}
+
+	for range 2 {
+		if err := client.EnqueueCheck(t.Context()); err != nil {
+			t.Fatalf("enqueue: %v", err)
+		}
+	}
+	running()
+	checker.done <- struct{}{}
+
+	// Ask until the failed task has been let go of and this one takes its place.
+	deadline := time.Now().Add(5 * time.Second)
+	for checker.count.Load() < 2 && time.Now().Before(deadline) {
+		if err := client.EnqueueCheck(t.Context()); err != nil {
+			t.Fatalf("enqueue again: %v", err)
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	running()
+	checker.done <- struct{}{}
+	time.Sleep(time.Second) // time for a retry nobody asked for
+	if n := checker.count.Load(); n != 2 {
+		t.Errorf("ran %d checks, want 2", n)
+	}
+}

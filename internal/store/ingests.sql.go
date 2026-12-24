@@ -47,6 +47,120 @@ func (q *Queries) DeleteUnregisteredIngestsByInstallation(ctx context.Context, i
 	return result.RowsAffected(), nil
 }
 
+const dropCheckedRepo = `-- name: DropCheckedRepo :execrows
+DELETE FROM repo_ingests i
+WHERE i.owner = $1 AND i.name = $2 AND i.updated_at < $3::timestamptz
+  AND (i.state NOT IN ('queued', 'running') OR i.updated_at < now() - INTERVAL '1 hour')
+  AND NOT EXISTS (SELECT 1 FROM repos r WHERE r.owner = i.owner AND r.name = i.name)
+`
+
+type DropCheckedRepoParams struct {
+	Owner        string             `json:"owner"`
+	Name         string             `json:"name"`
+	CheckStarted pgtype.Timestamptz `json:"check_started"`
+}
+
+// Drops the row of a repository a check found no config in, or could not see,
+// unless it is registered or an ingest is in progress.
+func (q *Queries) DropCheckedRepo(ctx context.Context, arg DropCheckedRepoParams) (int64, error) {
+	result, err := q.db.Exec(ctx, dropCheckedRepo, arg.Owner, arg.Name, arg.CheckStarted)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const failInterruptedChecks = `-- name: FailInterruptedChecks :exec
+UPDATE repo_checks
+SET status = 'failed', message = 'interrupted', finished_at = now()
+WHERE finished_at IS NULL AND started_at < now() - INTERVAL '15 minutes'
+`
+
+// A check whose process died never ends. The job may run ten minutes, so one
+// this old has nobody working on it.
+func (q *Queries) FailInterruptedChecks(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, failInterruptedChecks)
+	return err
+}
+
+const finishRepoCheck = `-- name: FinishRepoCheck :exec
+UPDATE repo_checks
+SET status = $2, message = $3, visible = $4, registered = $5, probed = $6, with_config = $7, errors = $8,
+    finished_at = now()
+WHERE id = $1 AND finished_at IS NULL
+`
+
+type FinishRepoCheckParams struct {
+	ID         int64  `json:"id"`
+	Status     string `json:"status"`
+	Message    string `json:"message"`
+	Visible    int32  `json:"visible"`
+	Registered int32  `json:"registered"`
+	Probed     int32  `json:"probed"`
+	WithConfig int32  `json:"with_config"`
+	Errors     int32  `json:"errors"`
+}
+
+func (q *Queries) FinishRepoCheck(ctx context.Context, arg FinishRepoCheckParams) error {
+	_, err := q.db.Exec(ctx, finishRepoCheck,
+		arg.ID,
+		arg.Status,
+		arg.Message,
+		arg.Visible,
+		arg.Registered,
+		arg.Probed,
+		arg.WithConfig,
+		arg.Errors,
+	)
+	return err
+}
+
+const getLatestCheck = `-- name: GetLatestCheck :one
+SELECT id, status, message, requested_by, visible, registered, probed, with_config, errors, started_at, finished_at FROM repo_checks ORDER BY id DESC LIMIT 1
+`
+
+func (q *Queries) GetLatestCheck(ctx context.Context) (RepoCheck, error) {
+	row := q.db.QueryRow(ctx, getLatestCheck)
+	var i RepoCheck
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.Message,
+		&i.RequestedBy,
+		&i.Visible,
+		&i.Registered,
+		&i.Probed,
+		&i.WithConfig,
+		&i.Errors,
+		&i.StartedAt,
+		&i.FinishedAt,
+	)
+	return i, err
+}
+
+const getUnfinishedCheck = `-- name: GetUnfinishedCheck :one
+SELECT id, status, message, requested_by, visible, registered, probed, with_config, errors, started_at, finished_at FROM repo_checks WHERE finished_at IS NULL
+`
+
+func (q *Queries) GetUnfinishedCheck(ctx context.Context) (RepoCheck, error) {
+	row := q.db.QueryRow(ctx, getUnfinishedCheck)
+	var i RepoCheck
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.Message,
+		&i.RequestedBy,
+		&i.Visible,
+		&i.Registered,
+		&i.Probed,
+		&i.WithConfig,
+		&i.Errors,
+		&i.StartedAt,
+		&i.FinishedAt,
+	)
+	return i, err
+}
+
 const hideRepoByOwnerName = `-- name: HideRepoByOwnerName :many
 UPDATE repos SET hidden_at = COALESCE(hidden_at, now()) WHERE owner = $1 AND name = $2 RETURNING id
 `
@@ -101,6 +215,33 @@ func (q *Queries) HideReposByInstallation(ctx context.Context, installationID in
 	return items, nil
 }
 
+const insertRepoCheck = `-- name: InsertRepoCheck :one
+INSERT INTO repo_checks (status, requested_by) VALUES ('running', $1)
+ON CONFLICT DO NOTHING
+RETURNING id, status, message, requested_by, visible, registered, probed, with_config, errors, started_at, finished_at
+`
+
+// Starts a check, or returns no row when one is unfinished: the partial unique
+// index decides, whichever replica asks.
+func (q *Queries) InsertRepoCheck(ctx context.Context, requestedBy string) (RepoCheck, error) {
+	row := q.db.QueryRow(ctx, insertRepoCheck, requestedBy)
+	var i RepoCheck
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.Message,
+		&i.RequestedBy,
+		&i.Visible,
+		&i.Registered,
+		&i.Probed,
+		&i.WithConfig,
+		&i.Errors,
+		&i.StartedAt,
+		&i.FinishedAt,
+	)
+	return i, err
+}
+
 const listHiddenRepoIDs = `-- name: ListHiddenRepoIDs :many
 SELECT id FROM repos WHERE hidden_at IS NOT NULL ORDER BY id
 `
@@ -126,7 +267,8 @@ func (q *Queries) ListHiddenRepoIDs(ctx context.Context) ([]int64, error) {
 }
 
 const listTrackedRepos = `-- name: ListTrackedRepos :many
-SELECT COALESCE(r.owner, i.owner)::text                       AS owner,
+SELECT COALESCE(r.id, 0)::bigint                              AS repo_id,
+       COALESCE(r.owner, i.owner)::text                       AS owner,
        COALESCE(r.name, i.name)::text                         AS name,
        COALESCE(i.installation_id, r.installation_id)::bigint AS installation_id,
        COALESCE(i.state, 'ingested')::text                    AS state,
@@ -147,10 +289,11 @@ SELECT COALESCE(r.owner, i.owner)::text                       AS owner,
        i.updated_at
 FROM repos r
 FULL OUTER JOIN repo_ingests i ON i.owner = r.owner AND i.name = r.name
-ORDER BY 1, 2
+ORDER BY 2, 3
 `
 
 type ListTrackedReposRow struct {
+	RepoID         int64              `json:"repo_id"`
 	Owner          string             `json:"owner"`
 	Name           string             `json:"name"`
 	InstallationID int64              `json:"installation_id"`
@@ -186,6 +329,7 @@ func (q *Queries) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, 
 	for rows.Next() {
 		var i ListTrackedReposRow
 		if err := rows.Scan(
+			&i.RepoID,
 			&i.Owner,
 			&i.Name,
 			&i.InstallationID,
@@ -216,6 +360,64 @@ func (q *Queries) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, 
 	return items, nil
 }
 
+const markRepoMissing = `-- name: MarkRepoMissing :many
+INSERT INTO repo_ingests AS i (
+    owner, name, installation_id, state, reason, message, visible, missing_since, checked_at
+)
+SELECT r.owner, r.name, r.installation_id, 'not_visible', 'unreachable', $1::text, false,
+       CASE WHEN $2::boolean THEN $3::timestamptz END, now()
+FROM repos r
+WHERE r.id = $4
+ON CONFLICT (owner, name) DO UPDATE SET
+    state         = 'not_visible',
+    reason        = 'unreachable',
+    message       = EXCLUDED.message,
+    visible       = false,
+    missing_since = COALESCE(i.missing_since, EXCLUDED.missing_since),
+    checked_at    = now(),
+    updated_at    = now()
+WHERE i.updated_at < $5::timestamptz
+  AND (i.state NOT IN ('queued', 'running') OR i.updated_at < now() - INTERVAL '1 hour')
+RETURNING missing_since
+`
+
+type MarkRepoMissingParams struct {
+	Message      string             `json:"message"`
+	Evidence     bool               `json:"evidence"`
+	SeenAt       pgtype.Timestamptz `json:"seen_at"`
+	ID           int64              `json:"id"`
+	CheckStarted pgtype.Timestamptz `json:"check_started"`
+}
+
+// A registered repository a check could not see. missing_since is when that
+// first happened, and is set only when this look counts as evidence. No row
+// comes back when an ingest is in progress, which knows better.
+func (q *Queries) MarkRepoMissing(ctx context.Context, arg MarkRepoMissingParams) ([]pgtype.Timestamptz, error) {
+	rows, err := q.db.Query(ctx, markRepoMissing,
+		arg.Message,
+		arg.Evidence,
+		arg.SeenAt,
+		arg.ID,
+		arg.CheckStarted,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []pgtype.Timestamptz{}
+	for rows.Next() {
+		var missing_since pgtype.Timestamptz
+		if err := rows.Scan(&missing_since); err != nil {
+			return nil, err
+		}
+		items = append(items, missing_since)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const markReposNotVisible = `-- name: MarkReposNotVisible :exec
 INSERT INTO repo_ingests AS i (owner, name, installation_id, state, reason, message, visible)
 SELECT r.owner, r.name, r.installation_id, 'not_visible', $1::text, $2::text, false
@@ -238,6 +440,155 @@ type MarkReposNotVisibleParams struct {
 // Records why registered repositories cannot be seen any more.
 func (q *Queries) MarkReposNotVisible(ctx context.Context, arg MarkReposNotVisibleParams) error {
 	_, err := q.db.Exec(ctx, markReposNotVisible, arg.Reason, arg.Message, arg.Ids)
+	return err
+}
+
+const markReposSeen = `-- name: MarkReposSeen :exec
+INSERT INTO repo_ingests AS i (
+    owner, name, installation_id, state, reason, message, private, archived, visible, checked_at
+)
+SELECT r.owner, r.name, r.installation_id,
+       CASE WHEN r.hidden_at IS NULL THEN 'ingested' ELSE 'not_ingested' END,
+       CASE WHEN r.hidden_at IS NULL THEN '' ELSE 'visible_again' END,
+       CASE WHEN r.hidden_at IS NULL THEN '' ELSE $1::text END,
+       s.private, s.archived, true, now()
+FROM (SELECT unnest($2::bigint[]) AS id, unnest($3::boolean[]) AS private, unnest($4::boolean[]) AS archived) s
+JOIN repos r ON r.id = s.id
+ON CONFLICT (owner, name) DO UPDATE SET
+    state         = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.state ELSE i.state END,
+    reason        = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.reason ELSE i.reason END,
+    message       = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.message ELSE i.message END,
+    updated_at    = CASE WHEN i.state = 'not_visible' THEN now() ELSE i.updated_at END,
+    private       = EXCLUDED.private,
+    archived      = EXCLUDED.archived,
+    visible       = true,
+    missing_since = NULL,
+    checked_at    = now()
+WHERE i.updated_at < $5::timestamptz
+`
+
+type MarkReposSeenParams struct {
+	HiddenMessage string             `json:"hidden_message"`
+	Ids           []int64            `json:"ids"`
+	Private       []bool             `json:"private"`
+	Archived      []bool             `json:"archived"`
+	CheckStarted  pgtype.Timestamptz `json:"check_started"`
+}
+
+// Registered repositories a check saw. The state of an ingest is the ingest's
+// to write, so only not_visible gives way: to ingested when the repository was
+// still served, and to not_ingested when it was hidden, because it takes an
+// ingest to show it again.
+func (q *Queries) MarkReposSeen(ctx context.Context, arg MarkReposSeenParams) error {
+	_, err := q.db.Exec(ctx, markReposSeen,
+		arg.HiddenMessage,
+		arg.Ids,
+		arg.Private,
+		arg.Archived,
+		arg.CheckStarted,
+	)
+	return err
+}
+
+const pruneRepoChecks = `-- name: PruneRepoChecks :exec
+DELETE FROM repo_checks WHERE id NOT IN (SELECT id FROM repo_checks ORDER BY id DESC LIMIT 20)
+`
+
+func (q *Queries) PruneRepoChecks(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, pruneRepoChecks)
+	return err
+}
+
+const updateRepoCheck = `-- name: UpdateRepoCheck :exec
+UPDATE repo_checks
+SET visible = $2, registered = $3, probed = $4, with_config = $5, errors = $6
+WHERE id = $1 AND finished_at IS NULL
+`
+
+type UpdateRepoCheckParams struct {
+	ID         int64 `json:"id"`
+	Visible    int32 `json:"visible"`
+	Registered int32 `json:"registered"`
+	Probed     int32 `json:"probed"`
+	WithConfig int32 `json:"with_config"`
+	Errors     int32 `json:"errors"`
+}
+
+func (q *Queries) UpdateRepoCheck(ctx context.Context, arg UpdateRepoCheckParams) error {
+	_, err := q.db.Exec(ctx, updateRepoCheck,
+		arg.ID,
+		arg.Visible,
+		arg.Registered,
+		arg.Probed,
+		arg.WithConfig,
+		arg.Errors,
+	)
+	return err
+}
+
+const upsertCheckedRepo = `-- name: UpsertCheckedRepo :exec
+INSERT INTO repo_ingests AS i (
+    owner, name, installation_id, state, reason, message, warnings,
+    private, archived, visible, public_read, config_sha, checked_at
+)
+SELECT $1::text, $2::text, $3::bigint, $4::text, $5::text, $6::text, $7::jsonb,
+       $8::boolean, $9::boolean, true, $10::boolean, $11::text, now()
+WHERE NOT EXISTS (
+    SELECT 1 FROM repos r WHERE lower(r.owner) = lower($1) AND lower(r.name) = lower($2)
+)
+ON CONFLICT (owner, name) DO UPDATE SET
+    installation_id = EXCLUDED.installation_id,
+    state           = CASE WHEN i.state = 'failed' AND i.config_sha = EXCLUDED.config_sha THEN i.state ELSE EXCLUDED.state END,
+    reason          = CASE WHEN i.state = 'failed' AND i.config_sha = EXCLUDED.config_sha THEN i.reason ELSE EXCLUDED.reason END,
+    message         = CASE WHEN i.state = 'failed' AND i.config_sha = EXCLUDED.config_sha THEN i.message ELSE EXCLUDED.message END,
+    warnings        = EXCLUDED.warnings,
+    private         = EXCLUDED.private,
+    archived        = EXCLUDED.archived,
+    visible         = true,
+    public_read     = EXCLUDED.public_read,
+    config_sha      = EXCLUDED.config_sha,
+    missing_since   = NULL,
+    checked_at      = now(),
+    updated_at      = now()
+WHERE i.updated_at < $12::timestamptz
+  AND (i.state NOT IN ('queued', 'running') OR i.updated_at < now() - INTERVAL '1 hour')
+`
+
+type UpsertCheckedRepoParams struct {
+	Owner          string             `json:"owner"`
+	Name           string             `json:"name"`
+	InstallationID int64              `json:"installation_id"`
+	State          string             `json:"state"`
+	Reason         string             `json:"reason"`
+	Message        string             `json:"message"`
+	Warnings       json.RawMessage    `json:"warnings"`
+	Private        bool               `json:"private"`
+	Archived       bool               `json:"archived"`
+	PublicRead     bool               `json:"public_read"`
+	ConfigSha      string             `json:"config_sha"`
+	CheckStarted   pgtype.Timestamptz `json:"check_started"`
+}
+
+// What a check found in a repository docz-api does not serve. In one statement,
+// so nothing that happened since the check began is lost: a repository
+// registered meanwhile is left out, a row written meanwhile is kept, and so is
+// one of an ingest in progress unless it has not moved for an hour. A failed ingest keeps its reason until
+// the config it failed on changes.
+func (q *Queries) UpsertCheckedRepo(ctx context.Context, arg UpsertCheckedRepoParams) error {
+	_, err := q.db.Exec(ctx, upsertCheckedRepo,
+		arg.Owner,
+		arg.Name,
+		arg.InstallationID,
+		arg.State,
+		arg.Reason,
+		arg.Message,
+		arg.Warnings,
+		arg.Private,
+		arg.Archived,
+		arg.PublicRead,
+		arg.ConfigSha,
+		arg.CheckStarted,
+	)
 	return err
 }
 

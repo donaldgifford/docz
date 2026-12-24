@@ -76,11 +76,14 @@ func asynqLogLevel(logger *slog.Logger) asynq.LogLevel {
 // logTaskFailure is the asynq ErrorHandler. It hands each failed attempt to
 // the logger for its task type.
 func logTaskFailure(ctx context.Context, task *asynq.Task, err error) {
-	if task.Type() == TaskTypeExport {
+	switch task.Type() {
+	case TaskTypeExport:
 		logExportFailure(ctx, task, err)
-		return
+	case TaskTypeCheck:
+		slog.ErrorContext(ctx, "check job failed", attemptAttrs(ctx, task, err)...)
+	default:
+		logIngestFailure(ctx, task, err)
 	}
-	logIngestFailure(ctx, task, err)
 }
 
 // logIngestFailure reports every failed ingest attempt,

@@ -51,19 +51,20 @@ type IngestResult struct {
 	Config *store.ConfigFacts
 }
 
-// Worker runs the asynq server that drains ingest and export jobs. Callers
+// Worker runs the asynq server that drains ingest, export, and check jobs. Callers
 // Start it (non-blocking) and Shutdown it (drains in-flight jobs). The pointer
 // receiver is required: Worker holds *asynq.Server, which must not be copied.
 type Worker struct {
 	srv      *asynq.Server
 	ingestor Ingestor
 	exporter Exporter
+	checker  Checker         // nil when nothing runs checks
 	outcomes OutcomeRecorder // nil when outcomes are not recorded
 }
 
-// queueWeights serves ingest twice as often as export, so an export never
-// starves an ingest at the worker's small concurrency.
-var queueWeights = map[string]int{queueName: 2, exportQueueName: 1}
+// queueWeights serves ingest twice as often as the others, so neither an export
+// nor a check starves an ingest at the worker's small concurrency.
+var queueWeights = map[string]int{queueName: 2, exportQueueName: 1, checkQueueName: 1}
 
 // NewWorker builds a Worker that processes ingest jobs with ing and, when exp
 // is not nil, export jobs with exp. concurrency bounds the number of parallel
@@ -105,6 +106,9 @@ func (w *Worker) Start() error {
 	mux.HandleFunc(TaskTypeIngest, w.handleIngest)
 	if w.exporter != nil {
 		mux.HandleFunc(TaskTypeExport, w.handleExport)
+	}
+	if w.checker != nil {
+		mux.HandleFunc(TaskTypeCheck, w.handleCheck)
 	}
 	if err := w.srv.Start(mux); err != nil {
 		return fmt.Errorf("start asynq worker: %w", err)

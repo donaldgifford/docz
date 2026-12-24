@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"net/url"
 	"time"
-	"unicode/utf8"
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
 	"github.com/google/go-github/v88/github"
@@ -17,14 +16,9 @@ import (
 	"github.com/donaldgifford/docz/v2/internal/store"
 )
 
-const (
-	// maxOutcomeMessage bounds a recorded message. One from a config can quote
-	// the file it came from.
-	maxOutcomeMessage = 2 << 10
-	// recordTimeout bounds one write of an outcome, so a slow database cannot
-	// hold a worker slot for the sake of a report.
-	recordTimeout = 5 * time.Second
-)
+// recordTimeout bounds one write of an outcome, so a slow database cannot hold a
+// worker slot for the sake of a report.
+const recordTimeout = 5 * time.Second
 
 // OutcomeRecorder keeps where each repository's ingest stands, for the ingest
 // page (DESIGN-0031 §4). *store.Store satisfies it.
@@ -103,7 +97,7 @@ func failureOutcome(err error, last bool, now time.Time) *store.IngestOutcome {
 		return &store.IngestOutcome{
 			State:   store.IngestInvalidConfig,
 			Reason:  store.IngestReason(cfgErr.Code),
-			Message: clip(cfgErr.Message, maxOutcomeMessage),
+			Message: cfgErr.Message,
 		}
 	}
 
@@ -115,11 +109,14 @@ func failureOutcome(err error, last bool, now time.Time) *store.IngestOutcome {
 	if last {
 		o.State = store.IngestFailed
 	}
-	o.Reason, o.Message = failureReason(err, now)
+	o.Reason, o.Message = DescribeFailure(err, now)
 	return o
 }
 
-func failureReason(err error, now time.Time) (store.IngestReason, string) {
+// DescribeFailure gives the reason and the sentence for people behind an error
+// that is not about a config. The sentence never quotes the error, which can hold
+// a query or an address.
+func DescribeFailure(err error, now time.Time) (store.IngestReason, string) {
 	if errors.Is(err, ErrTreeTooLarge) {
 		return store.ReasonRepoTooLarge,
 			"GitHub cut this repository's file listing short, so docz stopped before it could miss a document."
@@ -169,17 +166,4 @@ func githubStatus(err error) (status int, ok bool) {
 	default:
 		return 0, false
 	}
-}
-
-// clip shortens s to at most limit bytes without splitting a character.
-func clip(s string, limit int) string {
-	if len(s) <= limit {
-		return s
-	}
-	const ellipsis = "…"
-	cut := limit - len(ellipsis)
-	for cut > 0 && !utf8.RuneStart(s[cut]) {
-		cut--
-	}
-	return s[:cut] + ellipsis
 }

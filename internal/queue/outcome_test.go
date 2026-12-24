@@ -9,7 +9,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-	"unicode/utf8"
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
 	"github.com/google/go-github/v88/github"
@@ -94,20 +93,6 @@ func TestFailureOutcomeOfAShutdown(t *testing.T) {
 	got := failureOutcome(&url.Error{Op: "Get", Err: context.Canceled}, true, time.Now())
 	if got.State != store.IngestQueued || got.Reason != "" || got.Message != "" {
 		t.Errorf("failureOutcome(canceled) = %+v, want queued with no reason", got)
-	}
-}
-
-func TestClip(t *testing.T) {
-	t.Parallel()
-
-	if got := clip("short", 10); got != "short" {
-		t.Errorf("clip(short) = %q", got)
-	}
-	for limit := 8; limit < 14; limit++ {
-		got := clip("ééééééééé", limit)
-		if len(got) > limit || !utf8.ValidString(got) || !strings.HasSuffix(got, "…") {
-			t.Errorf("clip(limit %d) = %q (%d bytes)", limit, got, len(got))
-		}
 	}
 }
 

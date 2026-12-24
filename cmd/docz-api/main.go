@@ -27,7 +27,6 @@ import (
 	"github.com/donaldgifford/docz/v2/internal/auth"
 	"github.com/donaldgifford/docz/v2/internal/authhttp"
 	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/export"
 	"github.com/donaldgifford/docz/v2/internal/githubapp"
 	"github.com/donaldgifford/docz/v2/internal/httpapi"
 	"github.com/donaldgifford/docz/v2/internal/queue"
@@ -213,22 +212,11 @@ func runServer(
 	}
 	defer tokens.close()
 
-	// The worker runs in-process alongside the HTTP server (single-binary ethos).
-	// It builds a per-installation GitHub client per job via ingestRunner.
-	// With a Confluence credential configured, each ingest enqueues an export
-	// and the same worker runs it over the one process-wide client.
-	runner := &ingestRunner{store: st, indexer: searchClient, github: cfg.GitHub}
-	var exporter queue.Exporter
-	if confluenceClient != nil {
-		runner.exporter = queueClient
-		exporter = export.NewService(st, confluenceClient, &cfg.Confluence, version)
-	}
-	worker, err := queue.NewWorker(cfg.Store.RedisURL, workerConcurrency, runner, exporter)
+	worker, err := newWorker(cfg, st, searchClient, queueClient, confluenceClient)
 	if err != nil {
 		closeQueueClient(queueClient)
-		return fmt.Errorf("building queue worker: %w", err)
+		return err
 	}
-	worker.WithOutcomes(st)
 	if serr := worker.Start(); serr != nil {
 		closeQueueClient(queueClient)
 		return fmt.Errorf("starting queue worker: %w", serr)

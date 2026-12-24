@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -39,6 +40,7 @@ const (
 	ReasonInternal          IngestReason = "internal"
 	ReasonRemoved           IngestReason = "removed"
 	ReasonUnreachable       IngestReason = "unreachable"
+	ReasonVisibleAgain      IngestReason = "visible_again"
 )
 
 // ConfigFacts is what reading a repository's .docz.yaml showed, whether or not
@@ -71,7 +73,7 @@ func (s *Store) RecordIngest(ctx context.Context, o *IngestOutcome) error {
 		InstallationID: o.InstallationID,
 		State:          string(o.State),
 		Reason:         string(o.Reason),
-		Message:        o.Message,
+		Message:        clip(o.Message),
 	}
 	if c := o.Config; c != nil {
 		params.Warnings = jsonStringsOrNull(c.Warnings)
@@ -170,6 +172,24 @@ func (s *Store) ListTrackedRepos(ctx context.Context) ([]ListTrackedReposRow, er
 		return nil, fmt.Errorf("list tracked repos: %w", err)
 	}
 	return rows, nil
+}
+
+// maxMessage bounds a recorded message. One from a config can quote the file it
+// came from.
+const maxMessage = 2 << 10
+
+// clip shortens a message to at most maxMessage bytes without splitting a
+// character.
+func clip(s string) string {
+	if len(s) <= maxMessage {
+		return s
+	}
+	const ellipsis = "…"
+	cut := maxMessage - len(ellipsis)
+	for !utf8.RuneStart(s[cut]) {
+		cut--
+	}
+	return s[:cut] + ellipsis
 }
 
 // inTx runs fn in a transaction, committed when fn returns nil.
