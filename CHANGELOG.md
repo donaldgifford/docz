@@ -7,14 +7,49 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Features
 
-- *(plugins)* Support docz and docz-html in Codex
-- *(ingest)* Name the empty-repository and no-manifest outcomes
 - *(ingest)* Judge a repository's config before reading its files
 - *(store)* Record ingest outcomes, and hide removed repositories
 - *(repocheck)* Find docz repositories the webhooks missed
 - *(adminapi)* List every docz repository's ingest, and act on it
 - *(ui)* The ingest status page
 - *(chart)* Grant scopes and trust issuers without MCP
+
+### Documentation
+
+- *(doctemplate)* Say what access: means for a private repository
+- *(impl)* IMPL-0035 Phase 3
+- *(impl)* IMPL-0035 Phase 4
+- *(impl)* IMPL-0035 Phase 5
+- *(impl)* IMPL-0035 Phase 6
+
+### Testing
+
+- *(githubapp)* Parse the fake GitHub's page numbers as int
+
+### Miscellaneous Tasks
+
+- *(release)* Prepare v2.9.0-beta.1
+
+## [2.8.3] - 2026-12-26
+
+### Documentation
+
+- *(impl)* IMPL-0035 Phase 2
+
+### Performance
+
+- *(githubapp)* Read a repository's files in GraphQL batches
+
+### Miscellaneous Tasks
+
+- *(chart)* Set charts/docz to 1.6.3 for v2.8.3
+
+## [2.8.2] - 2026-12-26
+
+### Features
+
+- *(plugins)* Support docz and docz-html in Codex
+- *(ingest)* Name the empty-repository and no-manifest outcomes
 
 ### Bug Fixes
 
@@ -36,27 +71,14 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* IMPL-0035, missed repositories and the ingest page
 - *(impl)* Settle IMPL-0035's questions, add the config schema follow-up
 - *(impl)* IMPL-0035 Phase 1, conclude INV-0041
-- *(impl)* IMPL-0035 Phase 2
-- *(doctemplate)* Say what access: means for a private repository
-- *(impl)* IMPL-0035 Phase 3
-- *(impl)* IMPL-0035 Phase 4
-- *(impl)* IMPL-0035 Phase 5
-- *(impl)* IMPL-0035 Phase 6
-
-### Performance
-
-- *(githubapp)* Read a repository's files in GraphQL batches
 
 ### Testing
 
 - *(e2e)* A repository first seen empty is ingested by a later push
-- *(githubapp)* Parse the fake GitHub's page numbers as int
 
 ### Miscellaneous Tasks
 
 - *(chart)* Set charts/docz to 1.6.2 for v2.8.2
-- *(chart)* Set charts/docz to 1.6.3 for v2.8.3
-- *(release)* Prepare v2.9.0-beta.1
 
 ## [2.8.1] - 2026-12-16
 
