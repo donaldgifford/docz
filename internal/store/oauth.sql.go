@@ -92,7 +92,7 @@ func (q *Queries) InsertRefreshToken(ctx context.Context, arg InsertRefreshToken
 
 const listRepoIDsForScopes = `-- name: ListRepoIDsForScopes :many
 SELECT id FROM repos
-WHERE access_scopes ?| $1::text[]
+WHERE access_scopes ?| $1::text[] AND hidden_at IS NULL
 ORDER BY id
 `
 

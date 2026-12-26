@@ -350,6 +350,7 @@ for people:
 | `repo_too_large` | `failed` | GitHub cut the file listing short, so the ingest stopped. |
 | `removed` | `not_visible` | Removed from the GitHub App, or the App was uninstalled. Hidden from readers. Its last ingest is kept. |
 | `unreachable` | `not_visible` | The App can no longer see it. Says whether it is hidden yet, or renamed and to what. |
+| `visible_again` | `not_ingested` | The App can see it again, and it is still hidden. Ingest it to show it to readers. |
 | `internal` | `failed` | docz-api's own fault. The page gives the time to look up in the logs, and not the error. |
 
 - The first reason is worded as "probably" on purpose. The check sees
@@ -380,9 +381,11 @@ defaults:
 - A registered private repository without the block becomes
   `invalid_config` at its next ingest and goes on serving its previous
   one (question 12). There are three on the homelab.
-- `docz init` does not write an `access:` block. It should write one
-  commented out, saying a private repository needs it, so that the
-  choice is still made by a person.
+- `docz init` already writes an active `access:` block with
+  `public:read`, so a repository started with a current docz passes this
+  rule without anyone choosing. Its comment now says what that means for
+  a private repository. The configs without a block are from an older
+  docz. (An earlier version of this design said `docz init` wrote none.)
 - This list lives in docz-api until `.docz.yaml` has a schema.
 
 ### 4. Recording every ingest
@@ -651,12 +654,16 @@ over two tables.
       "doc_count": 0,
       "last_ingested_at": null,
       "last_attempt_at": null,
-      "checked_at": "2026-12-24T18:02:20Z"
+      "checked_at": "2026-12-24T18:02:20Z",
+      "updated_at": "2026-12-24T18:02:20Z"
     }
   ]
 }
 ```
 
+- `updated_at` is when the state was last written, so that the page can tell a
+  repository that has been `queued` for hours, whose job was lost, from one that
+  is about to run.
 - `check` is null until the first one. While one runs, its `status` is
   `running` and its counts go up.
 - A single ingest returns its repository's row. "Ingest all" returns
@@ -686,8 +693,8 @@ This works with MCP off, as long as a trusted issuer is configured.
 
 ### Command line
 
-`docz-api -onboard` stays as it is. `docz init` gains a commented
-`access:` block.
+`docz-api -onboard` stays as it is. The `access:` block `docz init`
+writes gains a comment about private repositories.
 
 ### Library
 

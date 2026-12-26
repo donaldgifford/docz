@@ -167,6 +167,10 @@ sync:
 # <audience>:read. public:read means every signed-in reader; a team
 # audience such as platform-team:read hides the repository from everyone
 # who does not hold that scope. The write action is reserved.
+#
+# docz-api goes by this block and not by GitHub's visibility, so with
+# public:read a private repository is readable by everyone who can sign
+# in. It does not ingest a private repository that names no scope here.
 access:
   scopes:
 {{- range .Access.Scopes }}

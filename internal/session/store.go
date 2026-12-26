@@ -51,7 +51,7 @@ type Session struct {
 	Via SessionVia
 	// Scopes is what the principal holds (DESIGN-0023 §7): public:read plus
 	// the scope map's grants for a cookie session, computed per request; the
-	// token's scope claim as-is for a bearer; every scope for anonymous.
+	// token's scope claim as-is for a bearer; auth.ScopeAdmin for anonymous.
 	Scopes []string
 	// ClientID and Issuer are set for a bearer token: the client it was
 	// issued to and the issuer that minted it.

@@ -3,7 +3,7 @@ import { ErrorState } from "@donaldgifford/design-system/blocks/error-state";
 import { InlineLoading } from "@donaldgifford/design-system/blocks/inline-state";
 import { Skeleton } from "@donaldgifford/design-system/components/skeleton";
 import { cn } from "@donaldgifford/design-system/lib/utils";
-import { IconSearch } from "@tabler/icons-react";
+import { IconLock, IconSearch } from "@tabler/icons-react";
 import { useEffect, type ComponentProps, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 
@@ -57,6 +57,20 @@ export function NotFoundPanel() {
       icon={IconSearch}
       title="Not found — or not visible to you"
       description="The address may be wrong, or the repository may not be shared with you."
+    />
+  );
+}
+
+/**
+ * 403: signed in, and not allowed. No way to the login page, which
+ * would only bring the reader back here.
+ */
+export function ForbiddenPanel({ description }: { description: string }) {
+  return (
+    <EmptyPanel
+      icon={IconLock}
+      title="You don't have access to this page"
+      description={description}
     />
   );
 }

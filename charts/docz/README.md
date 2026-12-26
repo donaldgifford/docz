@@ -1,6 +1,6 @@
 # docz
 
-![Version: 1.6.3](https://img.shields.io/badge/Version-1.6.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.3](https://img.shields.io/badge/AppVersion-2.8.3-informational?style=flat-square)
+![Version: 1.7.0-beta.1](https://img.shields.io/badge/Version-1.7.0--beta.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.9.0-beta.1](https://img.shields.io/badge/AppVersion-2.9.0--beta.1-informational?style=flat-square)
 
 Helm chart for docz — docz-api, docz-site, and their backends in one release
 
@@ -47,7 +47,7 @@ attestations, Build L2).
 
 ```bash
 helm install docz oci://ghcr.io/donaldgifford/charts/docz \
-  --version 1.6.3 \
+  --version 1.7.0-beta.1 \
   --namespace docz \
   --create-namespace \
   -f values.yaml
@@ -166,7 +166,12 @@ needed, and the chart renders none of them. `none` must be the only entry.
 
 **This leaves the read API open to anyone who can reach the site or the API
 Service.** Every request is served as an anonymous identity, and
-`/auth/login` and `/auth/callback` are not mounted. Do not expose a `none`
+`/auth/login` and `/auth/callback` are not mounted. **Every one of them is
+also an admin**: they can open the Ingest status page, start a check of
+everything the GitHub App can see, ingest any repository with a docz config,
+and remove one the App can no longer see. The page shows the names of private
+repositories that readers would not. None of it changes anything on GitHub.
+Do not expose a `none`
 install on a public endpoint. To turn login on, set `auth.providers`, supply
 the provider's values and secrets, and upgrade. Nothing else changes.
 
@@ -187,11 +192,11 @@ covers the token's scopes and how to read each repository's status.
 
 Setting `api.mcp.enabled: true` turns on the read-only MCP server
 (DESIGN-0023): the chart renders `MCP_ENABLED`, `MCP_RATE_LIMIT`,
-`OAUTH_ISSUER`, `DOCZ_SITE_URL`, `OAUTH_TRUSTED_ISSUERS` (from the
-`api.mcp.trustedIssuers` list), `OAUTH_SIGNING_KEY` from the Secret's
-`oauth-signing-key` key, and the `api.authz` block as `AUTHZ_SCOPE_MAP` and
-`AUTHZ_CACHE_TTL`. With the flag off nothing is rendered, the authz block
-included. The issuer defaults to `https://` on the API's first ingress host
+`OAUTH_ISSUER`, `DOCZ_SITE_URL`, and `OAUTH_SIGNING_KEY` from the Secret's
+`oauth-signing-key` key. With the flag off none of these is rendered, with
+one exception: `api.mcp.trustedIssuers` is `OAUTH_TRUSTED_ISSUERS`, and while
+any is set it and `OAUTH_ISSUER` are rendered and docz-api accepts those
+issuers' tokens, MCP or not. The issuer defaults to `https://` on the API's first ingress host
 or HTTPRoute hostname and the site URL to the site's, and the render fails
 when neither is set and the value is empty; the site URL is omitted under
 `auth.providers: none`, where nobody can consent. The signing key is an
@@ -201,6 +206,27 @@ every other key. `prometheusRule.enabled` adds `DoczAPITokenFailures`, which
 fires on bearer tokens rejected at the gate. The runbook "Enable MCP on
 docz-api" in `docs/runbook/` walks the key, the issuers to trust, a scope
 map, and connecting a client.
+
+### Scopes, and who is an admin
+
+`api.authz` is rendered as `AUTHZ_SCOPE_MAP` and `AUTHZ_CACHE_TTL` whether or
+not MCP is on. It grants scopes to a provider's groups and logins, on top of
+the `public:read` everyone holds. `docz:admin` is the one that opens
+docz-site's **Ingest status** page, which lists every repository with a docz
+config and whether it was ingested, and `/api/v1/admin/repos` behind it:
+
+```yaml
+api:
+  authz:
+    scopeMap:
+      keycloak:group:docz-admins: ["docz:admin"]
+      github:login:octocat: ["docz:admin"]
+```
+
+Nobody is an admin until this says so, except under `auth.providers: none`.
+A person signs in again to get a new scope. The runbook "Find and ingest
+missed repositories" in `docs/runbook/` covers the page. An older docz-api
+refuses to start on `docz:admin`, so take it out of the map before a rollback.
 
 ### Secrets
 
@@ -327,10 +353,10 @@ The backing services are renamed from `<release>-docz-api-<service>` to
 cosign verify \
   --certificate-identity-regexp '^https://github.com/donaldgifford/docz/.+' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  ghcr.io/donaldgifford/charts/docz:1.6.3
+  ghcr.io/donaldgifford/charts/docz:1.7.0-beta.1
 
 gh attestation verify \
-  oci://ghcr.io/donaldgifford/charts/docz:1.6.3 \
+  oci://ghcr.io/donaldgifford/charts/docz:1.7.0-beta.1 \
   --owner donaldgifford
 ```
 
@@ -344,9 +370,9 @@ gh attestation verify \
 |-----|------|---------|-------------|
 | api | object | `{"affinity":{},"authz":{"cacheTtl":"","scopeMap":{}},"autoscaling":{"enabled":false,"maxReplicas":3,"minReplicas":1,"targetCPUUtilizationPercentage":80,"targetMemoryUtilizationPercentage":0},"config":{"appId":"","authRedirectBase":"","githubApiBase":"","githubOAuthClientID":"","ingestDebounce":"","keycloakClientID":"","keycloakIssuer":"","keycloakScopes":"","logFormat":"json","logLevel":"info","oktaClientID":"","oktaIssuer":"","oktaScopes":"","port":8080,"sessionTTL":""},"confluence":{"email":"","site":"","spaces":[]},"extraEnv":[],"extraVolumeMounts":[],"extraVolumes":[],"httpRoute":{"annotations":{},"enabled":false,"hostnames":[],"parentRefs":[],"rules":[]},"image":{"pullPolicy":"IfNotPresent","repository":"ghcr.io/donaldgifford/docz-api","tag":""},"ingress":{"annotations":{},"className":"","enabled":false,"hosts":[],"tls":[]},"livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":15},"mcp":{"enabled":false,"issuer":"","rateLimit":120,"siteUrl":"","trustedIssuers":[]},"nodeSelector":{},"otel":{"serviceName":"docz-api"},"podAnnotations":{},"podLabels":{},"podSecurityContext":{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}},"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"replicaCount":1,"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"revisionHistoryLimit":3,"secrets":{"confluenceApiToken":"","create":true,"existingSecret":"","keycloakClientSecret":"","oauthClientSecret":"","oauthSigningKey":"","oktaClientSecret":"","privateKey":"","privateKeyAsFile":true,"sessionSecret":"","webhookSecret":""},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"service":{"port":80,"type":"ClusterIP"},"serviceAccount":{"annotations":{},"create":true,"name":""},"tolerations":[]}` | docz-api: the server. Always installed. |
 | api.affinity | object | `{}` | Affinity rules |
-| api.authz | object | `{"cacheTtl":"","scopeMap":{}}` | Scoped access (DESIGN-0023 §7), rendered only while `api.mcp.enabled`. |
+| api.authz | object | `{"cacheTtl":"","scopeMap":{}}` | Scoped access (DESIGN-0023 §7), rendered whether or not MCP is on. |
 | api.authz.cacheTtl | string | `""` | How long a principal's allowed set is held in process (AUTHZ_CACHE_TTL). Empty keeps the binary's default (30s). |
-| api.authz.scopeMap | object | `{}` | Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>` or `<provider>:login:<name>` key to the scopes it grants, on top of the `public:read` every principal holds. Example: `{"github:group:platform": ["platform:read"]}`. |
+| api.authz.scopeMap | object | `{}` | Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>` or `<provider>:login:<name>` key to the scopes it grants, on top of the `public:read` every principal holds. Example: `{"github:group:platform": ["platform:read"]}`. The scope `docz:admin` opens docz-site's Ingest status page and `/api/v1/admin/repos`; nobody holds it unless this grants it, except under `auth.providers: none`, where everyone does. |
 | api.autoscaling | object | `{"enabled":false,"maxReplicas":3,"minReplicas":1,"targetCPUUtilizationPercentage":80,"targetMemoryUtilizationPercentage":0}` | Horizontal Pod Autoscaler. Off by default. |
 | api.autoscaling.enabled | bool | `false` | Enable a HorizontalPodAutoscaler |
 | api.autoscaling.maxReplicas | int | `3` | Maximum replicas |
@@ -391,12 +417,12 @@ gh attestation verify \
 | api.ingress.enabled | bool | `false` | Enable an Ingress |
 | api.ingress.hosts | list | `[]` | Ingress hosts. Each entry: {host, paths: [{path, pathType}]}. |
 | api.ingress.tls | list | `[]` | TLS blocks. Each entry: {secretName, hosts: []}. |
-| api.mcp | object | `{"enabled":false,"issuer":"","rateLimit":120,"siteUrl":"","trustedIssuers":[]}` | The MCP server and the token gate (DESIGN-0023). Off by default. On, the chart renders `MCP_ENABLED`, the issuer, the site URL, the trusted issuers, the rate limit, and the `api.authz` block, and the Secret must carry `oauth-signing-key`. Nothing below is rendered while `enabled` is false. |
+| api.mcp | object | `{"enabled":false,"issuer":"","rateLimit":120,"siteUrl":"","trustedIssuers":[]}` | The MCP server and the token gate (DESIGN-0023). Off by default. On, the chart renders `MCP_ENABLED`, the issuer, the site URL, and the rate limit, and the Secret must carry `oauth-signing-key`. `trustedIssuers` works without it: while any is set, it and the issuer are rendered and docz-api accepts those issuers' tokens, MCP or not. |
 | api.mcp.enabled | bool | `false` | Mount `/mcp`, verify bearer tokens, and serve the authorization server (MCP_ENABLED). |
 | api.mcp.issuer | string | `""` | The issuer's public base URL (OAUTH_ISSUER), e.g. `https://docz-api.example.com`. Empty derives `https://<host>` from the first `api.ingress.hosts` entry or `api.httpRoute.hostnames` entry; with neither, the render fails. |
 | api.mcp.rateLimit | int | `120` | Tool calls per minute per principal, per replica (MCP_RATE_LIMIT). |
 | api.mcp.siteUrl | string | `""` | docz-site's public base URL (DOCZ_SITE_URL), where a person is sent to consent. Empty derives it from the first `site.ingress.hosts` or `site.httpRoute.hostnames` entry. Not rendered while `auth.providers` is `none`, since nobody can consent. |
-| api.mcp.trustedIssuers | list | `[]` | Issuer URLs whose JWTs the gate accepts besides docz-api's own (OAUTH_TRUSTED_ISSUERS), e.g. a Keycloak realm. Each is discovered at startup; one that cannot be fails the boot. |
+| api.mcp.trustedIssuers | list | `[]` | Issuer URLs whose JWTs the gate accepts besides docz-api's own (OAUTH_TRUSTED_ISSUERS), e.g. a Keycloak realm. Each is discovered at startup; one that cannot be fails the boot. Rendered whether or not `enabled` is true. |
 | api.nodeSelector | object | `{}` | Node selector |
 | api.otel | object | `{"serviceName":"docz-api"}` | Tracing for the API. The endpoint and sample rate are the shared top-level `otel` block. |
 | api.otel.serviceName | string | `"docz-api"` | Service name reported on spans (OTEL_SERVICE_NAME). |
@@ -425,7 +451,7 @@ gh attestation verify \
 | api.serviceAccount.create | bool | `true` | Create a ServiceAccount |
 | api.serviceAccount.name | string | `""` | Override the ServiceAccount name |
 | api.tolerations | list | `[]` | Tolerations |
-| auth.providers | string | `"github"` | Comma-separated login providers: `github`, `okta`, `keycloak`, or `none` alone (login-free; the read API is open to anyone who can reach it). Rendered as AUTH_PROVIDERS on the API and DOCZ_AUTH_PROVIDERS on the site, so the two always agree. |
+| auth.providers | string | `"github"` | Comma-separated login providers: `github`, `okta`, `keycloak`, or `none` alone (login-free; the read API is open to anyone who can reach it, and every one of them is an admin). Rendered as AUTH_PROVIDERS on the API and DOCZ_AUTH_PROVIDERS on the site, so the two always agree. |
 | extraLabels | object | `{}` | Labels added to every object's metadata and to every pod template, for tracking (e.g. `owner: lab`). Never added to a selector, a StatefulSet's volumeClaimTemplates, or CNPG's inheritedMetadata, so setting or changing them cannot break an install or an upgrade. A key the chart sets itself (`helm.sh/chart`, `app.kubernetes.io/*`) fails the render. |
 | fullnameOverride | string | `""` | Override the full resource-name prefix (`<release>-docz` by default). |
 | imagePullSecrets | list | `[]` | Image pull secrets, shared by both workloads. |

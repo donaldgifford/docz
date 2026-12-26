@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/google/go-github/v88/github"
+	"github.com/donaldgifford/docz/v2/internal/ingest"
 )
 
 // A GraphQL read holds at most this much, so one request stays well inside
@@ -26,15 +26,15 @@ type graphqlBlob struct {
 	IsTruncated bool    `json:"isTruncated"`
 }
 
-// readBlobs returns the content of every entry, keyed by git SHA. It reads them
+// readBlobs returns the content of every file, keyed by git SHA. It reads them
 // in GraphQL batches and falls back to one REST request for each file GraphQL
-// could not give exactly. Files are asked for by the SHA the tree listed, so a
+// could not give exactly. Files are asked for by the SHA the listing gave, so a
 // push while this runs cannot mix two versions.
 func (c *Client) readBlobs(
-	ctx context.Context, owner, name string, entries []*github.TreeEntry,
+	ctx context.Context, owner, name string, files []ingest.FileRef,
 ) (map[string][]byte, error) {
-	contents := make(map[string][]byte, len(entries))
-	batches, single := batchEntries(entries)
+	contents := make(map[string][]byte, len(files))
+	batches, single := batchFiles(files)
 
 	batched := 0
 	for _, batch := range batches {
@@ -48,23 +48,23 @@ func (c *Client) readBlobs(
 			slog.WarnContext(ctx, "batched read failed; reading its files one at a time",
 				"repo", owner+"/"+name, "files", len(batch), "err", err)
 		}
-		for _, e := range batch {
-			content, ok := found[e.GetSHA()]
+		for _, f := range batch {
+			content, ok := found[f.SHA]
 			if !ok {
-				single = append(single, e)
+				single = append(single, f)
 				continue
 			}
-			contents[e.GetSHA()] = content
+			contents[f.SHA] = content
 			batched++
 		}
 	}
 
-	for _, e := range single {
-		content, err := c.fetchBlob(ctx, owner, name, e.GetSHA())
+	for _, f := range single {
+		content, err := c.fetchBlob(ctx, owner, name, f.SHA)
 		if err != nil {
-			return nil, fmt.Errorf("fetch %s: %w", e.GetPath(), err)
+			return nil, fmt.Errorf("fetch %s: %w", f.Path, err)
 		}
-		contents[e.GetSHA()] = content
+		contents[f.SHA] = content
 	}
 
 	slog.DebugContext(ctx, "read files from github",
@@ -72,31 +72,31 @@ func (c *Client) readBlobs(
 	return contents, nil
 }
 
-// batchEntries splits entries into batches within both limits, in order. Two
+// batchFiles splits files into batches within both limits, in order. Two
 // paths with one SHA are read once. A file over the byte limit is returned in
 // single instead.
-func batchEntries(entries []*github.TreeEntry) (batches [][]*github.TreeEntry, single []*github.TreeEntry) {
+func batchFiles(files []ingest.FileRef) (batches [][]ingest.FileRef, single []ingest.FileRef) {
 	var (
-		batch []*github.TreeEntry
+		batch []ingest.FileRef
 		bytes int
-		seen  = make(map[string]bool, len(entries))
+		seen  = make(map[string]bool, len(files))
 	)
-	for _, e := range entries {
-		if seen[e.GetSHA()] {
+	for _, f := range files {
+		if seen[f.SHA] {
 			continue
 		}
-		seen[e.GetSHA()] = true
+		seen[f.SHA] = true
 
-		size := e.GetSize()
+		size := f.Size
 		if size > maxBatchBytes {
-			single = append(single, e)
+			single = append(single, f)
 			continue
 		}
 		if len(batch) == maxBatchFiles || bytes+size > maxBatchBytes {
 			batches = append(batches, batch)
 			batch, bytes = nil, 0
 		}
-		batch = append(batch, e)
+		batch = append(batch, f)
 		bytes += size
 	}
 	if len(batch) > 0 {
@@ -107,17 +107,17 @@ func batchEntries(entries []*github.TreeEntry) (batches [][]*github.TreeEntry, s
 
 // readBatch reads one batch with one GraphQL request. The result leaves out
 // each file whose text is missing, cut short, binary, or not byte for byte what
-// the tree's SHA names.
+// the listed SHA names.
 func (c *Client) readBatch(
-	ctx context.Context, owner, name string, batch []*github.TreeEntry,
+	ctx context.Context, owner, name string, batch []ingest.FileRef,
 ) (map[string][]byte, error) {
 	var params, fields strings.Builder
 	vars := map[string]any{"owner": owner, "name": name}
-	for i, e := range batch {
+	for i, f := range batch {
 		n := strconv.Itoa(i)
 		params.WriteString(",$o" + n + ":GitObjectID!")
 		fields.WriteString("f" + n + ":object(oid:$o" + n + "){...on Blob{text isBinary isTruncated}}\n")
-		vars["o"+n] = e.GetSHA()
+		vars["o"+n] = f.SHA
 	}
 	query := "query($owner:String!,$name:String!" + params.String() + "){repository(owner:$owner,name:$name){\n" +
 		fields.String() + "}}"
@@ -135,9 +135,9 @@ func (c *Client) readBatch(
 	}
 
 	found := make(map[string][]byte, len(batch))
-	for i, e := range batch {
-		if text, ok := data.Repository["f"+strconv.Itoa(i)].exact(e.GetSHA()); ok {
-			found[e.GetSHA()] = text
+	for i, f := range batch {
+		if text, ok := data.Repository["f"+strconv.Itoa(i)].exact(f.SHA); ok {
+			found[f.SHA] = text
 		}
 	}
 	return found, nil

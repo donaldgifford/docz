@@ -18,24 +18,24 @@ import (
 
 // tokenAuth is the bearer half of the gate (DESIGN-0023 §6): the verifier
 // and the Redis cache its trusted issuers' key sets live in. Both are nil
-// with MCP off, which is the default.
+// with MCP off and no trusted issuer, which is the default.
 type tokenAuth struct {
 	verifier *oauth.Verifier
 	cache    *oauth.RedisCache
 }
 
-// buildTokenAuth builds the verifier when MCP is enabled: docz-api's own key
-// when it has one, every OAUTH_TRUSTED_ISSUERS entry discovered under ctx,
+// buildTokenAuth builds the verifier when MCP is enabled or an issuer is trusted
+// (DESIGN-0031 §7): docz-api's own key when MCP is on and it has one, every OAUTH_TRUSTED_ISSUERS entry discovered under ctx,
 // key sets cached in Redis so a restart or a second replica does not
 // re-fetch them. A trusted issuer that cannot be discovered fails startup,
 // as a login provider does.
 func buildTokenAuth(ctx context.Context, cfg *config.Config) (tokenAuth, error) {
-	if !cfg.MCP.Enabled {
+	if !cfg.AcceptsTokens() {
 		return tokenAuth{}, nil
 	}
 
 	var pub *ecdsa.PublicKey
-	if cfg.OAuth.SigningKeyPEM != "" {
+	if cfg.MCP.Enabled && cfg.OAuth.SigningKeyPEM != "" {
 		key, err := cfg.OAuth.SigningKey()
 		if err != nil {
 			return tokenAuth{}, fmt.Errorf("parsing signing key: %w", err)
@@ -105,7 +105,10 @@ func buildGate(cfg *config.Config, st *store.Store, sessionStore *session.Store,
 	}
 	if tokens.verifier != nil {
 		opts.Verifier = tokens.verifier
-		opts.ResourceMetadata = cfg.OAuth.Issuer + "/.well-known/oauth-protected-resource"
+	}
+	if cfg.MCP.Enabled {
+		// The document is served only with MCP on.
+		opts.ResourceMetadata = cfg.OAuth.Issuer + oauth.ProtectedResourcePath
 	}
 
 	authn := session.Authn(opts)

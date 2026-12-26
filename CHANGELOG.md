@@ -3,6 +3,33 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
+## [unreleased]
+
+### Features
+
+- *(ingest)* Judge a repository's config before reading its files
+- *(store)* Record ingest outcomes, and hide removed repositories
+- *(repocheck)* Find docz repositories the webhooks missed
+- *(adminapi)* List every docz repository's ingest, and act on it
+- *(ui)* The ingest status page
+- *(chart)* Grant scopes and trust issuers without MCP
+
+### Documentation
+
+- *(doctemplate)* Say what access: means for a private repository
+- *(impl)* IMPL-0035 Phase 3
+- *(impl)* IMPL-0035 Phase 4
+- *(impl)* IMPL-0035 Phase 5
+- *(impl)* IMPL-0035 Phase 6
+
+### Testing
+
+- *(githubapp)* Parse the fake GitHub's page numbers as int
+
+### Miscellaneous Tasks
+
+- *(release)* Prepare v2.9.0-beta.1
+
 ## [2.8.3] - 2026-12-26
 
 ### Documentation

@@ -43,6 +43,18 @@ export class BadRequestError extends ApiError {
   }
 }
 
+/**
+ * 403 — there is a session, and it may not do this. Signing in again
+ * gives the same answer, so nothing may redirect to /login on it, and
+ * it is not retried.
+ */
+export class ForbiddenError extends ApiError {
+  constructor(message: string, url: string) {
+    super(message, 403, url);
+    this.name = "ForbiddenError";
+  }
+}
+
 /** 404 — also how docz-api hides repos the session can't access. */
 export class NotFoundError extends ApiError {
   constructor(message: string, url: string) {
@@ -89,6 +101,8 @@ async function toApiError(response: Response, url: string): Promise<ApiError> {
       return new BadRequestError(message, url);
     case 401:
       return new SessionRequiredError(message, url);
+    case 403:
+      return new ForbiddenError(message, url);
     case 404:
       return new NotFoundError(message, url);
     case 503:

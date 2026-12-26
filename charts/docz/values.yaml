@@ -28,7 +28,7 @@ extraLabels: {}
 auth:
   # -- Comma-separated login providers: `github`, `okta`, `keycloak`, or
   # `none` alone (login-free; the read API is open to anyone who can reach
-  # it). Rendered as AUTH_PROVIDERS on the API and DOCZ_AUTH_PROVIDERS on
+  # it, and every one of them is an admin). Rendered as AUTH_PROVIDERS on the API and DOCZ_AUTH_PROVIDERS on
   # the site, so the two always agree.
   providers: "github"
 
@@ -234,10 +234,10 @@ api:
     spaces: []
 
   # -- The MCP server and the token gate (DESIGN-0023). Off by default. On,
-  # the chart renders `MCP_ENABLED`, the issuer, the site URL, the trusted
-  # issuers, the rate limit, and the `api.authz` block, and the Secret must
-  # carry `oauth-signing-key`. Nothing below is rendered while `enabled` is
-  # false.
+  # the chart renders `MCP_ENABLED`, the issuer, the site URL, and the rate
+  # limit, and the Secret must carry `oauth-signing-key`. `trustedIssuers`
+  # works without it: while any is set, it and the issuer are rendered and
+  # docz-api accepts those issuers' tokens, MCP or not.
   mcp:
     # -- Mount `/mcp`, verify bearer tokens, and serve the authorization
     # server (MCP_ENABLED).
@@ -255,16 +255,20 @@ api:
     # -- Issuer URLs whose JWTs the gate accepts besides docz-api's own
     # (OAUTH_TRUSTED_ISSUERS), e.g. a Keycloak realm. Each is discovered at
     # startup; one that cannot be fails the boot.
+    # Rendered whether or not `enabled` is true.
     trustedIssuers: []
     # -- Tool calls per minute per principal, per replica (MCP_RATE_LIMIT).
     rateLimit: 120
 
-  # -- Scoped access (DESIGN-0023 §7), rendered only while `api.mcp.enabled`.
+  # -- Scoped access (DESIGN-0023 §7), rendered whether or not MCP is on.
   authz:
     # -- Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>`
     # or `<provider>:login:<name>` key to the scopes it grants, on top of the
     # `public:read` every principal holds. Example:
-    # `{"github:group:platform": ["platform:read"]}`.
+    # `{"github:group:platform": ["platform:read"]}`. The scope
+    # `docz:admin` opens docz-site's Ingest status page and
+    # `/api/v1/admin/repos`; nobody holds it unless this grants it, except
+    # under `auth.providers: none`, where everyone does.
     scopeMap: {}
     # -- How long a principal's allowed set is held in process
     # (AUTHZ_CACHE_TTL). Empty keeps the binary's default (30s).

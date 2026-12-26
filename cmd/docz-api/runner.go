@@ -5,11 +5,14 @@ import (
 	"fmt"
 
 	"github.com/donaldgifford/docz/v2/internal/config"
+	"github.com/donaldgifford/docz/v2/internal/export"
 	"github.com/donaldgifford/docz/v2/internal/githubapp"
 	"github.com/donaldgifford/docz/v2/internal/ingest"
 	"github.com/donaldgifford/docz/v2/internal/queue"
+	"github.com/donaldgifford/docz/v2/internal/repocheck"
 	"github.com/donaldgifford/docz/v2/internal/search"
 	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
 )
 
 // ingestRunner adapts the ingest pipeline to queue.Ingestor. It builds a
@@ -33,7 +36,7 @@ var _ queue.Ingestor = (*ingestRunner)(nil)
 // owner/name through the full fetch → parse → reconcile → index pipeline.
 func (r *ingestRunner) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	ghClient, err := githubapp.NewClient(
 		r.github.AppID,
 		[]byte(r.github.PrivateKey.Reveal()),
@@ -41,11 +44,49 @@ func (r *ingestRunner) Run(
 		installationID,
 	)
 	if err != nil {
-		return store.ReconcileResult{}, fmt.Errorf("build github client for installation %d: %w", installationID, err)
+		return queue.IngestResult{}, fmt.Errorf("build github client for installation %d: %w", installationID, err)
 	}
 	svc := ingest.NewService(r.store, ghClient, r.indexer)
 	if r.exporter != nil {
 		svc.WithExporter(r.exporter)
 	}
 	return svc.Run(ctx, installationID, owner, name)
+}
+
+// newWorker builds the worker that runs in-process alongside the HTTP server
+// (single-binary ethos). It builds a per-installation GitHub client per job via
+// ingestRunner. With a Confluence credential configured, each ingest enqueues an
+// export and the same worker runs it over the one process-wide client.
+func newWorker(
+	cfg *config.Config, st *store.Store, searchClient *search.Client, queueClient *queue.Client,
+	confluenceClient *confluence.HTTPClient,
+) (*queue.Worker, error) {
+	runner := &ingestRunner{store: st, indexer: searchClient, github: cfg.GitHub}
+	var exporter queue.Exporter
+	if confluenceClient != nil {
+		runner.exporter = queueClient
+		exporter = export.NewService(st, confluenceClient, &cfg.Confluence, version)
+	}
+	worker, err := queue.NewWorker(cfg.Store.RedisURL, workerConcurrency, runner, exporter)
+	if err != nil {
+		return nil, fmt.Errorf("building queue worker: %w", err)
+	}
+	checker, err := newChecker(st, &cfg.GitHub)
+	if err != nil {
+		return nil, err
+	}
+	return worker.WithOutcomes(st).WithChecker(checker), nil
+}
+
+// newChecker builds the service that looks for missed repositories. It runs only
+// what an admin asked for: nothing here starts a check.
+func newChecker(st *store.Store, cfg *config.GitHubConfig) (*repocheck.Service, error) {
+	key := []byte(cfg.PrivateKey.Reveal())
+	app, err := githubapp.NewApp(cfg.AppID, key, cfg.APIBase)
+	if err != nil {
+		return nil, fmt.Errorf("build github app client: %w", err)
+	}
+	return repocheck.NewService(st, app, func(installationID int64) (repocheck.Installation, error) {
+		return githubapp.NewClient(cfg.AppID, key, cfg.APIBase, installationID)
+	}), nil
 }

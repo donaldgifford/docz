@@ -300,8 +300,8 @@ repos/orgs and reads content using short-lived installation tokens.
 
 | Event                       | Triggers                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
-| `installation`              | App installed/uninstalled → enumerate or purge repos                                              |
-| `installation_repositories` | Repos added/removed from an install → onboard/offboard                                            |
+| `installation`              | App installed/uninstalled → enumerate or hide repos                                               |
+| `installation_repositories` | Repos added/removed from an install → onboard/hide (DESIGN-0031)                                  |
 | `push`                      | Commit to a branch → re-ingest if it is the default branch and touches `docs_dir` or `.docz.yaml` |
 | `release`                   | Release published → reserved for tag/release snapshots (Open Question 12)                         |
 

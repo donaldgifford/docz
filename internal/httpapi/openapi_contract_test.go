@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -24,8 +25,10 @@ import (
 	"github.com/getkin/kin-openapi/routers"
 	"github.com/getkin/kin-openapi/routers/gorillamux"
 	"github.com/go-chi/chi/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/donaldgifford/docz/v2/api"
+	"github.com/donaldgifford/docz/v2/internal/adminapi"
 	"github.com/donaldgifford/docz/v2/internal/auth"
 	"github.com/donaldgifford/docz/v2/internal/authhttp"
 	"github.com/donaldgifford/docz/v2/internal/authorize"
@@ -145,16 +148,18 @@ func (fakeWebhookStore) UpsertInstallation(context.Context, store.InstallationIn
 func (fakeWebhookStore) EnsureInstallation(context.Context, store.InstallationInput) error {
 	return nil
 }
-func (fakeWebhookStore) DeleteInstallation(context.Context, int64) error { return nil }
-
-func (fakeWebhookStore) ListRepoIDsByInstallation(context.Context, int64) ([]int64, error) {
-	return nil, nil
-}
 
 func (fakeWebhookStore) GetRepo(context.Context, string, string) (store.Repo, error) {
 	return store.Repo{}, nil
 }
-func (fakeWebhookStore) DeleteRepo(context.Context, string, string) (int64, error) { return 0, nil }
+
+func (fakeWebhookStore) HideRepo(context.Context, string, string, store.IngestReason, string) (bool, error) {
+	return false, nil
+}
+
+func (fakeWebhookStore) HideInstallation(context.Context, int64, store.IngestReason, string) (int, error) {
+	return 0, nil
+}
 
 // fakeEnqueuer satisfies the webhook handler's enqueuer; ingest jobs are dropped.
 type fakeEnqueuer struct{}
@@ -249,7 +254,7 @@ const (
 
 // contractScopeMap grants the fixed session's login one scope beyond
 // public:read, so a consent has something to intersect.
-var contractScopeMap = map[string][]string{"github:login:jane": {"team:read"}}
+var contractScopeMap = map[string][]string{"github:login:jane": {"team:read", authorize.ScopeAdmin}}
 
 // clientDocument serves contractClientID's document without a server.
 type clientDocument struct{}
@@ -348,6 +353,71 @@ func contractAuthServer() *oauth.Server {
 	})
 }
 
+// contractAdmin is what the admin endpoints work on: a repository with
+// everything set, one with nothing, and one the App can no longer see.
+type contractAdmin struct{}
+
+func contractTime() pgtype.Timestamptz {
+	return pgtype.Timestamptz{Time: time.Date(2026, 12, 24, 18, 2, 11, 0, time.UTC), Valid: true}
+}
+
+func (contractAdmin) ListTrackedRepos(context.Context) ([]store.ListTrackedReposRow, error) {
+	return []store.ListTrackedReposRow{
+		{
+			Owner: "acme", Name: "legacy", InstallationID: 1, State: "invalid_config", Reason: "config_invalid",
+			Message: `type "adr" has no statuses defined`, Warnings: json.RawMessage(`["a typo?"]`),
+			Visible: true, Private: true, Archived: true, PublicRead: true, DocCount: 3,
+			LastIngestedAt: contractTime(), LastAttemptAt: contractTime(), CheckedAt: contractTime(), UpdatedAt: contractTime(),
+		},
+		{Owner: "acme", Name: "gone", State: "not_visible", Reason: "removed", Warnings: json.RawMessage(`[]`), Registered: true, Hidden: true},
+		{Owner: "acme", Name: "new", State: "not_ingested", Reason: "never_ingested", Warnings: json.RawMessage(`[]`), Visible: true},
+	}, nil
+}
+
+func (c contractAdmin) GetTrackedRepo(ctx context.Context, owner, name string) (store.ListTrackedReposRow, error) {
+	rows, err := c.ListTrackedRepos(ctx)
+	for i := range rows {
+		if rows[i].Owner == owner && rows[i].Name == name {
+			return rows[i], err
+		}
+	}
+	return store.ListTrackedReposRow{}, store.ErrNotFound
+}
+
+func (c contractAdmin) QueueIngest(ctx context.Context, owner, name string) (*store.QueuedIngest, error) {
+	_, err := c.GetTrackedRepo(ctx, owner, name)
+	return &store.QueuedIngest{Owner: owner, Name: name}, err
+}
+
+func (c contractAdmin) RemoveRepo(ctx context.Context, owner, name string) (int64, error) {
+	repo, err := c.GetTrackedRepo(ctx, owner, name)
+	if err == nil && repo.State != "not_visible" {
+		err = store.ErrStillVisible
+	}
+	return 7, err
+}
+
+func (contractAdmin) LatestCheck(context.Context) (store.RepoCheck, error) {
+	return store.RepoCheck{
+		ID: 12, Status: "partial", Message: "one installation did not answer", RequestedBy: "jane",
+		Visible: 217, Registered: 7, Probed: 210, WithConfig: 68, Errors: 1,
+		StartedAt: contractTime(), FinishedAt: contractTime(),
+	}, nil
+}
+
+func (contractAdmin) StartCheck(context.Context, string) (store.RepoCheck, bool, error) {
+	return store.RepoCheck{ID: 13, Status: "running", RequestedBy: "jane", StartedAt: contractTime()}, true, nil
+}
+
+func (contractAdmin) UnqueueIngest(context.Context, *store.QueuedIngest) error { return nil }
+
+func (contractAdmin) FinishCheck(context.Context, int64, store.CheckStatus, string, store.CheckCounts) error {
+	return nil
+}
+func (contractAdmin) EnqueueIngest(context.Context, *queue.IngestJob) error { return nil }
+func (contractAdmin) EnqueueCheck(context.Context) error                    { return nil }
+func (contractAdmin) DeleteRepoDocuments(context.Context, int64) error      { return nil }
+
 // contractHandler builds the surface in either auth mode. authDisabled mirrors
 // runServer under AUTH_PROVIDERS=none: the anonymous injector replaces the
 // session middleware, and the public login routes are left unmounted.
@@ -389,7 +459,8 @@ func contractHandler(authDisabled bool) http.Handler {
 		sessions, fakeUsers{}, []byte(contractStateSecret),
 	)
 	// Read/search routes plus the gated /auth/session + /auth/logout share the gate.
-	extras := []func(chi.Router){authHandler.MountAPI}
+	admin := adminapi.New(contractAdmin{}, contractAdmin{}, contractAdmin{}, contractIssuer)
+	extras := []func(chi.Router){authHandler.MountAPI, admin.Mount}
 	var authServer *oauth.Server
 	if !authDisabled {
 		// The authorization server, as runServer mounts it with MCP on and a
@@ -404,7 +475,7 @@ func contractHandler(authDisabled bool) http.Handler {
 		authServer.MountPublic(r)
 	}
 	// The webhook receiver sits outside the gate — its HMAC signature is the auth.
-	wh := webhook.New([]byte(contractWebhookSecret), fakeWebhookStore{}, fakeEnqueuer{}, nil)
+	wh := webhook.New([]byte(contractWebhookSecret), fakeWebhookStore{}, fakeEnqueuer{})
 	r.Post("/webhooks/github", wh.ServeHTTP)
 	return r
 }
@@ -586,6 +657,101 @@ func TestOpenAPIContract(t *testing.T) {
 			validateRoundTrip(t, router, h, r)
 		})
 	}
+}
+
+// Every admin operation in each of its answers, for an admin's session and for
+// a token docz-api issued, which is refused whatever scope it claims.
+func TestOpenAPIContractAdmin(t *testing.T) {
+	router := loadContractSpec(t)
+	h := buildContractHandler()
+	token := contractToken(t, contractAudience, time.Hour)
+
+	const admin = "http://localhost/api/v1/admin/repos"
+	seen := map[string]bool{}
+	for _, tc := range []struct{ method, path string }{
+		{http.MethodGet, ""},
+		{http.MethodPost, "/check"},
+		{http.MethodPost, "/ingest"},
+		{http.MethodPost, "/acme/new/ingest"},
+		{http.MethodPost, "/acme/unknown/ingest"},
+		{http.MethodDelete, "/acme/gone"},
+		{http.MethodDelete, "/acme/new"},
+		{http.MethodDelete, "/acme/unknown"},
+	} {
+		t.Run(tc.method+tc.path, func(t *testing.T) {
+			req := contractRequest(t, tc.method, admin+tc.path)
+			route, _, err := router.FindRoute(req)
+			if err != nil {
+				t.Fatalf("spec has no route for it: %v", err)
+			}
+			seen[route.Operation.OperationID] = true
+			validateRoundTrip(t, router, h, req)
+
+			refused := httptest.NewRequestWithContext(t.Context(), tc.method, admin+tc.path, http.NoBody)
+			refused.Header.Set("Authorization", "Bearer "+token)
+			validateRoundTrip(t, router, h, refused)
+		})
+	}
+	for _, item := range specPaths(t) {
+		for _, op := range item.Operations() {
+			if slices.Contains(op.Tags, "admin") && !seen[op.OperationID] {
+				t.Errorf("no case covers %s", op.OperationID)
+			}
+		}
+	}
+}
+
+// The spec's enums are what the store and the queue write.
+func TestOpenAPIAdminEnums(t *testing.T) {
+	doc, err := openapi3.NewLoader().LoadFromData(api.Spec)
+	if err != nil {
+		t.Fatalf("load spec: %v", err)
+	}
+	enum := func(schema, property string) []string {
+		values := doc.Components.Schemas[schema].Value.Properties[property].Value.Enum
+		out := make([]string, 0, len(values))
+		for _, v := range values {
+			s, ok := v.(string)
+			if !ok {
+				t.Fatalf("%s.%s has a value that is no string: %v", schema, property, v)
+			}
+			out = append(out, s)
+		}
+		slices.Sort(out)
+		return out
+	}
+	for _, tc := range []struct {
+		schema, property string
+		want             []string
+	}{
+		{"AdminRepo", "state", []string{
+			string(store.IngestNotIngested), string(store.IngestInvalidConfig), string(store.IngestQueued),
+			string(store.IngestRunning), string(store.IngestIngested), string(store.IngestFailed), string(store.IngestNotVisible),
+		}},
+		{"AdminRepo", "reason", []string{
+			"", string(store.ReasonNeverIngested), string(store.ReasonConfigMissing), string(store.ReasonGitHubDenied),
+			string(store.ReasonGitHubUnavailable), string(store.ReasonRepoTooLarge), string(store.ReasonInternal),
+			string(store.ReasonRemoved), string(store.ReasonUnreachable), string(store.ReasonVisibleAgain),
+			string(queue.ConfigUnparseable), string(queue.ConfigInvalid), string(queue.ConfigIncomplete), string(queue.AccessMissing),
+		}},
+		{"RepoCheck", "status", []string{
+			string(store.CheckRunning), string(store.CheckSucceeded), string(store.CheckPartial), string(store.CheckFailed),
+		}},
+	} {
+		slices.Sort(tc.want)
+		if got := enum(tc.schema, tc.property); !slices.Equal(got, tc.want) {
+			t.Errorf("%s.%s = %q, want %q", tc.schema, tc.property, got, tc.want)
+		}
+	}
+}
+
+func specPaths(t *testing.T) map[string]*openapi3.PathItem {
+	t.Helper()
+	doc, err := openapi3.NewLoader().LoadFromData(api.Spec)
+	if err != nil {
+		t.Fatalf("load spec: %v", err)
+	}
+	return doc.Paths.Map()
 }
 
 // bearerRequest is contractRequest with a token instead of the cookie.

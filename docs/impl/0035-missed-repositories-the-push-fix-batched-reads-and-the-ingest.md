@@ -28,6 +28,7 @@ created: 2026-12-24
   - [Phase 3: Config rules](#phase-3-config-rules)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
+    - [Phase 3 results](#phase-3-results)
   - [Phase 4: Recorded outcomes, and hiding](#phase-4-recorded-outcomes-and-hiding)
     - [Tasks](#tasks-3)
     - [Success Criteria](#success-criteria-3)
@@ -283,32 +284,36 @@ the ingest and the check both call.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/ingest/config.go`: `CheckConfig(raw, private)` returns
+- [x] `internal/ingest/config.go`: `CheckConfig(raw, private)` returns
   the config, its warnings, and an error. `Run` calls it in place of
   `loadConfig` and `Validate`.
-- [ ] Find the blocks a file really has by decoding it to a map, before
+- [x] Find the blocks a file really has by decoding it to a map, before
   defaults are applied.
-- [ ] `ConfigError`, with a code (`config_unparseable`, `config_invalid`,
+- [x] `ConfigError`, with a code (`config_unparseable`, `config_invalid`,
   `config_incomplete`, `access_missing`), a message for people, and the
-  original error wrapped.
-- [ ] Require `docs_dir` and `types` for every repository, and `access`
+  original error wrapped. The type is declared in
+  `internal/queue/errors.go`, because the worker reads its code and
+  `internal/ingest` imports that package.
+- [x] Require `docs_dir` and `types` for every repository, and `access`
   with at least one scope for a private one. `access: {}` and an empty
   `scopes:` do not count. The message shows the lines to add.
-- [ ] `RepoSnapshot.Private`, set by `resolveHead` from the answer it
-  already gets.
-- [ ] Split `RepoFetcher.Fetch` in two, the config and then the files, so
+- [x] `RepoHead.Private`, set by `resolveHead` from the answer it
+  already gets. It is on the new `RepoHead` and not on `RepoSnapshot`,
+  since the config is judged before there is a snapshot.
+- [x] Split `RepoFetcher.Fetch` in two, the config and then the files, so
   that `Run` judges the config before any document is fetched. A refused
   config then costs four requests and not a whole repository.
-- [ ] `internal/queue/worker.go`: a `ConfigError` returns
+- [x] `internal/queue/worker.go`: a `ConfigError` returns
   `asynq.SkipRetry` and logs its code.
-- [ ] `docz_yaml.tmpl`: a commented `access:` block that says a private
-  repository needs one and what `public:read` means. Regenerate the
+- [x] `docz_yaml.tmpl`: the `access:` block's comment says a private
+  repository needs one and what `public:read` means. The block itself was
+  already there and active, which this plan had wrong, and stays so. Regenerate the
   goldens that hold the file, except the parity ones, which are never
   re-captured: a difference there is recorded as a permitted one.
-- [ ] Unit tests: a table of configs, private and public, with the code
+- [x] Unit tests: a table of configs, private and public, with the code
   each gives, including an empty `types:`, `access: {}`, and duplicate
   keys.
-- [ ] Check every fixture in `test/` and `internal/` that an ingest reads,
+- [x] Check every fixture in `test/` and `internal/` that an ingest reads,
   and give a private one an `access:` block.
 
 <!--docz:tasks:end-->
@@ -324,6 +329,13 @@ the ingest and the check both call.
   ones refused, each with `access_missing`.
 - `docz init` in an empty directory still gives a config that validates.
 
+#### Phase 3 results
+
+Measured on 2026-12-24 over the 76 configs, with nothing private kept:
+all 49 public ones pass, and of the 27 private ones 26 are refused, each
+with `access_missing`. That matches what DESIGN-0031 counted. A new
+`docz init` validates, and no golden held the template's comment.
+
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
 
@@ -338,40 +350,41 @@ because of a webhook.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Migration `add_repo_ingests`: `repo_ingests`, `repo_checks` with
+- [x] Migration `add_repo_ingests`: `repo_ingests`, `repo_checks` with
   its partial unique index, and `repos.hidden_at`, as in DESIGN-0031's
   data model. The down migration deletes hidden repositories first.
-- [ ] `internal/store/queries/ingests.sql`, then `sqlc generate`. The
+- [x] `internal/store/queries/ingests.sql`, then `sqlc generate`. The
   list joins `repos` and `repo_ingests` both ways, so a registered
   repository with no row reads as `ingested`.
-- [ ] `internal/queue`: an `OutcomeRecorder` interface the worker calls
+- [x] `internal/queue`: an `OutcomeRecorder` interface the worker calls
   with `running`, then the result. An error from it is logged at Warn and
-  goes no further.
-- [ ] `internal/queue/outcome.go`: turn an error into a state, a reason,
+  goes no further. Between two attempts the row reads `queued`, with the
+  reason the last one failed.
+- [x] `internal/queue/outcome.go`: turn an error into a state, a reason,
   and a message. Only a config error's text is shown as it is. Cut
   messages at 2 KB on a character boundary.
-- [ ] Write no row for `ErrNoManifest` or `ErrEmptyRepository` unless the
+- [x] Write no row for `ErrNoManifest` or `ErrEmptyRepository` unless the
   repository is registered, where the first is `config_missing`.
-- [ ] `ReconcileRepo` clears `hidden_at`.
-- [ ] `internal/webhook`: `removed` and `deleted` set `hidden_at` and
+- [x] `ReconcileRepo` clears `hidden_at`.
+- [x] `internal/webhook`: `removed` and `deleted` set `hidden_at` and
   record `not_visible` with the reason `removed`. Stop deleting the
   installation row and purging the index.
-- [ ] A repository that was never ingested has nothing to keep: the same
+- [x] A repository that was never ingested has nothing to keep: the same
   events drop its `repo_ingests` row.
-- [ ] Leave hidden repositories out of `ListRepos` and
+- [x] Leave hidden repositories out of `ListRepos` and
   `ListRepoIDsForScopes`.
-- [ ] `resolveRepo` in `internal/httpapi` and `repo` in `internal/mcp`:
+- [x] `resolveRepo` in `internal/httpapi` and `repo` in `internal/mcp`:
   answer "not found" for a hidden repository themselves. The allowed list
   is cached for `AUTHZ_CACHE_TTL`, and hiding must not wait for it.
-- [ ] Drop hidden repositories from search results the same way, by
+- [x] Drop hidden repositories from search results the same way, by
   asking the store for the hidden ids when a search runs.
-- [ ] Stop the Confluence export for a hidden repository.
-- [ ] Unit tests: every error to its reason, and that no `internal`
+- [x] Stop the Confluence export for a hidden repository.
+- [x] Unit tests: every error to its reason, and that no `internal`
   message holds the original text.
-- [ ] Integration tests: hidden, then every read endpoint, search, and
+- [x] Integration tests: hidden, then every read endpoint, search, and
   every MCP tool return nothing, with a warm cache; added again, ingested,
   and all of them return it.
-- [ ] Rewrite the webhook and store tests for removal, which expect a
+- [x] Rewrite the webhook and store tests for removal, which expect a
   delete.
 
 <!--docz:tasks:end-->
@@ -399,45 +412,47 @@ from a test.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/githubapp/app.go`: an App-level client made the way
+- [x] `internal/githubapp/app.go`: an App-level client made the way
   `SelfCheck` makes one, with `ListInstallations`, and per installation
   `ListRepositories`. Both follow every page.
-- [ ] A listing is complete only when every page was read and the count
+- [x] A listing is complete only when every page was read and the count
   equals GitHub's `total_count`.
-- [ ] `ReadConfigs`: the root `.docz.yaml` of up to 50 repositories in
+- [x] `ReadConfigs`: the root `.docz.yaml` of up to 50 repositories in
   one request, from Phase 2's reader, four requests at a time.
-- [ ] `internal/repocheck/check.go`: list, compare without regard to
+- [x] `internal/repocheck/check.go`: list, compare without regard to
   case, read, judge with `CheckConfig`, record. The GitHub and store
   sides are narrow interfaces, for fakes.
-- [ ] Never read the config of a registered repository, and never
+- [x] Never read the config of a registered repository, and never
   enqueue an ingest.
-- [ ] Do not write over a row that is queued, running, or retrying,
-  unless it is over an hour old, and do not write one for a repository
-  registered since the check began. One SQL statement each, not a read
+- [x] Do not write over a row that is queued, running, or retrying,
+  unless it is over an hour old, nor over one written since the check
+  began, and do not write one for a repository registered since then. One SQL statement each, not a read
   and then a write.
-- [ ] `failed` stays `failed` while the config's SHA is the same, so a
+- [x] `failed` stays `failed` while the config's SHA is the same, so a
   check does not erase a reason.
-- [ ] Drop the row of an unregistered repository whose config is gone or
+- [x] Drop the row of an unregistered repository whose config is gone or
   that is no longer visible, only for complete listings.
-- [ ] `internal/repocheck/gone.go`: the two looks. A look needs a
+- [x] `internal/repocheck/gone.go`: the two looks. A look needs a
   complete listing, an App that is not suspended, and a 404 for the
   repository itself. The first sets `missing_since`; one at least ten
   minutes later sets `hidden_at`. Anything else is not a look. Being seen
-  clears `missing_since`.
-- [ ] A repository that answers under another name gives that name in
+  clears `missing_since`. A hidden repository that is seen again reads
+  `not_ingested` with the reason `visible_again`, which DESIGN-0031 did not
+  have: only an ingest shows it, and a check starts none.
+- [x] A repository that answers under another name gives that name in
   the message.
-- [ ] `internal/queue/check.go`: `check:repos`, fixed task id, queue
+- [x] `internal/queue/check.go`: `check:repos`, fixed task id, queue
   `check` with weight 1, ten-minute timeout, no retries, in the pattern of
   `export.go`.
-- [ ] Update the check's counts as it goes, at most once a second.
-- [ ] End it `succeeded`, `partial`, or `failed` as in DESIGN-0031's
+- [x] Update the check's counts as it goes, at most once a second.
+- [x] End it `succeeded`, `partial`, or `failed` as in DESIGN-0031's
   table. Mark one with no end after 15 minutes `failed`, "interrupted".
   Keep the newest 20.
-- [ ] The two check metrics, and one Info line at the end.
-- [ ] Unit tests for every row of the failure table, and for gone:
+- [x] The two check metrics, and one Info line at the end.
+- [x] Unit tests for every row of the failure table, and for gone:
   one look, two too close, two far enough apart, a timeout, a 403, a 5xx,
   a short listing, a suspended App, a rename, seen again.
-- [ ] Integration tests: two checks at once make one; an ingest that
+- [x] Integration tests: two checks at once make one; an ingest that
   finishes during a check keeps its row.
 
 <!--docz:tasks:end-->
@@ -464,40 +479,42 @@ Who may use it, and the five endpoints.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/authorize`: the constant `ScopeAdmin`, `docz:admin`. It
-  stays out of `pkg/`, whose scope grammar is unchanged.
-- [ ] `ParseScopeMap` accepts that one literal. `docz:write`,
+- [x] `internal/authorize`: the constant `ScopeAdmin`, `docz:admin`. It
+  stays out of `pkg/`, whose scope grammar is unchanged. (The literal is
+  in `internal/auth`, since `config`, `session`, and `oauth` need it and
+  cannot import `authorize`.)
+- [x] `ParseScopeMap` accepts that one literal. `docz:write`,
   `team:admin`, and `docz:admin` in a repository's `access.scopes` are
   still refused.
-- [ ] `internal/oauth`: leave it out of the scopes given to
+- [x] `internal/oauth`: leave it out of the scopes given to
   `NewMetadata`, which is also what limits consent. Drop it again when a
   token is issued or refreshed.
-- [ ] `internal/session`: the anonymous session holds `docz:admin`.
-- [ ] `buildTokenAuth`: build the verifier when MCP is enabled or a
+- [x] `internal/session`: the anonymous session holds `docz:admin`.
+- [x] `buildTokenAuth`: build the verifier when MCP is enabled or a
   trusted issuer is set. With MCP off, leave out docz-api's own key and
   the pointer to the metadata document, which is not served.
-- [ ] `validateMCP`: a trusted issuer needs a valid `OAUTH_ISSUER`, with
+- [x] `validateMCP`: a trusted issuer needs a valid `OAUTH_ISSUER`, with
   MCP on or off, since it gives the audience.
-- [ ] A token issued by docz-api never passes the admin gate, whatever
+- [x] A token issued by docz-api never passes the admin gate, whatever
   scope it claims.
-- [ ] `internal/adminapi`: the gate, `http.CrossOriginProtection`, and the
+- [x] `internal/adminapi`: the gate, `http.CrossOriginProtection`, and the
   handlers, mounted through `Handler.Mount`'s extra routes.
-- [ ] `GET /admin/repos`; `POST /admin/repos/check`, which returns the
+- [x] `GET /admin/repos`; `POST /admin/repos/check`, which returns the
   running check if there is one; `POST /admin/repos/ingest` for
   `not_ingested` only; `POST` and `DELETE` for one repository.
-- [ ] Mark a repository `queued` before enqueueing, and put the old state
+- [x] Mark a repository `queued` before enqueueing, and put the old state
   back if that fails.
-- [ ] `DELETE` answers 409 unless the state is `not_visible`, decided in
+- [x] `DELETE` answers 409 unless the state is `not_visible`, decided in
   the same transaction that deletes, then purges the search index.
-- [ ] Every change logs the caller, the action, and the repository.
-- [ ] `api/openapi.yaml` 1.9.0: the `admin` tag, the five operations with
+- [x] Every change logs the caller, the action, and the repository.
+- [x] `api/openapi.yaml` 1.9.0: the `admin` tag, the five operations with
   their 401, 403, 404, and 409, and closed schemas with enums for states
   and reasons. Then `just ui gen-api`.
-- [ ] The caller table in DESIGN-0031 section 7 as a test, row by row,
+- [x] The caller table in DESIGN-0031 section 7 as a test, row by row,
   with MCP on and off and with each kind of token.
-- [ ] A test that `scopes_supported`, a consent, a token, and a refreshed
+- [x] A test that `scopes_supported`, a consent, a token, and a refreshed
   token never hold `docz:admin`, for a person who does.
-- [ ] A test that walks the spec's `admin` operations and expects 403 for
+- [x] A test that walks the spec's `admin` operations and expects 403 for
   a reader on each.
 
 <!--docz:tasks:end-->
@@ -526,32 +543,32 @@ Who may use it, and the five endpoints.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `ui/src/lib/session.ts`: `isAdmin`, true for a session holding the
+- [x] `ui/src/lib/session.ts`: `isAdmin`, true for a session holding the
   scope. `classifySession` drops the session when there is no login, so
   carry its scopes through.
-- [ ] `ForbiddenError` in `ui/src/api/fetcher.ts` for a 403, not retried,
+- [x] `ForbiddenError` in `ui/src/api/fetcher.ts` for a 403, not retried,
   and a panel for it that does not send anyone to the login page.
-- [ ] The route `admin/repos` in `router.tsx`, its own chunk. `admin` is
+- [x] The route `admin/repos` in `router.tsx`, its own chunk. `admin` is
   now a reserved word: say so there and in `ui/CLAUDE.md`.
-- [ ] The sidebar entry "Ingest status", drawn only for an admin.
-- [ ] `ui/src/routes/admin-repos.tsx`: the summary, the two filters, and
+- [x] The sidebar entry "Ingest status", drawn only for an admin.
+- [x] `ui/src/routes/admin-repos.tsx`: the summary, the two filters, and
   the table, from the design system's parts. The filter is in the URL.
-- [ ] A row's details: the whole message, the warnings, and a link to
+- [x] A row's details: the whole message, the warnings, and a link to
   `.docz.yaml` on GitHub. Show messages as text, never as markup.
-- [ ] Buttons by state: Ingest, Retry, Re-ingest, Remove. Disabled while
+- [x] Buttons by state: Ingest, Retry, Re-ingest, Remove. Disabled while
   queued or running.
-- [ ] Dialogs for "Ingest all" and Remove. Remove names the repository
+- [x] Dialogs for "Ingest all" and Remove. Remove names the repository
   and how many documents go.
-- [ ] Ask again every two seconds while a check or an ingest is running,
+- [x] Ask again every two seconds while a check or an ingest is running,
   stop when none is, and stop while the tab is hidden.
-- [ ] Announce the end of a check to screen readers, and keep focus where
+- [x] Announce the end of a check to screen readers, and keep focus where
   it was when the table refreshes.
-- [ ] Below 768px, a card for each repository in place of the table.
-- [ ] Mock data for all seven states, no check yet, a running check, a
+- [x] Below 768px, a card for each repository in place of the table.
+- [x] Mock data for all seven states, no check yet, a running check, a
   partial one, and a failed one.
-- [ ] Unit tests for each of those, the filters, the dialogs, a 409 on
+- [x] Unit tests for each of those, the filters, the dialogs, a 409 on
   Remove, and a direct visit without the scope.
-- [ ] Add the page to the axe sweep, light and dark, and one Playwright
+- [x] Add the page to the axe sweep, light and dark, and one Playwright
   flow: check, ingest one, see it leave "Needs attention".
 
 <!--docz:tasks:end-->
@@ -565,6 +582,9 @@ Who may use it, and the five endpoints.
 - The whole flow works from the keyboard.
 - `just ui ci` passes, and the first load's size does not grow by more
   than the sidebar entry.
+  - Measured: 172.5 KB before and 173.2 KB after, gzipped, of a budget of
+    177.6. About 0.3 KB of it is the generated client, one module that
+    every page shares and so the only admin code a reader downloads.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
@@ -579,43 +599,47 @@ Everything needed to run it, tried on the homelab before the release.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Chart: `AUTHZ_SCOPE_MAP` whenever `api.authz.scopeMap` is set, and
+- [x] Chart: `AUTHZ_SCOPE_MAP` whenever `api.authz.scopeMap` is set, and
   `OAUTH_ISSUER` and `OAUTH_TRUSTED_ISSUERS` whenever trusted issuers are.
   The signing key and the site URL stay tied to MCP.
-- [ ] Chart tests for MCP on and off, with and without each. Regenerate
+- [x] Chart tests for MCP on and off, with and without each. Regenerate
   its README with `just chart docs`.
-- [ ] `values.yaml` and both READMEs: with `AUTH_PROVIDERS=none`, anyone
+- [x] `values.yaml` and both READMEs: with `AUTH_PROVIDERS=none`, anyone
   who can reach the server is an admin, and what that lets them do.
-- [ ] A new runbook, "Find and ingest missed repositories": granting the
+- [x] A new runbook, "Find and ingest missed repositories": granting the
   scope, the page, the same with `curl`, and what each reason means.
-- [ ] Runbook 0002 and `deploy/api/README.md`: point to it, and keep
+- [x] Runbook 0002 and `deploy/api/README.md`: point to it, and keep
   `-onboard` for when nobody can sign in.
-- [ ] `CLAUDE.md` for `internal/queue`, `internal/oauth`, and `ui`, and a
+- [x] `CLAUDE.md` for `internal/queue`, `internal/oauth`, and `ui`, and a
   new one for `internal/repocheck`.
-- [ ] Release notes for the three changes in behaviour: a private
+- [x] Release notes for the three changes in behaviour: a private
   repository needs `access:`, a removed one is hidden and not deleted, and
-  everyone is an admin without a login.
-- [ ] Add an `access:` block to the three private repositories the
+  everyone is an admin without a login. They are in the pull request.
+- [x] Add an `access:` block to the three private repositories the
   homelab serves, with `scopes: [public:read]`, in a pull request to each
-  for review.
+  for review. Opened on 2026-12-24; merging them is yours.
 - [ ] Cut a beta, with the chart's version and `appVersion`
-  set to it.
+  set to it. The branch carries chart `1.7.0-beta.1` and
+  `2.9.0-beta.1`, so `just release v2.9.0-beta.1` can tag its head.
+  **Deferred - human required:** pushing the tag publishes.
 - [ ] On the homelab: grant the scope, sign in again, and run a check.
-  Compare its counts with INV-0041's.
+  Compare its counts with INV-0041's. **Deferred - human required.**
 - [ ] Press Ingest on `blood-vmm` and see it in the directory.
+  **Deferred - human required.**
 - [ ] Press "Ingest all", and note how long it takes and whether anything
-  failed.
+  failed. **Deferred - human required.**
 - [ ] Take a test repository away from the App. See it hidden at once,
   listed on the page, and back after it is added again. Then take it away
-  once more and press Remove.
+  once more and press Remove. **Deferred - human required.**
 - [ ] Record the results below, fix what they show, and set the final
-  versions.
+  versions. **Deferred - human required.**
 - [ ] Merge with the label `minor`, and check the images, the chart, and
-  the release notes.
+  the release notes. **Deferred - human required.**
 - [ ] Open the issue for the `.docz.yaml` schema and create its design
   document, with what the check found on the homelab (see Follow-up).
+  **Deferred:** it starts from the homelab's results.
 - [ ] Set DESIGN-0031 to Implemented and this document to Completed, and
-  close #262.
+  close #262. **Deferred:** once the release is out.
 
 <!--docz:tasks:end-->
 
@@ -689,7 +713,7 @@ homelab in Phase 8.
 | `internal/oauth/server.go`, `token.go` | Modify | 6 | Never grant `docz:admin` |
 | `cmd/docz-api/main.go`, `authn.go`, `runner.go` | Modify | 3 to 6 | Wiring |
 | `api/openapi.yaml` | Modify | 6 | 1.9.0 |
-| `pkg/doczcore/doctemplate/templates/docz_yaml.tmpl` | Modify | 3 | A commented `access:` block |
+| `pkg/doczcore/doctemplate/templates/docz_yaml.tmpl` | Modify | 3 | The `access:` block's comment |
 | `ui/src/routes/admin-repos.tsx` | Create | 7 | The page |
 | `ui/src/app/router.tsx`, `AppShell.tsx` | Modify | 7 | The route and the sidebar entry |
 | `ui/src/lib/session.ts`, `ui/src/api/fetcher.ts` | Modify | 7 | `isAdmin`, `ForbiddenError` |
@@ -703,11 +727,11 @@ homelab in Phase 8.
 
 Each phase lists its own tests. These hold across all of them:
 
-- [ ] The full sequence from INV-0041, end to end, stays in CI.
-- [ ] The leak test runs in every phase from 4 on.
-- [ ] No test reaches GitHub. Fakes answer for REST and GraphQL.
-- [ ] No fixture, log, or document names a private repository.
-- [ ] The parity goldens are not re-captured, and the CLI's JSON contract
+- [x] The full sequence from INV-0041, end to end, stays in CI.
+- [x] The leak test runs in every phase from 4 on.
+- [x] No test reaches GitHub. Fakes answer for REST and GraphQL.
+- [x] No fixture, log, or document names a private repository.
+- [x] The parity goldens are not re-captured, and the CLI's JSON contract
   does not change.
 
 <!--docz:testing:end-->

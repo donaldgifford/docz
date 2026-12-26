@@ -28,7 +28,7 @@ type AuthnOptions struct {
 	// Sessions resolves the cookie; nil only with Anonymous.
 	Sessions lookuper
 	// Verifier accepts a bearer token; nil means there is no bearer path
-	// (MCP off) and an Authorization header is ignored.
+	// (MCP off and no trusted issuer) and an Authorization header is ignored.
 	Verifier TokenVerifier
 	// Scopes computes a cookie session's scopes; nil means public:read.
 	Scopes ScopeFunc
@@ -38,7 +38,7 @@ type AuthnOptions struct {
 	Anonymous bool
 	// ResourceMetadata is the URL the 401 challenge points at
 	// (<issuer>/.well-known/oauth-protected-resource); empty means no
-	// challenge header.
+	// challenge header, since without MCP that document is not served.
 	ResourceMetadata string
 }
 

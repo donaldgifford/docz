@@ -22,6 +22,8 @@ func (errStore) GetRepo(context.Context, string, string) (store.Repo, error) {
 	return store.Repo{}, errBoom
 }
 
+func (errStore) ListHiddenRepoIDs(context.Context) ([]int64, error) { return nil, errBoom }
+
 func (errStore) GetDocTypesForRepo(context.Context, int64) ([]store.DocType, error) {
 	return nil, errBoom
 }

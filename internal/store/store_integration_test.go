@@ -213,6 +213,7 @@ func TestMigrateUpDownRoundTrip(t *testing.T) {
 	if err := Migrate(ctx, dsn); err != nil {
 		t.Fatalf("initial up: %v", err)
 	}
+	repoIngestsDownKeepsHiddenHidden(t, dsn)
 	if err := MigrateDown(ctx, dsn); err != nil {
 		t.Fatalf("down to zero: %v", err)
 	}

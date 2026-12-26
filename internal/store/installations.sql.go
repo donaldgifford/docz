@@ -9,17 +9,6 @@ import (
 	"context"
 )
 
-const deleteInstallation = `-- name: DeleteInstallation :exec
-DELETE FROM installations WHERE id = $1
-`
-
-// Removes an installation; ON DELETE CASCADE on repos wipes every subordinate
-// repo, doc_type, and document. Used to offboard on app uninstall.
-func (q *Queries) DeleteInstallation(ctx context.Context, id int64) error {
-	_, err := q.db.Exec(ctx, deleteInstallation, id)
-	return err
-}
-
 const ensureInstallation = `-- name: EnsureInstallation :exec
 INSERT INTO installations (id, account_login, account_type)
 VALUES ($1, $2, $3)

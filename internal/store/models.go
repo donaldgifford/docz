@@ -118,6 +118,41 @@ type Repo struct {
 	ApiLandingPage    pgtype.Text        `json:"api_landing_page"`
 	ApiAdditionalDocs json.RawMessage    `json:"api_additional_docs"`
 	AccessScopes      json.RawMessage    `json:"access_scopes"`
+	HiddenAt          pgtype.Timestamptz `json:"hidden_at"`
+}
+
+type RepoCheck struct {
+	ID          int64              `json:"id"`
+	Status      string             `json:"status"`
+	Message     string             `json:"message"`
+	RequestedBy string             `json:"requested_by"`
+	Visible     int32              `json:"visible"`
+	Registered  int32              `json:"registered"`
+	Probed      int32              `json:"probed"`
+	WithConfig  int32              `json:"with_config"`
+	Errors      int32              `json:"errors"`
+	StartedAt   pgtype.Timestamptz `json:"started_at"`
+	FinishedAt  pgtype.Timestamptz `json:"finished_at"`
+}
+
+type RepoIngest struct {
+	Owner          string             `json:"owner"`
+	Name           string             `json:"name"`
+	InstallationID int64              `json:"installation_id"`
+	State          string             `json:"state"`
+	Reason         string             `json:"reason"`
+	Message        string             `json:"message"`
+	Warnings       json.RawMessage    `json:"warnings"`
+	Private        pgtype.Bool        `json:"private"`
+	Archived       pgtype.Bool        `json:"archived"`
+	Visible        pgtype.Bool        `json:"visible"`
+	PublicRead     pgtype.Bool        `json:"public_read"`
+	ConfigSha      string             `json:"config_sha"`
+	RequestedBy    string             `json:"requested_by"`
+	MissingSince   pgtype.Timestamptz `json:"missing_since"`
+	CheckedAt      pgtype.Timestamptz `json:"checked_at"`
+	LastAttemptAt  pgtype.Timestamptz `json:"last_attempt_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
 }
 
 type RepoPage struct {

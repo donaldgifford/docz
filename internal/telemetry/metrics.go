@@ -47,6 +47,18 @@ var (
 		Buckets: []float64{0.1, 0.5, 1, 2.5, 5, 10, 30, 60, 120},
 	}, []string{labelReason})
 
+	repoChecks = promauto.NewCounterVec(prometheus.CounterOpts{
+		Name: "docz_api_repo_checks_total",
+		Help: "Total checks for missed repositories by how they ended.",
+	}, []string{labelStatus})
+
+	repoCheckDuration = promauto.NewHistogram(prometheus.HistogramOpts{
+		Name: "docz_api_repo_check_duration_seconds",
+		Help: "Duration of a check for missed repositories in seconds.",
+		// The job's own timeout is ten minutes.
+		Buckets: []float64{1, 5, 10, 30, 60, 120, 300, 600},
+	})
+
 	exportJobs = promauto.NewCounterVec(prometheus.CounterOpts{
 		Name: "docz_api_export_jobs_total",
 		Help: "Total Confluence export jobs by trigger reason and status.",
@@ -131,6 +143,13 @@ func observeHTTP(method, route string, status int, dur time.Duration) {
 func ObserveIngest(reason, status string, dur time.Duration) {
 	ingestJobs.WithLabelValues(reason, status).Inc()
 	ingestDuration.WithLabelValues(reason).Observe(dur.Seconds())
+}
+
+// ObserveCheck records one finished check for missed repositories. status is
+// succeeded, partial, or failed.
+func ObserveCheck(status string, dur time.Duration) {
+	repoChecks.WithLabelValues(status).Inc()
+	repoCheckDuration.Observe(dur.Seconds())
 }
 
 // ObserveExport records one completed export job. status is the run's

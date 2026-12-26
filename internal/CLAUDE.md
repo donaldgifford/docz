@@ -6,7 +6,8 @@ Per-feature notes load with their package: `api/CLAUDE.md` (the
 OpenAPI contract), `internal/httpapi/CLAUDE.md` (index, changelog,
 and pages endpoints), `internal/queue/CLAUDE.md` (failure logging and
 queue self-heal), `internal/export/CLAUDE.md` (Confluence export),
-`internal/oauth/CLAUDE.md` (scoped access and tokens), and
+`internal/oauth/CLAUDE.md` (scoped access and tokens),
+`internal/repocheck/CLAUDE.md` (the check for missed repositories), and
 `internal/mcp/CLAUDE.md`. How each package was built, phase by phase
 (ingest, search, queue, webhook, auth, sessions, telemetry, and the
 old chart), with its gotchas, is `docs/archive/api/build-history.md`:
@@ -127,6 +128,59 @@ file that is not UTF-8. Anything short of an exact match, and every file of a
 batch that failed, is read again with one REST request, so GraphQL can only
 make an ingest faster. `.docz.yaml` itself is read over REST, first. Values go in
 query variables, never in the query text.
+
+## What a `.docz.yaml` needs before it is ingested
+
+`ingest.CheckConfig` is the one place that decides (IMPL-0035 Phase 3), and
+`Run` calls it before it reads any document. `docs_dir` and `types` must be in
+the file itself, since `ParseBytes` would fill them in, and a private
+repository must also name a scope under `access:`. A refusal is a
+`queue.ConfigError` with a code; the worker does not retry one, because only a
+new commit can fix it. A test fixture an ingest reads therefore needs a
+`types:` block.
+
+## Hidden repositories and recorded outcomes
+
+IMPL-0035 Phase 4. A `removed` or `deleted` webhook sets `repos.hidden_at` and
+deletes nothing; only an admin's Remove deletes a `repos` row, and the next
+successful ingest (`UpsertRepo`) clears the column.
+
+- **Hidden means gone for every reader.** `ListRepos` and
+  `ListRepoIDsForScopes` leave hidden rows out, but the allowed set they build
+  is cached for `AUTHZ_CACHE_TTL`, so `resolveRepo` (`internal/httpapi`) and
+  `repo` (`internal/mcp`) check `HiddenAt` themselves, and both searches
+  subtract `ListHiddenRepoIDs` on every query. A new way to read a repository
+  needs the same check. `TestE2EHiddenRepository` walks the OpenAPI document
+  and the MCP tool list with a cache that never expires, and fails on a route or
+  tool it does not know.
+- `GetRepo` still returns a hidden row: the webhook and the worker need it.
+- **`repo_ingests`** is a report of where each repository's ingest stands, for
+  the admin page. The worker writes it (`internal/queue/outcome.go`): a failed
+  write is logged and never fails the ingest, and nothing reads it to decide
+  access. A repository nobody has seen a docz config in gets no row
+  (`RecordIngest` with a nil `Config`).
+- Only a `ConfigError`'s text is stored as it is. Every other error becomes a
+  reason and a fixed sentence, because the raw text can hold a query or an
+  address.
+
+## The admin endpoints
+
+`internal/adminapi` (DESIGN-0031, IMPL-0035 Phase 6) is `/api/v1/admin/repos`,
+mounted through `Handler.Mount`'s extras. Who gets in is in
+`internal/oauth/CLAUDE.md`.
+
+- They report on every tracked repository, whatever the caller may read, and
+  must never return anything from inside a document.
+- **`QueueIngest` marks before the job is enqueued**, because the worker could
+  otherwise finish first and be overwritten; `UnqueueIngest` puts the old
+  state back if the enqueue fails, unless something was written since.
+- **`RemoveRepo` is the only code that deletes a `repos` row.** It judges the
+  state under a row lock in the transaction that deletes, so a repository seen
+  again a moment before is a 409. A search index that then cannot be purged is
+  logged and not an error: nothing can reach what is left in it.
+- Work after an accepted change uses a context the caller cannot cancel.
+- `cmd/docz-api/routes.go` (`newSurface`) builds every route, so a test can
+  serve what the server serves.
 
 ## Renovate
 

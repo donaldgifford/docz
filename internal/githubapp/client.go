@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"net/http"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
@@ -62,118 +63,128 @@ func NewClient(appID int64, pemKey []byte, apiBase string, installationID int64)
 	return &Client{gh: gh}, nil
 }
 
-// Fetch resolves the default-branch HEAD, pulls the recursive tree, and fetches
-// .docz.yaml, the configured changelog and landing-page files when present,
-// every doc blob matching the docz filename convention, and — when the api:
-// block is enabled — every .md under docs_dir plus each present
-// additional_docs file (DESIGN-0004). Precise filtering (per-type assignment,
-// api exclusions, page classification) is left to ingest, which has the parsed
-// config; githubapp only decides what to fetch.
-func (c *Client) Fetch(ctx context.Context, owner, name string) (*ingest.RepoSnapshot, error) {
-	branch, headSHA, tree, err := c.resolveHead(ctx, owner, name)
+// FetchHead resolves the default-branch HEAD, lists the recursive tree, and
+// reads .docz.yaml.
+func (c *Client) FetchHead(ctx context.Context, owner, name string) (*ingest.RepoHead, error) {
+	head, err := c.resolveHead(ctx, owner, name)
 	if err != nil {
 		return nil, err
 	}
 
-	configEntry := findBlob(tree, doczConfigFile)
-	if configEntry == nil {
+	cfg, ok := findFile(head.Files, doczConfigFile)
+	if !ok {
 		return nil, fmt.Errorf("%s/%s: %w", owner, name, ingest.ErrNoManifest)
 	}
-
-	snap := &ingest.RepoSnapshot{HeadSHA: headSHA, DefaultBranch: branch}
-	if snap.ConfigYAML, err = c.fetchBlob(ctx, owner, name, configEntry.GetSHA()); err != nil {
+	if head.ConfigYAML, err = c.fetchBlob(ctx, owner, name, cfg.SHA); err != nil {
 		return nil, fmt.Errorf("fetch %s: %w", doczConfigFile, err)
 	}
+	head.ConfigSHA = cfg.SHA
+	return head, nil
+}
 
-	files := selectFiles(tree, snap.ConfigYAML)
-	contents, err := c.readBlobs(ctx, owner, name, files.entries())
+// FetchFiles reads the configured changelog and landing-page files when present,
+// every doc blob matching the docz filename convention, and — when the api:
+// block is enabled — every .md under docs_dir plus each present additional_docs
+// file (DESIGN-0004). Precise filtering (per-type assignment, api exclusions,
+// page classification) is left to ingest, which has the parsed config;
+// githubapp only decides what to fetch.
+func (c *Client) FetchFiles(ctx context.Context, head *ingest.RepoHead) (*ingest.RepoSnapshot, error) {
+	files := selectFiles(head.Files, head.ConfigYAML)
+	contents, err := c.readBlobs(ctx, head.Owner, head.Name, files.all())
 	if err != nil {
 		return nil, err
 	}
-	if e := files.changelog; e != nil {
-		snap.ChangelogMD, snap.ChangelogSHA = contents[e.GetSHA()], e.GetSHA()
+
+	snap := &ingest.RepoSnapshot{
+		HeadSHA:       head.HeadSHA,
+		DefaultBranch: head.DefaultBranch,
+		ConfigYAML:    head.ConfigYAML,
+		ChangelogMD:   contents[files.changelog.SHA],
+		ChangelogSHA:  files.changelog.SHA,
+		IndexMD:       contents[files.index.SHA],
+		IndexSHA:      files.index.SHA,
+		Blobs:         make([]ingest.BlobEntry, 0, len(files.docs)),
 	}
-	if e := files.index; e != nil {
-		snap.IndexMD, snap.IndexSHA = contents[e.GetSHA()], e.GetSHA()
-	}
-	snap.Blobs = make([]ingest.BlobEntry, 0, len(files.docs))
-	for _, e := range files.docs {
-		snap.Blobs = append(snap.Blobs, ingest.BlobEntry{
-			Path:    e.GetPath(),
-			GitSHA:  e.GetSHA(),
-			Content: contents[e.GetSHA()],
-		})
+	for _, f := range files.docs {
+		snap.Blobs = append(snap.Blobs, ingest.BlobEntry{Path: f.Path, GitSHA: f.SHA, Content: contents[f.SHA]})
 	}
 	return snap, nil
 }
 
 // repoFiles is what a snapshot is made of besides the config. changelog and
-// index are nil when the repository has none, or has not opted in.
+// index are zero when the repository has none, or has not opted in.
 type repoFiles struct {
-	changelog, index *github.TreeEntry
-	docs             []*github.TreeEntry
+	changelog, index ingest.FileRef
+	docs             []ingest.FileRef
 }
 
-// entries returns every file to read.
-func (f *repoFiles) entries() []*github.TreeEntry {
-	all := make([]*github.TreeEntry, 0, len(f.docs)+2)
-	for _, e := range []*github.TreeEntry{f.changelog, f.index} {
-		if e != nil {
-			all = append(all, e)
+// all returns every file to read.
+func (f *repoFiles) all() []ingest.FileRef {
+	all := make([]ingest.FileRef, 0, len(f.docs)+2)
+	for _, ref := range []ingest.FileRef{f.changelog, f.index} {
+		if ref.SHA != "" {
+			all = append(all, ref)
 		}
 	}
 	return append(all, f.docs...)
 }
 
-// selectFiles picks the files to read from an already-listed tree, using a
+// selectFiles picks the files to read from an already-listed repository, using a
 // fetch-scoped hint parse of the config, so nothing absent is requested.
-func selectFiles(tree *github.Tree, configYAML []byte) *repoFiles {
+func selectFiles(listed []ingest.FileRef, configYAML []byte) *repoFiles {
 	docsDir := docsDirHint(configYAML)
 	api := apiHint(configYAML)
-	files := &repoFiles{
-		// The repo home (DESIGN-0003).
-		index: findBlob(tree, landingPath(docsDir, &api)),
-		docs:  classifyTree(tree, docsDir, api.enabled),
-	}
+	files := &repoFiles{docs: classifyFiles(listed, docsDir, api.enabled)}
+
+	// The repo home (DESIGN-0003).
+	files.index, _ = findFile(listed, landingPath(docsDir, &api))
 	// The changelog is opt-in (IMPL-0005): a repo that never enables the
 	// changelog: block costs nothing extra and serves no changelog.
 	if enabled, clPath := changelogHint(configYAML); enabled {
-		files.changelog = findBlob(tree, clPath)
+		files.changelog, _ = findFile(listed, clPath)
 	}
 	// Dormancy gates the additional_docs too: a disabled block's entries are
 	// never requested.
 	if api.enabled {
-		files.docs = append(files.docs, additionalDocs(tree, api.additionalDocs)...)
+		files.docs = append(files.docs, additionalDocs(listed, api.additionalDocs)...)
 	}
 	return files
 }
 
-// resolveHead resolves the default branch, its HEAD sha, and the full
-// recursive tree for one repo.
-func (c *Client) resolveHead(
-	ctx context.Context, owner, name string,
-) (branch, headSHA string, tree *github.Tree, err error) {
+// resolveHead resolves the default branch, its HEAD sha, and every file in one
+// repo. ConfigYAML is left for the caller.
+func (c *Client) resolveHead(ctx context.Context, owner, name string) (*ingest.RepoHead, error) {
 	repo, _, err := c.gh.Repositories.Get(ctx, owner, name)
 	if err != nil {
-		return "", "", nil, fmt.Errorf("get repo %s/%s: %w", owner, name, err)
+		return nil, fmt.Errorf("get repo %s/%s: %w", owner, name, err)
 	}
-	branch = repo.GetDefaultBranch()
+	branch := repo.GetDefaultBranch()
 
 	ref, _, err := c.gh.Git.GetRef(ctx, owner, name, "heads/"+branch)
 	if err != nil {
-		return "", "", nil, fmt.Errorf("get ref heads/%s: %w", branch, markEmpty(err))
+		return nil, fmt.Errorf("get ref heads/%s: %w", branch, markEmpty(err))
 	}
-	headSHA = ref.GetObject().GetSHA()
+	headSHA := ref.GetObject().GetSHA()
 
-	tree, _, err = c.gh.Git.GetTree(ctx, owner, name, headSHA, true)
+	tree, _, err := c.gh.Git.GetTree(ctx, owner, name, headSHA, true)
 	if err != nil {
-		return "", "", nil, fmt.Errorf("get tree %s: %w", headSHA, markEmpty(err))
+		return nil, fmt.Errorf("get tree %s: %w", headSHA, markEmpty(err))
 	}
 	if tree.GetTruncated() {
-		return "", "", nil, fmt.Errorf(
-			"tree for %s/%s at %s is truncated; shallow-clone path not implemented", owner, name, headSHA)
+		return nil, fmt.Errorf("%w: %s/%s at %s; shallow-clone path not implemented",
+			ingest.ErrTreeTooLarge, owner, name, headSHA)
 	}
-	return branch, headSHA, tree, nil
+
+	head := &ingest.RepoHead{
+		Owner: owner, Name: name, HeadSHA: headSHA, DefaultBranch: branch, Private: repo.GetPrivate(),
+		Files: make([]ingest.FileRef, 0, len(tree.Entries)),
+	}
+	for _, e := range tree.Entries {
+		if e.GetType() == "blob" {
+			head.Files = append(head.Files, ingest.FileRef{Path: e.GetPath(), SHA: e.GetSHA(), Size: e.GetSize()})
+		}
+	}
+	return head, nil
 }
 
 // markEmpty adds ingest.ErrEmptyRepository to the chain when GitHub answered
@@ -202,25 +213,25 @@ func landingPath(docsDir string, api *apiHints) string {
 }
 
 // additionalDocs resolves each additional_docs entry against the
-// already-listed tree, leaving out absent ones (R10: docz never checked
+// already-listed files, leaving out absent ones (R10: docz never checked
 // existence; ingest skips and reports). Non-markdown entries are left out too:
 // ingest discards them (DESIGN-0011 clause 1) and warns from the config, so
 // there is no point buffering bytes that will never publish.
-func additionalDocs(tree *github.Tree, paths []string) []*github.TreeEntry {
-	var found []*github.TreeEntry
+func additionalDocs(listed []ingest.FileRef, paths []string) []ingest.FileRef {
+	var found []ingest.FileRef
 	for _, p := range paths {
 		if !strings.HasSuffix(p, ".md") {
 			continue
 		}
-		if e := findBlob(tree, p); e != nil {
-			found = append(found, e)
+		if f, ok := findFile(listed, p); ok {
+			found = append(found, f)
 		}
 	}
 	return found
 }
 
 // docsDirHint extracts docs_dir from raw .docz.yaml bytes for path targeting
-// only — the authoritative parse and validation stay in ingest's loadConfig,
+// only — the authoritative parse and validation stay in ingest's CheckConfig,
 // so a malformed config falls back to docz's default here and still fails
 // ingest there. The default and dialect both come from the pinned docz
 // library, keeping the hint drift-free by construction.
@@ -239,7 +250,7 @@ func docsDirHint(configYAML []byte) string {
 
 // changelogHint extracts the changelog: block from raw .docz.yaml bytes for
 // path targeting only, on the same terms as docsDirHint: the authoritative
-// parse, normalization, and validation stay in ingest's loadConfig, so a
+// parse, normalization, and validation stay in ingest's CheckConfig, so a
 // malformed config yields the docz defaults here and still fails ingest there.
 // A dormant or absent block reports enabled=false, which is what keeps the
 // fetch opt-in.
@@ -264,7 +275,7 @@ func changelogHint(configYAML []byte) (enabled bool, file string) {
 
 // apiHints is the fetch-scoped read of the .docz.yaml api: block, on the same
 // terms as the other hints: the authoritative parse, normalization, and
-// validation stay in ingest's loadConfig; the hint only decides what to
+// validation stay in ingest's CheckConfig; the hint only decides what to
 // fetch, so a malformed config yields the docz defaults here (disabled) and
 // still fails ingest there. exclude is parsed for hint completeness (it
 // mirrors docz's normalization and is the future sha-gated-fetch cost lever,
@@ -318,35 +329,30 @@ func hintPath(value string) string {
 	return value
 }
 
-// findBlob returns the blob at exactly path p in tree, or nil when no such blob
-// exists.
-func findBlob(tree *github.Tree, p string) *github.TreeEntry {
-	for _, e := range tree.Entries {
-		if e.GetType() == "blob" && e.GetPath() == p {
-			return e
-		}
+// findFile returns the file at exactly path p, and whether there is one.
+func findFile(listed []ingest.FileRef, p string) (ingest.FileRef, bool) {
+	i := slices.IndexFunc(listed, func(f ingest.FileRef) bool { return f.Path == p })
+	if i < 0 {
+		return ingest.FileRef{}, false
 	}
-	return nil
+	return listed[i], true
 }
 
-// classifyTree collects the doc blobs matching the docz filename convention
+// classifyFiles collects the doc blobs matching the docz filename convention
 // and — only when the api: block is enabled — every other .md under docsDir
 // (the page candidates, DESIGN-0004; exclusion pruning stays in ingest). With
 // a dormant block the keep-set is exactly the pre-api one. The .docz.yaml,
 // changelog, landing-page, and additional_docs files are config-driven, so
-// they are resolved by exact path against the same tree rather than
+// they are resolved by exact path against the same listing rather than
 // recognized here.
-func classifyTree(tree *github.Tree, docsDir string, apiEnabled bool) (docs []*github.TreeEntry) {
+func classifyFiles(listed []ingest.FileRef, docsDir string, apiEnabled bool) (docs []ingest.FileRef) {
 	pagePrefix := docsDir + "/"
-	for _, e := range tree.Entries {
-		if e.GetType() != "blob" {
-			continue
-		}
-		switch p := e.GetPath(); {
-		case doczdoc.IsDoczFile(path.Base(p)):
-			docs = append(docs, e)
-		case apiEnabled && strings.HasPrefix(p, pagePrefix) && strings.HasSuffix(p, ".md"):
-			docs = append(docs, e)
+	for _, f := range listed {
+		switch {
+		case doczdoc.IsDoczFile(path.Base(f.Path)):
+			docs = append(docs, f)
+		case apiEnabled && strings.HasPrefix(f.Path, pagePrefix) && strings.HasSuffix(f.Path, ".md"):
+			docs = append(docs, f)
 		}
 	}
 	return docs

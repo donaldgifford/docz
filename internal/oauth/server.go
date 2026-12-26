@@ -66,7 +66,8 @@ type ServerOptions struct {
 	SiteURL string
 	Signer  *Signer
 	// ScopeMap is AUTHZ_SCOPE_MAP; its scopes and public:read are what an
-	// authorization may ask for.
+	// authorization may ask for, except auth.ScopeAdmin, which docz-api never
+	// puts in a token.
 	ScopeMap map[string][]string
 	Clients  *ClientFetcher
 	// Cache holds pending authorizations and codes; nil means a MemoryCache.
@@ -113,6 +114,7 @@ func NewServer(opts *ServerOptions) *Server {
 	for _, scopes := range opts.ScopeMap {
 		scopeMapScopes = append(scopeMapScopes, scopes...)
 	}
+	scopeMapScopes = withoutAdmin(scopeMapScopes)
 
 	return &Server{
 		issuer:     opts.Issuer,
@@ -174,6 +176,12 @@ type code struct {
 
 // grantable is every scope an authorization may ask for.
 func (s *Server) grantable() []string { return s.meta.ScopesSupported() }
+
+// withoutAdmin returns scopes less auth.ScopeAdmin: approving an MCP client must
+// never make it an admin (DESIGN-0031 §7).
+func withoutAdmin(scopes []string) []string {
+	return slices.DeleteFunc(slices.Clone(scopes), func(s string) bool { return s == auth.ScopeAdmin })
+}
 
 // intersect returns the requested scopes the principal holds, in the
 // requested order. public:read is every principal's.
