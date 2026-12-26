@@ -2,6 +2,7 @@ package queue
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 
@@ -96,6 +97,11 @@ func logIngestFailure(ctx context.Context, task *asynq.Task, err error) {
 	// so decode errors are ignored rather than masking the real one.
 	if job, jerr := unmarshalJob(task.Payload()); jerr == nil {
 		attrs = append(attrs, "repo", job.repoLabel(), "reason", job.Reason)
+	}
+	// An empty repository is waiting for its first push, not failing.
+	if errors.Is(err, ErrEmptyRepository) {
+		slog.InfoContext(ctx, "repository is empty; will look again", attrs...)
+		return
 	}
 	slog.ErrorContext(ctx, "ingest job attempt failed", attrs...)
 }

@@ -6,13 +6,29 @@
 // row-mapping steps built on the pinned docz parsing library.
 package ingest
 
-import "context"
+import (
+	"context"
+
+	"github.com/donaldgifford/docz/v2/internal/queue"
+)
+
+// The states a RepoFetcher reports as errors although nothing went wrong. Fetch
+// wraps them; the queue's worker finishes the job quietly on either. They are
+// the queue's own values, since this package imports that one.
+var (
+	// ErrNoManifest: the default branch has no root .docz.yaml.
+	ErrNoManifest = queue.ErrNoManifest
+	// ErrEmptyRepository: the repository has no commit yet.
+	ErrEmptyRepository = queue.ErrEmptyRepository
+)
 
 // RepoFetcher retrieves a snapshot of one repo's docz content at HEAD. The
 // concrete implementation lives in internal/githubapp; tests use an in-memory
 // fake. The snapshot carries raw bytes so ingest never touches the network
 // again after Fetch returns.
 type RepoFetcher interface {
+	// Fetch returns the snapshot at HEAD, or an error wrapping ErrNoManifest or
+	// ErrEmptyRepository when there is no docz content to take one of.
 	Fetch(ctx context.Context, owner, name string) (*RepoSnapshot, error)
 }
 

@@ -1,7 +1,7 @@
 ---
 id: IMPL-0035
 title: "Missed repositories: the push fix, batched reads, and the ingest page"
-status: Draft
+status: In Progress
 author: Donald Gifford
 created: 2026-12-24
 ---
@@ -140,41 +140,46 @@ sort outcomes by.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `internal/ingest/fetcher.go`: add `ErrNoManifest` and
-  `ErrEmptyRepository`, beside the interface that returns them.
-- [ ] `internal/githubapp/client.go`: `Fetch` wraps `ErrNoManifest` when
+- [x] `internal/ingest/fetcher.go`: add `ErrNoManifest` and
+  `ErrEmptyRepository`, beside the interface that returns them. They are
+  the values of `internal/queue/errors.go`: `ingest` imports `queue`, so
+  the worker could not have imported them from here.
+- [x] `internal/githubapp/client.go`: `Fetch` wraps `ErrNoManifest` when
   the tree has no `.docz.yaml`. `resolveHead` wraps `ErrEmptyRepository`
   when `GetRef` or `GetTree` answers 409, keeping GitHub's error in the
   chain.
-- [ ] `internal/webhook/events.go`, `handlePush` for an unknown
+- [x] `internal/webhook/events.go`, `handlePush` for an unknown
   repository: skip at Debug unless the push is to the default branch and
   a commit in it adds or changes the root `.docz.yaml`. Otherwise upsert
   the installation, with the repository's owner as the account, and
   enqueue with the reason `push_unknown`.
-- [ ] Do not let that upsert overwrite a real account name and type with
+- [x] Do not let that upsert overwrite a real account name and type with
   the ones taken from the push: insert only when the row is missing.
-- [ ] `internal/queue/worker.go`: `ErrNoManifest` returns no error, logs
+- [x] `internal/queue/worker.go`: `ErrNoManifest` returns no error, logs
   once at Info, and counts as `skipped`. For a repository that is already
   registered it logs at Warn, because docz still serves the last ingest.
-- [ ] `ErrEmptyRepository` keeps its five retries. Each attempt logs at
+- [x] `ErrEmptyRepository` keeps its five retries. Each attempt logs at
   Info. The last one, found with asynq's retry count, returns no error
   and counts as `skipped`, so asynq archives nothing and warns of nothing.
-- [ ] `internal/queue/logger.go`: `logIngestFailure` uses Info for
+  The attempts before it are not counted: as `failure` they would set off
+  the chart's alert.
+- [x] `internal/queue/logger.go`: `logIngestFailure` uses Info for
   `ErrEmptyRepository`.
-- [ ] `internal/telemetry`: the `skipped` status on
+- [x] `internal/telemetry`: the `skipped` status on
   `docz_api_ingest_jobs_total`. The chart's alert counts `failure` only,
   so it needs no change.
-- [ ] `webhook_test.go`: split the "unknown repo" case. Skipped: another
+- [x] `webhook_test.go`: split the "unknown repo" case. Skipped: another
   branch, a tag, a push without `.docz.yaml`, one that deletes it, and a
   `.docz.yaml` in a subdirectory. Enqueued: added, and modified.
-- [ ] Unit tests for both errors against a fake GitHub, and for each
+- [x] Unit tests for both errors against a fake GitHub, and for each
   worker outcome on a first and on a last attempt.
-- [ ] `internal/e2e`: added while empty, retries used up, then a push
+- [x] `internal/e2e`: added while empty, retries used up, then a push
   with a manifest, then listed. Real Postgres and Redis.
-- [ ] `docs/design/0008-*.md`, "Onboarding": say that a repository
+- [x] `docs/design/0008-*.md`, "Onboarding": say that a repository
   without a manifest is not recorded, and link INV-0041.
-- [ ] Bump the chart, label `patch`, merge, and deploy to the homelab.
-- [ ] Set INV-0041 to Concluded.
+- [x] Bump the chart and open the pull request, labelled `patch`.
+- [ ] Merge it and deploy to the homelab. **Deferred - human required.**
+- [x] Set INV-0041 to Concluded.
 
 <!--docz:tasks:end-->
 

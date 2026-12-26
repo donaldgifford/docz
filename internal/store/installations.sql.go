@@ -20,6 +20,26 @@ func (q *Queries) DeleteInstallation(ctx context.Context, id int64) error {
 	return err
 }
 
+const ensureInstallation = `-- name: EnsureInstallation :exec
+INSERT INTO installations (id, account_login, account_type)
+VALUES ($1, $2, $3)
+ON CONFLICT (id) DO NOTHING
+`
+
+type EnsureInstallationParams struct {
+	ID           int64  `json:"id"`
+	AccountLogin string `json:"account_login"`
+	AccountType  string `json:"account_type"`
+}
+
+// Inserts an installation only when it is missing. A push payload names the
+// installation but not its account, so what it can supply must never overwrite
+// what an installation event recorded (INV-0041).
+func (q *Queries) EnsureInstallation(ctx context.Context, arg EnsureInstallationParams) error {
+	_, err := q.db.Exec(ctx, ensureInstallation, arg.ID, arg.AccountLogin, arg.AccountType)
+	return err
+}
+
 const getInstallation = `-- name: GetInstallation :one
 SELECT id, account_login, account_type, created_at, updated_at FROM installations WHERE id = $1
 `

@@ -228,6 +228,7 @@ func runServer(
 		closeQueueClient(queueClient)
 		return fmt.Errorf("building queue worker: %w", err)
 	}
+	worker.WithRepos(st)
 	if serr := worker.Start(); serr != nil {
 		closeQueueClient(queueClient)
 		return fmt.Errorf("starting queue worker: %w", serr)

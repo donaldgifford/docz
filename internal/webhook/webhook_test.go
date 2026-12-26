@@ -34,6 +34,7 @@ type fakeStore struct {
 	deliveries    map[string]bool
 	recordErr     error
 	upserts       []store.InstallationInput
+	ensured       []store.InstallationInput
 	deletedInsts  []int64
 	repoIDsByInst map[int64][]int64
 	repos         map[string]store.Repo
@@ -61,6 +62,11 @@ func (f *fakeStore) RecordDelivery(_ context.Context, deliveryID, _ string) (boo
 
 func (f *fakeStore) UpsertInstallation(_ context.Context, in store.InstallationInput) error {
 	f.upserts = append(f.upserts, in)
+	return nil
+}
+
+func (f *fakeStore) EnsureInstallation(_ context.Context, in store.InstallationInput) error {
+	f.ensured = append(f.ensured, in)
 	return nil
 }
 
@@ -351,7 +357,10 @@ func TestServeHTTPPushSkips(t *testing.T) {
 	}{
 		{"non-default branch", true, "refs/heads/feature", "docs/rfc/RFC-1.md"},
 		{"irrelevant path", true, "refs/heads/main", "README.md"},
-		{"unknown repo", false, "refs/heads/main", "docs/rfc/RFC-1.md"},
+		{"unknown repo without a manifest change", false, "refs/heads/main", "docs/rfc/RFC-1.md"},
+		{"unknown repo on another branch", false, "refs/heads/feature", ".docz.yaml"},
+		{"unknown repo tag", false, "refs/tags/v1.0.0", ".docz.yaml"},
+		{"unknown repo manifest in a subdirectory", false, "refs/heads/main", "examples/.docz.yaml"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -368,6 +377,62 @@ func TestServeHTTPPushSkips(t *testing.T) {
 			}
 			if len(enq.jobs) != 0 {
 				t.Errorf("enqueued %d jobs, want 0", len(enq.jobs))
+			}
+		})
+	}
+}
+
+// TestServeHTTPPushUnknownRepo covers the repository docz-api first saw without
+// a manifest: the push that brings one ingests it (INV-0041).
+func TestServeHTTPPushUnknownRepo(t *testing.T) {
+	tests := []struct {
+		name    string
+		commits []*github.HeadCommit
+		want    bool
+	}{
+		{"manifest added", []*github.HeadCommit{{Added: []string{".docz.yaml"}}}, true},
+		{"manifest modified", []*github.HeadCommit{{Modified: []string{".docz.yaml"}}}, true},
+		{"manifest in an earlier commit", []*github.HeadCommit{
+			{Added: []string{".docz.yaml"}}, {Modified: []string{"README.md"}},
+		}, true},
+		{"manifest removed", []*github.HeadCommit{{Removed: []string{".docz.yaml"}}}, false},
+		{"no commits", nil, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			st := newFakeStore()
+			body := mustJSON(t, &github.PushEvent{
+				Ref: github.Ptr("refs/heads/main"),
+				Repo: &github.PushEventRepository{
+					Name:          github.Ptr("widgets"),
+					Owner:         &github.User{Login: github.Ptr("acme"), Type: github.Ptr("User")},
+					DefaultBranch: github.Ptr("main"),
+				},
+				Installation: &github.Installation{ID: github.Ptr(int64(99))},
+				Commits:      tc.commits,
+			})
+
+			rr, enq, _ := serve(t, st, "push", "d-"+tc.name, body)
+
+			if rr.Code != http.StatusAccepted {
+				t.Fatalf("status = %d, want 202", rr.Code)
+			}
+			if !tc.want {
+				if len(enq.jobs) != 0 || len(st.ensured) != 0 {
+					t.Errorf("jobs = %d, installations ensured = %d, want none", len(enq.jobs), len(st.ensured))
+				}
+				return
+			}
+			want := queue.IngestJob{InstallationID: 99, Owner: "acme", Name: "widgets", Reason: "push_unknown"}
+			if len(enq.jobs) != 1 || *enq.jobs[0] != want {
+				t.Fatalf("jobs = %+v, want one %+v", enq.jobs, want)
+			}
+			wantInst := store.InstallationInput{ID: 99, AccountLogin: "acme", AccountType: "User"}
+			if len(st.ensured) != 1 || st.ensured[0] != wantInst {
+				t.Errorf("ensured = %+v, want one %+v", st.ensured, wantInst)
+			}
+			if len(st.upserts) != 0 {
+				t.Errorf("upserts = %+v, want none: a push must not overwrite the account", st.upserts)
 			}
 		})
 	}

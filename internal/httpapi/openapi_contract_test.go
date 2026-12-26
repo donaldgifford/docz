@@ -141,6 +141,10 @@ func (fakeWebhookStore) RecordDelivery(context.Context, string, string) (bool, e
 func (fakeWebhookStore) UpsertInstallation(context.Context, store.InstallationInput) error {
 	return nil
 }
+
+func (fakeWebhookStore) EnsureInstallation(context.Context, store.InstallationInput) error {
+	return nil
+}
 func (fakeWebhookStore) DeleteInstallation(context.Context, int64) error { return nil }
 
 func (fakeWebhookStore) ListRepoIDsByInstallation(context.Context, int64) ([]int64, error) {

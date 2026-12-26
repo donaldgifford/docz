@@ -11,6 +11,7 @@ package githubapp
 import (
 	"context"
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"net/http"
 	"path"
@@ -76,7 +77,7 @@ func (c *Client) Fetch(ctx context.Context, owner, name string) (*ingest.RepoSna
 
 	configSHA := findBlobSHA(tree, doczConfigFile)
 	if configSHA == "" {
-		return nil, fmt.Errorf("%s/%s has no %s at HEAD", owner, name, doczConfigFile)
+		return nil, fmt.Errorf("%s/%s: %w", owner, name, ingest.ErrNoManifest)
 	}
 
 	snap := &ingest.RepoSnapshot{HeadSHA: headSHA, DefaultBranch: branch}
@@ -136,19 +137,30 @@ func (c *Client) resolveHead(
 
 	ref, _, err := c.gh.Git.GetRef(ctx, owner, name, "heads/"+branch)
 	if err != nil {
-		return "", "", nil, fmt.Errorf("get ref heads/%s: %w", branch, err)
+		return "", "", nil, fmt.Errorf("get ref heads/%s: %w", branch, markEmpty(err))
 	}
 	headSHA = ref.GetObject().GetSHA()
 
 	tree, _, err = c.gh.Git.GetTree(ctx, owner, name, headSHA, true)
 	if err != nil {
-		return "", "", nil, fmt.Errorf("get tree %s: %w", headSHA, err)
+		return "", "", nil, fmt.Errorf("get tree %s: %w", headSHA, markEmpty(err))
 	}
 	if tree.GetTruncated() {
 		return "", "", nil, fmt.Errorf(
 			"tree for %s/%s at %s is truncated; shallow-clone path not implemented", owner, name, headSHA)
 	}
 	return branch, headSHA, tree, nil
+}
+
+// markEmpty adds ingest.ErrEmptyRepository to the chain when GitHub answered
+// 409, which its Git database endpoints do for a repository with no commits.
+// GitHub's own error stays in the chain.
+func markEmpty(err error) error {
+	var apiErr *github.ErrorResponse
+	if errors.As(err, &apiErr) && apiErr.Response != nil && apiErr.Response.StatusCode == http.StatusConflict {
+		return fmt.Errorf("%w: %w", ingest.ErrEmptyRepository, err)
+	}
+	return err
 }
 
 // landingPath returns the path the repo-home cache is sourced from: with a

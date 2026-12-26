@@ -26,6 +26,19 @@ and an exhausted task blocked every future trigger for that repo. INV-0007
   terminal one is deleted and re-enqueued once (`cleared_state`). **`Retention`
   was removed entirely** — with it set, a *successful* ingest blocked that
   repo for 24 h (F4b), which is a live-production bug, not a theoretical one.
+- **Two ingest errors are states, not faults** (INV-0041, IMPL-0035 Phase 1):
+  `ErrNoManifest` and `ErrEmptyRepository`, declared here in `errors.go` and
+  re-exported by `internal/ingest`, which imports this package.
+  `finishWithoutIngest` ends the job with a nil error and the metric status
+  `skipped`: a missing manifest at once (Info, or Warn when the repository is
+  registered and so still served, which is what `WithRepos` is for), an empty
+  repository on its last attempt only. Its earlier attempts keep their retries,
+  log at Info, and are not counted, since the chart's alert fires on `failure`.
+  What brings such a repository back is `handleUnknownPush` in
+  `internal/webhook`: a default-branch push that adds or changes the root
+  `.docz.yaml`, enqueued as `push_unknown`. It writes the installation with
+  `EnsureInstallation`, which never overwrites the account an installation event
+  recorded.
 - **The GitHub App is verified at boot, not by a probe.** `githubapp.SelfCheck`
   mints the App JWT and calls `GET /app`, logging the authenticated slug.
   **Only a 401 fails startup** (`ErrCredentialsRejected`), plus a malformed PEM,

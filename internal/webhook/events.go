@@ -79,16 +79,14 @@ func (h *Handler) handleInstallationRepos(ctx context.Context, ev *github.Instal
 
 // handlePush enqueues a re-ingest when a push targets the default branch and
 // touches docz content. It looks the repo up to learn its docs_dir; a push for
-// a repo that is not yet onboarded is skipped (the onboard ingest will catch
-// HEAD).
+// a repo that is not registered goes to handleUnknownPush.
 func (h *Handler) handlePush(ctx context.Context, ev *github.PushEvent) error {
 	owner := ev.GetRepo().GetOwner().GetLogin()
 	name := ev.GetRepo().GetName()
 
 	repo, err := h.store.GetRepo(ctx, owner, name)
 	if errors.Is(err, pgx.ErrNoRows) {
-		slog.Info("push for unknown repo; skipping until onboarded", "repo", owner+"/"+name)
-		return nil
+		return h.handleUnknownPush(ctx, ev, owner, name)
 	}
 	if err != nil {
 		return fmt.Errorf("get repo %s/%s: %w", owner, name, err)
@@ -110,6 +108,44 @@ func (h *Handler) handlePush(ctx context.Context, ev *github.PushEvent) error {
 		Reason:         "push",
 	})
 	if err != nil {
+		return fmt.Errorf("enqueue ingest for %s/%s: %w", owner, name, err)
+	}
+	return nil
+}
+
+// handleUnknownPush ingests a repository that has no row yet when the push
+// brings its manifest (INV-0041). GitHub reports an added repository once, so
+// one that was empty or had no .docz.yaml at that moment is only ever seen
+// again here. Any other push is skipped: without a manifest there is nothing
+// to ingest.
+func (h *Handler) handleUnknownPush(ctx context.Context, ev *github.PushEvent, owner, name string) error {
+	if !addsManifest(ev) {
+		slog.DebugContext(ctx, "push for unknown repo without a manifest change; skipping",
+			"repo", owner+"/"+name, "ref", ev.GetRef())
+		return nil
+	}
+
+	// repos.installation_id is a foreign key, and a push can be the first event
+	// a new database sees for an installation.
+	installationID := ev.GetInstallation().GetID()
+	accountType := ev.GetRepo().GetOwner().GetType()
+	if accountType == "" {
+		accountType = "Organization"
+	}
+	if err := h.store.EnsureInstallation(ctx, store.InstallationInput{
+		ID:           installationID,
+		AccountLogin: owner,
+		AccountType:  accountType,
+	}); err != nil {
+		return fmt.Errorf("ensure installation %d: %w", installationID, err)
+	}
+
+	if err := h.enq.EnqueueIngest(ctx, &queue.IngestJob{
+		InstallationID: installationID,
+		Owner:          owner,
+		Name:           name,
+		Reason:         "push_unknown",
+	}); err != nil {
 		return fmt.Errorf("enqueue ingest for %s/%s: %w", owner, name, err)
 	}
 	return nil
@@ -204,6 +240,19 @@ func logRelease(ev *github.ReleaseEvent) {
 		"tag", ev.GetRelease().GetTagName())
 }
 
+// onDefaultBranch reports whether a push targets the repo's default branch.
+func onDefaultBranch(ev *github.PushEvent) bool {
+	return ev.GetRef() == "refs/heads/"+ev.GetRepo().GetDefaultBranch()
+}
+
+// addsManifest reports whether a push puts a root .docz.yaml on the default
+// branch: some commit in it adds or modifies the file. A removal does not count.
+func addsManifest(ev *github.PushEvent) bool {
+	return onDefaultBranch(ev) && slices.ContainsFunc(ev.Commits, func(c *github.HeadCommit) bool {
+		return slices.Contains(c.Added, doczConfigFile) || slices.Contains(c.Modified, doczConfigFile)
+	})
+}
+
 // shouldIngest reports whether a push warrants a re-ingest: it must target the
 // repo's default branch and touch either .docz.yaml, a path under docsDir, or
 // one of the watched exact paths. The changed-path set is the union of
@@ -216,7 +265,7 @@ func logRelease(ev *github.ReleaseEvent) {
 // exact-path match a push touching only one of them would leave its served
 // copy stale.
 func shouldIngest(ev *github.PushEvent, docsDir string, watched []string) bool {
-	if ev.GetRef() != "refs/heads/"+ev.GetRepo().GetDefaultBranch() {
+	if !onDefaultBranch(ev) {
 		return false
 	}
 	prefix := docsDir + "/"
