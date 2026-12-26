@@ -24,6 +24,7 @@ created: 2026-12-24
   - [Phase 2: Batched reads](#phase-2-batched-reads)
     - [Tasks](#tasks-1)
     - [Success Criteria](#success-criteria-1)
+    - [Phase 2 results](#phase-2-results)
   - [Phase 3: Config rules](#phase-3-config-rules)
     - [Tasks](#tasks-2)
     - [Success Criteria](#success-criteria-2)
@@ -208,34 +209,39 @@ by the check in Phase 5. What is stored must not change by a byte.
 #### Tasks
 
 - [ ] Confirm that the App's own installation token can read a private
-  repository's file with GraphQL. Everything else here depends on it.
-- [ ] `internal/githubapp/graphql.go`: one `POST` through the go-github
+  repository's file with GraphQL. **Deferred - human required:** the App's
+  key is only on the homelab. Nothing depends on the answer any more: a
+  batch that fails for any reason is read over REST instead. After the
+  deploy, no `batched read failed` line in the logs confirms it.
+- [x] `internal/githubapp/graphql.go`: one `POST` through the go-github
   client, so the token, the base address, and errors are handled as they
   are today. Send variables, never text built into the query.
-- [ ] Derive the address from the API base: `/graphql` on github.com,
+- [x] Derive the address from the API base: `/graphql` on github.com,
   and `/api/graphql` where the REST base ends in `/api/v3`.
-- [ ] Decode answers that hold both data and errors. An error with a path
-  belongs to that file or repository. One without fails the batch.
-- [ ] Turn GraphQL's rate-limit error, and its 403 and 429 answers, into
+- [x] Decode answers that hold both data and errors. An error with a path
+  belongs to that file or repository. One without fails the batch, whose
+  files are then read over REST.
+- [x] Turn GraphQL's rate-limit error, and its 403 and 429 answers, into
   one typed error carrying the reset time.
-- [ ] `readBlobs`: ask for each file by its git SHA from the tree, not by
+- [x] `readBlobs`: ask for each file by its git SHA from the tree, not by
   its path, so a push during an ingest cannot mix two versions.
-- [ ] Fill a batch up to 50 files or 2 MB, by the sizes in the tree. A
+- [x] Fill a batch up to 50 files or 2 MB, by the sizes in the tree. A
   file larger than 2 MB goes straight to REST.
-- [ ] Hash each text as a git blob and compare it with the SHA. On a
+- [x] Hash each text as a git blob and compare it with the SHA. On a
   mismatch, a null text, a binary, or a cut-short file, use the existing
   `fetchBlob`.
-- [ ] `Fetch`: read `.docz.yaml` first as now, then the changelog, the
+- [x] `Fetch`: read `.docz.yaml` first as now, then the changelog, the
   landing page, the documents, and the additional docs together.
-- [ ] Log at Debug how many files came from GraphQL and how many fell back.
-- [ ] Unit tests: an empty list, 50 and 51 files, the size limit, a
+- [x] Log at Debug how many files came from GraphQL and how many fell back.
+- [x] Unit tests: an empty list, 50 and 51 files, the size limit, a
   partial answer, a missing blob, each reason to fall back, and the rate
   limit.
-- [ ] A test that both readers give the same `RepoSnapshot` for files
+- [x] A test that both readers give the same `RepoSnapshot` for files
   with a BOM, CRLF, invalid UTF-8, a NUL, no last newline, and no content.
-- [ ] Dry-run this repository through both readers and compare every
+- [x] Dry-run this repository through both readers and compare every
   hash. Record the two times under "Phase 2 results".
-- [ ] Bump the chart, label `patch`, merge, and deploy.
+- [x] Bump the chart and open the pull request, labelled `patch`.
+- [ ] Merge it and deploy to the homelab. **Deferred - human required.**
 
 <!--docz:tasks:end-->
 
@@ -250,6 +256,20 @@ by the check in Phase 5. What is stored must not change by a byte.
 - `go.mod` has no new dependency.
 
 <!--docz:criteria:end-->
+
+#### Phase 2 results
+
+This repository on 2026-12-24, 229 files, read with a personal token:
+
+| Reader | Time |
+| --- | --- |
+| GraphQL batches | 3.6 s |
+| REST, one at a time | 47.3 s |
+
+Every file's hash matched its git SHA, and the two snapshots were the
+same byte for byte. The re-ingest of the homelab's repositories waits for
+the deploy.
+
 <!--docz:phase:end-->
 
 ---
