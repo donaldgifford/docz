@@ -1,7 +1,7 @@
 ---
 id: INV-0042
 title: "What docz does with an archived or removed repository"
-status: Open
+status: Concluded
 author: Donald Gifford
 created: 2026-12-28
 ---
@@ -210,7 +210,7 @@ said about the field, and docz ignores it. Compared with the other ways:
 | Way | What it costs |
 | --- | --- |
 | A type named `archived` | The document loses its real type, and with it its ID prefix, sections, and statuses. An ADR stops being an ADR |
-| A status | Each type has its own list, and the last real status is lost: was it Accepted or Rejected? |
+| A status | The last real status is lost: was it Accepted or Rejected? And `docz init` writes each type's list into `.docz.yaml`, so every existing repository has to add `Archived` to every type before `docz status set` and `docz validate` accept it |
 | **A frontmatter field** | Nothing is lost. It needs a field in `Frontmatter`, a column, and a filter in search |
 | A directory | Works for plain markdown too, which has no frontmatter. A moved document breaks the links to it |
 
@@ -296,11 +296,15 @@ now.
   still see (finding 7).
 - b. One for both. Simpler, and it forces the same answer on both.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 2. What is the default for an archived repository?
 
 - **a. Keep it, with the notice.** *(recommendation)* What happens today,
   plus the notice. Old documents are often still worth reading.
 - b. Hide it.
+
+> **Resolved 2026-12-28: (a).**
 
 ### 3. What is the default for a removed repository?
 
@@ -313,12 +317,16 @@ Issue #271 suggests keeping it readable by default.
   private one stays readable under a rule its owner can no longer change.
 - c. Keep the public ones and hide the private ones.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 4. What are the three values called?
 
 - **a. `keep`, `hide`, and `remove`.** *(recommendation)* Each says what
   happens, and either setting can have any of them as its default.
 - b. `default`, `hidden`, and `remove`, as in the issue. `default` stops
   being true once the two settings have different defaults.
+
+> **Resolved 2026-12-28: (a).**
 
 ### 5. Who chooses?
 
@@ -329,6 +337,8 @@ Issue #271 suggests keeping it readable by default.
   stored and shown.
 - c. An admin only, on the page.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 6. When does `remove` delete?
 
 - a. At once.
@@ -336,6 +346,8 @@ Issue #271 suggests keeping it readable by default.
   *(recommendation)* A mistake on GitHub can be undone without losing the
   Confluence state or anything else that an ingest does not bring back.
 - c. Only when an admin presses Remove, so the setting just offers it.
+
+> **Resolved 2026-12-28: (b).**
 
 ### 7. What happens to a repository deleted because it was archived?
 
@@ -347,6 +359,8 @@ It is still visible to the App (finding 6).
 - b. The check leaves archived repositories out altogether, and an admin
   cannot see that they exist.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 8. What should a repository that becomes private do?
 
 - **a. Hide at once if it has no `access:` block, until it has one.**
@@ -354,12 +368,22 @@ It is still visible to the App (finding 6).
 - b. Hide it whatever its config says, until the next ingest.
 - c. Leave it, as today.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 9. How is one document archived?
 
 - **a. `archived: true` in its frontmatter, and a list of directories in
   `.docz.yaml` for files without any.** *(recommendation)*
 - b. The frontmatter field only.
 - c. A type named `archived`, as in the issue (finding 9 has the cost).
+- d. A status named `Archived` on every type. `docz status set`, the index
+  table, and the status filter in search work with it as they are.
+  Finding 9 has the cost.
+
+> **Resolved 2026-12-28: (a).** Option d was asked about and weighed. A status says
+> where a decision stands, and archived says whether to show it, so a
+> document can need both. A command such as `docz archive <id>` can set the
+> field, and lists show "Archived" beside the status.
 
 ### 10. How does search treat what is archived?
 
@@ -370,12 +394,16 @@ It is still visible to the App (finding 6).
 - b. The parameter covers both, and both are left out by default.
 - c. Both stay in, and a filter takes them out.
 
+> **Resolved 2026-12-28: (a).**
+
 ### 11. What about versions and diffs?
 
 - **a. An issue of its own, and a "History on GitHub" link until then.**
   *(recommendation)*
 - b. Its own investigation now.
 - c. Drop it.
+
+> **Resolved 2026-12-28: (a).**
 
 <!--docz:open-questions:end-->
 
