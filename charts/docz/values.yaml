@@ -217,6 +217,15 @@ api:
     # Empty → 5s.
     ingestDebounce: ""
 
+  # -- What docz-api does when something happens to a repository on GitHub.
+  repos:
+    # -- What becomes of a public repository that is made private and whose
+    # `.docz.yaml` does not say who may read it (REPOS_ON_PRIVATE). `hide`
+    # takes it out of the directory, search, and MCP, deletes nothing, and
+    # shows it again after its next ingest. `keep` goes on serving its last
+    # ingest to everyone who could read it before.
+    onPrivate: hide
+
   # -- Confluence export (DESIGN-0021, IMPL-0024). Off while `site` is empty.
   # Setting it turns the export on: the chart then renders the
   # CONFLUENCE_* env and requires the `confluence-api-token` Secret key

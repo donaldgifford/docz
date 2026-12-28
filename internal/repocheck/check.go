@@ -4,8 +4,10 @@
 // to miss. A check compares what the App can see with what docz-api serves,
 // reads the config of the rest, and records what it finds for the ingest page.
 //
-// A check runs only when an admin asks. It ingests nothing, opens no document,
-// and deletes no content.
+// A check runs only when an admin asks. It opens no document and deletes no
+// content, and it ingests nothing it finds. The one ingest it asks for is of a
+// repository docz-api serves already and that was made private or public since,
+// because who may read it has to be judged again (INV-0042).
 package repocheck
 
 import (
@@ -53,7 +55,7 @@ type Store interface {
 	ListTrackedRepos(ctx context.Context) ([]store.ListTrackedReposRow, error)
 	RecordChecked(ctx context.Context, started time.Time, r *store.CheckedRepo) error
 	DropChecked(ctx context.Context, started time.Time, owner, name string) error
-	RecordSeen(ctx context.Context, started time.Time, repos []store.SeenRepo, hiddenMessage string) error
+	RecordSeen(ctx context.Context, started time.Time, repos []store.SeenRepo, hiddenMessage string) ([]store.ListVisibilityChangesRow, error)
 	RecordMissing(
 		ctx context.Context, started time.Time, repoID int64, message string, evidence bool, now time.Time,
 	) (time.Time, error)
@@ -86,11 +88,19 @@ type Service struct {
 	app   App
 	open  func(installationID int64) (Installation, error)
 	now   func() time.Time
+	enq   queue.Enqueuer // nil when nothing re-ingests
 }
 
 // NewService builds a Service. open gives the client for one installation.
 func NewService(st Store, app App, open func(installationID int64) (Installation, error)) *Service {
 	return &Service{store: st, app: app, open: open, now: time.Now}
+}
+
+// WithIngests makes a check re-ingest a served repository whose visibility
+// changed.
+func (s *Service) WithIngests(enq queue.Enqueuer) *Service {
+	s.enq = enq
+	return s
 }
 
 // Run runs the check an admin asked for, and nothing when there is none. It
@@ -311,10 +321,29 @@ func (c *check) compare(ctx context.Context, src *source, registered map[string]
 		}
 		untracked = append(untracked, r)
 	}
-	if err := c.store.RecordSeen(ctx, c.started, seen, visibleAgainMessage); err != nil {
+	changed, err := c.store.RecordSeen(ctx, c.started, seen, visibleAgainMessage)
+	if err != nil {
 		return err
 	}
+	c.reingest(ctx, changed)
 	return c.probe(ctx, src, untracked)
+}
+
+// reingest asks for an ingest of each repository whose visibility changed. One
+// that cannot be queued is logged and found again by the next check, since what
+// was recorded about it stands.
+func (c *check) reingest(ctx context.Context, changed []store.ListVisibilityChangesRow) {
+	if c.enq == nil {
+		return
+	}
+	for _, r := range changed {
+		if err := c.enq.EnqueueIngest(ctx, &queue.IngestJob{
+			InstallationID: r.InstallationID, Owner: r.Owner, Name: r.Name, Reason: "visibility",
+		}); err != nil {
+			slog.WarnContext(ctx, "could not queue the ingest of a repository whose visibility changed",
+				"check", c.id, "repo", r.Owner+"/"+r.Name, "err", err)
+		}
+	}
 }
 
 // batch is one answered request for configs.

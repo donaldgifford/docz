@@ -31,6 +31,8 @@ var (
 type RepoFetcher interface {
 	// FetchHead returns the config and the file listing at HEAD, or an error
 	// wrapping ErrNoManifest or ErrEmptyRepository when there is no docz content.
+	// With ErrNoManifest it may still return the head, which says whether the
+	// repository is private.
 	FetchHead(ctx context.Context, owner, name string) (*RepoHead, error)
 	// FetchFiles reads the files head's config asks for. It is separate so that
 	// a config docz-api refuses costs no file reads.

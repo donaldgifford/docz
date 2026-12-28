@@ -73,7 +73,7 @@ func (c *Client) FetchHead(ctx context.Context, owner, name string) (*ingest.Rep
 
 	cfg, ok := findFile(head.Files, doczConfigFile)
 	if !ok {
-		return nil, fmt.Errorf("%s/%s: %w", owner, name, ingest.ErrNoManifest)
+		return head, fmt.Errorf("%s/%s: %w", owner, name, ingest.ErrNoManifest)
 	}
 	if head.ConfigYAML, err = c.fetchBlob(ctx, owner, name, cfg.SHA); err != nil {
 		return nil, fmt.Errorf("fetch %s: %w", doczConfigFile, err)

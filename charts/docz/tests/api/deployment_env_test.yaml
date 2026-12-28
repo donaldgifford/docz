@@ -108,6 +108,34 @@ tests:
                 name: RELEASE-NAME-docz-meilisearch
                 key: MEILI_API_KEY
 
+  - it: hides a repository that was made private by default
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: REPOS_ON_PRIVATE
+            value: "hide"
+
+  - it: keeps a repository that was made private when asked to
+    set:
+      api:
+        repos:
+          onPrivate: keep
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: REPOS_ON_PRIVATE
+            value: "keep"
+
+  - it: refuses an unknown api.repos.onPrivate
+    set:
+      api:
+        repos:
+          onPrivate: remove
+    asserts:
+      - failedTemplate: {}
+
   - it: omits the optional tuning env vars when unset
     asserts:
       - notContains:

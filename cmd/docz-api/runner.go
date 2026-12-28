@@ -75,7 +75,10 @@ func newWorker(
 	if err != nil {
 		return nil, err
 	}
-	return worker.WithOutcomes(st).WithChecker(checker), nil
+	if cfg.Repos.OnPrivate == config.RepoKeep {
+		worker.KeepPrivatized()
+	}
+	return worker.WithOutcomes(st).WithChecker(checker.WithIngests(queueClient)), nil
 }
 
 // newChecker builds the service that looks for missed repositories. It runs only

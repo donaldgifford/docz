@@ -156,8 +156,11 @@ successful ingest (`UpsertRepo`) clears the column.
 - `GetRepo` still returns a hidden row: the webhook and the worker need it.
 - **`repo_ingests`** is a report of where each repository's ingest stands, for
   the admin page. The worker writes it (`internal/queue/outcome.go`): a failed
-  write is logged and never fails the ingest, and nothing reads it to decide
-  access. A repository nobody has seen a docz config in gets no row
+  write is logged and never fails the ingest. One column decides something:
+  `private`, the visibility last recorded. `RecordIngest` hides a repository
+  recorded as public that is private now, in the same transaction, when the
+  outcome sets `IfPrivatized` (INV-0042). A check must not overwrite `private`,
+  or the ingest it queues sees no change. A repository nobody has seen a docz config in gets no row
   (`RecordIngest` with a nil `Config`).
 - Only a `ConfigError`'s text is stored as it is. Every other error becomes a
   reason and a fixed sentence, because the raw text can hold a query or an
