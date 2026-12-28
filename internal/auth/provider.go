@@ -33,5 +33,6 @@ type Identity struct {
 	Subject  string   // stable per-provider user id
 	Email    string   // may be empty when the provider exposes none
 	Login    string   // GitHub login; empty for OIDC providers
+	Name     string   // an OIDC username, to show and never to decide access: its holder may be able to change it
 	Groups   []string // OIDC group/role claims; nil for GitHub OAuth
 }

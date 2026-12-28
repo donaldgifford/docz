@@ -97,6 +97,26 @@ describe("session menu", () => {
     ).toBeInTheDocument();
   });
 
+  it("prefers an OIDC username to the email and the subject", async () => {
+    server.use(
+      http.get("*/api/v1/auth/session", () =>
+        HttpResponse.json({
+          provider: "keycloak",
+          subject: "0b9f6c1e",
+          via: "cookie",
+          scopes: ["public:read"],
+          name: "octocat",
+          email: "dev@example.com",
+        }),
+      ),
+    );
+    mountAt("/repos");
+
+    expect(
+      await screen.findByRole("button", { name: "Account: octocat" }),
+    ).toBeInTheDocument();
+  });
+
   it("offers Sign in when there is no session", async () => {
     server.use(
       http.get("*/api/v1/auth/session", () =>

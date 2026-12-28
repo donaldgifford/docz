@@ -279,3 +279,27 @@ func TestAudit(t *testing.T) { //nolint:paralleltest // replaces the default log
 		}
 	}
 }
+
+func TestCallerName(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		who  auth.Identity
+		want string
+	}{
+		{"a GitHub login", auth.Identity{Subject: "42", Login: "octocat", Email: "a@example.com"}, "octocat"},
+		{"an OIDC username", auth.Identity{Subject: "0b9f", Name: "octocat", Email: "a@example.com"}, "octocat"},
+		{"an email", auth.Identity{Subject: "0b9f", Email: "a@example.com"}, "a@example.com"},
+		{"nothing but a subject", auth.Identity{Subject: "0b9f"}, "0b9f"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			ctx := session.ContextWithSession(t.Context(), &session.Session{Identity: tt.who})
+			r := httptest.NewRequestWithContext(ctx, http.MethodGet, "/", http.NoBody)
+			if got := callerName(r); got != tt.want {
+				t.Errorf("callerName() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

@@ -1600,6 +1600,12 @@ components:
         login:
           type: string
           description: GitHub login; omitted for OIDC providers.
+        name:
+          type: string
+          description: |
+            The OIDC username (`preferred_username`), to show in place of the
+            subject. docz-api makes no access decision with it. Omitted for
+            GitHub, for a bearer token, and when the issuer sends none.
         groups:
           type: array
           description: |

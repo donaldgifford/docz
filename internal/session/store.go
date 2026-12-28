@@ -100,6 +100,7 @@ type sessionData struct {
 	Subject   string    `json:"subject"`
 	Email     string    `json:"email"`
 	Login     string    `json:"login"`
+	Name      string    `json:"name,omitempty"`
 	Groups    []string  `json:"groups"`
 	IssuedAt  time.Time `json:"issued_at"`
 	ExpiresAt time.Time `json:"expires_at"`
@@ -137,6 +138,7 @@ func (s *Store) Issue(ctx context.Context, identity *auth.Identity) (string, err
 		Subject:   identity.Subject,
 		Email:     identity.Email,
 		Login:     identity.Login,
+		Name:      identity.Name,
 		Groups:    identity.Groups,
 		IssuedAt:  now,
 		ExpiresAt: now.Add(s.ttl),
@@ -174,6 +176,7 @@ func (s *Store) Lookup(ctx context.Context, sessionID string) (Session, error) {
 			Subject:  data.Subject,
 			Email:    data.Email,
 			Login:    data.Login,
+			Name:     data.Name,
 			Groups:   data.Groups,
 		},
 	}, nil

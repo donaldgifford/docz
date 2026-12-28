@@ -250,7 +250,8 @@ func after(ctx context.Context) (context.Context, context.CancelFunc) {
 // callerName is how the page names whoever asked for a check.
 func callerName(r *http.Request) string {
 	sess, _ := session.FromContext(r.Context())
-	for _, name := range []string{sess.Identity.Login, sess.Identity.Email, sess.Identity.Subject} {
+	who := sess.Identity
+	for _, name := range []string{who.Login, who.Name, who.Email, who.Subject} {
 		if name != "" {
 			return name
 		}
