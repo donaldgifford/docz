@@ -480,8 +480,12 @@ func TestFetchErrorsWithoutConfig(t *testing.T) {
 	}
 	c := &Client{gh: gh}
 
-	if _, err := fetchAll(t.Context(), c, "acme", "platform"); !errors.Is(err, ingest.ErrNoManifest) {
-		t.Fatalf("Fetch without .docz.yaml = %v, want ErrNoManifest", err)
+	head, err := c.FetchHead(t.Context(), "acme", "platform")
+	if !errors.Is(err, ingest.ErrNoManifest) {
+		t.Fatalf("FetchHead without .docz.yaml = %v, want ErrNoManifest", err)
+	}
+	if head == nil {
+		t.Error("FetchHead without .docz.yaml returns no head, want one that says whether the repository is private")
 	}
 }
 

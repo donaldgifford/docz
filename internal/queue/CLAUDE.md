@@ -41,7 +41,10 @@ and an exhausted task blocked every future trigger for that repo. INV-0007
   recorded.
 - **Every attempt's end is recorded** in `repo_ingests` (`outcome.go`,
   IMPL-0035 Phase 4) for docz-site's Ingest status page. A `ConfigError` is
-  not retried, since only a new commit can fix one. A failed attempt with
+  not retried, since only a new commit can fix one, unless its outcome could not
+  be written: that write is also what hides a repository that was made private
+  and names no reader (`IfPrivatized`; `KeepPrivatized` is
+  `REPOS_ON_PRIVATE=keep`). A failed attempt with
   retries left goes back to `queued` and keeps its reason, and the last one
   is `failed`. A click on Ingest during that wait joins the scheduled retry
   and does not bring it forward. `check.go` runs the check for missed

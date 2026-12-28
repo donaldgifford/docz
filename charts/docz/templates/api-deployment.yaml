@@ -173,6 +173,8 @@ spec:
             - name: INGEST_DEBOUNCE
               value: {{ . | quote }}
             {{- end }}
+            - name: REPOS_ON_PRIVATE
+              value: {{ .Values.api.repos.onPrivate | quote }}
             {{- with .Values.api.confluence }}
             {{- if .site }}
             # Confluence export (DESIGN-0021): on only while a site is set.

@@ -61,6 +61,10 @@ type IngestOutcome struct {
 	Reason         IngestReason
 	Message        string
 	Config         *ConfigFacts
+	// IfPrivatized, when set, hides the repository if Config says it is private
+	// and it was last recorded as public, and is then put before Message. It is
+	// for an attempt whose config names nobody who may read it (INV-0042).
+	IfPrivatized string
 }
 
 // RecordIngest writes where a repository's ingest stands. Without config facts
@@ -75,7 +79,8 @@ func (s *Store) RecordIngest(ctx context.Context, o *IngestOutcome) error {
 		Reason:         string(o.Reason),
 		Message:        clip(o.Message),
 	}
-	if c := o.Config; c != nil {
+	c := o.Config
+	if c != nil {
 		params.Warnings = jsonStringsOrNull(c.Warnings)
 		if params.Warnings == nil {
 			params.Warnings = []byte("[]")
@@ -85,7 +90,19 @@ func (s *Store) RecordIngest(ctx context.Context, o *IngestOutcome) error {
 		params.Visible = pgtype.Bool{Bool: true, Valid: true}
 		params.ConfigSha = pgtype.Text{String: c.SHA, Valid: true}
 	}
-	if err := s.q.UpsertRepoIngest(ctx, params); err != nil {
+	err := s.inTx(ctx, func(q *Queries) error {
+		if o.IfPrivatized != "" && c != nil && c.Private {
+			hidden, err := q.HidePrivatizedRepo(ctx, HidePrivatizedRepoParams{Owner: o.Owner, Name: o.Name})
+			if err != nil {
+				return err
+			}
+			if hidden > 0 {
+				params.Message = clip(o.IfPrivatized + "\n\n" + o.Message)
+			}
+		}
+		return q.UpsertRepoIngest(ctx, params)
+	})
+	if err != nil {
 		return fmt.Errorf("record ingest of %s/%s: %w", o.Owner, o.Name, err)
 	}
 	return nil

@@ -3,14 +3,19 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
-## [unreleased]
+## [2.9.1] - 2026-12-28
+
+### Bug Fixes
+
+- *(ingest)* Hide a repository that was made private
 
 ### Documentation
 
-- *(investigation)* INV-0042, archived and removed repositories
-- *(investigation)* Settle INV-0042's open questions
-- *(investigation)* Confirm that a repository made private stays readable
-- *(investigation)* Say when a repository made private is hidden
+- Say what happens to a repository made private
+
+### Miscellaneous Tasks
+
+- *(chart)* Bump docz to 1.7.1 for 2.9.1
 
 ## [2.9.0] - 2026-12-28
 

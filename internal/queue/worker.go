@@ -60,6 +60,8 @@ type Worker struct {
 	exporter Exporter
 	checker  Checker         // nil when nothing runs checks
 	outcomes OutcomeRecorder // nil when outcomes are not recorded
+
+	keepPrivatized bool
 }
 
 // queueWeights serves ingest twice as often as the others, so neither an export
@@ -97,6 +99,14 @@ func NewWorker(redisURL string, concurrency int, ing Ingestor, exp Exporter) (*W
 // from one that never had any. Call it before Start.
 func (w *Worker) WithOutcomes(r OutcomeRecorder) *Worker {
 	w.outcomes = r
+	return w
+}
+
+// KeepPrivatized makes the worker go on serving a repository that was made
+// private and whose config does not let docz-api ingest it. Without it, such a
+// repository is hidden from readers (INV-0042). Call it before Start.
+func (w *Worker) KeepPrivatized() *Worker {
+	w.keepPrivatized = true
 	return w
 }
 
@@ -152,14 +162,14 @@ func (w *Worker) handleIngest(ctx context.Context, task *asynq.Task) error {
 	res, err := w.ingestor.Run(ctx, job.InstallationID, job.Owner, job.Name)
 	if err != nil {
 		last := isLastAttempt(ctx)
-		if w.finishWithoutIngest(ctx, job, err, last) {
+		if w.finishWithoutIngest(ctx, job, res.Config, err, last) {
 			telemetry.ObserveIngest(job.Reason, "skipped", time.Since(start))
 			return nil
 		}
 		if errors.Is(err, ErrEmptyRepository) {
 			// Not a failure yet: asynq retries it and logIngestFailure reports the
 			// attempt. The job is counted once, when it ends.
-			w.recordNoConfig(ctx, job, w.registered(ctx, job))
+			w.recordNoConfig(ctx, job, nil, w.registered(ctx, job))
 			return fmt.Errorf("ingest %s: %w", job.repoLabel(), err)
 		}
 
@@ -170,15 +180,7 @@ func (w *Worker) handleIngest(ctx context.Context, task *asynq.Task) error {
 		span.RecordError(err)
 		span.SetStatus(codes.Error, err.Error())
 		telemetry.ObserveIngest(job.Reason, "failure", time.Since(start))
-		outcome := failureOutcome(err, last, time.Now())
-		outcome.Config = res.Config
-		w.record(ctx, job, outcome)
-		var cfgErr *ConfigError
-		if errors.As(err, &cfgErr) {
-			// The same file fails the same way. The push that fixes it enqueues.
-			return fmt.Errorf("ingest %s: %w: %w", job.repoLabel(), asynq.SkipRetry, err)
-		}
-		return fmt.Errorf("ingest %s: %w", job.repoLabel(), err)
+		return w.recordFailure(ctx, job, res.Config, err, last)
 	}
 
 	telemetry.ObserveIngest(job.Reason, "success", time.Since(start))
@@ -259,12 +261,34 @@ func observeExport(reason string, res *export.Result, d time.Duration) {
 	}
 }
 
+// recordFailure records an attempt that failed and returns the error asynq gets.
+// A refused config is not retried, since the same file fails the same way and
+// the push that fixes it enqueues. One whose outcome could not be written is,
+// because that write may have to hide the repository.
+func (w *Worker) recordFailure(
+	ctx context.Context, job *IngestJob, facts *store.ConfigFacts, err error, last bool,
+) error {
+	outcome := failureOutcome(err, last, time.Now())
+	outcome.Config = facts
+	var cfgErr *ConfigError
+	refused := errors.As(err, &cfgErr)
+	if refused {
+		outcome.IfPrivatized = w.ifPrivatized()
+	}
+	if recorded := w.record(ctx, job, outcome); refused && recorded {
+		return fmt.Errorf("ingest %s: %w: %w", job.repoLabel(), asynq.SkipRetry, err)
+	}
+	return fmt.Errorf("ingest %s: %w", job.repoLabel(), err)
+}
+
 // finishWithoutIngest reports whether err ends the job with nothing ingested
 // and nothing wrong (INV-0041), and logs why. A missing manifest does so at
 // once, since the push that adds one enqueues the repository again. An empty
 // repository does so only on the last attempt: its first push tends to follow
 // within the retries, and until then the job stays alive to catch it.
-func (w *Worker) finishWithoutIngest(ctx context.Context, job *IngestJob, err error, last bool) bool {
+func (w *Worker) finishWithoutIngest(
+	ctx context.Context, job *IngestJob, facts *store.ConfigFacts, err error, last bool,
+) bool {
 	attrs := []any{"repo", job.repoLabel(), "reason", job.Reason}
 	registered := w.registered(ctx, job)
 
@@ -275,11 +299,11 @@ func (w *Worker) finishWithoutIngest(ctx context.Context, job *IngestJob, err er
 		} else {
 			slog.InfoContext(ctx, "repository has no .docz.yaml; nothing to ingest", attrs...)
 		}
-		w.recordNoConfig(ctx, job, registered)
+		w.recordNoConfig(ctx, job, facts, registered)
 		return true
 	case errors.Is(err, ErrEmptyRepository) && last:
 		slog.InfoContext(ctx, "repository is still empty; nothing to ingest", attrs...)
-		w.recordNoConfig(ctx, job, registered)
+		w.recordNoConfig(ctx, job, facts, registered)
 		return true
 	default:
 		return false

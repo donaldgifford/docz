@@ -27,6 +27,8 @@ func (h *Handler) route(ctx context.Context, payload any) error {
 		return h.handleInstallationRepos(ctx, ev)
 	case *github.PushEvent:
 		return h.handlePush(ctx, ev)
+	case *github.RepositoryEvent:
+		return h.handleRepository(ctx, ev)
 	case *github.ReleaseEvent:
 		logRelease(ev)
 		return nil
@@ -75,6 +77,32 @@ func (h *Handler) handleInstallationRepos(ctx context.Context, ev *github.Instal
 		slog.Debug("ignoring installation_repositories action", "action", action)
 		return nil
 	}
+}
+
+// handleRepository re-ingests a registered repository that was made private or
+// public, so that who may read it is judged again (INV-0042). An App gets this
+// event only if it subscribes to it; without it, the next ingest or check finds
+// the same.
+func (h *Handler) handleRepository(ctx context.Context, ev *github.RepositoryEvent) error {
+	action := ev.GetAction()
+	if action != "privatized" && action != "publicized" {
+		slog.DebugContext(ctx, "ignoring repository action", "action", action)
+		return nil
+	}
+	owner, name := ev.GetRepo().GetOwner().GetLogin(), ev.GetRepo().GetName()
+	repo, err := h.store.GetRepo(ctx, owner, name)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("get repo %s/%s: %w", owner, name, err)
+	}
+	if err := h.enq.EnqueueIngest(ctx, &queue.IngestJob{
+		InstallationID: repo.InstallationID, Owner: owner, Name: name, Reason: "visibility",
+	}); err != nil {
+		return fmt.Errorf("enqueue ingest for %s/%s: %w", owner, name, err)
+	}
+	return nil
 }
 
 // handlePush enqueues a re-ingest when a push targets the default branch and

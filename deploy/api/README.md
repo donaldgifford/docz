@@ -187,6 +187,12 @@ Subscribe to:
   paths are ignored.
 - **Release** — received and logged only today; reserved for the future versions
   feature.
+- **Repository** — when a registered repository is made private or public, it is
+  ingested again, so who may read it is judged at once. A repository that was
+  public, is private now, and does not name a scope under `access:` is hidden
+  from every reader (`REPOS_ON_PRIVATE=keep` goes on serving it). Without this
+  event the same happens at its next ingest, or when an admin checks for missed
+  repositories. Other actions are ignored.
 
 **Installation** and **Installation repositories** events are delivered to every
 GitHub App automatically (no checkbox): installing the app or adding repos to an

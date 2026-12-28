@@ -14,6 +14,7 @@ import (
 
 	"github.com/donaldgifford/docz/v2/internal/githubapp"
 	"github.com/donaldgifford/docz/v2/internal/githubapp/githubtest"
+	"github.com/donaldgifford/docz/v2/internal/queue"
 	"github.com/donaldgifford/docz/v2/internal/store"
 )
 
@@ -33,7 +34,8 @@ type memStore struct {
 	checked  map[string]store.CheckedRepo
 	dropped  []string
 	seen     []int64
-	missing  map[int64]string // the message by repository id
+	changed  []store.ListVisibilityChangesRow // what RecordSeen answers
+	missing  map[int64]string                 // the message by repository id
 	hidden   []string
 	status   store.CheckStatus
 	message  string
@@ -88,12 +90,14 @@ func (m *memStore) DropChecked(_ context.Context, _ time.Time, owner, name strin
 	return m.fail
 }
 
-func (m *memStore) RecordSeen(_ context.Context, _ time.Time, repos []store.SeenRepo, _ string) error {
+func (m *memStore) RecordSeen(
+	_ context.Context, _ time.Time, repos []store.SeenRepo, _ string,
+) ([]store.ListVisibilityChangesRow, error) {
 	for _, r := range repos {
 		m.seen = append(m.seen, r.ID)
 		delete(m.since, r.ID)
 	}
-	return m.fail
+	return m.changed, m.fail
 }
 
 func (m *memStore) RecordMissing(
@@ -201,6 +205,37 @@ func TestCheckRecordsUntrackedRepositories(t *testing.T) {
 	for _, r := range gh.Requests() {
 		if strings.Contains(r, "served") || strings.Contains(r, "Served") {
 			t.Errorf("read a registered repository: %s", r)
+		}
+	}
+}
+
+// recordingQueue is the queue a check re-ingests through.
+type recordingQueue struct {
+	jobs []queue.IngestJob
+	err  error
+}
+
+func (q *recordingQueue) EnqueueIngest(_ context.Context, job *queue.IngestJob) error {
+	q.jobs = append(q.jobs, *job)
+	return q.err
+}
+
+func TestCheckReingestsChangedVisibility(t *testing.T) {
+	t.Parallel()
+
+	for _, fail := range []error{nil, errors.New("redis down")} {
+		gh := githubtest.New(t)
+		gh.Install(1, "acme").Repos["served"] = &githubtest.Repo{Private: true}
+		st := newMemStore(registeredRow(7, "served"))
+		st.changed = []store.ListVisibilityChangesRow{{Owner: "acme", Name: "served", InstallationID: 1}}
+		q := &recordingQueue{err: fail}
+
+		if err := newService(t, gh, st).WithIngests(q).Run(t.Context()); err != nil {
+			t.Fatalf("Run: %v", err)
+		}
+		want := []queue.IngestJob{{InstallationID: 1, Owner: "acme", Name: "served", Reason: "visibility"}}
+		if !slices.Equal(q.jobs, want) || st.status != store.CheckSucceeded {
+			t.Errorf("queue error %v: jobs = %+v, check %s, want %+v and succeeded", fail, q.jobs, st.status, want)
 		}
 	}
 }

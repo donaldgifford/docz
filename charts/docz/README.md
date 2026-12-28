@@ -1,6 +1,6 @@
 # docz
 
-![Version: 1.7.0](https://img.shields.io/badge/Version-1.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.9.0](https://img.shields.io/badge/AppVersion-2.9.0-informational?style=flat-square)
+![Version: 1.7.1](https://img.shields.io/badge/Version-1.7.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.9.1](https://img.shields.io/badge/AppVersion-2.9.1-informational?style=flat-square)
 
 Helm chart for docz — docz-api, docz-site, and their backends in one release
 
@@ -47,7 +47,7 @@ attestations, Build L2).
 
 ```bash
 helm install docz oci://ghcr.io/donaldgifford/charts/docz \
-  --version 1.7.0 \
+  --version 1.7.1 \
   --namespace docz \
   --create-namespace \
   -f values.yaml
@@ -85,8 +85,8 @@ search:
 
 - Kubernetes 1.28+ and Helm 3.14+ or 4.x (OCI support)
 - A [GitHub App](https://docs.github.com/en/apps/creating-github-apps) with
-  Contents (Read) and Metadata (Read), subscribed to `push` and `release`,
-  with a generated private key and webhook secret
+  Contents (Read) and Metadata (Read), subscribed to `push`, `release`,
+  and `repository`, with a generated private key and webhook secret
 - For login, an OAuth client (the GitHub App's own or a separate OAuth app),
   or an Okta or Keycloak OIDC **confidential** client
 
@@ -353,10 +353,10 @@ The backing services are renamed from `<release>-docz-api-<service>` to
 cosign verify \
   --certificate-identity-regexp '^https://github.com/donaldgifford/docz/.+' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  ghcr.io/donaldgifford/charts/docz:1.7.0
+  ghcr.io/donaldgifford/charts/docz:1.7.1
 
 gh attestation verify \
-  oci://ghcr.io/donaldgifford/charts/docz:1.7.0 \
+  oci://ghcr.io/donaldgifford/charts/docz:1.7.1 \
   --owner donaldgifford
 ```
 
@@ -368,7 +368,7 @@ gh attestation verify \
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| api | object | `{"affinity":{},"authz":{"cacheTtl":"","scopeMap":{}},"autoscaling":{"enabled":false,"maxReplicas":3,"minReplicas":1,"targetCPUUtilizationPercentage":80,"targetMemoryUtilizationPercentage":0},"config":{"appId":"","authRedirectBase":"","githubApiBase":"","githubOAuthClientID":"","ingestDebounce":"","keycloakClientID":"","keycloakIssuer":"","keycloakScopes":"","logFormat":"json","logLevel":"info","oktaClientID":"","oktaIssuer":"","oktaScopes":"","port":8080,"sessionTTL":""},"confluence":{"email":"","site":"","spaces":[]},"extraEnv":[],"extraVolumeMounts":[],"extraVolumes":[],"httpRoute":{"annotations":{},"enabled":false,"hostnames":[],"parentRefs":[],"rules":[]},"image":{"pullPolicy":"IfNotPresent","repository":"ghcr.io/donaldgifford/docz-api","tag":""},"ingress":{"annotations":{},"className":"","enabled":false,"hosts":[],"tls":[]},"livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":15},"mcp":{"enabled":false,"issuer":"","rateLimit":120,"siteUrl":"","trustedIssuers":[]},"nodeSelector":{},"otel":{"serviceName":"docz-api"},"podAnnotations":{},"podLabels":{},"podSecurityContext":{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}},"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"replicaCount":1,"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"revisionHistoryLimit":3,"secrets":{"confluenceApiToken":"","create":true,"existingSecret":"","keycloakClientSecret":"","oauthClientSecret":"","oauthSigningKey":"","oktaClientSecret":"","privateKey":"","privateKeyAsFile":true,"sessionSecret":"","webhookSecret":""},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"service":{"port":80,"type":"ClusterIP"},"serviceAccount":{"annotations":{},"create":true,"name":""},"tolerations":[]}` | docz-api: the server. Always installed. |
+| api | object | `{"affinity":{},"authz":{"cacheTtl":"","scopeMap":{}},"autoscaling":{"enabled":false,"maxReplicas":3,"minReplicas":1,"targetCPUUtilizationPercentage":80,"targetMemoryUtilizationPercentage":0},"config":{"appId":"","authRedirectBase":"","githubApiBase":"","githubOAuthClientID":"","ingestDebounce":"","keycloakClientID":"","keycloakIssuer":"","keycloakScopes":"","logFormat":"json","logLevel":"info","oktaClientID":"","oktaIssuer":"","oktaScopes":"","port":8080,"sessionTTL":""},"confluence":{"email":"","site":"","spaces":[]},"extraEnv":[],"extraVolumeMounts":[],"extraVolumes":[],"httpRoute":{"annotations":{},"enabled":false,"hostnames":[],"parentRefs":[],"rules":[]},"image":{"pullPolicy":"IfNotPresent","repository":"ghcr.io/donaldgifford/docz-api","tag":""},"ingress":{"annotations":{},"className":"","enabled":false,"hosts":[],"tls":[]},"livenessProbe":{"httpGet":{"path":"/healthz","port":"http"},"initialDelaySeconds":5,"periodSeconds":15},"mcp":{"enabled":false,"issuer":"","rateLimit":120,"siteUrl":"","trustedIssuers":[]},"nodeSelector":{},"otel":{"serviceName":"docz-api"},"podAnnotations":{},"podLabels":{},"podSecurityContext":{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}},"readinessProbe":{"httpGet":{"path":"/readyz","port":"http"},"initialDelaySeconds":5,"periodSeconds":10},"replicaCount":1,"repos":{"onPrivate":"hide"},"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"revisionHistoryLimit":3,"secrets":{"confluenceApiToken":"","create":true,"existingSecret":"","keycloakClientSecret":"","oauthClientSecret":"","oauthSigningKey":"","oktaClientSecret":"","privateKey":"","privateKeyAsFile":true,"sessionSecret":"","webhookSecret":""},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true},"service":{"port":80,"type":"ClusterIP"},"serviceAccount":{"annotations":{},"create":true,"name":""},"tolerations":[]}` | docz-api: the server. Always installed. |
 | api.affinity | object | `{}` | Affinity rules |
 | api.authz | object | `{"cacheTtl":"","scopeMap":{}}` | Scoped access (DESIGN-0023 §7), rendered whether or not MCP is on. |
 | api.authz.cacheTtl | string | `""` | How long a principal's allowed set is held in process (AUTHZ_CACHE_TTL). Empty keeps the binary's default (30s). |
@@ -430,6 +430,8 @@ gh attestation verify \
 | api.podLabels | object | `{}` | Pod labels |
 | api.podSecurityContext | object | `{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod security context. Defaults match the distroless `nonroot` image (UID/GID 65532) and drop to a RuntimeDefault seccomp profile. |
 | api.replicaCount | int | `1` | Number of replicas |
+| api.repos | object | `{"onPrivate":"hide"}` | What docz-api does when something happens to a repository on GitHub. |
+| api.repos.onPrivate | string | `"hide"` | What becomes of a public repository that is made private and whose `.docz.yaml` does not say who may read it (REPOS_ON_PRIVATE). `hide` takes it out of the directory, search, and MCP, deletes nothing, and shows it again after its next ingest. `keep` goes on serving its last ingest to everyone who could read it before. |
 | api.resources | object | `{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Container resource requests and limits |
 | api.revisionHistoryLimit | int | `3` | Number of old ReplicaSets retained for rollback. Defaults to 3 to keep the kubectl `get rs` view tidy; bump if you need more rollback headroom. Kubernetes default is 10. |
 | api.secrets | object | `{"confluenceApiToken":"","create":true,"existingSecret":"","keycloakClientSecret":"","oauthClientSecret":"","oauthSigningKey":"","oktaClientSecret":"","privateKey":"","privateKeyAsFile":true,"sessionSecret":"","webhookSecret":""}` | Application secrets. When `create` is true the chart renders a Secret from the plaintext values below. When `create` is false, `existingSecret` names a Secret you supply by any means (1Password Operator, External Secrets, sealed-secrets, `kubectl create secret`, ...) — the chart only references it by key, so the provider is entirely your choice.  The referenced Secret must carry these keys:    app-id                  always   webhook-secret          always   session-secret          unless auth.providers is "none"   private-key             when secrets.privateKeyAsFile is true, or the                           GitHub App key is not supplied out-of-band   oauth-client-secret     when `github`   is in auth.providers   okta-client-secret      when `okta`     is in auth.providers   keycloak-client-secret  when `keycloak` is in auth.providers   confluence-api-token    when api.confluence.site is set   oauth-signing-key       when api.mcp.enabled is true  Only the enabled providers' keys are referenced, so a github-only install needs no okta-client-secret, and a "none" install needs no login keys at all. |

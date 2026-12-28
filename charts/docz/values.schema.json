@@ -173,6 +173,15 @@
             }
           }
         },
+        "repos": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "onPrivate": {
+              "enum": ["hide", "keep"]
+            }
+          }
+        },
         "confluence": {
           "type": "object",
           "additionalProperties": false,

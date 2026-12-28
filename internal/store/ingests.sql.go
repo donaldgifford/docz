@@ -175,6 +175,29 @@ func (q *Queries) GetUnfinishedCheck(ctx context.Context) (RepoCheck, error) {
 	return i, err
 }
 
+const hidePrivatizedRepo = `-- name: HidePrivatizedRepo :execrows
+UPDATE repos r SET hidden_at = now()
+FROM repo_ingests i
+WHERE r.owner = $1 AND r.name = $2 AND r.hidden_at IS NULL
+  AND i.owner = r.owner AND i.name = r.name AND i.private = false
+`
+
+type HidePrivatizedRepoParams struct {
+	Owner string `json:"owner"`
+	Name  string `json:"name"`
+}
+
+// Hides a repository that was last recorded as public. It runs before the row is
+// written with what GitHub says now. One that was private when it was first
+// recorded, or that has no row, is left alone.
+func (q *Queries) HidePrivatizedRepo(ctx context.Context, arg HidePrivatizedRepoParams) (int64, error) {
+	result, err := q.db.Exec(ctx, hidePrivatizedRepo, arg.Owner, arg.Name)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const hideRepoByOwnerName = `-- name: HideRepoByOwnerName :many
 UPDATE repos SET hidden_at = COALESCE(hidden_at, now()) WHERE owner = $1 AND name = $2 RETURNING id
 `
@@ -382,6 +405,50 @@ func (q *Queries) ListTrackedRepos(ctx context.Context, arg ListTrackedReposPara
 	return items, nil
 }
 
+const listVisibilityChanges = `-- name: ListVisibilityChanges :many
+SELECT r.owner, r.name, r.installation_id
+FROM (SELECT unnest($1::bigint[]) AS id, unnest($2::boolean[]) AS private) s
+JOIN repos r ON r.id = s.id
+JOIN repo_ingests i ON i.owner = r.owner AND i.name = r.name
+WHERE i.private <> s.private AND i.updated_at < $3::timestamptz
+ORDER BY r.owner, r.name
+`
+
+type ListVisibilityChangesParams struct {
+	Ids          []int64            `json:"ids"`
+	Private      []bool             `json:"private"`
+	CheckStarted pgtype.Timestamptz `json:"check_started"`
+}
+
+type ListVisibilityChangesRow struct {
+	Owner          string `json:"owner"`
+	Name           string `json:"name"`
+	InstallationID int64  `json:"installation_id"`
+}
+
+// The registered repositories among @ids that are private now and were recorded
+// as public, or the other way round, unless an ingest since the check began
+// knows better.
+func (q *Queries) ListVisibilityChanges(ctx context.Context, arg ListVisibilityChangesParams) ([]ListVisibilityChangesRow, error) {
+	rows, err := q.db.Query(ctx, listVisibilityChanges, arg.Ids, arg.Private, arg.CheckStarted)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListVisibilityChangesRow{}
+	for rows.Next() {
+		var i ListVisibilityChangesRow
+		if err := rows.Scan(&i.Owner, &i.Name, &i.InstallationID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockIngestState = `-- name: LockIngestState :one
 SELECT state FROM repo_ingests WHERE owner = $1 AND name = $2 FOR UPDATE
 `
@@ -524,7 +591,7 @@ ON CONFLICT (owner, name) DO UPDATE SET
     reason        = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.reason ELSE i.reason END,
     message       = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.message ELSE i.message END,
     updated_at    = CASE WHEN i.state = 'not_visible' THEN now() ELSE i.updated_at END,
-    private       = EXCLUDED.private,
+    private       = COALESCE(i.private, EXCLUDED.private),
     archived      = EXCLUDED.archived,
     visible       = true,
     missing_since = NULL,
@@ -540,10 +607,11 @@ type MarkReposSeenParams struct {
 	CheckStarted  pgtype.Timestamptz `json:"check_started"`
 }
 
-// Registered repositories a check saw. The state of an ingest is the ingest's
-// to write, so only not_visible gives way: to ingested when the repository was
-// still served, and to not_ingested when it was hidden, because it takes an
-// ingest to show it again.
+// Registered repositories a check saw. A recorded visibility is kept: the ingest
+// that ListVisibilityChanges leads to has to see what it was. The state of an
+// ingest is the ingest's to write, so only not_visible gives way: to ingested
+// when the repository was still served, and to not_ingested when it was hidden,
+// because it takes an ingest to show it again.
 func (q *Queries) MarkReposSeen(ctx context.Context, arg MarkReposSeenParams) error {
 	_, err := q.db.Exec(ctx, markReposSeen,
 		arg.HiddenMessage,

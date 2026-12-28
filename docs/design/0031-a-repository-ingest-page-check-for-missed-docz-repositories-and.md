@@ -1002,6 +1002,12 @@ The rule from question 4 reaches them at their next ingest.
 
 > **Resolved 2026-12-24: (a).**
 
+*Changed 2026-12-28 for one case
+([issue #273](https://github.com/donaldgifford/docz/issues/273)): a repository
+docz-api recorded as public that is made private later is hidden, unless
+`api.repos.onPrivate` is `keep`. One that was private from the start still
+follows (a).*
+
 ### 13. Should the App's own removal events hide instead of delete?
 
 Today, removing a repository from the App, or uninstalling the App,

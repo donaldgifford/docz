@@ -43,6 +43,15 @@ WHERE i.installation_id = $1
 -- Hides a repository from readers and keeps its content (DESIGN-0031 §5).
 UPDATE repos SET hidden_at = COALESCE(hidden_at, now()) WHERE owner = $1 AND name = $2 RETURNING id;
 
+-- name: HidePrivatizedRepo :execrows
+-- Hides a repository that was last recorded as public. It runs before the row is
+-- written with what GitHub says now. One that was private when it was first
+-- recorded, or that has no row, is left alone.
+UPDATE repos r SET hidden_at = now()
+FROM repo_ingests i
+WHERE r.owner = $1 AND r.name = $2 AND r.hidden_at IS NULL
+  AND i.owner = r.owner AND i.name = r.name AND i.private = false;
+
 -- name: HideReposByInstallation :many
 UPDATE repos SET hidden_at = COALESCE(hidden_at, now()) WHERE installation_id = $1 RETURNING id;
 
@@ -193,11 +202,23 @@ WHERE i.owner = @owner AND i.name = @name AND i.updated_at < @check_started::tim
   AND (i.state NOT IN ('queued', 'running') OR i.updated_at < now() - INTERVAL '1 hour')
   AND NOT EXISTS (SELECT 1 FROM repos r WHERE r.owner = i.owner AND r.name = i.name);
 
+-- name: ListVisibilityChanges :many
+-- The registered repositories among @ids that are private now and were recorded
+-- as public, or the other way round, unless an ingest since the check began
+-- knows better.
+SELECT r.owner, r.name, r.installation_id
+FROM (SELECT unnest(@ids::bigint[]) AS id, unnest(@private::boolean[]) AS private) s
+JOIN repos r ON r.id = s.id
+JOIN repo_ingests i ON i.owner = r.owner AND i.name = r.name
+WHERE i.private <> s.private AND i.updated_at < @check_started::timestamptz
+ORDER BY r.owner, r.name;
+
 -- name: MarkReposSeen :exec
--- Registered repositories a check saw. The state of an ingest is the ingest's
--- to write, so only not_visible gives way: to ingested when the repository was
--- still served, and to not_ingested when it was hidden, because it takes an
--- ingest to show it again.
+-- Registered repositories a check saw. A recorded visibility is kept: the ingest
+-- that ListVisibilityChanges leads to has to see what it was. The state of an
+-- ingest is the ingest's to write, so only not_visible gives way: to ingested
+-- when the repository was still served, and to not_ingested when it was hidden,
+-- because it takes an ingest to show it again.
 INSERT INTO repo_ingests AS i (
     owner, name, installation_id, state, reason, message, private, archived, visible, checked_at
 )
@@ -213,7 +234,7 @@ ON CONFLICT (owner, name) DO UPDATE SET
     reason        = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.reason ELSE i.reason END,
     message       = CASE WHEN i.state = 'not_visible' THEN EXCLUDED.message ELSE i.message END,
     updated_at    = CASE WHEN i.state = 'not_visible' THEN now() ELSE i.updated_at END,
-    private       = EXCLUDED.private,
+    private       = COALESCE(i.private, EXCLUDED.private),
     archived      = EXCLUDED.archived,
     visible       = true,
     missing_since = NULL,
