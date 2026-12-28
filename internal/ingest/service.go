@@ -169,7 +169,7 @@ func (s *Service) enqueueExport(
 // fetchChecked fetches the repo under a child span, judging its config before
 // any document is read. It returns the raw error (Run wraps it with repo
 // context), a *ConfigError when the config is refused. facts is nil until the
-// config has been read.
+// config has been read, or found missing.
 func (s *Service) fetchChecked(
 	ctx context.Context, owner, name string,
 ) (snap *RepoSnapshot, cfg doczcfg.Config, facts *store.ConfigFacts, err error) {
@@ -182,6 +182,9 @@ func (s *Service) fetchChecked(
 	}()
 
 	head, err := s.fetcher.FetchHead(ctx, owner, name)
+	if errors.Is(err, ErrNoManifest) && head != nil {
+		return nil, cfg, &store.ConfigFacts{Private: head.Private}, err
+	}
 	if err != nil {
 		return nil, cfg, nil, err
 	}

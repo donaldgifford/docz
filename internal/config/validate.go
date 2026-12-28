@@ -49,6 +49,7 @@ func validate(c *Config) error {
 	validateAuth(&errs, &c.Auth)
 	validateConfluence(&errs, &c.Confluence)
 	validateMCP(&errs, c)
+	validateEnum(&errs, "REPOS_ON_PRIVATE", c.Repos.OnPrivate, []string{RepoHide, RepoKeep})
 	validateEnum(&errs, "LOG_LEVEL", c.Log.Level, _validLogLevels)
 	validateEnum(&errs, "LOG_FORMAT", c.Log.Format, _validLogFormats)
 

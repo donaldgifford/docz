@@ -425,6 +425,52 @@ func TestServeHTTPPushUnknownRepo(t *testing.T) {
 	}
 }
 
+func TestServeHTTPRepositoryVisibility(t *testing.T) {
+	tests := []struct {
+		name, action string
+		registered   bool
+		want         bool
+	}{
+		{"privatized", "privatized", true, true},
+		{"publicized", "publicized", true, true},
+		{"another action", "edited", true, false},
+		{"not registered", "privatized", false, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			st := newFakeStore()
+			if tc.registered {
+				st.repos["acme/widgets"] = store.Repo{InstallationID: 99}
+			}
+			body := mustJSON(t, &github.RepositoryEvent{
+				Action: github.Ptr(tc.action),
+				Repo: &github.Repository{
+					Name: github.Ptr("widgets"), Owner: &github.User{Login: github.Ptr("acme")},
+				},
+			})
+
+			rr, enq := serve(t, st, "repository", "d-"+tc.name, body)
+
+			if rr.Code != http.StatusAccepted {
+				t.Fatalf("status = %d, want 202", rr.Code)
+			}
+			if len(st.hiddenRepos) != 0 {
+				t.Errorf("hid %v, want the ingest to decide", st.hiddenRepos)
+			}
+			if !tc.want {
+				if len(enq.jobs) != 0 {
+					t.Errorf("jobs = %+v, want none", enq.jobs)
+				}
+				return
+			}
+			want := queue.IngestJob{InstallationID: 99, Owner: "acme", Name: "widgets", Reason: "visibility"}
+			if len(enq.jobs) != 1 || *enq.jobs[0] != want {
+				t.Errorf("jobs = %+v, want one %+v", enq.jobs, want)
+			}
+		})
+	}
+}
+
 // --- onboarding / offboarding -------------------------------------------
 
 func TestServeHTTPInstallationCreatedOnboards(t *testing.T) {

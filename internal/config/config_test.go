@@ -54,6 +54,7 @@ var envKeys = []string{
 	"OAUTH_ACCESS_TTL", "OAUTH_ISSUER", "OAUTH_REFRESH_TTL", "OAUTH_SIGNING_KEY", "OAUTH_TRUSTED_ISSUERS",
 	"OKTA_CLIENT_ID", "OKTA_CLIENT_SECRET", "OKTA_ISSUER", "OKTA_SCOPES",
 	"OTEL_EXPORTER_OTLP_ENDPOINT", "OTEL_SAMPLE_RATE", "OTEL_SERVICE_NAME",
+	"REPOS_ON_PRIVATE",
 	"SESSION_SECRET", "SESSION_TTL",
 }
 
@@ -125,6 +126,28 @@ func TestLoadMissingRequired(t *testing.T) {
 				t.Errorf("error %q does not mention %q", err, name)
 			}
 		})
+	}
+}
+
+func TestLoadReposOnPrivate(t *testing.T) {
+	for set, want := range map[string]string{"": config.RepoHide, "hide": config.RepoHide, "keep": config.RepoKeep} {
+		env := validEnv()
+		if set != "" {
+			env["REPOS_ON_PRIVATE"] = set
+		}
+		cfg, err := load(t, env)
+		if err != nil {
+			t.Fatalf("Load with REPOS_ON_PRIVATE=%q: %v", set, err)
+		}
+		if cfg.Repos.OnPrivate != want {
+			t.Errorf("REPOS_ON_PRIVATE=%q gives %q, want %q", set, cfg.Repos.OnPrivate, want)
+		}
+	}
+
+	env := validEnv()
+	env["REPOS_ON_PRIVATE"] = "remove"
+	if _, err := load(t, env); !errors.Is(err, config.ErrInvalidConfig) || !strings.Contains(err.Error(), "REPOS_ON_PRIVATE") {
+		t.Errorf("Load with REPOS_ON_PRIVATE=remove = %v, want ErrInvalidConfig naming it", err)
 	}
 }
 

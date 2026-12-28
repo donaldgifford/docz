@@ -32,6 +32,7 @@ type Config struct {
 	Auth      AuthConfig
 	Session   SessionConfig
 	Ingest    IngestConfig
+	Repos     ReposConfig
 	HTTP      HTTPConfig
 	Log       LogConfig
 	Telemetry TelemetryConfig
@@ -44,6 +45,20 @@ type Config struct {
 	MCP   MCPConfig
 	OAuth OAuthConfig
 	Authz AuthzConfig
+}
+
+// The values of a setting that says what becomes of a repository.
+const (
+	RepoHide = "hide" // hidden from readers, and nothing is deleted
+	RepoKeep = "keep" // served as before
+)
+
+// ReposConfig says what docz-api does when something happens to a repository on
+// GitHub.
+type ReposConfig struct {
+	// OnPrivate is for one that was made private and whose .docz.yaml names
+	// nobody who may read it (REPOS_ON_PRIVATE): hide or keep.
+	OnPrivate string
 }
 
 // ConfluenceConfig is the one Atlassian credential the server lends to the
@@ -233,6 +248,7 @@ func Load() (Config, error) {
 		Ingest: IngestConfig{
 			Debounce: v.GetDuration("ingest_debounce"),
 		},
+		Repos: ReposConfig{OnPrivate: v.GetString("repos_on_private")},
 		HTTP: HTTPConfig{
 			Addr: v.GetString("http_addr"),
 		},
@@ -285,6 +301,7 @@ func newEnv() *viper.Viper {
 	v.SetDefault("mcp_rate_limit", DefaultMCPRateLimit)
 	v.SetDefault("oauth_access_ttl", DefaultOAuthAccessTTL.String())
 	v.SetDefault("oauth_refresh_ttl", DefaultOAuthRefreshTTL.String())
+	v.SetDefault("repos_on_private", RepoHide)
 	v.SetDefault("authz_cache_ttl", DefaultAuthzCacheTTL.String())
 
 	return v

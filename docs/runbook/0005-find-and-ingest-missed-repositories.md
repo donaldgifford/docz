@@ -73,7 +73,9 @@ and ingests it with one button. This runbook grants the scope that page
 needs, finds the missed repositories, and says what each reason means.
 
 Nothing looks for missed repositories by itself. A check runs when an
-admin asks for one, and it ingests nothing.
+admin asks for one, and it ingests nothing it finds. It does queue an
+ingest for a repository docz already serves that was made private or
+public since, because who may read it has to be judged again.
 
 **Service:** docz-api and docz-site (`charts/docz`)
 
@@ -323,8 +325,8 @@ repository, and skips the check.
 | `config_unparseable` | Invalid config | `.docz.yaml` is not valid YAML. The message has the line. Fix it and push. |
 | `config_invalid` | Invalid config | A value docz does not accept. The message names the first, and fixing it can uncover another: `docz validate` shows them. |
 | `config_incomplete` | Invalid config | `docs_dir:` or `types:` is missing, usually in a config from an older docz. The message has what to add. |
-| `access_missing` | Invalid config | A private repository that does not say who may read it. Add an `access:` block that names a scope. `public:read` means everyone who can sign in. |
-| `config_missing` | Failed | The `.docz.yaml` is gone from the default branch, and docz still serves the last ingest. Put it back, or take the repository off the App. |
+| `access_missing` | Invalid config | A private repository that does not say who may read it. Add an `access:` block that names a scope. `public:read` means everyone who can sign in. One labelled `hidden` was public before, and readers cannot see it until the block is there, unless `api.repos.onPrivate` is `keep`. |
+| `config_missing` | Failed | The `.docz.yaml` is gone from the default branch, and docz still has the last ingest. Readers see it unless the repository is labelled `hidden`, which happens when it was made private too. Put it back, or take the repository off the App. |
 | `github_denied` | Failed | GitHub refused. Look at the App's permissions and whether it still has the repository. |
 | `github_unavailable` | Failed | GitHub did not answer, or its rate limit was reached. Press Retry later. |
 | `repo_too_large` | Failed | GitHub cut the repository's file list short, so docz stopped before it could miss a document. Retrying does not help. |

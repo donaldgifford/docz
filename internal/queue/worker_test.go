@@ -139,7 +139,7 @@ func TestFinishWithoutIngest(t *testing.T) {
 			w := &Worker{outcomes: tt.repos}
 			job := &IngestJob{Owner: "acme", Name: "docs", Reason: "push"}
 
-			if got := w.finishWithoutIngest(t.Context(), job, tt.err, tt.last); got != tt.want {
+			if got := w.finishWithoutIngest(t.Context(), job, nil, tt.err, tt.last); got != tt.want {
 				t.Fatalf("finishWithoutIngest(%v, last=%v) = %v, want %v", tt.err, tt.last, got, tt.want)
 			}
 			if !tt.want {

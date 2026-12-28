@@ -12,6 +12,7 @@ import (
 
 	"github.com/bradleyfalzon/ghinstallation/v2"
 	"github.com/google/go-github/v88/github"
+	"github.com/hibiken/asynq"
 	"github.com/jackc/pgx/v5"
 
 	"github.com/donaldgifford/docz/v2/internal/store"
@@ -149,6 +150,44 @@ func TestHandleIngestRecordsOutcome(t *testing.T) {
 	}
 }
 
+// An ingest whose config names no reader asks the store to hide a repository
+// that was made private, unless the setting says to keep it. No other end does.
+func TestHandleIngestAsksToHidePrivatized(t *testing.T) {
+	facts := &store.ConfigFacts{Private: true}
+
+	tests := []struct {
+		name string
+		err  error
+		keep bool
+		want bool
+	}{
+		{"refused config", &ConfigError{Code: AccessMissing}, false, true},
+		{"unparseable config", &ConfigError{Code: ConfigUnparseable}, false, true},
+		{"lost its manifest", ErrNoManifest, false, true},
+		{"refused config, keep", &ConfigError{Code: AccessMissing}, true, false},
+		{"lost its manifest, keep", ErrNoManifest, true, false},
+		{"success", nil, false, false},
+		{"fault", errors.New("boom"), false, false},
+		{"empty", ErrEmptyRepository, false, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			out := &fakeOutcomes{}
+			w := (&Worker{ingestor: &fakeIngestor{result: IngestResult{Config: facts}, err: tt.err}}).WithOutcomes(out)
+			if tt.keep {
+				w.KeepPrivatized()
+			}
+
+			_ = w.handleIngest(t.Context(), makeTask(t, &IngestJob{Owner: "acme", Name: "docs"}))
+
+			last := out.recorded[len(out.recorded)-1]
+			if got := last.IfPrivatized != ""; got != tt.want {
+				t.Errorf("asks to hide = %v, want %v (%+v)", got, tt.want, last)
+			}
+		})
+	}
+}
+
 // Not being able to write the report changes nothing about the ingest.
 func TestHandleIngestOutcomeWriteFailure(t *testing.T) {
 	rec := captureLogs(t)
@@ -173,6 +212,21 @@ func TestHandleIngestOutcomeWriteFailure(t *testing.T) {
 	}
 	if warned != 4 {
 		t.Errorf("logged %d failed writes, want 4", warned)
+	}
+}
+
+// A refused config is not retried, except when its outcome could not be written:
+// that write may have had to hide the repository.
+func TestHandleIngestRetriesUnrecordedRefusal(t *testing.T) {
+	refused := &fakeIngestor{err: &ConfigError{Code: AccessMissing}}
+	job := makeTask(t, &IngestJob{Owner: "acme", Name: "docs"})
+
+	for _, fail := range []error{nil, errors.New("db down")} {
+		w := (&Worker{ingestor: refused}).WithOutcomes(&fakeOutcomes{recordErr: fail})
+		err := w.handleIngest(t.Context(), job)
+		if skipped := errors.Is(err, asynq.SkipRetry); skipped != (fail == nil) {
+			t.Errorf("write error %v: retry skipped = %v (%v)", fail, skipped, err)
+		}
 	}
 }
 

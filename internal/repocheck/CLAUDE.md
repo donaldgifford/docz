@@ -8,7 +8,9 @@ Loaded when a session works under this directory. The repository's map is the ro
 can see with what docz-api serves, reads the `.docz.yaml` of the rest in batches
 of 50, and records what it finds in `repo_ingests`. **It runs only when an admin
 asks**: nothing starts one at boot, on a timer, or from a webhook, and it
-enqueues no ingest.
+enqueues no ingest of what it finds. The exception is a registered repository
+that was made private or public (`reingest`), since only an ingest reads the
+config that says who may read it (INV-0042).
 
 - **The rules about not writing over newer rows are in the SQL**
   (`UpsertCheckedRepo`, `DropCheckedRepo`, `MarkReposSeen`, `MarkRepoMissing`),

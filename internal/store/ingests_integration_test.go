@@ -7,7 +7,9 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/pressly/goose/v3"
@@ -102,6 +104,80 @@ func TestRecordIngest(t *testing.T) {
 	rows = tracked(t, owner)
 	if _, ok := rows["refused"]; ok || rows["served"].State != "failed" {
 		t.Errorf("after forgetting both = %v, want only the registered one, untouched", rows)
+	}
+}
+
+// Only a repository that was last recorded as public is hidden when an outcome
+// asks for it, and a check reports the change without recording it.
+func TestHidePrivatized(t *testing.T) {
+	const (
+		inst  = int64(516)
+		owner = "privatized"
+	)
+	seedInstallation(t, inst)
+	public, private := &ConfigFacts{}, &ConfigFacts{Private: true}
+
+	tests := []struct {
+		name          string
+		before, after *ConfigFacts // before nil: nothing recorded
+		ask           string
+		want          bool
+	}{
+		{"made-private", public, private, "made private", true},
+		{"not-asked", public, private, "", false},
+		{"still-public", public, public, "made private", false},
+		{"facts-unknown", public, nil, "made private", false},
+		{"always-private", private, private, "made private", false},
+		{"no-row", nil, private, "made private", false},
+	}
+	for _, tt := range tests {
+		id := register(t, testStore, inst, owner, tt.name)
+		if tt.before != nil {
+			record(t, &IngestOutcome{InstallationID: inst, Owner: owner, Name: tt.name, State: IngestIngested, Config: tt.before})
+		}
+		record(t, &IngestOutcome{InstallationID: inst, Owner: owner, Name: tt.name, State: IngestRunning})
+
+		if tt.before != nil {
+			nowPrivate := tt.after != nil && tt.after.Private
+			changed, err := testStore.RecordSeen(
+				t.Context(), time.Now().Add(time.Minute), []SeenRepo{{ID: id, Private: nowPrivate}}, "",
+			)
+			if err != nil {
+				t.Fatalf("%s: RecordSeen: %v", tt.name, err)
+			}
+			if got := len(changed) == 1; got != (nowPrivate != tt.before.Private) {
+				t.Errorf("%s: a check reports %v", tt.name, changed)
+			}
+		}
+
+		record(t, &IngestOutcome{
+			InstallationID: inst, Owner: owner, Name: tt.name, State: IngestInvalidConfig,
+			Message: "no access", Config: tt.after, IfPrivatized: tt.ask,
+		})
+		got := tracked(t, owner)[tt.name]
+		if got.Hidden != tt.want {
+			t.Errorf("%s: hidden = %v, want %v", tt.name, got.Hidden, tt.want)
+		}
+		if said := strings.HasPrefix(got.Message, "made private"); said != tt.want {
+			t.Errorf("%s: message = %q", tt.name, got.Message)
+		}
+		if listed(t, id) == tt.want {
+			t.Errorf("%s: listed = %v", tt.name, !tt.want)
+		}
+	}
+
+	// A second refusal keeps it hidden, and an ingest shows it again.
+	again := &IngestOutcome{
+		InstallationID: inst, Owner: owner, Name: "made-private", State: IngestInvalidConfig,
+		Config: private, IfPrivatized: "made private",
+	}
+	record(t, again)
+	if !tracked(t, owner)["made-private"].Hidden {
+		t.Error("a second refusal showed the repository again")
+	}
+	register(t, testStore, inst, owner, "made-private")
+	if tracked(t, owner)["made-private"].Hidden {
+		t.Error("an ingest left the repository hidden")
 	}
 }
 

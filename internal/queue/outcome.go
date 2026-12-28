@@ -31,12 +31,25 @@ type OutcomeRecorder interface {
 
 var _ OutcomeRecorder = (*store.Store)(nil)
 
-// record writes job's outcome. It never fails the ingest: the row is a report,
-// so an error is logged and dropped. The write outlives the job's own context,
-// which a shutdown cancels.
-func (w *Worker) record(ctx context.Context, job *IngestJob, o *store.IngestOutcome) {
+// privatizedMessage comes before the reason of a repository that was hidden
+// because it was made private.
+const privatizedMessage = "This repository was made private, and docz could not read from its config who may see it. " +
+	"docz hides it from readers and keeps its last ingest. It is shown again after its next ingest."
+
+// ifPrivatized is what an outcome that names no reader carries.
+func (w *Worker) ifPrivatized() string {
+	if w.keepPrivatized {
+		return ""
+	}
+	return privatizedMessage
+}
+
+// record writes job's outcome and reports whether it could. An error is logged
+// and does not fail the ingest. The write outlives the job's own context, which
+// a shutdown cancels.
+func (w *Worker) record(ctx context.Context, job *IngestJob, o *store.IngestOutcome) bool {
 	if w.outcomes == nil {
-		return
+		return true
 	}
 	o.InstallationID, o.Owner, o.Name = job.InstallationID, job.Owner, job.Name
 
@@ -45,18 +58,22 @@ func (w *Worker) record(ctx context.Context, job *IngestJob, o *store.IngestOutc
 	if err := w.outcomes.RecordIngest(ctx, o); err != nil {
 		slog.WarnContext(ctx, "could not record the ingest's outcome",
 			"repo", job.repoLabel(), "state", o.State, "err", err)
+		return false
 	}
+	return true
 }
 
 // recordNoConfig records that job's repository has no docz config. Only a
-// registered one is worth a row, because it is still served.
-func (w *Worker) recordNoConfig(ctx context.Context, job *IngestJob, registered bool) {
+// registered one is worth a row, because docz-api still has its last ingest.
+func (w *Worker) recordNoConfig(ctx context.Context, job *IngestJob, facts *store.ConfigFacts, registered bool) {
 	if registered {
 		w.record(ctx, job, &store.IngestOutcome{
 			State:  store.IngestFailed,
 			Reason: store.ReasonConfigMissing,
 			Message: "This repository no longer has a .docz.yaml on its default branch. " +
-				"docz still serves its last ingest.",
+				"docz still has its last ingest.",
+			Config:       facts,
+			IfPrivatized: w.ifPrivatized(),
 		})
 		return
 	}

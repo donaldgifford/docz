@@ -157,10 +157,14 @@ func (s *Store) DropChecked(ctx context.Context, started time.Time, owner, name 
 
 // RecordSeen notes that a check saw registered repositories, which ends any
 // doubt about them. One that is hidden stays hidden until its next ingest, and
-// reads as not ingested with hiddenMessage.
-func (s *Store) RecordSeen(ctx context.Context, started time.Time, repos []SeenRepo, hiddenMessage string) error {
+// reads as not ingested with hiddenMessage. It returns the ones whose visibility
+// on GitHub is not what was recorded. That record is left as it was, for the
+// ingest each of them needs.
+func (s *Store) RecordSeen(
+	ctx context.Context, started time.Time, repos []SeenRepo, hiddenMessage string,
+) ([]ListVisibilityChangesRow, error) {
 	if len(repos) == 0 {
-		return nil
+		return nil, nil
 	}
 	params := MarkReposSeenParams{CheckStarted: timestamptz(started), HiddenMessage: clip(hiddenMessage)}
 	for _, r := range repos {
@@ -168,10 +172,16 @@ func (s *Store) RecordSeen(ctx context.Context, started time.Time, repos []SeenR
 		params.Private = append(params.Private, r.Private)
 		params.Archived = append(params.Archived, r.Archived)
 	}
-	if err := s.q.MarkReposSeen(ctx, params); err != nil {
-		return fmt.Errorf("record %d repos as seen: %w", len(repos), err)
+	changed, err := s.q.ListVisibilityChanges(ctx, ListVisibilityChangesParams{
+		Ids: params.Ids, Private: params.Private, CheckStarted: params.CheckStarted,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("compare the visibility of %d repos: %w", len(repos), err)
 	}
-	return nil
+	if err := s.q.MarkReposSeen(ctx, params); err != nil {
+		return nil, fmt.Errorf("record %d repos as seen: %w", len(repos), err)
+	}
+	return changed, nil
 }
 
 // RecordMissing marks a registered repository the check that began at started
