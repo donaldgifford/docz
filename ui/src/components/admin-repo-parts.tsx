@@ -102,7 +102,10 @@ function Summary({ repo }: { repo: AdminRepo }) {
     case "ingested":
       return (
         <>
-          {count(repo.doc_count, "document")}, ingested{" "}
+          {repo.doc_count === 0
+            ? "No documents found in the folders of its doc types"
+            : count(repo.doc_count, "document")}
+          , ingested{" "}
           <Time iso={repo.last_ingested_at ?? undefined} style="relative" />
         </>
       );

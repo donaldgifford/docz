@@ -195,6 +195,14 @@ describe("the list", () => {
     ).toBeInTheDocument();
   });
 
+  it("says why an ingested one has no documents", async () => {
+    serve({ repos: [{ ...DEMO_ADMIN_REPOS.docs, doc_count: 0 }] });
+    mountAt(`${PAGE}?show=all`);
+    expect(await rowOf("docs")).toHaveTextContent(
+      /No documents found in the folders of its doc types, ingested/,
+    );
+  });
+
   it("says that a queued one is trying again, and why", async () => {
     const { waiting } = DEMO_ADMIN_REPOS;
     serve({
@@ -434,6 +442,9 @@ describe("acting on a repository", () => {
     server.use(
       http.post("*/api/v1/admin/repos/ingest", () => {
         posts += 1;
+        serve({
+          repos: [fresh({ ...DEMO_ADMIN_REPOS.widgets, state: "queued" })],
+        });
         return HttpResponse.json({ queued: 2 }, { status: 202 });
       }),
     );
@@ -461,6 +472,17 @@ describe("acting on a repository", () => {
       await screen.findByText("2 repositories are queued."),
     ).toBeInTheDocument();
     expect(posts).toBe(1);
+
+    // Once nothing is on its way, the notice is no longer true.
+    serve({ repos: [{ ...DEMO_ADMIN_REPOS.widgets, state: "ingested" }] });
+    await waitFor(
+      () => {
+        expect(
+          screen.queryByText("2 repositories are queued."),
+        ).not.toBeInTheDocument();
+      },
+      { timeout: 5_000 },
+    );
   });
 
   it("removes one, once its name and its documents were shown", async () => {

@@ -50,6 +50,7 @@ import {
   count,
   FILTER_PARAM,
   isUnsettled,
+  isWorking,
   needsAttention,
   parseFilter,
   repoId,
@@ -152,6 +153,8 @@ function LastCheck({ check }: { check: RepoCheck | null }) {
 interface Notice {
   tone: "status" | "alert";
   text: string;
+  /** When ingests were queued. The notice goes once they have ended. */
+  queuedAt?: number;
 }
 
 /**
@@ -336,7 +339,11 @@ export function Component() {
   const actions = useMemo<RepoActions>(
     () => ({
       onQueued: (repo) => {
-        setNotice({ tone: "status", text: `${repoId(repo)} is queued.` });
+        setNotice({
+          tone: "status",
+          text: `${repoId(repo)} is queued.`,
+          queuedAt: Date.now(),
+        });
         return refresh();
       },
       onError: (what, error) => {
@@ -374,6 +381,7 @@ export function Component() {
         setNotice({
           tone: "status",
           text: `${count(queued, "repository is", "repositories are")} queued.`,
+          queuedAt: Date.now(),
         });
         return refresh();
       },
@@ -437,6 +445,11 @@ export function Component() {
   const shown = filter === "all" ? repos : attention;
   const ready = repos.filter((repo) => repo.state === "not_ingested");
   const checking = startCheck.isPending || check?.status === "running";
+  // A list read after the click, with nothing left to wait for.
+  const noticeOver =
+    notice?.queuedAt !== undefined &&
+    query.dataUpdatedAt > notice.queuedAt &&
+    !repos.some((repo) => isWorking(repo));
   const ended =
     check !== null && check.status !== "running" && check.id === watched;
 
@@ -469,7 +482,9 @@ export function Component() {
                     tone: "alert",
                     text: "This list could not be refreshed, so it may be out of date.",
                   }
-                : notice
+                : noticeOver
+                  ? null
+                  : notice
             }
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
