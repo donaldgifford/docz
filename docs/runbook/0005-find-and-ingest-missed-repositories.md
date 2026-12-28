@@ -54,9 +54,11 @@ created: 2026-12-24
 | ---- | -- | ------ | ----------- |
 |      |    |        |             |
 
-**Notes:** Not yet run against real GitHub. The integration suite covers
-every step with a fake one (`TestAdminMissedRepository`,
-`TestAdminCallers`).
+**Notes:** Procedures 1 and 2 were run on a real cluster on 2026-12-26 and
+2026-12-27 with `v2.9.0-beta.1`. Hiding a repository and Remove were not,
+nor were Procedures 3 and 4. The integration suite covers hiding, Remove,
+and the endpoints with a fake GitHub (`TestE2EHiddenRepository`,
+`TestAdminMissedRepository`, `TestAdminCallers`).
 
 <!--docz:last-verified:end-->
 
@@ -114,7 +116,9 @@ Nobody is an admin until the scope map says so. With
 <!--docz:steps:start-->
 #### Steps
 
-1. Grant `docz:admin` to a group or to a login in the release's values.
+1. Grant `docz:admin` in the release's values: to a group with Okta or
+   Keycloak, or to a login with GitHub. An Okta or Keycloak username cannot
+   be granted a scope.
 
    ```yaml
    api:
@@ -200,6 +204,10 @@ Nobody is an admin until the scope map says so. With
 1. An ingested repository leaves docz when it leaves the GitHub App: take
    it off the App's repository list, and it is hidden at once. To delete
    what docz holds, press **Remove** on it afterwards.
+
+   An App installed on **All repositories** has no such list. Change the
+   installation to "Only select repositories" on GitHub first. Archiving a
+   repository does not take it off the App, and docz goes on serving it.
 
 <!--docz:rollback:end-->
 <!--docz:procedure:end-->
@@ -311,7 +319,7 @@ repository, and skips the check.
 | Reason | State | What to do |
 | --- | --- | --- |
 | `never_ingested` | Not ingested | Press Ingest. |
-| `visible_again` | Not ingested | It left the App and came back, and is still hidden from readers. Press Ingest to show it. |
+| `visible_again` | Not ingested | It left the App and came back, but docz-api missed the webhook that would have ingested it, so it is still hidden from readers. Press Ingest to show it. Without a miss, a repository added back returns by itself. |
 | `config_unparseable` | Invalid config | `.docz.yaml` is not valid YAML. The message has the line. Fix it and push. |
 | `config_invalid` | Invalid config | A value docz does not accept. The message names the first, and fixing it can uncover another: `docz validate` shows them. |
 | `config_incomplete` | Invalid config | `docs_dir:` or `types:` is missing, usually in a config from an older docz. The message has what to add. |
@@ -340,8 +348,9 @@ repository, and skips the check.
 2. Resolve: sign out and in again if the scope map was changed after the
    last login.
 3. Resolve: check the key in the scope map. It is
-   `<provider>:group:<name>` or `<provider>:login:<name>`, and the group is
-   named as the provider sends it.
+   `<provider>:group:<name>`, with the group named as the provider sends
+   it, or `github:login:<name>`. A `login` key works for GitHub only, and a
+   `group` key for Okta and Keycloak only.
 
 <!--docz:steps:end-->
 <!--docz:scenario:end-->

@@ -263,9 +263,9 @@ api:
   # -- Scoped access (DESIGN-0023 §7), rendered whether or not MCP is on.
   authz:
     # -- Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>`
-    # or `<provider>:login:<name>` key to the scopes it grants, on top of the
+    # or `github:login:<name>` key to the scopes it grants, on top of the
     # `public:read` every principal holds. Example:
-    # `{"github:group:platform": ["platform:read"]}`. The scope
+    # `{"keycloak:group:platform": ["platform:read"]}`. The scope
     # `docz:admin` opens docz-site's Ingest status page and
     # `/api/v1/admin/repos`; nobody holds it unless this grants it, except
     # under `auth.providers: none`, where everyone does.

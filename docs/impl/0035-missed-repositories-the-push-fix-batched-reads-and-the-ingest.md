@@ -44,6 +44,7 @@ created: 2026-12-24
   - [Phase 8: Chart, runbooks, beta, and release](#phase-8-chart-runbooks-beta-and-release)
     - [Tasks](#tasks-7)
     - [Success Criteria](#success-criteria-7)
+    - [Phase 8 results](#phase-8-results)
 - [Follow-up: a schema for .docz.yaml](#follow-up-a-schema-for-doczyaml)
 - [File Changes](#file-changes)
 - [Testing Plan](#testing-plan)
@@ -618,21 +619,20 @@ Everything needed to run it, tried on the homelab before the release.
 - [x] Add an `access:` block to the three private repositories the
   homelab serves, with `scopes: [public:read]`, in a pull request to each
   for review. Opened on 2026-12-24; merging them is yours.
-- [ ] Cut a beta, with the chart's version and `appVersion`
-  set to it. The branch carries chart `1.7.0-beta.1` and
-  `2.9.0-beta.1`, so `just release v2.9.0-beta.1` can tag its head.
-  **Deferred - human required:** pushing the tag publishes.
-- [ ] On the homelab: grant the scope, sign in again, and run a check.
-  Compare its counts with INV-0041's. **Deferred - human required.**
-- [ ] Press Ingest on `blood-vmm` and see it in the directory.
-  **Deferred - human required.**
-- [ ] Press "Ingest all", and note how long it takes and whether anything
-  failed. **Deferred - human required.**
+- [x] Cut a beta, with the chart's version and `appVersion` set to it:
+  `v2.9.0-beta.1`, chart `1.7.0-beta.1`, on 2026-12-26.
+- [x] On the homelab: grant the scope, sign in again, and run a check.
+  Compare its counts with INV-0041's.
+- [x] Press Ingest on `blood-vmm` and see it in the directory.
+- [x] Press "Ingest all", and note how long it takes and whether anything
+  failed.
 - [ ] Take a test repository away from the App. See it hidden at once,
   listed on the page, and back after it is added again. Then take it away
-  once more and press Remove. **Deferred - human required.**
-- [ ] Record the results below, fix what they show, and set the final
-  versions. **Deferred - human required.**
+  once more and press Remove. **Not run:** the App is installed on all
+  repositories, so none can be taken away. It waits for a test environment
+  with its own App.
+- [x] Record the results below, fix what they show, and set the final
+  versions.
 - [ ] Merge with the label `minor`, and check the images, the chart, and
   the release notes. **Deferred - human required.**
 - [ ] Open the issue for the `.docz.yaml` schema and create its design
@@ -655,6 +655,39 @@ Everything needed to run it, tried on the homelab before the release.
 - A default chart install pulls images of the released version.
 
 <!--docz:criteria:end-->
+
+#### Phase 8 results
+
+`v2.9.0-beta.1` on the homelab, 2026-12-26 to 2026-12-28. The upgrade
+applied its migration and neither workload restarted.
+
+| | Result |
+| --- | --- |
+| The check | 217 visible, 7 already ingested, 68 more with a docz config, 0 errors, in 6.2 s. The same as INV-0041's counts |
+| Of the 68 | 46 ready to ingest, 22 private with no `access:` block |
+| `blood-vmm` | One click, 10 documents, 9 s |
+| "Ingest all" | 45 of 45 in 1 min 43 s, 669 documents, no failure and no retry |
+| A push to a private repository already served | Ingested 16 s after the merge |
+
+**Not run against GitHub:** taking a repository away from the App, adding
+it back, and Remove. The integration suite covers all three with a fake
+one (`TestE2EHiddenRepository`, `TestAdminMissedRepository`).
+
+What it showed, and what was done:
+
+- "45 repositories are queued" stayed on the page after they had all
+  finished. It now goes when nothing is on its way.
+- A Keycloak user with no verified email was shown as a UUID. docz-api now
+  keeps the OIDC username to show it, as `name` in the session. It is
+  never used for access, since some issuers let a person change it.
+- An ingested repository with 0 documents gave no hint why. The page now
+  says that the folders of its doc types hold none.
+- The runbook did not say that a `login` key in the scope map works for
+  GitHub only, or when a repository is `visible_again`. It does now.
+- For the schema follow-up: `plan` and `strategy` are the types that
+  configs still declare and docz does not know, each reported as a
+  possible typo.
+
 <!--docz:phase:end-->
 
 ---

@@ -401,7 +401,7 @@ person's session and the tokens minted from it, and a repository's
 1. Map the group, or a login, to the scope and upgrade. A key is
    `<provider>:group:<name>`, matched against the groups the login's
    `id_token` carries (Okta and Keycloak; GitHub has none), or
-   `<provider>:login:<name>`. The scope is `<audience>:read` with the
+   `github:login:<name>` (GitHub only). The scope is `<audience>:read` with the
    audience lower-case letters, digits, and hyphens. The chart renders the
    map as `AUTHZ_SCOPE_MAP`.
 

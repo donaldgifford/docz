@@ -1,6 +1,6 @@
 # docz
 
-![Version: 1.7.0-beta.1](https://img.shields.io/badge/Version-1.7.0--beta.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.9.0-beta.1](https://img.shields.io/badge/AppVersion-2.9.0--beta.1-informational?style=flat-square)
+![Version: 1.7.0](https://img.shields.io/badge/Version-1.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.9.0](https://img.shields.io/badge/AppVersion-2.9.0-informational?style=flat-square)
 
 Helm chart for docz — docz-api, docz-site, and their backends in one release
 
@@ -47,7 +47,7 @@ attestations, Build L2).
 
 ```bash
 helm install docz oci://ghcr.io/donaldgifford/charts/docz \
-  --version 1.7.0-beta.1 \
+  --version 1.7.0 \
   --namespace docz \
   --create-namespace \
   -f values.yaml
@@ -353,10 +353,10 @@ The backing services are renamed from `<release>-docz-api-<service>` to
 cosign verify \
   --certificate-identity-regexp '^https://github.com/donaldgifford/docz/.+' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
-  ghcr.io/donaldgifford/charts/docz:1.7.0-beta.1
+  ghcr.io/donaldgifford/charts/docz:1.7.0
 
 gh attestation verify \
-  oci://ghcr.io/donaldgifford/charts/docz:1.7.0-beta.1 \
+  oci://ghcr.io/donaldgifford/charts/docz:1.7.0 \
   --owner donaldgifford
 ```
 
@@ -372,7 +372,7 @@ gh attestation verify \
 | api.affinity | object | `{}` | Affinity rules |
 | api.authz | object | `{"cacheTtl":"","scopeMap":{}}` | Scoped access (DESIGN-0023 §7), rendered whether or not MCP is on. |
 | api.authz.cacheTtl | string | `""` | How long a principal's allowed set is held in process (AUTHZ_CACHE_TTL). Empty keeps the binary's default (30s). |
-| api.authz.scopeMap | object | `{}` | Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>` or `<provider>:login:<name>` key to the scopes it grants, on top of the `public:read` every principal holds. Example: `{"github:group:platform": ["platform:read"]}`. The scope `docz:admin` opens docz-site's Ingest status page and `/api/v1/admin/repos`; nobody holds it unless this grants it, except under `auth.providers: none`, where everyone does. |
+| api.authz.scopeMap | object | `{}` | Group and login grants (AUTHZ_SCOPE_MAP): a `<provider>:group:<name>` or `github:login:<name>` key to the scopes it grants, on top of the `public:read` every principal holds. Example: `{"keycloak:group:platform": ["platform:read"]}`. The scope `docz:admin` opens docz-site's Ingest status page and `/api/v1/admin/repos`; nobody holds it unless this grants it, except under `auth.providers: none`, where everyone does. |
 | api.autoscaling | object | `{"enabled":false,"maxReplicas":3,"minReplicas":1,"targetCPUUtilizationPercentage":80,"targetMemoryUtilizationPercentage":0}` | Horizontal Pod Autoscaler. Off by default. |
 | api.autoscaling.enabled | bool | `false` | Enable a HorizontalPodAutoscaler |
 | api.autoscaling.maxReplicas | int | `3` | Maximum replicas |
