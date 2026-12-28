@@ -16,6 +16,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Documentation
 
 - Record the homelab run and set the 2.9.0 versions
+- Complete IMPL-0035 and move what is left to issues
 
 ## [2.9.0-beta.1] - 2026-12-26
 
