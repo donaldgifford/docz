@@ -383,7 +383,12 @@ It is still visible to the App (finding 6).
 - b. Hide it whatever its config says, until the next ingest.
 - c. Leave it, as today.
 
-> **Resolved 2026-12-28: (a).**
+> **Resolved 2026-12-28: (a), with a setting.** `hide` is the default, and
+> `keep` turns it off. An ingest, a check, or the `privatized` webhook can
+> find it; the webhook needs the App to subscribe to `repository` events.
+> It covers only a repository docz saw go from public to private. One that
+> was private when docz first recorded it keeps DESIGN-0031's answer
+> (question 12 there): it is served until it is fixed.
 
 ### 9. How is one document archived?
 
