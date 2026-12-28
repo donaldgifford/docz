@@ -7,6 +7,20 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Features
 
+- *(auth)* Show an OIDC user's name and not their subject
+
+### Bug Fixes
+
+- *(ui)* Drop a queued notice once the ingests have ended, and explain 0 documents
+
+### Documentation
+
+- Record the homelab run and set the 2.9.0 versions
+
+## [2.9.0-beta.1] - 2026-12-26
+
+### Features
+
 - *(ingest)* Judge a repository's config before reading its files
 - *(store)* Record ingest outcomes, and hide removed repositories
 - *(repocheck)* Find docz repositories the webhooks missed
