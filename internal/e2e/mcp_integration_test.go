@@ -621,7 +621,7 @@ func repoLabels(t *testing.T, cs *sdk.ClientSession) []string {
 // the Confluence block.
 func accessConfig(scopes []string, sync bool) []byte {
 	var b strings.Builder
-	b.WriteString("---\ndocs_dir: docs\naccess:\n  scopes:\n")
+	b.WriteString("---\ndocs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n  adr:\n    enabled: true\n  design:\n    enabled: true\n  impl:\n    enabled: true\n  investigation:\n    enabled: true\naccess:\n  scopes:\n")
 	for _, s := range scopes {
 		b.WriteString("    - " + s + "\n")
 	}

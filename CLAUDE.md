@@ -131,6 +131,7 @@ own when a session reads or edits files under its directory.
 | The OpenAPI contract and its test | `api/CLAUDE.md` |
 | Repo index, changelog, and pages endpoints | `internal/httpapi/CLAUDE.md` |
 | Failure logging, queue self-heal, boot checks, `AUTH_PROVIDERS=none` | `internal/queue/CLAUDE.md` |
+| The check for missed repositories | `internal/repocheck/CLAUDE.md` |
 | The server's Confluence export | `internal/export/CLAUDE.md` |
 | Scoped access, tokens, the authorization server | `internal/oauth/CLAUDE.md` |
 | The MCP server | `internal/mcp/CLAUDE.md` |

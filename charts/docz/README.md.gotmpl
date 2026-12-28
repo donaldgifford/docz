@@ -168,7 +168,12 @@ needed, and the chart renders none of them. `none` must be the only entry.
 
 **This leaves the read API open to anyone who can reach the site or the API
 Service.** Every request is served as an anonymous identity, and
-`/auth/login` and `/auth/callback` are not mounted. Do not expose a `none`
+`/auth/login` and `/auth/callback` are not mounted. **Every one of them is
+also an admin**: they can open the Ingest status page, start a check of
+everything the GitHub App can see, ingest any repository with a docz config,
+and remove one the App can no longer see. The page shows the names of private
+repositories that readers would not. None of it changes anything on GitHub.
+Do not expose a `none`
 install on a public endpoint. To turn login on, set `auth.providers`, supply
 the provider's values and secrets, and upgrade. Nothing else changes.
 
@@ -189,11 +194,11 @@ covers the token's scopes and how to read each repository's status.
 
 Setting `api.mcp.enabled: true` turns on the read-only MCP server
 (DESIGN-0023): the chart renders `MCP_ENABLED`, `MCP_RATE_LIMIT`,
-`OAUTH_ISSUER`, `DOCZ_SITE_URL`, `OAUTH_TRUSTED_ISSUERS` (from the
-`api.mcp.trustedIssuers` list), `OAUTH_SIGNING_KEY` from the Secret's
-`oauth-signing-key` key, and the `api.authz` block as `AUTHZ_SCOPE_MAP` and
-`AUTHZ_CACHE_TTL`. With the flag off nothing is rendered, the authz block
-included. The issuer defaults to `https://` on the API's first ingress host
+`OAUTH_ISSUER`, `DOCZ_SITE_URL`, and `OAUTH_SIGNING_KEY` from the Secret's
+`oauth-signing-key` key. With the flag off none of these is rendered, with
+one exception: `api.mcp.trustedIssuers` is `OAUTH_TRUSTED_ISSUERS`, and while
+any is set it and `OAUTH_ISSUER` are rendered and docz-api accepts those
+issuers' tokens, MCP or not. The issuer defaults to `https://` on the API's first ingress host
 or HTTPRoute hostname and the site URL to the site's, and the render fails
 when neither is set and the value is empty; the site URL is omitted under
 `auth.providers: none`, where nobody can consent. The signing key is an
@@ -203,6 +208,27 @@ every other key. `prometheusRule.enabled` adds `DoczAPITokenFailures`, which
 fires on bearer tokens rejected at the gate. The runbook "Enable MCP on
 docz-api" in `docs/runbook/` walks the key, the issuers to trust, a scope
 map, and connecting a client.
+
+### Scopes, and who is an admin
+
+`api.authz` is rendered as `AUTHZ_SCOPE_MAP` and `AUTHZ_CACHE_TTL` whether or
+not MCP is on. It grants scopes to a provider's groups and logins, on top of
+the `public:read` everyone holds. `docz:admin` is the one that opens
+docz-site's **Ingest status** page, which lists every repository with a docz
+config and whether it was ingested, and `/api/v1/admin/repos` behind it:
+
+```yaml
+api:
+  authz:
+    scopeMap:
+      keycloak:group:docz-admins: ["docz:admin"]
+      github:login:octocat: ["docz:admin"]
+```
+
+Nobody is an admin until this says so, except under `auth.providers: none`.
+A person signs in again to get a new scope. The runbook "Find and ingest
+missed repositories" in `docs/runbook/` covers the page. An older docz-api
+refuses to start on `docz:admin`, so take it out of the map before a rollback.
 
 ### Secrets
 

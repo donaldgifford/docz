@@ -85,7 +85,8 @@ var (
 	exportSpec = taskSpec{taskType: TaskTypeExport, queue: exportQueueName, kind: "export"}
 )
 
-// queuedJob is a job payload the client can enqueue: IngestJob and ExportJob.
+// queuedJob is a job payload the client can enqueue: IngestJob, ExportJob, and
+// checkJob.
 type queuedJob interface {
 	spec() taskSpec
 	options(c *Client) []asynq.Option

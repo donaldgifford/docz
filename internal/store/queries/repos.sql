@@ -22,6 +22,7 @@ ON CONFLICT (owner, name) DO UPDATE SET
     api_landing_page    = EXCLUDED.api_landing_page,
     api_additional_docs = EXCLUDED.api_additional_docs,
     access_scopes       = EXCLUDED.access_scopes,
+    hidden_at           = NULL,
     updated_at          = now()
 RETURNING id;
 
@@ -29,14 +30,10 @@ RETURNING id;
 SELECT * FROM repos WHERE owner = $1 AND name = $2;
 
 -- name: ListRepos :many
-SELECT * FROM repos ORDER BY owner, name;
+-- A hidden repository is gone for readers (DESIGN-0031 §5).
+SELECT * FROM repos WHERE hidden_at IS NULL ORDER BY owner, name;
 
 -- name: DeleteRepoByOwnerName :one
 -- Removes one repo (CASCADE wipes its doc_types + documents) and returns its id
 -- so the caller can purge the same repo's documents from the search index.
 DELETE FROM repos WHERE owner = $1 AND name = $2 RETURNING id;
-
--- name: ListRepoIDsByInstallation :many
--- Repo ids under an installation, collected before DeleteInstallation removes
--- the rows so the search index can be purged for each.
-SELECT id FROM repos WHERE installation_id = $1;

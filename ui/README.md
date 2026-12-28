@@ -100,6 +100,16 @@ shows the client and the scopes it asks for, and on allow follows the
 `redirect_to` the API answers with back to the client. docz-api finds the
 page through `DOCZ_SITE_URL` (the chart's `api.mcp.siteUrl`).
 
+## Ingest status
+
+`/admin/repos` lists every repository docz-api found a docz config in,
+where its ingest stands, and why. It is for admins: a session holding
+the `docz:admin` scope gets an "Ingest status" entry in the sidebar, and
+docz-api answers `403` to anyone else who types the address. **Check for
+missed** asks docz-api to look for repositories its webhooks never told
+it about; nothing else starts a check. With `just ui dev-msw`, set
+`sessionStorage["docz:e2e:admin"] = "1"` and reload to see it.
+
 ## Nav pins
 
 `DOCZ_NAV_LINKS` pins up to six deployment-chosen links into the topbar

@@ -314,8 +314,11 @@ func (s *Server) currentScopes(granted []string) []string {
 	return out
 }
 
-// mint signs the access token for identity and builds the response.
+// mint signs the access token for identity and builds the response. No scope
+// that reaches it should be auth.ScopeAdmin; it is dropped here all the same, as
+// the one place every token goes through.
 func (s *Server) mint(identity *auth.Identity, clientID string, scopes []string, refresh string) (TokenResponse, *tokenError) {
+	scopes = withoutAdmin(scopes)
 	access, err := s.signer.Issue(&Claims{
 		Subject:  SubjectPrefix + identity.Provider + ":" + identity.Subject,
 		ClientID: clientID,

@@ -20,6 +20,9 @@ func (f *fakeExportQueue) EnqueueExport(_ context.Context, job *queue.ExportJob)
 }
 
 const syncEnabledConfig = `docs_dir: docs
+types:
+  rfc:
+    enabled: true
 sync:
   confluence:
     enabled: true
@@ -47,7 +50,7 @@ func TestRunEnqueuesAnExportWhenSyncIsEnabled(t *testing.T) {
 
 func TestRunEnqueuesNoExportWhenSyncIsDisabled(t *testing.T) {
 	q := &fakeExportQueue{}
-	svc := NewService(&captureReconciler{}, fakeFetcher{snap: exportSnap("docs_dir: docs\n")}, nil).WithExporter(q)
+	svc := NewService(&captureReconciler{}, fakeFetcher{snap: exportSnap("docs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n")}, nil).WithExporter(q)
 
 	if _, err := svc.Run(t.Context(), 42, "acme", "platform"); err != nil {
 		t.Fatalf("Run: %v", err)

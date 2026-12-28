@@ -35,8 +35,8 @@ alone). IMPL-0026 lands in six phases, one `dont-release` PR each and one
   `WWW-Authenticate: Bearer resource_metadata="<issuer>/.well-known/oauth-protected-resource", scope="public:read"`
   and never a fall-through to the cookie**; then the cookie with the
   `401`/`503` split; then the anonymous principal under
-  `AUTH_PROVIDERS=none`. A nil verifier (MCP off, the default) ignores
-  the header. `Session` carries `Via` (`cookie`/`token`/`anonymous`),
+  `AUTH_PROVIDERS=none`. A nil verifier (MCP off and no trusted issuer,
+  the default) ignores the header. `Session` carries `Via` (`cookie`/`token`/`anonymous`),
   `Scopes`, `ClientID`, `Issuer`, and `PrincipalKey()`
   (`<issuer>:<sub>` for an external token, `user:<provider>:<subject>`
   for a person, so a person's cookie and their docz-api-minted token are
@@ -101,3 +101,25 @@ alone). IMPL-0026 lands in six phases, one `dont-release` PR each and one
   runs the lockfile's version locally and in CI alike, since the
   global `prettier@3.7.4` CI used to install lost to the copy
   `json-schema-to-typescript` brought into `node_modules`.
+
+## The admin scope (DESIGN-0031 §7 / IMPL-0035 Phase 6)
+
+`docz:admin` opens `/api/v1/admin/*` and no repository. It is a literal,
+`authorize.ScopeAdmin`, and not part of the grammar in
+`pkg/doczcore/config`: `ParseScopeMap` accepts it by name, and
+`access.scopes` refuses it. The constant itself is in `internal/auth`, the
+one package `config`, `session`, and `oauth` can all import.
+
+- **docz-api never puts it in a token.** `NewServer` leaves it out of the
+  metadata, which is also all an authorization may ask for, and `mint` drops
+  it again. `internal/adminapi` refuses a token whose issuer is
+  `OAUTH_ISSUER` whatever it claims, so a mistake in one place is not enough.
+- A trusted issuer's token is accepted, because that issuer decided.
+- **Tokens no longer need MCP**: `Config.AcceptsTokens` is true with MCP on
+  or a trusted issuer set. With MCP off there is no key of docz-api's own, no
+  `/mcp`, no metadata documents, and so no `WWW-Authenticate` pointer to one.
+- The anonymous principal under `AUTH_PROVIDERS=none` holds it. A bearer
+  token there is still judged by its own scopes.
+- `TestAdminCallers` (`cmd/docz-api`, integration) is the design's table of
+  callers over the routes the server really builds (`newSurface`). Add a row
+  there for a new kind of caller.

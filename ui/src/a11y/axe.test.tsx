@@ -6,6 +6,7 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router";
+import { DEMO_ADMIN_REPOS, DEMO_CHECKS } from "@/mocks/admin";
 import { createReviewClient } from "@/review/api";
 import { ReviewApp } from "@/review/app";
 import { FakeReviewServer } from "@/review/fake-server";
@@ -80,6 +81,28 @@ describe("axe: core views", () => {
       { timeout: 10_000 },
     );
     await screen.findByText("donaldgifford/docz-site");
+    await expectNoAxeViolations();
+  });
+
+  it("ingest status, every state", { timeout: AXE_TIMEOUT }, async () => {
+    server.use(
+      http.get("*/api/v1/admin/repos", () =>
+        HttpResponse.json({
+          check: DEMO_CHECKS.partial,
+          repos: Object.values(DEMO_ADMIN_REPOS),
+        }),
+      ),
+    );
+    mountAt("/admin/repos?show=all");
+    await userEvent.click(
+      await screen.findByText(/1 warning$/, undefined, { timeout: 10_000 }),
+    );
+    await expectNoAxeViolations();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove acme/moved" }),
+    );
+    await screen.findByRole("dialog", { name: "Remove acme/moved?" });
     await expectNoAxeViolations();
   });
 

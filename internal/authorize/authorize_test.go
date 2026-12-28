@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"testing"
 
 	"github.com/donaldgifford/docz/v2/internal/store"
@@ -31,6 +32,25 @@ func TestAllowedReposContains(t *testing.T) {
 	}
 	if (AllowedRepos(nil)).Contains(1) {
 		t.Error("nil set Contains(1) = true, want false")
+	}
+}
+
+func TestAllowedReposWithout(t *testing.T) {
+	for _, tt := range []struct {
+		name string
+		set  AllowedRepos
+		ids  []int64
+		want AllowedRepos
+	}{
+		{"some", AllowedRepos{1, 2, 3}, []int64{2, 9}, AllowedRepos{1, 3}},
+		{"none", AllowedRepos{1, 2}, nil, AllowedRepos{1, 2}},
+		{"all", AllowedRepos{1}, []int64{1}, AllowedRepos{}},
+		{"nil set", nil, []int64{1}, AllowedRepos{}},
+	} {
+		// A nil result would lift the search's restriction, so it is never one.
+		if got := tt.set.Without(tt.ids); got == nil || !slices.Equal(got, tt.want) {
+			t.Errorf("%s: Without(%v) = %#v, want %#v", tt.name, tt.ids, got, tt.want)
+		}
 	}
 }
 

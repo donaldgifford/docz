@@ -26,9 +26,16 @@ func (h *Handler) searchDocs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// The allowed set is cached and may be older than a repository's hiding.
+	hidden, err := h.store.ListHiddenRepoIDs(r.Context())
+	if err != nil {
+		serverError(w, "list hidden repos", err)
+		return
+	}
+
 	params := search.SearchParams{
 		Query:          q.Get("q"),
-		AllowedRepoIDs: authorize.FromContext(r.Context()),
+		AllowedRepoIDs: authorize.FromContext(r.Context()).Without(hidden),
 		Repo:           q.Get("repo"),
 		Type:           q.Get("type"),
 		Status:         q.Get("status"),

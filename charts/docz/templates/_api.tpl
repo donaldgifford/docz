@@ -247,7 +247,7 @@ token's aud is checked against, so a guess would reject every token.
 {{- else -}}
 {{- $host := include "docz.edgeHost" (dict "ctx" . "component" "api") -}}
 {{- if not $host -}}
-{{- fail "api.mcp.issuer is required when api.mcp.enabled is true and no api.ingress host or api.httpRoute hostname is set" -}}
+{{- fail "api.mcp.issuer is required when api.mcp.enabled is true or api.mcp.trustedIssuers is set, and no api.ingress host or api.httpRoute hostname is set" -}}
 {{- end -}}
 {{- printf "https://%s" $host -}}
 {{- end -}}

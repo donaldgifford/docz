@@ -306,9 +306,13 @@ func (t *tools) searchDocs(ctx context.Context, _ *sdk.CallToolRequest, in *sear
 	if t.searcher == nil {
 		return nil, search.SearchResult{}, errSearchUnavailable
 	}
+	hidden, err := t.store.ListHiddenRepoIDs(ctx)
+	if err != nil {
+		return nil, search.SearchResult{}, t.internal(ctx, "list hidden repos", err)
+	}
 	params := search.SearchParams{
 		Query:          in.Query,
-		AllowedRepoIDs: allowedOrNone(ctx),
+		AllowedRepoIDs: authorize.FromContext(ctx).Without(hidden),
 		Repo:           in.Repo,
 		Type:           in.Type,
 		Status:         in.Status,
@@ -381,8 +385,9 @@ func (t *tools) getPage(ctx context.Context, _ *sdk.CallToolRequest, in pageIn) 
 }
 
 // repo loads owner/name and enforces the caller's allowed set: a missing
-// repository and one outside the set are the same "repo not found", the
-// REST API's existence hiding (DESIGN-0023 §3).
+// repository, a hidden one, and one outside the set are the same "repo not
+// found", the REST API's existence hiding (DESIGN-0023 §3). Hiding is checked
+// here too because the allowed set is cached.
 func (t *tools) repo(ctx context.Context, label string) (store.Repo, error) {
 	owner, name, ok := strings.Cut(label, "/")
 	if !ok || owner == "" || name == "" || strings.Contains(name, "/") {
@@ -395,7 +400,7 @@ func (t *tools) repo(ctx context.Context, label string) (store.Repo, error) {
 	if err != nil {
 		return store.Repo{}, t.internal(ctx, "get repo", err)
 	}
-	if !authorize.FromContext(ctx).Contains(repo.ID) {
+	if repo.HiddenAt.Valid || !authorize.FromContext(ctx).Contains(repo.ID) {
 		return store.Repo{}, errRepoNotFound
 	}
 
@@ -439,19 +444,6 @@ func (t *tools) internal(ctx context.Context, op string, err error) error {
 	t.logger.ErrorContext(ctx, "mcp store error", "op", op, "err", err)
 
 	return errInternal
-}
-
-// allowedOrNone is the caller's allowed set for the search filter. A nil
-// set would disable the repo scope in the search layer, which is the
-// library convenience and never what a request means, so a caller with no
-// set matches nothing.
-func allowedOrNone(ctx context.Context) []int64 {
-	allowed := authorize.FromContext(ctx)
-	if allowed == nil {
-		return []int64{}
-	}
-
-	return allowed
 }
 
 // textResult is the one text block beside structuredContent.

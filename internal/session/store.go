@@ -51,7 +51,7 @@ type Session struct {
 	Via SessionVia
 	// Scopes is what the principal holds (DESIGN-0023 §7): public:read plus
 	// the scope map's grants for a cookie session, computed per request; the
-	// token's scope claim as-is for a bearer; every scope for anonymous.
+	// token's scope claim as-is for a bearer; auth.ScopeAdmin for anonymous.
 	Scopes []string
 	// ClientID and Issuer are set for a bearer token: the client it was
 	// issued to and the issuer that minted it.
@@ -100,6 +100,7 @@ type sessionData struct {
 	Subject   string    `json:"subject"`
 	Email     string    `json:"email"`
 	Login     string    `json:"login"`
+	Name      string    `json:"name,omitempty"`
 	Groups    []string  `json:"groups"`
 	IssuedAt  time.Time `json:"issued_at"`
 	ExpiresAt time.Time `json:"expires_at"`
@@ -137,6 +138,7 @@ func (s *Store) Issue(ctx context.Context, identity *auth.Identity) (string, err
 		Subject:   identity.Subject,
 		Email:     identity.Email,
 		Login:     identity.Login,
+		Name:      identity.Name,
 		Groups:    identity.Groups,
 		IssuedAt:  now,
 		ExpiresAt: now.Add(s.ttl),
@@ -174,6 +176,7 @@ func (s *Store) Lookup(ctx context.Context, sessionID string) (Session, error) {
 			Subject:  data.Subject,
 			Email:    data.Email,
 			Login:    data.Login,
+			Name:     data.Name,
 			Groups:   data.Groups,
 		},
 	}, nil

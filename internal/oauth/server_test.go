@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -357,6 +358,63 @@ func TestFlowHappyPath(t *testing.T) {
 	if status != http.StatusBadRequest || bad.Error != ErrorInvalidGrant {
 		t.Errorf("newest token after a family revocation = %d %+v, want invalid_grant", status, bad)
 	}
+}
+
+// A person who is an admin can hand no client that: docz-api does not offer
+// docz:admin, refuses a request for it, and drops it from a token even when it
+// is in what was granted (DESIGN-0031 §7).
+func TestAdminScopeIsNeverInAToken(t *testing.T) {
+	t.Parallel()
+
+	fl := newFlow(t, map[string][]string{"github:login:octocat": {"team:read", auth.ScopeAdmin}})
+	fl.principal.Scopes = []string{"public:read", "team:read", auth.ScopeAdmin}
+
+	for _, path := range []string{ProtectedResourcePath, AuthorizationServerPath} {
+		body := fl.do(t, http.MethodGet, path, "", nil).Body.String()
+		if strings.Contains(body, auth.ScopeAdmin) || !strings.Contains(body, "team:read") {
+			t.Errorf("%s = %s, want team:read offered and the admin scope not", path, body)
+		}
+	}
+	rec := fl.do(t, http.MethodGet, fl.authorizeURL(url.Values{"scope": {"team:read " + auth.ScopeAdmin}}), "", nil)
+	if loc := rec.Header().Get("Location"); !strings.Contains(loc, "error=invalid_scope") {
+		t.Errorf("asking for the admin scope redirects to %q, want invalid_scope", loc)
+	}
+
+	// What an earlier version, or a bug, could have stored.
+	granted := []string{"public:read", "team:read", auth.ScopeAdmin}
+	assertPlain := func(what string, tok *TokenResponse) {
+		t.Helper()
+		claims, err := fl.verifier.Verify(t.Context(), tok.AccessToken)
+		if err != nil {
+			t.Fatalf("%s: Verify: %v", what, err)
+		}
+		if tok.Scope != "public:read team:read" || slices.Contains(claims.Scopes, auth.ScopeAdmin) {
+			t.Errorf("%s: scope %q, claims %q, want the admin scope dropped", what, tok.Scope, claims.Scopes)
+		}
+	}
+	pend := pending{ClientID: fl.clientID, RedirectURI: redirect, CodeChallenge: s256(fl.codeForm("c").Get("code_verifier")), Scopes: granted}
+	if err := fl.srv.put(t.Context(), codePrefix+hashToken("c"), code{
+		Pending: pend, UserID: 1, Identity: fl.principal.Identity, Granted: granted,
+	}, time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	tok, bad, status := fl.tokenRequest(t, fl.codeForm("c"))
+	if status != http.StatusOK {
+		t.Fatalf("token = %d %+v", status, bad)
+	}
+	assertPlain("issued", &tok)
+
+	if _, err := fl.store.UpsertUser(t.Context(), store.UserInput{Provider: "github", Subject: "42", Login: "octocat"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := fl.store.InsertRefreshToken(t.Context(), hashToken("r"), "fam", 1, fl.clientID, joinScopes(granted)); err != nil {
+		t.Fatal(err)
+	}
+	tok, bad, status = fl.tokenRequest(t, url.Values{"grant_type": {GrantRefreshToken}, "refresh_token": {"r"}})
+	if status != http.StatusOK {
+		t.Fatalf("refresh = %d %+v", status, bad)
+	}
+	assertPlain("refreshed", &tok)
 }
 
 func TestFlowCodeReplayRevokesFamily(t *testing.T) {

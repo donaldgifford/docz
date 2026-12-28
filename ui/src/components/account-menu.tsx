@@ -26,7 +26,7 @@ import type { Session } from "@/api/__generated__/docz-api.schemas";
 
 /*
  * The signed-in half of the session chrome (DESIGN-0028 §6): the
- * identity at the foot of the sidebar (GitHub `login`, OIDC `email`),
+ * identity at the foot of the sidebar (GitHub `login`, OIDC `name` or `email`),
  * which opens the design system's DropdownMenu with sign-out. On the
  * icon rail it is the initials alone. The menu's keyboard, focus, and
  * dismissal are the package's. session-menu.tsx loads this module only
@@ -51,7 +51,8 @@ export function AccountMenu({ session }: { session: Session }) {
     },
   });
 
-  const identity = session.login ?? session.email ?? session.subject;
+  const identity =
+    session.login ?? session.name ?? session.email ?? session.subject;
   const provider = `via ${session.provider}`;
 
   return (

@@ -41,6 +41,10 @@ const (
 	StatusFailed    Status = "failed"
 )
 
+// reasonHidden is why a repository hidden from readers is not exported: the App
+// can no longer see it, so it is not published anywhere else either.
+const reasonHidden = "the repository is hidden: the GitHub App can no longer see it"
+
 // maxRuns bounds how often one task exports again because an ingest
 // committed while it ran (DESIGN-0021 question 6).
 const maxRuns = 3
@@ -130,6 +134,13 @@ func (s *Service) Run(ctx context.Context, repoID int64) (Result, error) {
 			return res, err
 		}
 
+		if in.Repo.HiddenAt.Valid {
+			// Nothing is recorded: the state of the last export still holds, and
+			// the ingest that shows the repository again enqueues a new one.
+			res = Result{Repo: in.Repo.Owner + "/" + in.Repo.Name, Status: StatusDisabled, Reason: reasonHidden, Runs: run - 1}
+			return res, nil
+		}
+
 		head := in.Repo.LastSyncedSha.String
 		if run > 1 && head == exported {
 			return res, nil
@@ -168,7 +179,6 @@ func (s *Service) load(ctx context.Context, repoID int64) (store.ExportInputs, e
 	return in, nil
 }
 
-// once runs one export over a snapshot and records it.
 // reasonScopes is the refusal for a repository whose access.scopes grant
 // the export nothing (DESIGN-0023 §7).
 const reasonScopes = "repository scopes grant the export nothing; add confluence:write to access.scopes"
@@ -187,6 +197,7 @@ func exportable(raw json.RawMessage) bool {
 	return slices.Contains(scopes, doczcfg.ScopePublicRead) || slices.Contains(scopes, doczcfg.ScopeConfluenceWrite)
 }
 
+// once runs one export over a snapshot and records it.
 func (s *Service) once(ctx context.Context, in *store.ExportInputs) (Result, error) {
 	label := in.Repo.Owner + "/" + in.Repo.Name
 	res := Result{Repo: label, HeadSHA: in.Repo.LastSyncedSha.String}

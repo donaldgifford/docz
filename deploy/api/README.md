@@ -63,7 +63,9 @@ curl -s localhost:8080/readyz          # postgres, redis, meilisearch all ok
 curl -s localhost:8080/api/v1/repos    # your onboarded repos, no cookie needed
 ```
 
-**This leaves the read API open to anyone who can reach it.** Use it on a
+**This leaves the read API open to anyone who can reach it, and makes every
+one of them an admin** (see
+[Admins](#admins-and-repositories-that-were-missed)). Use it on a
 private network or a local stack, never on a public endpoint.
 
 When ingestion is proven, add login: set `AUTH_PROVIDERS` to your provider(s),
@@ -91,9 +93,44 @@ made with `openssl ecparam -name prime256v1 -genkey -noout`) and
 `DOCZ_SITE_URL` (where consent happens) are required with a login provider,
 `OAUTH_ISSUER` defaults to `AUTH_REDIRECT_BASE`, and `OAUTH_TRUSTED_ISSUERS`
 lists the external issuers (Keycloak, Okta, OpenBao) whose JWTs are accepted.
+The issuers' tokens are accepted on `/api/v1` with MCP off too, and then
+`OAUTH_ISSUER` must be an `https` origin, since it gives their audience.
 `AUTHZ_SCOPE_MAP` maps IdP groups or logins to scopes beyond `public:read`
 and applies whether or not MCP is on; `MCP_RATE_LIMIT`, `OAUTH_ACCESS_TTL`,
 `OAUTH_REFRESH_TTL`, and `AUTHZ_CACHE_TTL` have defaults. See `.env.example`.
+
+## Admins, and repositories that were missed
+
+A repository added to the GitHub App before it had a `.docz.yaml` can be
+missed. The admin endpoints (`/api/v1/admin/repos`, and docz-site's
+`/admin/repos`) show every repository with a docz config and where its ingest
+stands, look for missed ones when asked, and ingest, re-ingest, or remove them.
+They need the scope `docz:admin`:
+
+```sh
+AUTHZ_SCOPE_MAP=keycloak:group:docz-admins=docz:admin;github:login:octocat=docz:admin
+```
+
+- **Nobody is an admin by default**, and the page is not linked for anyone else.
+- **Under `AUTH_PROVIDERS=none` everyone is.** Anyone who can reach such a
+  server can see the names of its private docz repositories, start ingests, and
+  remove a repository the App can no longer see.
+- docz-api never puts `docz:admin` in a token it issues, so approving an MCP
+  client cannot make it an admin. A token from an issuer in
+  `OAUTH_TRUSTED_ISSUERS` that carries the scope is accepted, with MCP on or
+  off, which is how a script starts a check:
+
+```sh
+curl -X POST -H "Authorization: Bearer $TOKEN" https://docz.example.com/api/v1/admin/repos/check
+```
+
+A check only looks. Nothing is ingested or removed on a schedule, and a check
+runs only when someone asks for one.
+
+[RUNBOOK-0005](../../docs/runbook/0005-find-and-ingest-missed-repositories.md)
+walks through the page, the same with `curl`, and what each reason means.
+`docz-api -onboard owner/name@<installationID>` still works, and is for when
+nobody can sign in.
 
 ## GitHub App setup (ingestion)
 
@@ -154,9 +191,10 @@ Subscribe to:
 **Installation** and **Installation repositories** events are delivered to every
 GitHub App automatically (no checkbox): installing the app or adding repos to an
 installation onboards and enqueues an ingest per repo; uninstalling or removing
-a repo offboards it (rows deleted, search index purged). A repo without a
-`.docz.yaml` at HEAD fails its ingest and is logged — add the manifest and push
-to onboard it.
+a repo hides it from every reader and deletes nothing, and its next ingest
+shows it again. A repo without a `.docz.yaml` at HEAD is skipped and logged —
+add the manifest and push to onboard it. A private repo's `.docz.yaml` must also
+name a scope under `access:`, or its ingest is refused.
 
 ### Keys and identifiers
 

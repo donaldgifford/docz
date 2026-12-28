@@ -213,7 +213,7 @@ func TestCallbackExchangeFailure(t *testing.T) {
 func TestGetSessionReturnsUser(t *testing.T) {
 	h, _, _ := newHandler(githubStub())
 	sess := session.Session{ID: "sid", Identity: auth.Identity{
-		Provider: "okta", Subject: "u1", Login: "", Email: "u@ok.test", Groups: []string{"eng"},
+		Provider: "okta", Subject: "u1", Name: "octocat", Email: "u@ok.test", Groups: []string{"eng"},
 	}}
 	handler := session.Middleware(&fakeLookuper{sess: sess})(http.HandlerFunc(h.getSession))
 
@@ -228,6 +228,9 @@ func TestGetSessionReturnsUser(t *testing.T) {
 	body := rr.Body.String()
 	if !strings.Contains(body, `"provider":"okta"`) || !strings.Contains(body, `"eng"`) {
 		t.Errorf("body = %s, want okta identity with groups", body)
+	}
+	if !strings.Contains(body, `"name":"octocat"`) || strings.Contains(body, `"login"`) {
+		t.Errorf("body = %s, want the username as name and no login", body)
 	}
 }
 

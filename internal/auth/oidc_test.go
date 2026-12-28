@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -111,5 +112,41 @@ func TestNewOIDCProviderErrorsOnBadIssuer(t *testing.T) {
 		context.Background(), "keycloak", srv.URL, "cid", "secret", "https://docz.test/cb",
 		nil); err == nil {
 		t.Error("NewOIDCProvider with an unreachable discovery doc returned nil error")
+	}
+}
+
+func TestIDClaimsIdentity(t *testing.T) {
+	yes, no := true, false
+	tests := []struct {
+		name   string
+		claims idClaims
+		want   Identity
+	}{
+		{
+			name:   "a verified email",
+			claims: idClaims{Sub: "s", Email: "a@example.com", EmailVerified: &yes, PreferredUsername: "octocat"},
+			want:   Identity{Provider: "keycloak", Subject: "s", Email: "a@example.com", Name: "octocat"},
+		},
+		{
+			name:   "an unverified email is dropped and the username stays",
+			claims: idClaims{Sub: "s", Email: "a@example.com", EmailVerified: &no, PreferredUsername: "octocat"},
+			want:   Identity{Provider: "keycloak", Subject: "s", Name: "octocat"},
+		},
+		{
+			name:   "no word on the email keeps it",
+			claims: idClaims{Sub: "s", Email: "a@example.com", Groups: []string{"admins"}},
+			want:   Identity{Provider: "keycloak", Subject: "s", Email: "a@example.com", Groups: []string{"admins"}},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := tt.claims.identity("keycloak")
+			if !reflect.DeepEqual(*got, tt.want) {
+				t.Errorf("identity() = %+v, want %+v", *got, tt.want)
+			}
+			if got.Login != "" {
+				t.Errorf("Login = %q, want none: a grant can name a login", got.Login)
+			}
+		})
 	}
 }

@@ -143,6 +143,7 @@ func TestAuthn(t *testing.T) {
 		{
 			name: "anonymous", opts: AuthnOptions{Anonymous: true, Verifier: verifier, ResourceMetadata: metadataURL},
 			wantStatus: http.StatusOK, wantVia: ViaAnonymous, wantSubject: AnonymousSubject, wantKey: "user:none:anonymous",
+			wantScopes: []string{"docz:admin"},
 		},
 		{
 			name: "anonymous still honours a bearer", opts: AuthnOptions{Anonymous: true, Verifier: verifier, ResourceMetadata: metadataURL},

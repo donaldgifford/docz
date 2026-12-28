@@ -42,6 +42,16 @@ type AppIdentity struct {
 // Unlike NewClient this uses an *app* JWT rather than an installation token, so
 // it needs no installation id and can run before any repo is onboarded.
 func SelfCheck(ctx context.Context, appID int64, pemKey []byte, apiBase string) (*AppIdentity, error) {
+	gh, err := newAppClient(appID, pemKey, apiBase)
+	if err != nil {
+		return nil, err
+	}
+	return selfCheck(ctx, gh)
+}
+
+// newAppClient builds a client authenticated as the App itself, with a JWT it
+// signs, and not as one installation. A malformed key is ErrCredentialsRejected.
+func newAppClient(appID int64, pemKey []byte, apiBase string) (*github.Client, error) {
 	// NewAppsTransport parses the PEM, so a malformed key fails here rather than
 	// at the API call — still a credential fault, and the most common one when
 	// moving between secret stores.
@@ -61,7 +71,7 @@ func SelfCheck(ctx context.Context, appID int64, pemKey []byte, apiBase string) 
 	if err != nil {
 		return nil, fmt.Errorf("build github client: %w", err)
 	}
-	return selfCheck(ctx, gh)
+	return gh, nil
 }
 
 // selfCheck performs the identity call against an already-built client, so the

@@ -1,6 +1,7 @@
 package githubapp
 
 import (
+	"context"
 	"encoding/base64"
 	"errors"
 	"fmt"
@@ -59,6 +60,15 @@ func jsonResponse(body string) *http.Response {
 
 func b64(s string) string { return base64.StdEncoding.EncodeToString([]byte(s)) }
 
+// fetchAll reads a repository the way ingest does: the head, then its files.
+func fetchAll(ctx context.Context, c *Client, owner, name string) (*ingest.RepoSnapshot, error) {
+	head, err := c.FetchHead(ctx, owner, name)
+	if err != nil {
+		return nil, err
+	}
+	return c.FetchFiles(ctx, head)
+}
+
 func TestFetchClassifiesAndDecodes(t *testing.T) {
 	const (
 		cfgYAML  = "docs_dir: docs\ntypes:\n  frameworks:\n    enabled: true\n"
@@ -87,7 +97,7 @@ func TestFetchClassifiesAndDecodes(t *testing.T) {
 	}
 	c := &Client{gh: gh}
 
-	snap, err := c.Fetch(t.Context(), "acme", "platform")
+	snap, err := fetchAll(t.Context(), c, "acme", "platform")
 	if err != nil {
 		t.Fatalf("Fetch: %v", err)
 	}
@@ -172,7 +182,7 @@ func TestFetchRepoIndex(t *testing.T) {
 			}
 			c := &Client{gh: gh}
 
-			snap, err := c.Fetch(t.Context(), "acme", "platform")
+			snap, err := fetchAll(t.Context(), c, "acme", "platform")
 			if err != nil {
 				t.Fatalf("Fetch: %v", err)
 			}
@@ -238,7 +248,7 @@ func TestFetchRepoChangelog(t *testing.T) {
 			}
 			c := &Client{gh: gh}
 
-			snap, err := c.Fetch(t.Context(), "acme", "platform")
+			snap, err := fetchAll(t.Context(), c, "acme", "platform")
 			if err != nil {
 				t.Fatalf("Fetch: %v", err)
 			}
@@ -374,7 +384,7 @@ func TestFetchAPIPages(t *testing.T) {
 			t.Fatalf("NewClient: %v", err)
 		}
 		c := &Client{gh: gh}
-		snap, err := c.Fetch(t.Context(), "acme", "platform")
+		snap, err := fetchAll(t.Context(), c, "acme", "platform")
 		if err != nil {
 			t.Fatalf("Fetch: %v", err)
 		}
@@ -470,7 +480,7 @@ func TestFetchErrorsWithoutConfig(t *testing.T) {
 	}
 	c := &Client{gh: gh}
 
-	if _, err := c.Fetch(t.Context(), "acme", "platform"); !errors.Is(err, ingest.ErrNoManifest) {
+	if _, err := fetchAll(t.Context(), c, "acme", "platform"); !errors.Is(err, ingest.ErrNoManifest) {
 		t.Fatalf("Fetch without .docz.yaml = %v, want ErrNoManifest", err)
 	}
 }
@@ -516,7 +526,7 @@ func TestFetchEmptyRepository(t *testing.T) {
 				t.Fatalf("NewClient: %v", err)
 			}
 
-			_, err = (&Client{gh: gh}).Fetch(t.Context(), "acme", "platform")
+			_, err = fetchAll(t.Context(), &Client{gh: gh}, "acme", "platform")
 
 			if got := errors.Is(err, ingest.ErrEmptyRepository); got != tt.want {
 				t.Errorf("errors.Is(%v, ErrEmptyRepository) = %v, want %v", err, got, tt.want)

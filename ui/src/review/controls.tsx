@@ -1,14 +1,5 @@
 import { Badge } from "@donaldgifford/design-system/components/badge";
 import { Button } from "@donaldgifford/design-system/components/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@donaldgifford/design-system/components/dialog";
 import { cn } from "@donaldgifford/design-system/lib/utils";
 
 import type { DocumentState } from "@/review/api";
@@ -16,8 +7,7 @@ import type { ComponentProps } from "react";
 
 /*
  * The review page's controls, on the design system's parts (DESIGN-0028
- * §10). Kept here rather than in src/components because nothing else in
- * the site posts anything.
+ * §10). Its dialog is the site's, in components/confirm-dialog.tsx.
  */
 
 type ButtonProps = ComponentProps<typeof Button>;
@@ -72,51 +62,5 @@ export function StateBadge({ state }: { state: DocumentState }) {
     <Badge data-state-badge={state} variant={STATE_VARIANT[state]}>
       {state}
     </Badge>
-  );
-}
-
-/**
- * A question the page asks before it throws something away. Cancel and
- * Escape close it and do nothing; the confirm button closes it and runs
- * `onConfirm`.
- */
-export function ConfirmDialog({
-  open,
-  onOpenChange,
-  title,
-  description,
-  confirm,
-  onConfirm,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description: string;
-  /** The confirm button's label. */
-  confirm: string;
-  onConfirm: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent showCloseButton={false} className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle className="leading-snug">{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>
-            Cancel
-          </DialogClose>
-          <Button
-            onClick={() => {
-              onOpenChange(false);
-              onConfirm();
-            }}
-          >
-            {confirm}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 }

@@ -25,7 +25,6 @@ import (
 	"github.com/google/go-github/v88/github"
 
 	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/search"
 	"github.com/donaldgifford/docz/v2/internal/store"
 )
 
@@ -40,16 +39,15 @@ const (
 )
 
 // webhookStore is the persistence surface the handler needs: delivery
-// idempotency, installation upsert/delete, repo lookup/delete, and repo-id
-// enumeration for index purges. *store.Store satisfies it.
+// idempotency, installation upsert, repo lookup, and hiding what GitHub says is
+// gone. Nothing here deletes content. *store.Store satisfies it.
 type webhookStore interface {
 	RecordDelivery(ctx context.Context, deliveryID, event string) (bool, error)
 	UpsertInstallation(ctx context.Context, in store.InstallationInput) error
 	EnsureInstallation(ctx context.Context, in store.InstallationInput) error
-	DeleteInstallation(ctx context.Context, id int64) error
-	ListRepoIDsByInstallation(ctx context.Context, installationID int64) ([]int64, error)
 	GetRepo(ctx context.Context, owner, name string) (store.Repo, error)
-	DeleteRepo(ctx context.Context, owner, name string) (int64, error)
+	HideRepo(ctx context.Context, owner, name string, reason store.IngestReason, message string) (bool, error)
+	HideInstallation(ctx context.Context, installationID int64, reason store.IngestReason, message string) (int, error)
 }
 
 // enqueuer schedules an ingest job. *queue.Client satisfies it (re-declaring
@@ -58,17 +56,10 @@ type enqueuer interface {
 	EnqueueIngest(ctx context.Context, job *queue.IngestJob) error
 }
 
-// indexPurger removes a repo's documents from the search index during
-// offboarding. *search.Client satisfies it.
-type indexPurger interface {
-	DeleteRepoDocuments(ctx context.Context, repoID int64) error
-}
-
 // The production implementations satisfy the consumer interfaces above.
 var (
 	_ webhookStore = (*store.Store)(nil)
 	_ enqueuer     = (*queue.Client)(nil)
-	_ indexPurger  = (*search.Client)(nil)
 )
 
 // Handler is the http.Handler for POST /webhooks/github.
@@ -76,16 +67,14 @@ type Handler struct {
 	secret []byte
 	store  webhookStore
 	enq    enqueuer
-	purger indexPurger
 }
 
 var _ http.Handler = (*Handler)(nil)
 
 // New builds a webhook Handler. secret is the GitHub App webhook secret (raw
-// bytes) used for HMAC verification. purger may be nil to disable search-index
-// cleanup on offboarding (used by tests without a Meilisearch backend).
-func New(secret []byte, st webhookStore, enq enqueuer, purger indexPurger) *Handler {
-	return &Handler{secret: secret, store: st, enq: enq, purger: purger}
+// bytes) used for HMAC verification.
+func New(secret []byte, st webhookStore, enq enqueuer) *Handler {
+	return &Handler{secret: secret, store: st, enq: enq}
 }
 
 // ServeHTTP verifies the signature, deduplicates the delivery, parses the event,

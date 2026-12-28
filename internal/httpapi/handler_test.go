@@ -42,6 +42,16 @@ func (f *fakeStore) ListConfluencePages(_ context.Context, repoID int64) ([]stor
 
 func (f *fakeStore) ListRepos(context.Context) ([]store.Repo, error) { return f.repos, nil }
 
+func (f *fakeStore) ListHiddenRepoIDs(context.Context) ([]int64, error) {
+	var ids []int64
+	for i := range f.repos {
+		if f.repos[i].HiddenAt.Valid {
+			ids = append(ids, f.repos[i].ID)
+		}
+	}
+	return ids, nil
+}
+
 func (f *fakeStore) GetRepo(_ context.Context, owner, name string) (store.Repo, error) {
 	for i := range f.repos {
 		if f.repos[i].Owner == owner && f.repos[i].Name == name {

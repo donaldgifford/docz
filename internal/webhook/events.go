@@ -37,7 +37,7 @@ func (h *Handler) route(ctx context.Context, payload any) error {
 }
 
 // handleInstallation onboards an installation on "created" (upsert the
-// installation, enqueue an ingest per granted repo) and offboards it on
+// installation, enqueue an ingest per granted repo) and hides its repositories on
 // "deleted". Other actions (suspend/unsuspend/new_permissions_accepted) are
 // logged and ignored.
 func (h *Handler) handleInstallation(ctx context.Context, ev *github.InstallationEvent) error {
@@ -57,7 +57,7 @@ func (h *Handler) handleInstallation(ctx context.Context, ev *github.Installatio
 }
 
 // handleInstallationRepos onboards repos added to an existing installation and
-// offboards repos removed from it.
+// hides repos removed from it.
 func (h *Handler) handleInstallationRepos(ctx context.Context, ev *github.InstallationRepositoriesEvent) error {
 	inst := ev.GetInstallation()
 	switch action := ev.GetAction(); action {
@@ -151,27 +151,29 @@ func (h *Handler) handleUnknownPush(ctx context.Context, ev *github.PushEvent, o
 	return nil
 }
 
-// offboardInstallation deletes an installation (CASCADE wipes its repos,
-// doc_types, and documents in Postgres) and purges each repo's documents from
-// the search index. Repo ids are collected before the delete, since the CASCADE
-// removes the rows that name them.
+// The messages the ingest page shows for a repository a webhook hid.
+const (
+	uninstalledMessage = "The docz GitHub App was uninstalled from this account. " +
+		"docz hides this repository from readers and keeps its last ingest."
+	removedMessage = "This repository was removed from the docz GitHub App. " +
+		"docz hides it from readers and keeps its last ingest."
+)
+
+// offboardInstallation hides every repository of an installation from readers.
+// Nothing is deleted: that takes an admin (DESIGN-0031 §5). The installation's
+// row stays too, since deleting it would delete its repositories.
 func (h *Handler) offboardInstallation(ctx context.Context, installationID int64) error {
-	repoIDs, err := h.store.ListRepoIDsByInstallation(ctx, installationID)
+	hidden, err := h.store.HideInstallation(ctx, installationID, store.ReasonRemoved, uninstalledMessage)
 	if err != nil {
-		return fmt.Errorf("list repos for installation %d: %w", installationID, err)
+		return fmt.Errorf("offboard installation %d: %w", installationID, err)
 	}
-	if err = h.store.DeleteInstallation(ctx, installationID); err != nil {
-		return fmt.Errorf("delete installation %d: %w", installationID, err)
-	}
-	for _, repoID := range repoIDs {
-		h.purgeIndex(ctx, repoID)
-	}
-	slog.Info("offboarded installation", "installation", installationID, "repos", len(repoIDs))
+	slog.InfoContext(ctx, "app uninstalled; its repositories are hidden",
+		"installation", installationID, "repos", hidden)
 	return nil
 }
 
-// offboardRepos deletes each removed repo (CASCADE wipes its docs) and purges it
-// from the search index. A repo already absent is treated as a no-op.
+// offboardRepos hides each removed repository from readers and keeps its
+// content. One that was never ingested is a no-op.
 func (h *Handler) offboardRepos(ctx context.Context, repos []*github.Repository) error {
 	for _, repo := range repos {
 		owner, name, ok := ownerName(repo)
@@ -179,15 +181,12 @@ func (h *Handler) offboardRepos(ctx context.Context, repos []*github.Repository)
 			slog.Warn("skipping repo with unparseable full name", "full_name", repo.GetFullName())
 			continue
 		}
-		repoID, err := h.store.DeleteRepo(ctx, owner, name)
-		if errors.Is(err, pgx.ErrNoRows) {
-			slog.Info("repo already absent on removal", "repo", owner+"/"+name)
-			continue
-		}
+		hidden, err := h.store.HideRepo(ctx, owner, name, store.ReasonRemoved, removedMessage)
 		if err != nil {
-			return fmt.Errorf("delete repo %s/%s: %w", owner, name, err)
+			return fmt.Errorf("offboard repo %s/%s: %w", owner, name, err)
 		}
-		h.purgeIndex(ctx, repoID)
+		slog.InfoContext(ctx, "repository removed from the app",
+			"repo", owner+"/"+name, "hidden", hidden)
 	}
 	return nil
 }
@@ -214,20 +213,6 @@ func (h *Handler) enqueueRepos(
 		}
 	}
 	return nil
-}
-
-// purgeIndex removes a repo's documents from the search index, best-effort: a
-// failure is logged but does not fail the webhook. Postgres (the source of
-// truth) has already dropped the rows, and a stale index entry is harmless —
-// searches filter by the caller's allowed repos, and the repo is gone. It is a
-// no-op when no purger is configured.
-func (h *Handler) purgeIndex(ctx context.Context, repoID int64) {
-	if h.purger == nil {
-		return
-	}
-	if err := h.purger.DeleteRepoDocuments(ctx, repoID); err != nil {
-		slog.Error("failed to purge repo from search index", "repo_id", repoID, "err", err)
-	}
 }
 
 // logRelease records a release event and takes no other action. Release/tag

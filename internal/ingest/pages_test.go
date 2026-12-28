@@ -13,9 +13,9 @@ import (
 // post-Load shape buildPages consumes (landing backfilled, paths normalized).
 func loadPagesConfig(t *testing.T, yaml string) doczcfg.Config {
 	t.Helper()
-	cfg, err := loadConfig([]byte(yaml))
+	cfg, err := doczcfg.ParseBytes([]byte(yaml))
 	if err != nil {
-		t.Fatalf("loadConfig: %v", err)
+		t.Fatalf("ParseBytes: %v", err)
 	}
 	if _, err := cfg.Validate(); err != nil {
 		t.Fatalf("Validate: %v", err)

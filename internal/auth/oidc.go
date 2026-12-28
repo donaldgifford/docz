@@ -90,34 +90,46 @@ func (o *OIDCProvider) Exchange(ctx context.Context, code string) (*Identity, er
 		return nil, fmt.Errorf("%s id_token verify: %w", o.name, err)
 	}
 
-	// Groups is read unconditionally but never required: it arrives only when
-	// the issuer puts the claim in the id_token, which needs either the
-	// "groups" scope (opt-in via {OKTA,KEYCLOAK}_SCOPES) or a claim mapper.
-	// Absent, it stays nil and drops out of the session response.
-	var claims struct {
-		Sub           string   `json:"sub"`
-		Email         string   `json:"email"`
-		EmailVerified *bool    `json:"email_verified"`
-		Groups        []string `json:"groups"`
-	}
+	var claims idClaims
 	if cerr := idToken.Claims(&claims); cerr != nil {
 		return nil, fmt.Errorf("%s id_token claims: %w", o.name, cerr)
 	}
+	return claims.identity(o.name), nil
+}
 
+// idClaims is what docz-api reads from an id_token.
+//
+// Groups is read unconditionally but never required: it arrives only when
+// the issuer puts the claim in the id_token, which needs either the
+// "groups" scope (opt-in via {OKTA,KEYCLOAK}_SCOPES) or a claim mapper.
+// Absent, it stays nil and drops out of the session response.
+type idClaims struct {
+	Sub               string   `json:"sub"`
+	Email             string   `json:"email"`
+	EmailVerified     *bool    `json:"email_verified"`
+	PreferredUsername string   `json:"preferred_username"`
+	Groups            []string `json:"groups"`
+}
+
+// identity maps the claims to an Identity. The username goes in Name and not
+// in Login, because an access grant can name a Login, and some issuers let a
+// person change their own username.
+func (c *idClaims) identity(provider string) *Identity {
 	// Only trust an email the issuer asserts is verified, mirroring the GitHub
 	// provider (which requires a primary + verified address). A pointer lets us
 	// distinguish "asserted false" (drop the email) from "claim absent" (the
 	// issuer makes no claim, so we keep the value rather than surprise providers
 	// that omit it).
-	email := claims.Email
-	if claims.EmailVerified != nil && !*claims.EmailVerified {
+	email := c.Email
+	if c.EmailVerified != nil && !*c.EmailVerified {
 		email = ""
 	}
 
 	return &Identity{
-		Provider: o.name,
-		Subject:  claims.Sub,
+		Provider: provider,
+		Subject:  c.Sub,
 		Email:    email,
-		Groups:   claims.Groups,
-	}, nil
+		Name:     c.PreferredUsername,
+		Groups:   c.Groups,
+	}
 }

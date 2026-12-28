@@ -9,11 +9,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/bradleyfalzon/ghinstallation/v2"
 	"github.com/google/go-github/v88/github"
 )
 
-// RateLimitedError means GitHub refused a GraphQL request because a rate limit
-// is spent. GraphQL has its own limit, apart from REST's.
+// RateLimitedError means GitHub refused a request because a rate limit is spent.
+// GraphQL and REST each have their own.
 type RateLimitedError struct {
 	// Reset is when to try again; zero when GitHub did not say.
 	Reset time.Time
@@ -22,9 +23,9 @@ type RateLimitedError struct {
 
 func (e *RateLimitedError) Error() string {
 	if e.Reset.IsZero() {
-		return fmt.Sprintf("github graphql rate limit reached: %v", e.err)
+		return fmt.Sprintf("github rate limit reached: %v", e.err)
 	}
-	return fmt.Sprintf("github graphql rate limit reached until %s: %v", e.Reset.UTC().Format(time.RFC3339), e.err)
+	return fmt.Sprintf("github rate limit reached until %s: %v", e.Reset.UTC().Format(time.RFC3339), e.err)
 }
 
 func (e *RateLimitedError) Unwrap() error { return e.err }
@@ -117,7 +118,8 @@ func (c *Client) graphql(ctx context.Context, query string, vars map[string]any,
 }
 
 // markRateLimited turns go-github's two rate-limit errors, and a bare 429, into
-// a *RateLimitedError. Any other error is returned as it is.
+// a *RateLimitedError. The 429 can also be the answer to a request for the
+// installation's token. Any other error is returned as it is.
 func markRateLimited(err error) error {
 	var primary *github.RateLimitError
 	if errors.As(err, &primary) {
@@ -135,6 +137,11 @@ func markRateLimited(err error) error {
 
 	var apiErr *github.ErrorResponse
 	if errors.As(err, &apiErr) && apiErr.Response != nil && apiErr.Response.StatusCode == http.StatusTooManyRequests {
+		return &RateLimitedError{err: err}
+	}
+
+	var token *ghinstallation.HTTPError
+	if errors.As(err, &token) && token.Response != nil && token.Response.StatusCode == http.StatusTooManyRequests {
 		return &RateLimitedError{err: err}
 	}
 	return err

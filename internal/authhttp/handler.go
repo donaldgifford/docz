@@ -81,6 +81,7 @@ type sessionDTO struct {
 	Subject  string   `json:"subject"`
 	Email    string   `json:"email,omitempty"`
 	Login    string   `json:"login,omitempty"`
+	Name     string   `json:"name,omitempty"`
 	Groups   []string `json:"groups,omitempty"`
 	Via      string   `json:"via"`
 	Scopes   []string `json:"scopes"`

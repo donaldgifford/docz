@@ -80,7 +80,7 @@ func TestIssueLookupRevoke(t *testing.T) {
 	ctx := t.Context()
 	identity := auth.Identity{
 		Provider: "okta", Subject: "user-123", Email: "a@b.co",
-		Login: "", Groups: []string{"eng", "admin"},
+		Name: "octocat", Groups: []string{"eng", "admin"},
 	}
 
 	id, err := store.Issue(ctx, &identity)
@@ -94,6 +94,9 @@ func TestIssueLookupRevoke(t *testing.T) {
 	}
 	if got.Identity.Subject != "user-123" || got.Identity.Provider != "okta" {
 		t.Errorf("identity = %+v, want okta/user-123", got.Identity)
+	}
+	if got.Identity.Name != "octocat" || got.Identity.Login != "" {
+		t.Errorf("name/login = %q/%q, want octocat and no login", got.Identity.Name, got.Identity.Login)
 	}
 	if len(got.Identity.Groups) != 2 || got.Identity.Groups[0] != "eng" {
 		t.Errorf("groups = %v, want [eng admin] (persisted for future authZ)", got.Identity.Groups)

@@ -99,7 +99,8 @@ consumer's tooling or an optional docz mkdocs render.
 
 Spec `1.7.0` (DESIGN-0023) lets a script or an MCP client call `/api/v1`
 and `/mcp` with `Authorization: Bearer <jwt>` instead of the session
-cookie, while `MCP_ENABLED` is true on the server. A token is a JWT whose
+cookie, while the server has `MCP_ENABLED` or, for those issuers' tokens
+only, `OAUTH_TRUSTED_ISSUERS`. A token is a JWT whose
 `aud` is `<OAUTH_ISSUER>/mcp`, minted by one of two kinds of issuer.
 
 **Through any MCP client.** docz-api is its own authorization server. A
@@ -137,6 +138,10 @@ accepted as-is when its `iss` matches, its `aud` contains
 `<OAUTH_ISSUER>/mcp`, its signature checks against the issuer's JWKS, and
 it is in date; its `scope` or `scp` claim is the principal's scopes. That is
 how an unattended job gets access: docz-api mints nothing for a machine.
+
+The `admin` operations (spec `1.9.0`, DESIGN-0031) need `docz:admin`. Only the
+site session of a person `AUTHZ_SCOPE_MAP` grants it to, or a trusted issuer's
+token, can hold it; a token docz-api issued is always a `403` there.
 
 ## The CLI's JSON contract (`cli/`)
 

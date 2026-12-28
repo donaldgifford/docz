@@ -106,6 +106,7 @@ func (*Handler) getSession(w http.ResponseWriter, r *http.Request) {
 		Subject:  sess.Identity.Subject,
 		Email:    sess.Identity.Email,
 		Login:    sess.Identity.Login,
+		Name:     sess.Identity.Name,
 		Groups:   sess.Identity.Groups,
 		Via:      sess.Via.String(),
 		Scopes:   scopes,

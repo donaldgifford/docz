@@ -13,6 +13,7 @@ import (
 
 	"github.com/spf13/viper"
 
+	"github.com/donaldgifford/docz/v2/internal/auth"
 	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
 )
 
@@ -27,7 +28,7 @@ const (
 
 // MCPConfig turns the MCP server on and bounds it (DESIGN-0023 §2, §8).
 type MCPConfig struct {
-	Enabled   bool // MCP_ENABLED — default false; mounts /mcp, the token verifier, and the authorization server.
+	Enabled   bool // MCP_ENABLED — default false; mounts /mcp and the authorization server.
 	RateLimit int  // MCP_RATE_LIMIT — tool calls per minute per principal, per replica; default 120.
 }
 
@@ -64,8 +65,7 @@ type AuthzConfig struct {
 	CacheTTL time.Duration // AUTHZ_CACHE_TTL — how long a principal's allowed set is held in process; default 30s.
 }
 
-// Scopes returns every scope the map can grant, sorted and de-duplicated,
-// for the metadata document's scopes_supported.
+// Scopes returns every scope the map can grant, sorted and de-duplicated.
 func (a *AuthzConfig) Scopes() []string {
 	set := map[string]struct{}{}
 	for _, scopes := range a.ScopeMap {
@@ -91,7 +91,8 @@ var ErrInvalidScopeMap = errors.New("invalid AUTHZ_SCOPE_MAP")
 // Every scope must satisfy the library's grammar; a public audience is
 // rejected, since every principal holds public:read already, and so is any
 // write action, confluence:write included, because that scope is the
-// export's alone (DESIGN-0023 §7). An empty value is an empty map.
+// export's alone (DESIGN-0023 §7). The one scope outside the grammar it takes is
+// auth.ScopeAdmin (DESIGN-0031 §7). An empty value is an empty map.
 func ParseScopeMap(raw string) (map[string][]string, error) {
 	out := map[string][]string{}
 
@@ -117,16 +118,8 @@ func ParseScopeMap(raw string) (map[string][]string, error) {
 		}
 
 		for _, s := range scopes {
-			if err := doczcfg.ValidateScope(s); err != nil {
-				return nil, fmt.Errorf("%w: entry %q: %w", ErrInvalidScopeMap, entry, err)
-			}
-
-			if strings.HasPrefix(s, doczcfg.AudiencePublic+":") {
-				return nil, fmt.Errorf("%w: entry %q grants %q, which every principal holds", ErrInvalidScopeMap, entry, s)
-			}
-
-			if strings.HasSuffix(s, ":"+doczcfg.ActionWrite) {
-				return nil, fmt.Errorf("%w: entry %q grants %q; a mapping cannot grant a write action", ErrInvalidScopeMap, entry, s)
+			if err := validateGrant(s); err != nil {
+				return nil, fmt.Errorf("%w: entry %q%w", ErrInvalidScopeMap, entry, err)
 			}
 		}
 
@@ -134,6 +127,32 @@ func ParseScopeMap(raw string) (map[string][]string, error) {
 	}
 
 	return out, nil
+}
+
+// validateGrant checks one scope of a mapping. The error continues a sentence
+// that begins with the entry.
+func validateGrant(s string) error {
+	if s == auth.ScopeAdmin {
+		return nil
+	}
+	if err := doczcfg.ValidateScope(s); err != nil {
+		return fmt.Errorf(": %w", err)
+	}
+	if strings.HasPrefix(s, doczcfg.AudiencePublic+":") {
+		return fmt.Errorf(" grants %q, which every principal holds", s)
+	}
+	if strings.HasSuffix(s, ":"+doczcfg.ActionWrite) {
+		return fmt.Errorf(" grants %q; a mapping cannot grant a write action", s)
+	}
+
+	return nil
+}
+
+// AcceptsTokens reports whether the server verifies bearer tokens: its own,
+// which come with MCP, or a trusted issuer's, which do not need it (DESIGN-0031
+// §7).
+func (c *Config) AcceptsTokens() bool {
+	return c.MCP.Enabled || len(c.OAuth.TrustedIssuers) > 0
 }
 
 // validateScopeMapKey checks `<provider>:group:<name>` or

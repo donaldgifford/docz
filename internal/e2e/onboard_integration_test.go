@@ -80,8 +80,20 @@ func runMain(m *testing.M) int {
 // staticFetcher is an in-memory ingest.RepoFetcher returning a fixed snapshot.
 type staticFetcher struct{ snap *ingest.RepoSnapshot }
 
-func (f staticFetcher) Fetch(context.Context, string, string) (*ingest.RepoSnapshot, error) {
+func (f staticFetcher) FetchHead(_ context.Context, owner, name string) (*ingest.RepoHead, error) {
+	return headOf(f.snap, owner, name), nil
+}
+
+func (f staticFetcher) FetchFiles(context.Context, *ingest.RepoHead) (*ingest.RepoSnapshot, error) {
 	return f.snap, nil
+}
+
+// headOf is what FetchHead would have returned before snap was read.
+func headOf(snap *ingest.RepoSnapshot, owner, name string) *ingest.RepoHead {
+	return &ingest.RepoHead{
+		Owner: owner, Name: name, HeadSHA: snap.HeadSHA, DefaultBranch: snap.DefaultBranch,
+		ConfigYAML: snap.ConfigYAML, ConfigSHA: "config-" + snap.HeadSHA,
+	}
 }
 
 const fixtureConfig = `---
@@ -129,7 +141,7 @@ func onboard(t *testing.T, name string, instID int64, snap *ingest.RepoSnapshot)
 	if err != nil {
 		t.Fatalf("ingest %s/%s: %v", fixtureOwner, name, err)
 	}
-	return res
+	return res.ReconcileResult
 }
 
 // getJSON GETs path against the real mux and decodes the body into dst.

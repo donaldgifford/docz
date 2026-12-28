@@ -9,6 +9,7 @@ import { ModeToggle } from "@donaldgifford/design-system/shell/mode-toggle";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { refreshMermaidTheme } from "@/lib/diagram-theme";
 import {
   DEFAULT_THEME,
@@ -18,7 +19,7 @@ import {
   type ReviewDocument,
 } from "@/review/api";
 import { useAppearance } from "@/lib/appearance";
-import { ConfirmDialog, ReviewButton, StateBadge } from "@/review/controls";
+import { ReviewButton, StateBadge } from "@/review/controls";
 import { DocumentReview } from "@/review/document-review";
 import { emptyDraft, type Draft } from "@/review/draft";
 

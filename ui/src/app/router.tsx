@@ -29,6 +29,10 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: () => import("@/routes/directory") },
           { path: "repos", lazy: () => import("@/routes/repos") },
+          // Static path, so it outranks `:owner/:repo`: `admin` joins
+          // `login` and `oauth` as a reserved word, and a GitHub owner of
+          // that name has no home here (DESIGN-0031 §9).
+          { path: "admin/repos", lazy: () => import("@/routes/admin-repos") },
           { path: ":owner/:repo", lazy: () => import("@/routes/repo-home") },
           // Static segment — outranks `:type` in route ranking, so
           // `changelog` is a reserved word: a doc type literally named

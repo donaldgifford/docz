@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { getSessionResponse } from "@/api/__generated__/docz-api";
 import type { Session } from "@/api/__generated__/docz-api.schemas";
 import { SessionRequiredError, SessionUnavailableError } from "@/api/fetcher";
-import { classifySession } from "@/lib/session";
+import { classifySession, isAdmin } from "@/lib/session";
 
 const URL = "/api/v1/auth/session";
 
@@ -40,11 +40,11 @@ describe("classifySession", () => {
           provider: "none",
           subject: "anonymous",
           via: "anonymous",
-          scopes: [],
+          scopes: ["docz:admin"],
           login: "anonymous",
         }),
       }),
-    ).toEqual({ kind: "anonymous" });
+    ).toEqual({ kind: "anonymous", scopes: ["docz:admin"] });
   });
 
   it("401 (SessionRequiredError) → signed-out", () => {
@@ -75,5 +75,28 @@ describe("classifySession", () => {
         data: undefined,
       }),
     ).toEqual({ kind: "unavailable" });
+  });
+});
+
+describe("isAdmin", () => {
+  const session: Session = {
+    provider: "github",
+    subject: "1",
+    via: "cookie",
+    scopes: ["public:read", "docz:admin"],
+  };
+
+  it("is a session that holds the scope, with a login or without", () => {
+    expect(isAdmin({ kind: "signed-in", session })).toBe(true);
+    expect(isAdmin({ kind: "anonymous", scopes: ["docz:admin"] })).toBe(true);
+  });
+
+  it("is nobody else", () => {
+    const reader = { ...session, scopes: ["public:read"] };
+    expect(isAdmin({ kind: "signed-in", session: reader })).toBe(false);
+    expect(isAdmin({ kind: "anonymous", scopes: [] })).toBe(false);
+    expect(isAdmin({ kind: "pending" })).toBe(false);
+    expect(isAdmin({ kind: "signed-out" })).toBe(false);
+    expect(isAdmin({ kind: "unavailable" })).toBe(false);
   });
 });

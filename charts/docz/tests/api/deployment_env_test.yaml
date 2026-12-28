@@ -500,13 +500,7 @@ tests:
       - failedTemplate:
           errorPattern: "api.confluence.email is required"
 
-  - it: omits the MCP, OAuth, and authz env while api.mcp.enabled is false
-    set:
-      api:
-        authz:
-          scopeMap:
-            github:group:platform: [platform:read]
-          cacheTtl: 1m
+  - it: omits the MCP, OAuth, and authz env by default
     asserts:
       - notContains:
           path: spec.template.spec.containers[0].env
@@ -548,6 +542,79 @@ tests:
           any: true
           content:
             name: AUTHZ_CACHE_TTL
+
+  - it: emits the authz block without MCP, and nothing of MCP with it
+    set:
+      api:
+        authz:
+          scopeMap:
+            github:login:octocat: [docz:admin]
+          cacheTtl: 1m
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: AUTHZ_SCOPE_MAP
+            value: "github:login:octocat=docz:admin"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: AUTHZ_CACHE_TTL
+            value: "1m"
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: MCP_ENABLED
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: OAUTH_ISSUER
+
+  - it: emits the issuer settings without MCP when an issuer is trusted
+    set:
+      api:
+        mcp:
+          issuer: "https://docz-api.example.com"
+          trustedIssuers: ["https://keycloak.example.com/realms/platform"]
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: OAUTH_ISSUER
+            value: "https://docz-api.example.com"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: OAUTH_TRUSTED_ISSUERS
+            value: "https://keycloak.example.com/realms/platform"
+      # The key signs docz-api's own tokens and the site URL is for consent:
+      # both are MCP's.
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: OAUTH_SIGNING_KEY
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: DOCZ_SITE_URL
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: MCP_ENABLED
+
+  - it: fails the render when an issuer is trusted and docz-api's own is unknown
+    set:
+      api:
+        mcp:
+          trustedIssuers: ["https://keycloak.example.com/realms/platform"]
+    asserts:
+      - failedTemplate:
+          errorMessage: "api.mcp.issuer is required when api.mcp.enabled is true or api.mcp.trustedIssuers is set, and no api.ingress host or api.httpRoute hostname is set"
 
   - it: emits every MCP, OAuth, and authz variable when api.mcp.enabled is true
     set:

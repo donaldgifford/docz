@@ -81,6 +81,33 @@ for (const appearance of SHELL_MODES) {
       await expectNoBlockingViolations(page);
     });
 
+    test("ingest status passes full-rule axe", async ({ page }) => {
+      await useShellMode(page, appearance);
+      await page.addInitScript(() => {
+        sessionStorage.setItem("docz:e2e:admin", "1");
+      });
+      await page.goto("/admin/repos?show=all");
+      await page.getByRole("button", { name: "Check for missed" }).click();
+      const widgets = page.getByRole("row", { name: /acme\/widgets/ });
+      await widgets.getByText(/^Details/).click();
+      await expect(widgets.getByText(/non-built-in type/)).toBeVisible();
+      await expectNoBlockingViolations(page);
+
+      await page.getByRole("button", { name: "Remove acme/moved" }).click();
+      const dialog = page.getByRole("dialog", { name: "Remove acme/moved?" });
+      await arrived(dialog);
+      await expectNoBlockingViolations(page);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+
+      await page.setViewportSize({ width: 360, height: 740 });
+      await expect(page.getByRole("table")).toHaveCount(0);
+      await expect(
+        page.getByText("acme/widgets", { exact: true }),
+      ).toBeVisible();
+      await expectNoBlockingViolations(page);
+    });
+
     // The frame's other states (DESIGN-0028 §6): the icon rail, a
     // type's popover on it, and the sheet on a narrow screen.
     test("the icon rail and its popover pass full-rule axe", async ({

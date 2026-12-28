@@ -24,7 +24,6 @@ import (
 
 	"github.com/donaldgifford/docz/v2/internal/ingest"
 	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
 	"github.com/donaldgifford/docz/v2/internal/webhook"
 )
 
@@ -35,12 +34,16 @@ type growingRepo struct {
 	snap     atomic.Pointer[ingest.RepoSnapshot]
 }
 
-func (g *growingRepo) Fetch(context.Context, string, string) (*ingest.RepoSnapshot, error) {
+func (g *growingRepo) FetchHead(_ context.Context, owner, name string) (*ingest.RepoHead, error) {
 	g.attempts.Add(1)
 	if snap := g.snap.Load(); snap != nil {
-		return snap, nil
+		return headOf(snap, owner, name), nil
 	}
 	return nil, ingest.ErrEmptyRepository
+}
+
+func (g *growingRepo) FetchFiles(context.Context, *ingest.RepoHead) (*ingest.RepoSnapshot, error) {
+	return g.snap.Load(), nil
 }
 
 // fetcherIngestor runs the real ingest pipeline over a fixed fetcher.
@@ -48,7 +51,7 @@ type fetcherIngestor struct{ fetcher ingest.RepoFetcher }
 
 func (f fetcherIngestor) Run(
 	ctx context.Context, installationID int64, owner, name string,
-) (store.ReconcileResult, error) {
+) (queue.IngestResult, error) {
 	return ingest.NewService(testStore, f.fetcher, nil).Run(ctx, installationID, owner, name)
 }
 
@@ -143,13 +146,13 @@ func TestE2EMissedRepository(t *testing.T) {
 	if err != nil {
 		t.Fatalf("worker: %v", err)
 	}
-	if err := worker.WithRepos(testStore).Start(); err != nil {
+	if err := worker.WithOutcomes(testStore).Start(); err != nil {
 		t.Fatalf("start worker: %v", err)
 	}
 	t.Cleanup(worker.Shutdown)
 
 	secret := []byte("e2e")
-	hook := webhook.New(secret, testStore, client, nil)
+	hook := webhook.New(secret, testStore, client)
 	inst := &github.Installation{
 		ID:      github.Ptr(instID),
 		Account: &github.User{Login: github.Ptr(fixtureOwner), Type: github.Ptr("Organization")},
@@ -177,7 +180,7 @@ func TestE2EMissedRepository(t *testing.T) {
 	}
 
 	repo.snap.Store(&ingest.RepoSnapshot{
-		HeadSHA: "head1", DefaultBranch: "main", ConfigYAML: []byte("docs_dir: docs\n"),
+		HeadSHA: "head1", DefaultBranch: "main", ConfigYAML: []byte("docs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n"),
 		Blobs: []ingest.BlobEntry{{
 			Path: "docs/rfc/0001-intro.md", GitSHA: "s1", Content: doc("RFC-0001", "Intro", "# Intro"),
 		}},

@@ -11,7 +11,7 @@ import (
 // internal/doczcontract package that still earns its keep once docz-api and
 // docz share a module (ADR-0004 OQ 3, IMPL-0019 Phase 3): the manifest shape
 // ingest reads — built-in types plus a custom "frameworks" type with an
-// id_prefix and an alias — decodes and validates through loadConfig. The rest
+// id_prefix and an alias — decodes and validates through CheckConfig. The rest
 // of the contract is pinned by pkg/doczcore's own tests.
 func TestConfigLoadsFixtureManifest(t *testing.T) {
 	t.Parallel()
@@ -20,9 +20,9 @@ func TestConfigLoadsFixtureManifest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cfg, err := loadConfig(raw)
+	cfg, _, err := CheckConfig(raw, false)
 	if err != nil {
-		t.Fatalf("loadConfig: %v", err)
+		t.Fatalf("CheckConfig: %v", err)
 	}
 	if warnings, err := cfg.Validate(); err != nil {
 		t.Fatalf("Validate: %v (warnings: %v)", err, warnings)

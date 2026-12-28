@@ -29,9 +29,12 @@ level. `chart.just` drives it, and its README is the operator's guide.
   exporter.
 - **MCP.** `api.mcp.{enabled, issuer, siteUrl, trustedIssuers, rateLimit}`
   and `api.authz.{scopeMap, cacheTtl}` (IMPL-0026, DESIGN-0023) render
-  `MCP_ENABLED`, `MCP_RATE_LIMIT`, `OAUTH_ISSUER`, `DOCZ_SITE_URL`,
-  `OAUTH_TRUSTED_ISSUERS`, `OAUTH_SIGNING_KEY`, `AUTHZ_SCOPE_MAP`, and
-  `AUTHZ_CACHE_TTL` **only while `enabled`**, the authz block included. The
+  three ways (IMPL-0035 Phase 8). `MCP_ENABLED`, `MCP_RATE_LIMIT`,
+  `DOCZ_SITE_URL`, and `OAUTH_SIGNING_KEY` **only while `enabled`**.
+  `OAUTH_TRUSTED_ISSUERS` whenever one is listed, and `OAUTH_ISSUER` with
+  it or with MCP, since docz-api checks a trusted issuer's tokens without
+  MCP. `AUTHZ_SCOPE_MAP` and `AUTHZ_CACHE_TTL` whenever they are set, since
+  `docz:admin` is granted there and an admin needs no MCP. The
   issuer defaults to `https://` on the API's first ingress host or HTTPRoute
   hostname (`docz.api.externalUrl` over `docz.edgeHost`) and the site URL to
   the site's (`docz.site.externalUrl`); with neither set the render fails
