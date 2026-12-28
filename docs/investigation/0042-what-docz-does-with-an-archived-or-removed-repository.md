@@ -200,7 +200,20 @@ push that touches its documents is then refused with `access_missing`,
 
 That is what DESIGN-0031 decided for private repositories that docz
 served already (its question 12). It did not look at one that becomes
-private later. This was read from the code and not run.
+private later.
+
+A scratch end-to-end test confirmed it, with the production authorizer and
+a reader who holds only `public:read`:
+
+| When | Document | Directory | Search |
+| --- | --- | --- | --- |
+| While public | 200 | Listed | Found |
+| After the `privatized` webhook | 200 | Listed | Found |
+| After the next ingest, refused with `access_missing` | 200 | Listed | Found |
+
+The harm is limited. What stays readable is what was public already, and
+nothing written after the change is ingested. Its owner still has no
+reason to expect that docz goes on showing it.
 
 ### 9. A document can carry an archived field today
 
@@ -276,7 +289,9 @@ one design. Archived documents and versions are two more.
    `deploy/api/README.md`.
 
 **Finding 8 should not wait for it.** It is about who can read a
-document. It needs a test first, and then an issue of its own.
+document, it is confirmed, and it is small enough for a patch: hide the
+repository (question 8) when the webhook arrives, and when an ingest or a
+check finds it private with no `access:` block.
 
 **A second design for archived documents**, on a frontmatter field and
 one search parameter that covers archived repositories too.
