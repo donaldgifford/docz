@@ -53,12 +53,12 @@ created: 2026-10-01
 <!--docz:overview:start-->
 ## Overview
 
-GitHub delivers `installation`, `installation_repositories`, and `push`
-events to docz-api's `POST /webhooks/github`. Each accepted delivery
-enqueues an ingest, and the worker then refetches the repository. This
-runbook finds where a delivery stopped: at the edge before it reached
-docz-api, at docz-api's signature check, or in the ingest the delivery
-queued.
+GitHub delivers `installation`, `installation_repositories`, `push`,
+and, when the App subscribes to it, `repository` events to docz-api's
+`POST /webhooks/github`. Each accepted delivery enqueues an ingest,
+and the worker then refetches the repository. This runbook finds where
+a delivery stopped: at the edge before it reached docz-api, at
+docz-api's signature check, or in the ingest the delivery queued.
 
 **Service:** docz-api (`charts/docz`, the `api` workload)
 
