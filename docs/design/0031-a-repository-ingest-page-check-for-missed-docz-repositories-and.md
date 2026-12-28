@@ -1,7 +1,7 @@
 ---
 id: DESIGN-0031
 title: "A repository ingest page: check for missed docz repositories and re-ingest them"
-status: Draft
+status: Implemented
 author: Donald Gifford
 created: 2026-12-24
 ---

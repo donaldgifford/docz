@@ -1,7 +1,7 @@
 ---
 id: IMPL-0035
 title: "Missed repositories: the push fix, batched reads, and the ingest page"
-status: In Progress
+status: Completed
 author: Donald Gifford
 created: 2026-12-24
 ---
@@ -181,7 +181,7 @@ sort outcomes by.
 - [x] `docs/design/0008-*.md`, "Onboarding": say that a repository
   without a manifest is not recorded, and link INV-0041.
 - [x] Bump the chart and open the pull request, labelled `patch`.
-- [ ] Merge it and deploy to the homelab. **Deferred - human required.**
+- [x] Merge it and deploy to the homelab.
 - [x] Set INV-0041 to Concluded.
 
 <!--docz:tasks:end-->
@@ -214,7 +214,8 @@ by the check in Phase 5. What is stored must not change by a byte.
   repository's file with GraphQL. **Deferred - human required:** the App's
   key is only on the homelab. Nothing depends on the answer any more: a
   batch that fails for any reason is read over REST instead. After the
-  deploy, no `batched read failed` line in the logs confirms it.
+  deploy, no `batched read failed` line in the logs confirms it. Moved to
+  [#269](https://github.com/donaldgifford/docz/issues/269).
 - [x] `internal/githubapp/graphql.go`: one `POST` through the go-github
   client, so the token, the base address, and errors are handled as they
   are today. Send variables, never text built into the query.
@@ -243,7 +244,7 @@ by the check in Phase 5. What is stored must not change by a byte.
 - [x] Dry-run this repository through both readers and compare every
   hash. Record the two times under "Phase 2 results".
 - [x] Bump the chart and open the pull request, labelled `patch`.
-- [ ] Merge it and deploy to the homelab. **Deferred - human required.**
+- [x] Merge it and deploy to the homelab.
 
 <!--docz:tasks:end-->
 
@@ -629,17 +630,18 @@ Everything needed to run it, tried on the homelab before the release.
 - [ ] Take a test repository away from the App. See it hidden at once,
   listed on the page, and back after it is added again. Then take it away
   once more and press Remove. **Not run:** the App is installed on all
-  repositories, so none can be taken away. It waits for a test environment
-  with its own App.
+  repositories, so none can be taken away. Moved to
+  [#269](https://github.com/donaldgifford/docz/issues/269).
 - [x] Record the results below, fix what they show, and set the final
   versions.
 - [ ] Merge with the label `minor`, and check the images, the chart, and
-  the release notes. **Deferred - human required.**
-- [ ] Open the issue for the `.docz.yaml` schema and create its design
-  document, with what the check found on the homelab (see Follow-up).
-  **Deferred:** it starts from the homelab's results.
-- [ ] Set DESIGN-0031 to Implemented and this document to Completed, and
-  close #262. **Deferred:** once the release is out.
+  the release notes. The merge of this document is that merge, so this
+  box cannot be ticked in it.
+- [x] Open the issue for the `.docz.yaml` schema, with what the check
+  found on the homelab: [#272](https://github.com/donaldgifford/docz/issues/272). Its design document
+  is made there.
+- [x] Set DESIGN-0031 to Implemented and this document to Completed, and
+  close #262 with the merge.
 
 <!--docz:tasks:end-->
 
@@ -673,6 +675,15 @@ applied its migration and neither workload restarted.
 it back, and Remove. The integration suite covers all three with a fake
 one (`TestE2EHiddenRepository`, `TestAdminMissedRepository`).
 
+What is left has its own issues:
+
+- [#269](https://github.com/donaldgifford/docz/issues/269): the steps above, against real GitHub
+- [#270](https://github.com/donaldgifford/docz/issues/270): an `access:` block for the 22 private
+  repositories
+- [#271](https://github.com/donaldgifford/docz/issues/271): what docz should do with an archived or
+  removed repository. Archiving one does not take it out of docz
+- [#272](https://github.com/donaldgifford/docz/issues/272): the schema for `.docz.yaml`
+
 What it showed, and what was done:
 
 - "45 repositories are queued" stayed on the page after they had all
@@ -694,7 +705,7 @@ What it showed, and what was done:
 
 ## Follow-up: a schema for .docz.yaml
 
-A fast follow, started as soon as the `minor` is out. It gets its own
+Tracked in [#272](https://github.com/donaldgifford/docz/issues/272). A fast follow, started as soon as the `minor` is out. It gets its own
 design and plan, and is not needed for this one to be complete.
 
 **Why.** `.docz.yaml` has no version and no schema. A missing block is
