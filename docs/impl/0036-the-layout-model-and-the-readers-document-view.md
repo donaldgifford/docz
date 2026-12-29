@@ -173,9 +173,9 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   `pkg/export/html`, which still needs them until IMPL-0037.
 - [x] Section ids: slug the title with `docparse`'s slugger, unique in
   the document. Heading ids from `docparse.Headings`.
-- [ ] `header`: eyebrow, title, id, status, author, created, and the
+- [x] `header`: eyebrow, title, id, status, author, created, and the
   line range of the lead paragraph, by the rule `page.go` uses today.
-- [ ] `Build` fails only for what the type packages fail for. Anything
+- [x] `Build` fails only for what the type packages fail for. Anything
   else it cannot lay out becomes a `text` section and a `problems` entry.
 - [ ] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
   import the core and the type packages, and no renderer.

@@ -62,13 +62,17 @@ func Build(src []byte, opts Options) (Layout, error) {
 	headings := docparse.Headings(body)
 	regions, inferred := kinds.ResolveRegions(body, opts.Spec)
 
+	spans := cut(lines, regions, headings)
+
 	return Layout{
 		SchemaVersion: SchemaVersion,
 		Header: Header{
-			Title: fm.Title, ID: fm.ID, Status: string(fm.Status),
+			Eyebrow: Eyebrow(opts.Site, opts.Type),
+			Title:   fm.Title, ID: fm.ID, Status: string(fm.Status),
 			Author: fm.Author, Created: fm.Created,
+			Summary: summary(lines, spans),
 		},
-		Sections: sections(group(cut(lines, regions, headings), headings), headings),
+		Sections: sections(group(spans, headings), headings),
 		Inferred: inferred,
 		Problems: []Problem{},
 	}, nil
