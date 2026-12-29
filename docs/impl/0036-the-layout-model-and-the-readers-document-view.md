@@ -160,7 +160,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   `problems[]`, with `facts` left as an open object until Phase 2.
 - [x] Embed it from the `api` package beside the CLI's schemas, and add
   it to the test that holds every schema closed.
-- [ ] Create `pkg/layout` with `doc.go` (marked experimental), `Build`,
+- [x] Create `pkg/layout` with `doc.go` (marked experimental), `Build`,
   `Options` (the type's heading spec, as `html.RenderOptions` takes it),
   `Layout`, `Header`, `Section`, `Heading`, and `Problem`, all with
   snake_case JSON tags.
