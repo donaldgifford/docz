@@ -126,9 +126,6 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Miscellaneous Tasks
 
 - *(chart)* Bump charts/docz to 1.8.0 for 2.10.0
-
-### Miscellaneous Tasks
-
 - *(ui)* Bump the design system to 0.7.0
 
 ## [2.9.1] - 2026-12-28
