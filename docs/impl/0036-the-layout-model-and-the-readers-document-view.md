@@ -457,7 +457,7 @@ the design system's parts, as the mockup is (question 2).
   resolved counts.
 - [x] `scope` and `cards`: the paired cards.
 - [x] `decision`, `consequences`, `alternatives`.
-- [ ] `risks` and `criteria`.
+- [x] `risks` and `criteria`.
 - [ ] `findings` and `verdict`.
 - [ ] `procedures` (numbered steps with verification and rollback) and
   `scenarios`.

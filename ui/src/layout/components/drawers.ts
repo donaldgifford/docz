@@ -8,6 +8,7 @@ import { drawDecision } from "@/layout/components/decision";
 import type { SectionDrawer } from "@/layout/components/parts";
 import { drawPhases } from "@/layout/components/phases";
 import { drawQuestions } from "@/layout/components/questions";
+import { drawCriteria, drawRisks } from "@/layout/components/rfc";
 
 /**
  * The components the document view knows, by the model's component
@@ -18,8 +19,10 @@ export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
     alternatives: drawAlternatives,
     cards: drawGoals,
     consequences: drawConsequences,
+    criteria: drawCriteria,
     decision: drawDecision,
     phases: drawPhases,
     questions: drawQuestions,
+    risks: drawRisks,
     scope: drawScope,
   };
