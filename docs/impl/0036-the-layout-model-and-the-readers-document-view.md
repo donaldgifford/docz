@@ -507,7 +507,7 @@ old path moves to the new one.
 - [ ] Delete `mocks/__generated__/fragments.json` and
   `hostile-fragments.json`, `TestUIFragmentFixtures` and
   `TestUIHostileFragments`, and their entries in CI's path filters.
-- [ ] `doc-pane.xss.test.tsx` becomes the document view's: every payload
+- [x] `doc-pane.xss.test.tsx` becomes the document view's: every payload
   in `xss-payloads.json`, as a document's markdown, through
   `DocumentView` with a model built for it.
 - [ ] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
