@@ -65,7 +65,7 @@
  *
  * Neither page sets data-theme on <html>: a document's theme (pkg/theme,
  * DESIGN-0025 §3) arrives scoped to its .docz-page through
- * __generated__/page.css, which DocSurface and DocPane import, and sets
+ * __generated__/page.css, which DocSurface imports, and sets
  * every one of pkg/theme's names there. */
 @import "./docz-tokens.css";
 
@@ -85,7 +85,7 @@
 /* The document-scoped utility names: pkg/theme's public token names
  * (bg-bg-raised, text-fg-prose, text-t-rfc), for markup that sits
  * inside a .docz-page, where page.css gives each name the document
- * theme's value. They are written in src/markdown, doc-pane.tsx,
+ * theme's value. They are written in src/markdown,
  * doc-surface.tsx, and the review page's document view, and nowhere
  * else: vocabulary.test.ts fails on one in chrome, which is written in
  * the package's names (bg-card, text-muted-foreground, border).

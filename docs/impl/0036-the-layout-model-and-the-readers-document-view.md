@@ -501,7 +501,7 @@ old path moves to the new one.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Delete `doc-pane.tsx`, its tests, and the import of
+- [x] Delete `doc-pane.tsx`, its tests, and the import of
   `pkg/theme/runtime.js`. Remove `pkg/theme` from what the site's build
   needs only if `gen-themes` no longer reads it (it still does).
 - [ ] Delete `mocks/__generated__/fragments.json` and

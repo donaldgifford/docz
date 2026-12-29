@@ -519,9 +519,8 @@ describe("without a layout model", () => {
       expect(document.getElementById(id), `#${id}`).not.toBeNull();
     }
 
-    // Nothing tells the reader: no error panel, no note.
+    // Nothing tells the reader: no error panel.
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("doc-fallback-note")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /retry/i })).toBeNull();
   }
 
