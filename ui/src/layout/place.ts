@@ -16,9 +16,10 @@ export interface PlacedSection {
   section: LayoutSection;
   blocks: RenderedBlock[];
   /**
-   * The section's own H2 is among its blocks and carries the section's
-   * id. When false (a document with no H2, text before the first one)
-   * the element around the section carries the id instead.
+   * One of the section's own headings carries the section's id: its H2,
+   * or its first heading when it has no H2. When false (a section with
+   * no heading at all) the element around the section carries the id
+   * instead, so the id is on the page exactly once either way.
    */
   titled: boolean;
 }
@@ -38,7 +39,7 @@ export function placeBlocks(
   const placed: PlacedSection[] = layout.sections.map((section) => ({
     section,
     blocks: [],
-    titled: section.headings[0]?.depth === 2,
+    titled: section.headings.some((heading) => heading.id === section.id),
   }));
   let at = 0;
   for (const block of blocks) {
@@ -100,7 +101,9 @@ export function railEntries(layout: DocumentLayout): TocEntry[] {
   return layout.sections.flatMap((section): TocEntry[] => [
     { depth: 2, text: section.title, id: section.id },
     ...section.headings
-      .filter((heading) => heading.depth === 3)
+      // A section with no H2 is named by its first heading, which is
+      // then the section's own entry and not one under it.
+      .filter((heading) => heading.depth === 3 && heading.id !== section.id)
       .map((heading): TocEntry => ({
         depth: 3,
         text: heading.text,

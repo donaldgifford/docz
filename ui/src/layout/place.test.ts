@@ -92,7 +92,7 @@ describe("placeBlocks", () => {
     expect(placed.flatMap((p) => p.blocks.map((b) => b.line))).toEqual(lines);
   });
 
-  it("says whether a section has its own H2", () => {
+  it("says whether one of a section's headings carries its id", () => {
     const placed = placeBlocks(
       layoutOf([
         section("intro", 1, 9, []),
@@ -103,7 +103,7 @@ describe("placeBlocks", () => {
       ]),
       [],
     );
-    expect(placed.map((p) => p.titled)).toEqual([false, false, true]);
+    expect(placed.map((p) => p.titled)).toEqual([false, true, true]);
   });
 
   it("has nothing to place in a document with no sections", () => {
@@ -129,6 +129,21 @@ describe("railEntries", () => {
       { depth: 3, text: "In Scope", id: "in-scope" },
       { depth: 3, text: "Out of Scope", id: "out-of-scope" },
       { depth: 2, text: "risks", id: "risks" },
+    ]);
+  });
+
+  it("does not list a section's naming heading under it again", () => {
+    const entries = railEntries(
+      layoutOf([
+        section("phase-a", 1, 20, [
+          { depth: 3, text: "Phase A", id: "phase-a", line: 1 },
+          { depth: 3, text: "Tasks", id: "tasks", line: 5 },
+        ]),
+      ]),
+    );
+    expect(entries.map((entry) => [entry.depth, entry.id])).toEqual([
+      [2, "phase-a"],
+      [3, "tasks"],
     ]);
   });
 

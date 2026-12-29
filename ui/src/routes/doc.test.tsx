@@ -6,7 +6,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router";
-import { DEMO_DOCS } from "@/mocks/fixtures";
+import { railEntries } from "@/layout/place";
+import { DEMO_DOCS, DEMO_LAYOUTS } from "@/mocks/fixtures";
 import { failDocLayouts, server } from "@/test/server";
 
 const DOC_URL = "/donaldgifford/docz-site/design/DESIGN-0001";
@@ -629,6 +630,49 @@ describe("a link to a heading", () => {
     expect(scrolled).not.toHaveBeenCalled();
     scrolled.mockRestore();
   });
+});
+
+describe("the rail", () => {
+  it.each([
+    ["design", "donaldgifford/docz-site", "DESIGN-0001"],
+    ["impl", "donaldgifford/docz-site", "IMPL-0001"],
+    ["runbook", "donaldgifford/docz-site", "RUNBOOK-0001"],
+    ["rfc", "donaldgifford/docz-api", "RFC-0001"],
+  ])(
+    "lists a %s's sections and their headings, each with its target",
+    { timeout: 20_000 },
+    async (type, repo, docId) => {
+      const layout = DEMO_LAYOUTS[`${repo}/${docId}`];
+      if (layout === undefined) {
+        throw new Error("no demo layout");
+      }
+      mountAt(`/${repo}/${type}/${docId}`);
+      await screen.findByTestId("document-view", undefined, {
+        timeout: 10_000,
+      });
+
+      const rail = screen.getAllByRole("navigation", {
+        name: "On this page",
+      })[0];
+      if (rail === undefined) {
+        throw new Error("no rail");
+      }
+      const want = railEntries(layout);
+      const links = within(rail).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        want.map((entry) => `#${entry.id}`),
+      );
+      expect(links.map((link) => link.textContent)).toEqual(
+        want.map((entry) => entry.text),
+      );
+      for (const entry of want) {
+        expect(
+          document.querySelectorAll(`[id="${entry.id}"]`),
+          `#${entry.id}`,
+        ).toHaveLength(1);
+      }
+    },
+  );
 });
 
 describe("the narrow rail", () => {

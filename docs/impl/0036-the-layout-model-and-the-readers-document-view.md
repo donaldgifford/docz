@@ -416,7 +416,7 @@ for now. This phase alone fixes the missing rail.
   section's hash.
 - [x] The document view and its components load behind the route's lazy
   boundary; run `just ui bundle-budget`.
-- [ ] Tests: the rail's entries for a document of each type, the header,
+- [x] Tests: the rail's entries for a document of each type, the header,
   both disclosures, the fallback, and the redirect.
 
 <!--docz:tasks:end-->

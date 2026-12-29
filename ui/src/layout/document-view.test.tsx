@@ -63,7 +63,7 @@ describe("DocumentView", () => {
       const el = container.querySelector(
         `section[data-section="${section.id}"]`,
       );
-      const h2 = section.headings.find((heading) => heading.depth === 2);
+      const h2 = section.headings.find((heading) => heading.id === section.id);
       if (h2 === undefined) {
         expect(el).toHaveAttribute("id", section.id);
         continue;

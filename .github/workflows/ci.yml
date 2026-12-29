@@ -90,6 +90,10 @@ jobs:
               - 'pkg/theme/**'
               # runtime.test.ts mounts the runtime on this fragment golden.
               - 'pkg/export/html/testdata/golden/fragment.html'
+              # rail.types.test.ts reads the layout model's goldens, and
+              # old-tabs.test.ts the exporter's tab table (IMPL-0036).
+              - 'pkg/layout/testdata/**'
+              - 'pkg/export/html/layout.go'
               - 'ui.just'
               - 'Dockerfile.ui'
             # The plugin's tests run its hooks against ui/review/ from source,
