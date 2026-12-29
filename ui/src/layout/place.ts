@@ -54,6 +54,21 @@ export function placeBlocks(
 }
 
 /**
+ * headingIds maps each heading's line to the model's id for it, which
+ * the markdown pipeline sets in place of its own slug.
+ */
+export function headingIds(layout: DocumentLayout): Map<number, string> {
+  return new Map(
+    layout.sections.flatMap((section) =>
+      section.headings.map((heading): [number, string] => [
+        heading.line,
+        heading.id,
+      ]),
+    ),
+  );
+}
+
+/**
  * railEntries is "On this page" from the model: each section, and under
  * it its headings one level down. A section's entry is its id, which is
  * its H2's id when it has one.

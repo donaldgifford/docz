@@ -45,7 +45,7 @@ import { rehypeWrapCodeblocks } from "@/markdown/wrap-codeblock";
 import { rehypeWrapTables } from "@/markdown/wrap-table";
 import { linkifyDocIds, type XrefResolver } from "@/markdown/xrefs";
 
-import type { ElementContent, Root, RootContent } from "hast";
+import type { Element, ElementContent, Root, RootContent } from "hast";
 
 export interface TocEntry {
   depth: 2 | 3 | 4;
@@ -198,6 +198,50 @@ export interface RenderOptions {
    * regions are not wrapped.
    */
   lines?: boolean;
+  /**
+   * Heading ids by source line, from a layout model's `headings[]`
+   * (IMPL-0036 Phase 5). A heading on one of these lines takes the
+   * model's id in place of rehype-slug's, so the rail, a link copied
+   * from an exported page, and the heading agree on one id. The ids are
+   * docz-api's slugs, never document text; a heading the model does not
+   * list keeps its slug, moved aside if the model uses it.
+   */
+  headingIds?: ReadonlyMap<number, string>;
+}
+
+const HEADING_TAG = /^h[1-6]$/;
+
+function rehypeModelHeadingIds(ids: ReadonlyMap<number, string>) {
+  return (tree: Root): void => {
+    const used = new Set(ids.values());
+    const unlisted: Element[] = [];
+    visit(tree, "element", (node) => {
+      if (!HEADING_TAG.test(node.tagName)) {
+        return;
+      }
+      const line = node.position?.start.line;
+      const id = line === undefined ? undefined : ids.get(line);
+      if (id === undefined) {
+        unlisted.push(node);
+      } else {
+        node.properties.id = id;
+      }
+    });
+    // What is left keeps its slug unless the model, or an earlier one of
+    // these, has it: then it takes the first free numbered form.
+    for (const node of unlisted) {
+      const own = node.properties.id;
+      if (typeof own !== "string") {
+        continue;
+      }
+      let id = own;
+      for (let n = 1; used.has(id); n += 1) {
+        id = `${own}-${String(n)}`;
+      }
+      node.properties.id = id;
+      used.add(id);
+    }
+  };
 }
 
 function dataLineOf(node: ElementContent | RootContent): number | undefined {
@@ -276,6 +320,11 @@ export async function renderMarkdown(
       review && regions !== undefined ? rehypeRegions(regions) : undefined,
     )
     .use(rehypeSlug)
+    .use(() =>
+      options?.headingIds === undefined
+        ? undefined
+        : rehypeModelHeadingIds(options.headingIds),
+    )
     .use(() => rehypeCollectToc(toc))
     // Before Shiki: strips language-mermaid so the highlighter never
     // replaces (and unmarks) the pre.

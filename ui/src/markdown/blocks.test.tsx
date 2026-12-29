@@ -116,3 +116,47 @@ describe("renderMarkdown with lines", () => {
     expect(container.querySelector("p")).toHaveAttribute("data-line", "1");
   });
 });
+
+describe("renderMarkdown with headingIds", () => {
+  const md = [
+    "## Goals", // 1
+    "",
+    "### Goals", // 3
+    "",
+    "> ## Goals", // 5, a heading the model does not list
+    "",
+    "## Risks", // 7
+  ].join("\n");
+
+  async function ids(headingIds?: ReadonlyMap<number, string>) {
+    const { content, toc } = await renderMarkdown(md, { headingIds });
+    const { container } = render(<MemoryRouter>{content}</MemoryRouter>);
+    return {
+      dom: [...container.querySelectorAll("h2, h3")].map((el) => el.id),
+      toc: toc.map((entry) => entry.id),
+    };
+  }
+
+  it("keeps rehype-slug's ids without the option", async () => {
+    expect((await ids()).dom).toEqual(["goals", "goals-1", "goals-2", "risks"]);
+  });
+
+  it("takes the model's id for a heading on a listed line", async () => {
+    const got = await ids(
+      new Map([
+        [1, "goals"],
+        [3, "goals-1"],
+        [7, "the-risks"],
+      ]),
+    );
+    // The quoted heading is not the model's: its slug moves off goals-1.
+    expect(got.dom).toEqual(["goals", "goals-1", "goals-2", "the-risks"]);
+    expect(got.toc).toEqual(got.dom);
+  });
+
+  it("moves an unlisted heading off an id the model uses", async () => {
+    const got = await ids(new Map([[7, "goals"]]));
+    expect(got.dom).toEqual(["goals-1", "goals-1-1", "goals-2", "goals"]);
+    expect(new Set(got.dom).size).toBe(4);
+  });
+});

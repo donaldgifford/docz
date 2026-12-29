@@ -52,6 +52,8 @@ export function useRenderedSource(
     /** Stamp `data-line` and return the top-level blocks with their
      * lines, for a view drawn from a layout model. */
     lines?: boolean;
+    /** Heading ids by line, from the document's layout model. */
+    headingIds?: ReadonlyMap<number, string>;
   },
 ) {
   const stripLeadingH1 = options?.stripLeadingH1 ?? false;
@@ -59,6 +61,7 @@ export function useRenderedSource(
   const paths = options?.paths;
   const base = options?.base;
   const lines = options?.lines ?? false;
+  const headingIds = options?.headingIds;
   return useQuery<RenderedMarkdown>({
     enabled: source !== undefined,
     queryKey: [
@@ -69,6 +72,11 @@ export function useRenderedSource(
       linkFingerprint(xrefs, paths),
       base ?? null,
       lines,
+      headingIds === undefined
+        ? null
+        : fnv1a(
+            [...headingIds].map(([line, id]) => `${String(line)}:${id}`).join(),
+          ),
     ],
     queryFn: () =>
       renderMarkdown(
@@ -81,6 +89,7 @@ export function useRenderedSource(
         {
           xrefs,
           lines,
+          headingIds,
           links:
             paths === undefined || base === undefined
               ? undefined
@@ -103,6 +112,7 @@ export function useRenderedMarkdown(
     xrefs?: XrefResolver;
     paths?: ReadonlyMap<string, string>;
     lines?: boolean;
+    headingIds?: ReadonlyMap<number, string>;
   },
 ) {
   return useRenderedSource(

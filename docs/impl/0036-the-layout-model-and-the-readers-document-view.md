@@ -394,7 +394,7 @@ for now. This phase alone fixes the missing rail.
 - [x] `ui/src/layout/document-view.tsx`: assign each top-level node to a
   section by start line, draw each section under its title, and return
   the content and the rail's entries.
-- [ ] Set every heading's id from the model's `headings[].id` by line,
+- [x] Set every heading's id from the model's `headings[].id` by line,
   not from `rehype-slug`.
 - [ ] A section whose component the view does not know, or whose facts
   do not match its nodes, is drawn as text.
