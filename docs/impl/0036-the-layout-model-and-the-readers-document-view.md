@@ -414,7 +414,7 @@ for now. This phase alone fixes the missing rail.
   nothing to the user.
 - [x] `?tab=<name>` on an old link redirects, with `replace`, to the
   section's hash.
-- [ ] The document view and its components load behind the route's lazy
+- [x] The document view and its components load behind the route's lazy
   boundary; run `just ui bundle-budget`.
 - [ ] Tests: the rail's entries for a document of each type, the header,
   both disclosures, the fallback, and the redirect.
