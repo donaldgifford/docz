@@ -282,7 +282,7 @@ page it writes does not change by one byte.
 - [x] Delete what moved: the cutting code in `outline.go`, the component
   table in `layout.go`, and the parsing half of `facts.go`.
 - [x] Keep `Render`, `Export`, `Page`, and every option's signature.
-- [ ] Run the package's goldens, the page hashes, `FuzzRender`, and the
+- [x] Run the package's goldens, the page hashes, `FuzzRender`, and the
   safety tests with no `-update`.
 - [ ] Run `go test ./internal/httpapi` with no `-update`: the fragment
   fixtures the UI embeds must not move either.
