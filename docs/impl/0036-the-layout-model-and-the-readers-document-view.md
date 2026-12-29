@@ -547,7 +547,7 @@ old path moves to the new one.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to the
+- [x] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to the
   release, and regenerate the changelog last.
 - [ ] Label and merge by question 6's answer.
   deferred - human required: nothing on `feat/layout-model` is pushed;
