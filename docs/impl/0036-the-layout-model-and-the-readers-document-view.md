@@ -550,18 +550,26 @@ old path moves to the new one.
 - [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to the
   release, and regenerate the changelog last.
 - [ ] Label and merge by question 6's answer.
+  deferred - human required: nothing on `feat/layout-model` is pushed;
+  splitting it into the three pull requests, labelling, and merging are
+  the maintainer's.
 - [ ] Deploy the API before the site on the homelab, and check the site
   falls back to the flat render in between.
+  deferred - human required: needs the release above and the homelab.
 - [ ] Walk the homelab: one document of each type in both modes, a
   document with a widget and a diagram, an old `?tab=` link, and a link
   to a heading.
+  deferred - human required: needs the deployment above.
 - [ ] Check the endpoint's latency on the largest document served there
   against the fragment's, from the server's metrics.
+  deferred - human required: needs the deployment above.
 - [ ] File an issue for anything the walk finds that is not a blocker.
+  deferred - human required: there is no walk yet.
 - [x] Revisit IMPL-0037 with what this plan taught: read its seven
   provisional answers again and revise its phases before it starts.
 - [ ] Set this plan to Completed. DESIGN-0032 stays Draft until
   IMPL-0037 is done.
+  deferred - human required: the release and the walk above come first.
 
 <!--docz:tasks:end-->
 
