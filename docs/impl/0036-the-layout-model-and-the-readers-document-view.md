@@ -177,7 +177,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   line range of the lead paragraph, by the rule `page.go` uses today.
 - [x] `Build` fails only for what the type packages fail for. Anything
   else it cannot lay out becomes a `text` section and a `problems` entry.
-- [ ] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
+- [x] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
   import the core and the type packages, and no renderer.
 - [ ] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
   document in the six type packages' corpora and the parity fixtures,
