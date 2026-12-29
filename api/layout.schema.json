@@ -3,7 +3,7 @@
   "$id": "https://github.com/donaldgifford/docz/schemas/layout/v1",
   "$version": "1.0",
   "title": "docz document layout",
-  "description": "One document's layout as pkg/layout computes it (DESIGN-0032 \u00a72): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
+  "description": "One document's layout as pkg/layout computes it (DESIGN-0032 §2): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -40,6 +40,7 @@
   },
   "$defs": {
     "lines": {
+      "description": "A range of source lines, 1-based and inclusive. An empty range starts on the line after its end",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -58,6 +59,7 @@
       }
     },
     "header": {
+      "description": "What a surface draws above the sections, from the frontmatter and the lead paragraph",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -71,7 +73,7 @@
       "properties": {
         "eyebrow": {
           "type": "string",
-          "description": "\"<site> \u00b7 <type label>\", or whichever of the two exists"
+          "description": "\"<site> · <type label>\", or whichever of the two exists"
         },
         "title": {
           "type": "string"
@@ -89,12 +91,14 @@
           "type": "string"
         },
         "summary": {
+          "type": "object",
           "$ref": "#/$defs/lines",
           "description": "The lead paragraph a surface lifts into the header; absent when the document opens with anything else"
         }
       }
     },
     "section": {
+      "description": "One section: an H2 and everything under it, or a run of regions one component draws",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -165,6 +169,7 @@
       }
     },
     "region": {
+      "description": "One span of a section: a depth-0 region with the text that introduces it, or text outside every region",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -188,6 +193,7 @@
       }
     },
     "heading": {
+      "description": "One heading inside a section, with the id its anchor has",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -215,6 +221,7 @@
       }
     },
     "problem": {
+      "description": "Something that could not be laid out as its component and was laid out as text",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -252,6 +259,7 @@
       "description": "The section's progress: for phases, tasks checked of every task but the skipped; for questions, those resolved of all"
     },
     "task": {
+      "description": "One task of a phase, with its state",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -281,6 +289,7 @@
       }
     },
     "phase": {
+      "description": "One phase of an implementation plan: its heading, progress, tasks, and the regions that hold them",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -339,6 +348,7 @@
       }
     },
     "option": {
+      "description": "One lettered option of an open question",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -360,6 +370,7 @@
       }
     },
     "resolution": {
+      "description": "An open question's resolution line",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -381,6 +392,7 @@
       }
     },
     "question": {
+      "description": "One open question, from its heading through the line before the next",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -425,6 +437,7 @@
       }
     },
     "card": {
+      "description": "One card of a section drawn as a row of cards",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -460,6 +473,7 @@
       }
     },
     "cards_facts": {
+      "description": "A section drawn as a row of cards: goals beside non-goals, in scope beside out of scope, an ADR's consequences",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -475,6 +489,7 @@
       }
     },
     "alternative": {
+      "description": "One alternative a document weighed",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -496,6 +511,7 @@
       }
     },
     "table": {
+      "description": "One pipe table",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -514,6 +530,7 @@
       }
     },
     "criterion": {
+      "description": "One success criterion",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -531,6 +548,7 @@
       }
     },
     "finding": {
+      "description": "One finding of an investigation: a level-3 heading and what is under it",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -552,6 +570,7 @@
       }
     },
     "step": {
+      "description": "One step of a procedure, a rollback, or a scenario, with the steps nested under it",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -575,6 +594,7 @@
       }
     },
     "procedure": {
+      "description": "One procedure of a runbook: its steps, its rollback, and the regions that hold them",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -635,6 +655,7 @@
       }
     },
     "scenario": {
+      "description": "One troubleshooting scenario of a runbook",
       "type": "object",
       "additionalProperties": false,
       "required": [

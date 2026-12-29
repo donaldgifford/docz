@@ -6,9 +6,11 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"gopkg.in/yaml.v3"
 )
 
 func TestLayoutSchema(t *testing.T) {
@@ -43,7 +45,8 @@ func walkClosed(t *testing.T, path string, node any) {
 
 	switch v := node.(type) {
 	case map[string]any:
-		if v["type"] == "object" {
+		// An object that is a $ref is closed by what it refers to.
+		if _, ref := v["$ref"]; v["type"] == "object" && !ref {
 			if ap, ok := v["additionalProperties"].(bool); !ok || ap {
 				t.Errorf("%s: object without additionalProperties: false", path)
 			}
@@ -107,5 +110,117 @@ func TestLayoutGoldensMatchSchema(t *testing.T) {
 		if err := sch.Validate(inst); err != nil {
 			t.Errorf("%s does not match the schema:\n%v", g, err)
 		}
+	}
+}
+
+// TestOpenAPILayoutSchemasMatch holds the OpenAPI spec's DocumentLayout
+// and Layout* component schemas to layout.schema.json: the top-level
+// object and each $def, with "#/$defs/x" read as
+// "#/components/schemas/LayoutX". The spec is one file a consumer
+// fetches, so it carries the shapes rather than a reference out of it,
+// and this is what keeps the copy from drifting.
+func TestOpenAPILayoutSchemasMatch(t *testing.T) {
+	t.Parallel()
+
+	var spec struct {
+		Components struct {
+			Schemas map[string]any `yaml:"schemas"`
+		} `yaml:"components"`
+	}
+	if err := yaml.Unmarshal(Spec, &spec); err != nil {
+		t.Fatal(err)
+	}
+
+	var schema map[string]any
+	if err := json.Unmarshal(LayoutSchema, &schema); err != nil {
+		t.Fatal(err)
+	}
+
+	defs, ok := schema["$defs"].(map[string]any)
+	if !ok {
+		t.Fatal("layout.schema.json has no $defs")
+	}
+
+	want := map[string]any{"DocumentLayout": map[string]any{}}
+
+	for k, v := range schema {
+		switch k {
+		case "$schema", "$id", "$version", "title", "$defs":
+		default:
+			want["DocumentLayout"].(map[string]any)[k] = v
+		}
+	}
+
+	for k, v := range defs {
+		want[layoutComponent(k)] = v
+	}
+
+	got := 0
+
+	for name := range spec.Components.Schemas {
+		if name == "DocumentLayout" || strings.HasPrefix(name, "Layout") {
+			got++
+		}
+	}
+
+	if got != len(want) {
+		t.Errorf("the spec has %d layout schemas, layout.schema.json %d", got, len(want))
+	}
+
+	for name, w := range want {
+		// Through JSON, so both sides hold the same number and map types.
+		a, err := json.Marshal(openAPIRefs(w))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		b, err := json.Marshal(spec.Components.Schemas[name])
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if !bytes.Equal(a, b) {
+			t.Errorf("components.schemas.%s differs from layout.schema.json:\n spec   %s\n schema %s", name, b, a)
+		}
+	}
+}
+
+// layoutComponent is a $def's name as its component: "cards_facts" as
+// "LayoutCardsFacts".
+func layoutComponent(def string) string {
+	out := "Layout"
+	for _, w := range strings.Split(def, "_") {
+		out += strings.ToUpper(w[:1]) + w[1:]
+	}
+
+	return out
+}
+
+// openAPIRefs rewrites each "#/$defs/x" reference as the component's.
+func openAPIRefs(node any) any {
+	switch v := node.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(v))
+
+		for k, child := range v {
+			if ref, ok := child.(string); ok && k == "$ref" {
+				out[k] = "#/components/schemas/" + layoutComponent(strings.TrimPrefix(ref, "#/$defs/"))
+
+				continue
+			}
+
+			out[k] = openAPIRefs(child)
+		}
+
+		return out
+	case []any:
+		out := make([]any, len(v))
+		for i, child := range v {
+			out[i] = openAPIRefs(child)
+		}
+
+		return out
+	default:
+		return node
 	}
 }

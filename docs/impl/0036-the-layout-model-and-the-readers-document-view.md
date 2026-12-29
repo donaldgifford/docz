@@ -319,7 +319,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `api/openapi.yaml` 1.10.0: `getDocLayout` at
+- [x] `api/openapi.yaml` 1.10.0: `getDocLayout` at
   `/api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/layout`, the
   `DocumentLayout` schema referring to `layout.schema.json`'s shapes,
   and the same 401, 403, and 404 answers as `getDoc`.
