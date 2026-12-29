@@ -5,13 +5,16 @@
 // A theme is a set of token values and nothing else. Every component and
 // the runtime read colours, radii, and fonts only through custom
 // properties, so a theme changes how a page looks without a component
-// changing. There are three:
+// changing. There are four:
 //
 //   - paper, the default: a warm palette with light and dark values.
 //   - charcoal: a neutral dark look from repo-guardian's DESIGN-0036,
 //     naming IBM Plex Sans and JetBrains Mono ahead of the system fonts.
 //   - classic: docz-site's dark look, its values unchanged from
 //     ui/src/theme/tokens.css.
+//   - docz: docz-site's chrome as a document theme, the design system's
+//     light and dark sets. Generated, like charcoal, whose values its
+//     dark mode shares.
 //
 // A page selects one with attributes on its root element:
 //

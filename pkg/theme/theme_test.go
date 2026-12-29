@@ -122,17 +122,39 @@ func TestEveryThemeDefinesEveryToken(t *testing.T) {
 	}
 }
 
-func TestPaperDarkBlocksAgree(t *testing.T) {
+// TestDarkBlocksAgree holds each theme with two modes to one dark look:
+// what data-mode="dark" sets is what prefers-color-scheme sets on a page
+// with no data-mode.
+func TestDarkBlocksAgree(t *testing.T) {
 	t.Parallel()
 
-	m := modes(t, "paper")
-	dark, sys := m["dark"], m["system-dark"]
-	if dark == nil || sys == nil {
-		t.Fatal("paper needs a data-mode=dark block and a prefers-color-scheme block")
+	for _, name := range []string{"paper", "docz"} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			m := modes(t, name)
+			dark, sys := m["dark"], m["system-dark"]
+			if dark == nil || sys == nil {
+				t.Fatalf("%s needs a data-mode=dark block and a prefers-color-scheme block", name)
+			}
+			for k, v := range dark {
+				if sys[k] != v {
+					t.Errorf("%s %s: data-mode dark %q, system dark %q", name, k, v, sys[k])
+				}
+			}
+		})
 	}
-	for k, v := range dark {
-		if sys[k] != v {
-			t.Errorf("paper %s: data-mode dark %q, system dark %q", k, v, sys[k])
+}
+
+// TestDoczDarkIsCharcoal holds the docz theme's dark mode to charcoal's
+// values: both are the design system's dark set, written by one table.
+func TestDoczDarkIsCharcoal(t *testing.T) {
+	t.Parallel()
+
+	dark := modes(t, "docz")["dark"]
+	for k, v := range modes(t, "charcoal")["light"] {
+		if dark[k] != v {
+			t.Errorf("%s: charcoal %q, docz dark %q", k, v, dark[k])
 		}
 	}
 }
@@ -188,7 +210,7 @@ func TestNames(t *testing.T) {
 	t.Parallel()
 
 	got := Names()
-	if want := []string{"paper", "charcoal", "classic"}; !slices.Equal(got, want) {
+	if want := []string{"paper", "charcoal", "classic", "docz"}; !slices.Equal(got, want) {
 		t.Fatalf("Names() = %v, want %v", got, want)
 	}
 	got[0] = "changed"
@@ -237,7 +259,7 @@ func TestCSSUnknownTheme(t *testing.T) {
 				t.Errorf("CSS(%q) returned a stylesheet with its error", name)
 			}
 			msg := err.Error()
-			for _, want := range []string{`"` + name + `"`, "paper", "charcoal", "classic"} {
+			for _, want := range []string{`"` + name + `"`, "paper", "charcoal", "classic", "docz"} {
 				if !strings.Contains(msg, want) {
 					t.Errorf("CSS(%q) error %q does not mention %s", name, msg, want)
 				}
@@ -254,17 +276,19 @@ func TestRuntime(t *testing.T) {
 	}
 }
 
-// designSystem is the npm package charcoal.css is generated from.
+// designSystem is the npm package charcoal.css and docz.css are
+// generated from.
 const designSystem = "@donaldgifford/design-system"
 
-// TestCharcoalMatchesPinnedDesignSystem holds the design-system version
-// recorded in charcoal.css's header to the one ui/bun.lock pins, as
-// TestVendoredMermaid does for mermaid in pkg/export/html. charcoal.css is
-// generated from that package (just gen-charcoal, DESIGN-0028 section 11),
-// so a lockfile bump without the recipe fails here. This is the Go job's
-// half of two checks: it has no node_modules, so it can hold the version
-// but not the bytes, which just ui gen-charcoal-check holds in the ui job.
-func TestCharcoalMatchesPinnedDesignSystem(t *testing.T) {
+// TestGeneratedThemesMatchPinnedDesignSystem holds the design-system
+// version recorded in the header of charcoal.css and docz.css to the one
+// ui/bun.lock pins, as TestVendoredMermaid does for mermaid in
+// pkg/export/html. Both files are generated from that package (just
+// gen-charcoal, DESIGN-0028 section 11 and DESIGN-0032 section 3), so a
+// lockfile bump without the recipe fails here. This is the Go job's half
+// of two checks: it has no node_modules, so it can hold the version but
+// not the bytes, which just ui gen-charcoal-check holds in the ui job.
+func TestGeneratedThemesMatchPinnedDesignSystem(t *testing.T) {
 	t.Parallel()
 
 	lock, err := os.ReadFile(filepath.Join("..", "..", "ui", "bun.lock"))
@@ -279,25 +303,31 @@ func TestCharcoalMatchesPinnedDesignSystem(t *testing.T) {
 		t.Fatalf("ui/bun.lock pins no %s", designSystem)
 	}
 
-	header, _, found := strings.Cut(charcoalTokens, "*/")
-	if !found {
-		t.Fatal("charcoal.css has no header comment")
-	}
+	for file, css := range map[string]string{"charcoal.css": charcoalTokens, "docz.css": doczTokens} {
+		t.Run(file, func(t *testing.T) {
+			t.Parallel()
 
-	if !strings.Contains(header, "GENERATED") {
-		t.Error("charcoal.css's header does not say it is generated")
-	}
+			header, _, found := strings.Cut(css, "*/")
+			if !found {
+				t.Fatalf("%s has no header comment", file)
+			}
 
-	recorded := regexp.MustCompile(name + ` ([0-9][^\s]*?)\.?\s`).FindStringSubmatch(header)
-	if recorded == nil {
-		t.Fatalf("charcoal.css's header records no %s version", designSystem)
-	}
+			if !strings.Contains(header, "GENERATED") {
+				t.Errorf("%s's header does not say it is generated", file)
+			}
 
-	if recorded[1] != string(pinned[1]) {
-		t.Errorf(
-			"charcoal.css was generated from %s %s, ui/bun.lock pins %s; run just gen-charcoal, then go test ./... -update",
-			designSystem, recorded[1], pinned[1],
-		)
+			recorded := regexp.MustCompile(name + ` ([0-9][^\s]*?)\.?\s`).FindStringSubmatch(header)
+			if recorded == nil {
+				t.Fatalf("%s's header records no %s version", file, designSystem)
+			}
+
+			if recorded[1] != string(pinned[1]) {
+				t.Errorf(
+					"%s was generated from %s %s, ui/bun.lock pins %s; run just gen-charcoal, then go test ./... -update",
+					file, designSystem, recorded[1], pinned[1],
+				)
+			}
+		})
 	}
 }
 

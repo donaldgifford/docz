@@ -377,7 +377,7 @@ for now. This phase alone fixes the missing rail.
   `just gen-charcoal`, and `go test ./... -update` together
   (question 7).
   deferred - human required: 0.7.0 is out and the site pins 0.6.0; the bump is its own pull request to push, label, and merge, so this phase is built on 0.6.0 and `just gen-charcoal` is run again after it
-- [ ] Extend the generator behind `just gen-charcoal` to also write
+- [x] Extend the generator behind `just gen-charcoal` to also write
   `pkg/theme/tokens/docz.css`, light and dark, with its drift check and
   its contrast rows. The export's default theme does not change here
   (question 3).

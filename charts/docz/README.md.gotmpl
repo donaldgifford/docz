@@ -132,7 +132,7 @@ To take GitHub webhooks through a Tailscale operator Ingress on the API, see
 
 The site's shell has one look, in light and dark (DESIGN-0026). Documents
 render in `paper` unless `site.config.theme` names another `pkg/theme`
-theme (`charcoal` or `classic` today). The value becomes the site's
+theme (`charcoal`, `classic`, or `docz` today). The value becomes the site's
 `DOCZ_THEME`, rendered only when set, and the schema accepts only the names
 `pkg/theme` has, so a typo fails `helm install` instead of the site's
 `/readyz`. There is no theme selector in the topbar, only the light/dark
