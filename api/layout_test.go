@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -131,29 +132,7 @@ func TestOpenAPILayoutSchemasMatch(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var schema map[string]any
-	if err := json.Unmarshal(LayoutSchema, &schema); err != nil {
-		t.Fatal(err)
-	}
-
-	defs, ok := schema["$defs"].(map[string]any)
-	if !ok {
-		t.Fatal("layout.schema.json has no $defs")
-	}
-
-	want := map[string]any{"DocumentLayout": map[string]any{}}
-
-	for k, v := range schema {
-		switch k {
-		case "$schema", "$id", "$version", "title", "$defs":
-		default:
-			want["DocumentLayout"].(map[string]any)[k] = v
-		}
-	}
-
-	for k, v := range defs {
-		want[layoutComponent(k)] = v
-	}
+	want := layoutShapes(t, "DocumentLayout", layoutComponent)
 
 	got := 0
 
@@ -169,7 +148,9 @@ func TestOpenAPILayoutSchemasMatch(t *testing.T) {
 
 	for name, w := range want {
 		// Through JSON, so both sides hold the same number and map types.
-		a, err := json.Marshal(openAPIRefs(w))
+		a, err := json.Marshal(rewriteRefs(w, func(def string) string {
+			return "#/components/schemas/" + layoutComponent(def)
+		}))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -196,31 +177,128 @@ func layoutComponent(def string) string {
 	return out
 }
 
-// openAPIRefs rewrites each "#/$defs/x" reference as the component's.
-func openAPIRefs(node any) any {
+// rewriteRefs rewrites each "#/$defs/x" reference as to(x).
+func rewriteRefs(node any, to func(def string) string) any {
 	switch v := node.(type) {
 	case map[string]any:
 		out := make(map[string]any, len(v))
 
 		for k, child := range v {
 			if ref, ok := child.(string); ok && k == "$ref" {
-				out[k] = "#/components/schemas/" + layoutComponent(strings.TrimPrefix(ref, "#/$defs/"))
+				out[k] = to(strings.TrimPrefix(ref, "#/$defs/"))
 
 				continue
 			}
 
-			out[k] = openAPIRefs(child)
+			out[k] = rewriteRefs(child, to)
 		}
 
 		return out
 	case []any:
 		out := make([]any, len(v))
 		for i, child := range v {
-			out[i] = openAPIRefs(child)
+			out[i] = rewriteRefs(child, to)
 		}
 
 		return out
 	default:
 		return node
+	}
+}
+
+// layoutShapes is layout.schema.json as the named shapes a schema that
+// carries a copy holds: the top-level object under top, and each $def
+// under name(def).
+func layoutShapes(t *testing.T, top string, name func(def string) string) map[string]any {
+	t.Helper()
+
+	var schema map[string]any
+	if err := json.Unmarshal(LayoutSchema, &schema); err != nil {
+		t.Fatal(err)
+	}
+
+	defs, ok := schema["$defs"].(map[string]any)
+	if !ok {
+		t.Fatal("layout.schema.json has no $defs")
+	}
+
+	root := map[string]any{}
+
+	for k, v := range schema {
+		switch k {
+		case "$schema", "$id", "$version", "title", "$defs":
+		default:
+			root[k] = v
+		}
+	}
+
+	out := map[string]any{top: root}
+	for k, v := range defs {
+		out[name(k)] = v
+	}
+
+	return out
+}
+
+// TestInspectLayoutSchemasMatch holds the copy of the layout's shapes in
+// cli/inspect.schema.json, which a consumer compiles alone, to
+// layout.schema.json: "layout" for the top-level object and "layout_x"
+// for each $def.
+func TestInspectLayoutSchemasMatch(t *testing.T) {
+	t.Parallel()
+
+	raw, err := os.ReadFile(filepath.Join("cli", "inspect.schema.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var inspect struct {
+		Properties map[string]any `json:"properties"`
+		Required   []string       `json:"required"`
+		Defs       map[string]any `json:"$defs"`
+	}
+	if err := json.Unmarshal(raw, &inspect); err != nil {
+		t.Fatal(err)
+	}
+
+	name := func(def string) string { return "layout_" + def }
+	want := layoutShapes(t, "layout", name)
+
+	got := 0
+
+	for k := range inspect.Defs {
+		if k == "layout" || strings.HasPrefix(k, "layout_") {
+			got++
+		}
+	}
+
+	if got != len(want) {
+		t.Errorf("inspect.schema.json has %d layout shapes, layout.schema.json %d", got, len(want))
+	}
+
+	for k, w := range want {
+		a, err := json.Marshal(rewriteRefs(w, func(def string) string { return "#/$defs/" + name(def) }))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		b, err := json.Marshal(inspect.Defs[k])
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		if !bytes.Equal(a, b) {
+			t.Errorf("$defs.%s differs from layout.schema.json:\n inspect %s\n layout  %s", k, b, a)
+		}
+	}
+
+	if p, ok := inspect.Properties["layout"].(map[string]any); !ok || len(p) != 1 || p["$ref"] != "#/$defs/layout" {
+		t.Errorf("properties.layout = %v", inspect.Properties["layout"])
+	}
+
+	// A docz older than the field writes none, and a document with no
+	// frontmatter has no layout.
+	if slices.Contains(inspect.Required, "layout") {
+		t.Error("layout is required")
 	}
 }

@@ -26,6 +26,25 @@ const docz =
 /** The version stamp a capture carries, so a rebuild is not drift. */
 export const FIXTURE_VERSION = "fixture";
 
+/**
+ * The layout's eyebrow opens with the repository's name, which docz
+ * takes from the git remote, else from the root directory: a fact about
+ * where the capture ran. The capture names it FIXTURE_VERSION instead.
+ */
+function stampEyebrow(inspect: Record<string, unknown>): void {
+  const layout = inspect.layout as
+    | { header?: { eyebrow?: string } }
+    | undefined;
+  const eyebrow = layout?.header?.eyebrow;
+  if (layout?.header === undefined || eyebrow === undefined) {
+    return;
+  }
+  const at = eyebrow.indexOf(" · ");
+  if (at >= 0) {
+    layout.header.eyebrow = `${FIXTURE_VERSION}${eyebrow.slice(at)}`;
+  }
+}
+
 async function documents(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });
   const nested = await Promise.all(
@@ -66,6 +85,7 @@ for (const abs of await documents(join(root, "docs"))) {
     "json",
   ])) as Record<string, unknown>;
   inspect.docz_version = FIXTURE_VERSION;
+  stampEyebrow(inspect);
   const validate = (await json([
     "validate",
     path,

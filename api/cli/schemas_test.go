@@ -72,7 +72,8 @@ func walkObjects(t *testing.T, name, path string, node any) {
 
 	switch v := node.(type) {
 	case map[string]any:
-		if isObjectSchema(v) {
+		// An object that is a $ref is closed by what it refers to.
+		if _, ref := v["$ref"]; isObjectSchema(v) && !ref {
 			if ap, ok := v["additionalProperties"].(bool); !ok || ap {
 				t.Errorf("Schema(%q) %s: object without additionalProperties: false", name, path)
 			}

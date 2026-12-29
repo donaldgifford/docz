@@ -331,7 +331,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
 - [x] Handler tests with the standard library's `testing`: a document of
   each type, a hidden one, an unknown type, and a document `Build`
   refuses.
-- [ ] `cmd/inspect.go`: the `layout` field, by question 5's answer.
+- [x] `cmd/inspect.go`: the `layout` field, by question 5's answer.
   `inspect.schema.json` to `$version` 1.3, the field optional.
 - [ ] Regenerate the CLI contract fixtures, and the review page's
   captured session (`just build && just ui gen-review-fixture`), which
