@@ -470,7 +470,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] The widgets and mermaid diagrams inside a component still draw.
 - [x] Add each design-system part a component uses to `tokens.css` in
   order, so `parts.test.ts` passes.
-- [ ] A unit test per component over its Phase 2 test document's golden.
+- [x] A unit test per component over its Phase 2 test document's golden.
 - [ ] The parity test: for every corpus document, the view's reduced
   outline (section ids, component names, heading ids, task states,
   counts) equals the one reduced from the Go writer's golden page.

@@ -10,6 +10,8 @@ import { DocumentView, type SectionDrawers } from "@/layout/document-view";
 import { corpus, renderCorpus } from "@/test/layout-corpus";
 import { sourceFiles } from "@/test/source-tree";
 
+import type { DocumentLayout } from "@/api/__generated__/docz-api.schemas";
+
 vi.mock("mermaid", () => ({
   default: {
     initialize: vi.fn(),
@@ -123,6 +125,32 @@ describe("the components keep the pipeline's nodes", () => {
       );
     }
   });
+});
+
+describe("every component", () => {
+  const models = DOCS.map((doc) => ({
+    name: doc.name,
+    layout: JSON.parse(readFileSync(doc.layout, "utf8")) as DocumentLayout,
+  }));
+
+  it.each(Object.keys(SECTION_DRAWERS))(
+    "%s is drawn for a corpus document that has it",
+    async (component) => {
+      const found = models.find(({ layout }) =>
+        layout.sections.some(
+          (section) =>
+            section.component === component && section.facts !== undefined,
+        ),
+      );
+      if (found === undefined) {
+        throw new Error(`no corpus document has a ${component} section`);
+      }
+      const { view } = await drawBoth(found.name);
+      expect(
+        view.querySelector(`section[data-component="${component}"]`),
+      ).not.toBeNull();
+    },
+  );
 });
 
 describe("the component files", () => {
