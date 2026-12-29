@@ -448,7 +448,7 @@ the design system's parts, as the mockup is (question 2).
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `phases`: a card per phase with its progress and count, its tasks
+- [x] `phases`: a card per phase with its progress and count, its tasks
   as read-only checkboxes with skipped and deferred notes, its success
   criteria, and the All / Open / Done filter with "N of M phases
   complete".

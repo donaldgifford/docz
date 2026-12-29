@@ -8,6 +8,7 @@ import {
 } from "@/layout/place";
 import { DEMO_LAYOUTS } from "@/mocks/fixtures";
 
+import type { RenderedBlock } from "@/markdown/processor";
 import type {
   DocumentLayout,
   LayoutSection,
@@ -49,7 +50,13 @@ function layoutOf(sections: LayoutSection[]): DocumentLayout {
   };
 }
 
-const block = (line: number) => ({ line, node: `b${String(line)}` });
+const block = (line: number): RenderedBlock => ({
+  line,
+  node: `b${String(line)}`,
+  tag: "p",
+  children: () => [],
+  inner: () => null,
+});
 
 describe("placeBlocks", () => {
   const layout = layoutOf([

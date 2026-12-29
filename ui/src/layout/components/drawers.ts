@@ -1,0 +1,11 @@
+import type { SectionDrawer } from "@/layout/components/parts";
+import { drawPhases } from "@/layout/components/phases";
+
+/**
+ * The components the document view knows, by the model's component
+ * name (DESIGN-0032 §4). A name with no entry is drawn as text.
+ */
+export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
+  {
+    phases: drawPhases,
+  };

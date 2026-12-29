@@ -53,11 +53,30 @@ export interface TocEntry {
   id: string;
 }
 
-/** One top-level node of a rendered document, with where it starts. */
+/**
+ * One node of a rendered document, with where it starts. The top-level
+ * ones are a layout model's unit of placement; a component reaches the
+ * ones inside (a list's items, a quote's paragraphs) through `children`.
+ */
 export interface RenderedBlock {
   /** The node's first line in the source, 1-based. */
   line: number;
   node: ReactNode;
+  /**
+   * The element the line is of: `ul`, `h3`, `table`. A wrapper the
+   * pipeline put around one (a table's scroller, a code block's chrome)
+   * reads as the element it wraps.
+   */
+  tag: string;
+  /** A task-list item's box: checked or not, undefined with no box. */
+  checked?: boolean;
+  /** The element's element children, each a block of its own. */
+  children: () => RenderedBlock[];
+  /**
+   * What the element holds, without the element: a list item's text for
+   * a component that draws the item itself. A task-list box is left out.
+   */
+  inner: () => ReactNode;
 }
 
 export interface RenderedMarkdown {
@@ -263,18 +282,36 @@ function dataLineOf(node: ElementContent | RootContent): number | undefined {
   return undefined;
 }
 
+/** The element a node's line is of: itself, or the first stamped one in it. */
+function stampedIn(node: Element): Element {
+  if (node.properties.dataLine !== undefined) {
+    return node;
+  }
+  for (const child of node.children) {
+    if (child.type === "element" && dataLineOf(child) !== undefined) {
+      return stampedIn(child);
+    }
+  }
+  return node;
+}
+
 /**
- * topLevelBlocks splits the tree at its top level. Shiki leaves each
- * block it highlighted inside a root of its own, so a nested root is
- * read through. A node with no line (one the pipeline made) takes the
- * line of the one before it, so it stays with the section that one is
- * in.
+ * elementsOf lists the elements among children with their lines. Shiki
+ * leaves each block it highlighted inside a root of its own, so a
+ * nested root is read through. A node with no line (one the pipeline
+ * made) takes the line of the one before it, so it stays with the
+ * section that one is in.
  */
-function topLevelBlocks(tree: Root): { line: number; node: RootContent }[] {
-  const blocks: { line: number; node: RootContent }[] = [];
-  let last = 1;
-  const walk = (children: readonly (RootContent | Root)[]): void => {
-    for (const node of children) {
+function elementsOf(
+  children: readonly (RootContent | Root | ElementContent)[],
+  from: number,
+): { line: number; node: Element }[] {
+  const found: { line: number; node: Element }[] = [];
+  let last = from;
+  const walk = (
+    nodes: readonly (RootContent | Root | ElementContent)[],
+  ): void => {
+    for (const node of nodes) {
       if (node.type === "root") {
         walk(node.children);
         continue;
@@ -283,11 +320,80 @@ function topLevelBlocks(tree: Root): { line: number; node: RootContent }[] {
         continue;
       }
       last = dataLineOf(node) ?? last;
-      blocks.push({ line: last, node });
+      found.push({ line: last, node });
     }
   };
-  walk(tree.children);
-  return blocks;
+  walk(children);
+  return found;
+}
+
+function taskBoxState(node: ElementContent | undefined): boolean | undefined {
+  if (
+    node?.type !== "element" ||
+    node.tagName !== "input" ||
+    node.properties.type !== "checkbox"
+  ) {
+    return undefined;
+  }
+  return node.properties.checked === true;
+}
+
+/**
+ * taskBox finds a list item's task-list box: the item's first child, or
+ * the first child of its first paragraph in a loose list. It returns the
+ * item's children without the box.
+ */
+function taskBox(
+  item: Element,
+): { checked: boolean; rest: ElementContent[] } | undefined {
+  const head = item.children.find(
+    (child) => child.type !== "text" || child.value.trim() !== "",
+  );
+  const own = taskBoxState(head);
+  if (own !== undefined) {
+    return {
+      checked: own,
+      rest: item.children.filter((child) => child !== head),
+    };
+  }
+  if (head?.type !== "element" || head.tagName !== "p") {
+    return undefined;
+  }
+  const inParagraph = taskBoxState(head.children[0]);
+  if (inParagraph === undefined) {
+    return undefined;
+  }
+  const paragraph: Element = { ...head, children: head.children.slice(1) };
+  return {
+    checked: inParagraph,
+    rest: item.children.map((child) => (child === head ? paragraph : child)),
+  };
+}
+
+/** blockOf makes an element a block, rendering what is asked for once. */
+function blockOf(
+  line: number,
+  node: Element,
+  toJsx: (tree: Root) => ReactNode,
+): RenderedBlock {
+  const own = stampedIn(node);
+  const box = own.tagName === "li" ? taskBox(own) : undefined;
+  let children: RenderedBlock[] | undefined;
+  let inner: { node: ReactNode } | undefined;
+  return {
+    line,
+    tag: own.tagName,
+    node: toJsx({ type: "root", children: [node] }),
+    ...(box === undefined ? {} : { checked: box.checked }),
+    children: () =>
+      (children ??= elementsOf(own.children, line).map((child) =>
+        blockOf(child.line, child.node, toJsx),
+      )),
+    inner: () =>
+      (inner ??= {
+        node: toJsx({ type: "root", children: box?.rest ?? own.children }),
+      }).node,
+  };
 }
 
 export async function renderMarkdown(
@@ -394,11 +500,8 @@ export async function renderMarkdown(
   if (options?.lines !== true) {
     return { content, toc };
   }
-  const blocks: RenderedBlock[] = topLevelBlocks(hast).map(
-    ({ line, node }) => ({
-      line,
-      node: toJsx({ type: "root", children: [node] }),
-    }),
+  const blocks: RenderedBlock[] = elementsOf(hast.children, 1).map(
+    ({ line, node }) => blockOf(line, node, toJsx),
   );
   return { content, toc, blocks };
 }
