@@ -388,7 +388,7 @@ for now. This phase alone fixes the missing rail.
   and add a demo `layout` handler to the MSW fixtures, fed by generated
   JSON from a Go test with `-update`, as the fragment fixtures are
   today.
-- [ ] The markdown pipeline renders a document with line stamps on
+- [x] The markdown pipeline renders a document with line stamps on
   outside the review mode (`preserveLines` and `data-line`), and returns
   its top-level nodes with their start lines.
 - [ ] `ui/src/layout/document-view.tsx`: assign each top-level node to a

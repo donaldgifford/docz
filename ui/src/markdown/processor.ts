@@ -45,7 +45,7 @@ import { rehypeWrapCodeblocks } from "@/markdown/wrap-codeblock";
 import { rehypeWrapTables } from "@/markdown/wrap-table";
 import { linkifyDocIds, type XrefResolver } from "@/markdown/xrefs";
 
-import type { Root } from "hast";
+import type { ElementContent, Root, RootContent } from "hast";
 
 export interface TocEntry {
   depth: 2 | 3 | 4;
@@ -53,9 +53,22 @@ export interface TocEntry {
   id: string;
 }
 
+/** One top-level node of a rendered document, with where it starts. */
+export interface RenderedBlock {
+  /** The node's first line in the source, 1-based. */
+  line: number;
+  node: ReactNode;
+}
+
 export interface RenderedMarkdown {
   content: ReactNode;
   toc: TocEntry[];
+  /**
+   * With `lines`: the document's top-level nodes in order, each with its
+   * start line, which is how a layout model's sections claim them
+   * (DESIGN-0032 §4). `content` is the same nodes in one tree.
+   */
+  blocks?: RenderedBlock[];
 }
 
 /*
@@ -177,6 +190,60 @@ export interface RenderOptions {
    * `<section data-region data-ordinal>` around the blocks it holds.
    */
   regions?: readonly Region[];
+  /**
+   * Stamp `data-line` on every block, as the review mode does, and
+   * return the top-level nodes with their start lines (IMPL-0036 Phase
+   * 5). The caller blanks what it cuts (`preserveLines`), so a line here
+   * is a line of the document; nothing is preprocessed for it, and
+   * regions are not wrapped.
+   */
+  lines?: boolean;
+}
+
+function dataLineOf(node: ElementContent | RootContent): number | undefined {
+  if (node.type !== "element") {
+    return undefined;
+  }
+  const own = Number(node.properties.dataLine);
+  if (Number.isInteger(own) && own > 0) {
+    return own;
+  }
+  // A wrapper the pipeline added (a code block's chrome, a table's
+  // scroller) has no position: its line is its first stamped child's.
+  for (const child of node.children) {
+    const line = dataLineOf(child);
+    if (line !== undefined) {
+      return line;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * topLevelBlocks splits the tree at its top level. Shiki leaves each
+ * block it highlighted inside a root of its own, so a nested root is
+ * read through. A node with no line (one the pipeline made) takes the
+ * line of the one before it, so it stays with the section that one is
+ * in.
+ */
+function topLevelBlocks(tree: Root): { line: number; node: RootContent }[] {
+  const blocks: { line: number; node: RootContent }[] = [];
+  let last = 1;
+  const walk = (children: readonly (RootContent | Root)[]): void => {
+    for (const node of children) {
+      if (node.type === "root") {
+        walk(node.children);
+        continue;
+      }
+      if (node.type !== "element") {
+        continue;
+      }
+      last = dataLineOf(node) ?? last;
+      blocks.push({ line: last, node });
+    }
+  };
+  walk(tree.children);
+  return blocks;
 }
 
 export async function renderMarkdown(
@@ -186,6 +253,7 @@ export async function renderMarkdown(
   const toc: TocEntry[] = [];
   const highlighter = await getHighlighter();
   const review = options?.review === true;
+  const stamped = review || options?.lines === true;
   const regions = options?.regions;
   const source = review
     ? preprocessDoczMarkdown(raw, { preserveLines: true })
@@ -203,7 +271,7 @@ export async function renderMarkdown(
     .use(rehypeSanitize, sanitizeSchema)
     .use(rehypeCollapseDoubleClobber)
     // Post-sanitize, so the stamp is the only data-line on the page.
-    .use(() => (review ? rehypeDataLine() : undefined))
+    .use(() => (stamped ? rehypeDataLine() : undefined))
     .use(() =>
       review && regions !== undefined ? rehypeRegions(regions) : undefined,
     )
@@ -214,7 +282,7 @@ export async function renderMarkdown(
     .use(() => rehypeMermaidMarker())
     // Beside it, for the same reason: the docz-* widget fences.
     .use(() => rehypeWidgetMarker())
-    .use(() => (review ? carrier.collect() : undefined))
+    .use(() => (stamped ? carrier.collect() : undefined))
     .use(() =>
       // HighlighterCore is HighlighterGeneric<never, never>; the plugin
       // asks for <any, any>. Same object, incompatible variance — adapt
@@ -234,7 +302,7 @@ export async function renderMarkdown(
         },
       ),
     )
-    .use(() => (review ? carrier.restore() : undefined))
+    .use(() => (stamped ? carrier.restore() : undefined))
     .use(() => rehypeWrapCodeblocks())
     // Wide tables scroll inside div.table-wrap instead of widening.
     .use(() => rehypeWrapTables());
@@ -254,21 +322,34 @@ export async function renderMarkdown(
   if (options?.links !== undefined) {
     resolveRelativeLinks(hast, options.links);
   }
-  const content: ReactNode = toJsxRuntime(hast, {
-    Fragment,
-    jsx,
-    jsxs,
-    components: {
-      a: MarkdownAnchor,
-      pre: MarkdownPre,
-      // Task-list checkboxes get an accessible name (a11y "label" rule).
-      input: MarkdownInput,
-      // ToC-collected headings get the copy-link affordance.
-      h2: MarkdownH2,
-      h3: MarkdownH3,
-      h4: MarkdownH4,
-    },
-  });
+  const toJsx = (tree: Root): ReactNode => {
+    const node: ReactNode = toJsxRuntime(tree, {
+      Fragment,
+      jsx,
+      jsxs,
+      components: {
+        a: MarkdownAnchor,
+        pre: MarkdownPre,
+        // Task-list checkboxes get an accessible name (a11y "label" rule).
+        input: MarkdownInput,
+        // ToC-collected headings get the copy-link affordance.
+        h2: MarkdownH2,
+        h3: MarkdownH3,
+        h4: MarkdownH4,
+      },
+    });
+    return node;
+  };
   /* eslint-enable @typescript-eslint/no-unsafe-assignment */
-  return { content, toc };
+  const content = toJsx(hast);
+  if (options?.lines !== true) {
+    return { content, toc };
+  }
+  const blocks: RenderedBlock[] = topLevelBlocks(hast).map(
+    ({ line, node }) => ({
+      line,
+      node: toJsx({ type: "root", children: [node] }),
+    }),
+  );
+  return { content, toc, blocks };
 }

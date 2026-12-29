@@ -49,12 +49,16 @@ export function useRenderedSource(
     /** The source's own repo path; relative hrefs resolve against its
      * directory. Resolution needs both `paths` and `base`. */
     base?: string;
+    /** Stamp `data-line` and return the top-level blocks with their
+     * lines, for a view drawn from a layout model. */
+    lines?: boolean;
   },
 ) {
   const stripLeadingH1 = options?.stripLeadingH1 ?? false;
   const xrefs = options?.xrefs;
   const paths = options?.paths;
   const base = options?.base;
+  const lines = options?.lines ?? false;
   return useQuery<RenderedMarkdown>({
     enabled: source !== undefined,
     queryKey: [
@@ -64,6 +68,7 @@ export function useRenderedSource(
       stripLeadingH1,
       linkFingerprint(xrefs, paths),
       base ?? null,
+      lines,
     ],
     queryFn: () =>
       renderMarkdown(
@@ -75,6 +80,7 @@ export function useRenderedSource(
         }),
         {
           xrefs,
+          lines,
           links:
             paths === undefined || base === undefined
               ? undefined
@@ -93,7 +99,11 @@ export function useRenderedSource(
  * against the doc's own `path`. */
 export function useRenderedMarkdown(
   doc: Document | undefined,
-  links?: { xrefs?: XrefResolver; paths?: ReadonlyMap<string, string> },
+  links?: {
+    xrefs?: XrefResolver;
+    paths?: ReadonlyMap<string, string>;
+    lines?: boolean;
+  },
 ) {
   return useRenderedSource(
     doc?.raw_md === undefined
