@@ -22,6 +22,8 @@ type uiFixture struct{ repo, typ, path, file string }
 
 var uiFixtures = []uiFixture{
 	{"docz-site", "design", "docs/design/0001-docz-site-cross-repo-docz-reader-and-search-ui.md", "docz-site-design-0001.md"},
+	// Served to e2e/rendering.spec.ts alone, behind a flag (browser.ts).
+	{"docz-site", "design", "docs/design/0777-rendering-pipeline-e2e-fixture.md", "docz-site-design-0777.md"},
 	{"docz-site", "impl", "docs/impl/0001-docz-site-mvp-phased-build-of-the-reader-directory-and-repo.md", "docz-site-impl-0001.md"},
 	{"docz-site", "runbook", "docs/runbook/0001-cut-a-v2-beta-release.md", "docz-site-runbook-0001.md"},
 	{"docz-api", "design", "docs/design/0001-docz-api-cross-repo-docz-registry-and-ingestion-service.md", "docz-api-design-0001.md"},

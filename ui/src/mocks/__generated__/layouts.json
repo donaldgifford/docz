@@ -1861,6 +1861,151 @@
     "inferred": true,
     "problems": []
   },
+  "donaldgifford/docz-site/DESIGN-0777": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-site · Design",
+      "title": "Rendering pipeline e2e fixture",
+      "id": "DESIGN-0777",
+      "status": "Draft",
+      "author": "Donald Gifford",
+      "created": "2026-07-12"
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "kind": "overview",
+        "component": "text",
+        "lines": {
+          "start": 12,
+          "end": 19
+        },
+        "regions": [
+          {
+            "kind": "overview",
+            "lines": {
+              "start": 12,
+              "end": 19
+            },
+            "body": 12
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Overview",
+            "id": "overview",
+            "line": 12
+          }
+        ]
+      },
+      {
+        "id": "goals-and-non-goals",
+        "title": "Goals and Non-Goals",
+        "kind": "",
+        "component": "cards",
+        "lines": {
+          "start": 21,
+          "end": 34
+        },
+        "regions": [
+          {
+            "kind": "goals",
+            "lines": {
+              "start": 21,
+              "end": 30
+            },
+            "body": 23
+          },
+          {
+            "kind": "non-goals",
+            "lines": {
+              "start": 32,
+              "end": 34
+            },
+            "body": 32
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Goals and Non-Goals",
+            "id": "goals-and-non-goals",
+            "line": 21
+          },
+          {
+            "depth": 3,
+            "text": "Goals",
+            "id": "goals",
+            "line": 23
+          },
+          {
+            "depth": 3,
+            "text": "Non-Goals",
+            "id": "non-goals",
+            "line": 32
+          }
+        ],
+        "facts": {
+          "cards": {
+            "cards": [
+              {
+                "kind": "goals",
+                "variant": "ok",
+                "label": "Goals",
+                "lines": {
+                  "start": 23,
+                  "end": 30
+                },
+                "heading": 23
+              },
+              {
+                "kind": "non-goals",
+                "variant": "neutral",
+                "label": "Non-goals",
+                "lines": {
+                  "start": 32,
+                  "end": 34
+                },
+                "heading": 32
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "detailed-design",
+        "title": "Detailed Design",
+        "kind": "detailed-design",
+        "component": "text",
+        "lines": {
+          "start": 36,
+          "end": 51
+        },
+        "regions": [
+          {
+            "kind": "detailed-design",
+            "lines": {
+              "start": 36,
+              "end": 51
+            },
+            "body": 36
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Detailed Design",
+            "id": "detailed-design",
+            "line": 36
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
   "donaldgifford/docz-site/IMPL-0001": {
     "schema_version": 1,
     "header": {

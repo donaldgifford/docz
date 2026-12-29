@@ -36,7 +36,7 @@ async function mount(key: string, drawers = {}) {
 }
 
 describe("DocumentView", () => {
-  it.each(Object.keys(DEMO_LAYOUTS))(
+  it.each(DEMO_DOCS.map((doc) => `${doc.repo}/${doc.doc_id}`))(
     "draws %s as one section per section of the model",
     async (key) => {
       const { layout, blocks, container } = await mount(key);

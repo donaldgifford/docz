@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { getDocLayout } from "@/api/__generated__/docz-api";
-import { DEMO_DOCS, DEMO_LAYOUTS } from "@/mocks/fixtures";
+import { DEMO_DOCS, DEMO_LAYOUTS, RENDERING_DOC_KEY } from "@/mocks/fixtures";
 import { failDocLayouts } from "@/test/server";
 
 describe("the demo layouts", () => {
-  it("has one for every demo document, and only those", () => {
+  it("has one for every demo document and the rendering fixture, and only those", () => {
     expect(Object.keys(DEMO_LAYOUTS).sort()).toEqual(
-      DEMO_DOCS.map((doc) => `${doc.repo}/${doc.doc_id}`).sort(),
+      [
+        ...DEMO_DOCS.map((doc) => `${doc.repo}/${doc.doc_id}`),
+        RENDERING_DOC_KEY,
+      ].sort(),
     );
   });
 

@@ -173,6 +173,13 @@ export const DEMO_LAYOUTS = layouts as unknown as Readonly<
   Record<string, DocumentLayout | undefined>
 >;
 
+/**
+ * The rendering fixture's key in DEMO_LAYOUTS: a document that is not in
+ * the demo org, served to e2e/rendering.spec.ts behind a flag
+ * (browser.ts), with a model built like the others'.
+ */
+export const RENDERING_DOC_KEY = "donaldgifford/docz-site/DESIGN-0777";
+
 export const DEMO_DOCS: Document[] = [
   makeDoc({
     repo: "donaldgifford/docz-site",
