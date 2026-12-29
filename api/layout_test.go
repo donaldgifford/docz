@@ -1,9 +1,14 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strconv"
 	"testing"
+
+	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 // openObjects are the schema paths allowed to stay open. facts is closed
@@ -56,6 +61,57 @@ func walkClosed(t *testing.T, path string, node any) {
 	case []any:
 		for i, child := range v {
 			walkClosed(t, path+"/"+strconv.Itoa(i), child)
+		}
+	}
+}
+
+// TestLayoutGoldensMatchSchema validates every golden layout pkg/layout
+// writes against the closed schema, so a field the Go types gain and the
+// schema lacks, or the other way round, fails here.
+func TestLayoutGoldensMatchSchema(t *testing.T) {
+	t.Parallel()
+
+	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(LayoutSchema))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c := jsonschema.NewCompiler()
+	c.AssertFormat()
+
+	if err := c.AddResource("layout.schema.json", doc); err != nil {
+		t.Fatal(err)
+	}
+
+	sch, err := c.Compile("layout.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	goldens, err := filepath.Glob(filepath.Join("..", "pkg", "layout", "testdata", "*", "*.layout.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(goldens) == 0 {
+		t.Fatal("no golden layouts under pkg/layout/testdata")
+	}
+
+	for _, g := range goldens {
+		raw, err := os.ReadFile(g)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		inst, err := jsonschema.UnmarshalJSON(bytes.NewReader(raw))
+		if err != nil {
+			t.Errorf("%s is not JSON: %v", g, err)
+
+			continue
+		}
+
+		if err := sch.Validate(inst); err != nil {
+			t.Errorf("%s does not match the schema:\n%v", g, err)
 		}
 	}
 }

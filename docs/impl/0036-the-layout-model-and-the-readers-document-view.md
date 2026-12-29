@@ -182,7 +182,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
 - [x] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
   document in the six type packages' corpora and the parity fixtures,
   written by `-update`.
-- [ ] A test that validates every golden against the schema.
+- [x] A test that validates every golden against the schema.
 - [ ] `FuzzBuild`: never panics; section and heading lines are ordered,
   in bounds, and do not overlap; ids are unique.
 - [ ] Add `pkg/layout` to the consumer module's smoke test
