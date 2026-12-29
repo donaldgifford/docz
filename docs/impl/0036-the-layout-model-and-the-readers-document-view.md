@@ -521,7 +521,7 @@ old path moves to the new one.
 - [x] `e2e/a11y.spec.ts` and `e2e/rendering.spec.ts` for the new page.
 - [x] `ui/CLAUDE.md`: replace the document pane's section with the
   document view's, and `internal/httpapi/CLAUDE.md` for the fixtures.
-- [ ] Withdraw IMPL-0031 (`docz status set IMPL-0031 Cancelled`) with a
+- [x] Withdraw IMPL-0031 (`docz status set IMPL-0031 Cancelled`) with a
   line pointing here, and repoint issue #212 at IMPL-0037.
 
 <!--docz:tasks:end-->
