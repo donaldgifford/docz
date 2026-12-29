@@ -284,7 +284,7 @@ page it writes does not change by one byte.
 - [x] Keep `Render`, `Export`, `Page`, and every option's signature.
 - [x] Run the package's goldens, the page hashes, `FuzzRender`, and the
   safety tests with no `-update`.
-- [ ] Run `go test ./internal/httpapi` with no `-update`: the fragment
+- [x] Run `go test ./internal/httpapi` with no `-update`: the fragment
   fixtures the UI embeds must not move either.
 - [ ] Benchmark `Render` on the largest corpus document before and
   after, and record both numbers in the pull request.
