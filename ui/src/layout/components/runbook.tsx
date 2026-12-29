@@ -43,6 +43,9 @@ import type { RenderedBlock } from "@/markdown/processor";
  * ("2.4"), its verification as boxes to tick off by eye, and its
  * rollback set apart. A troubleshooting scenario is a disclosure, closed
  * until it is the one that is happening.
+ *
+ * `checklist` is its prerequisites, as the same boxes, and
+ * `last-verified` the record of its last run, in a card.
  */
 
 /** A step's anchor, as the exported page writes it: `step-2-4-1`. */
@@ -87,7 +90,17 @@ function StepList({
   );
 }
 
-function CheckList({ list }: { list: RenderedBlock }) {
+/**
+ * A list as boxes nobody can tick: what to confirm, read off the page.
+ * An item the document already ticked (`- [x]`) keeps its tick.
+ */
+export function CheckList({
+  list,
+  label,
+}: {
+  list: RenderedBlock;
+  label: string;
+}) {
   return (
     <ul className="doc-part-list" data-line={list.line}>
       {list
@@ -101,10 +114,10 @@ function CheckList({ list }: { list: RenderedBlock }) {
             className="grid grid-cols-[16px_1fr] items-start gap-3"
           >
             <Checkbox
-              checked={false}
+              checked={item.checked === true}
               readOnly
               tabIndex={-1}
-              aria-label="To verify"
+              aria-label={label}
               className="mt-0.5"
             />
             <PartProse>{item.inner()}</PartProse>
@@ -178,7 +191,7 @@ function ProcedureCard({
             return (
               <Fragment key={index}>
                 {withLists(group.blocks, (list) => (
-                  <CheckList list={list} />
+                  <CheckList list={list} label="To verify" />
                 ))}
               </Fragment>
             );
@@ -307,5 +320,48 @@ export const drawScenarios: SectionDrawer = ({ section, blocks }) => {
         />
       </Parts>
     ),
+  );
+};
+
+export const drawChecklist: SectionDrawer = ({ section, blocks }) => {
+  const items = section.facts?.checklist?.items ?? [];
+  const lists = blocks.filter(
+    (block) =>
+      isList(block) &&
+      block.children().some((item) => items.includes(item.line)),
+  );
+  if (lists.length === 0) {
+    return undefined;
+  }
+  return blocks.map((block, index) =>
+    lists.includes(block) ? (
+      <Parts key={index}>
+        <CheckList list={block} label="Prerequisite" />
+      </Parts>
+    ) : (
+      <Fragment key={index}>{block.node}</Fragment>
+    ),
+  );
+};
+
+export const drawLastVerified: SectionDrawer = ({ section, blocks }) => {
+  const line = section.facts?.last_verified?.line;
+  // The section's heading stays its title; everything under it is the
+  // record.
+  const body = blocks.filter((block) => !isHeading(block));
+  if (line === undefined || !body.some((block) => block.tag === "table")) {
+    return undefined;
+  }
+  return (
+    <>
+      {nodes(blocks.filter((block) => isHeading(block)))}
+      <Parts>
+        <Card data-last-verified="" className="border-t-2 border-t-success">
+          <CardContent>
+            <PartProse>{nodes(body)}</PartProse>
+          </CardContent>
+        </Card>
+      </Parts>
+    </>
   );
 };

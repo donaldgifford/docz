@@ -461,7 +461,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] `findings` and `verdict`.
 - [x] `procedures` (numbered steps with verification and rollback) and
   `scenarios`.
-- [ ] `checklist` and `last-verified`.
+- [x] `checklist` and `last-verified`.
 - [ ] Every component keeps the nodes it places, with their `data-line`,
   and never re-renders or copies their text.
 - [ ] No count in the rail (question 4): each section shows its own,

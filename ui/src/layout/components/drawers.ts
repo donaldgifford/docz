@@ -10,7 +10,12 @@ import { drawFindings, drawVerdict } from "@/layout/components/investigation";
 import { drawPhases } from "@/layout/components/phases";
 import { drawQuestions } from "@/layout/components/questions";
 import { drawCriteria, drawRisks } from "@/layout/components/rfc";
-import { drawProcedures, drawScenarios } from "@/layout/components/runbook";
+import {
+  drawChecklist,
+  drawLastVerified,
+  drawProcedures,
+  drawScenarios,
+} from "@/layout/components/runbook";
 
 /**
  * The components the document view knows, by the model's component
@@ -20,10 +25,12 @@ export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
   {
     alternatives: drawAlternatives,
     cards: drawGoals,
+    checklist: drawChecklist,
     consequences: drawConsequences,
     criteria: drawCriteria,
     decision: drawDecision,
     findings: drawFindings,
+    "last-verified": drawLastVerified,
     phases: drawPhases,
     procedures: drawProcedures,
     questions: drawQuestions,

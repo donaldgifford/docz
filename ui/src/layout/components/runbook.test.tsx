@@ -124,3 +124,50 @@ describe("scenarios", () => {
     expect(within(section).queryByRole("heading", { level: 3 })).toBeNull();
   });
 });
+
+describe("checklist", () => {
+  it.each(["runbook/runbook-0001", "runbook/legacy-onboarding"])(
+    "%s: draws the prerequisites as boxes nobody can tick",
+    async (name) => {
+      const { container, layout } = await mountCorpus(name);
+      const section = sectionOf(container, "checklist");
+      const model = layout.sections.find((s) => s.component === "checklist");
+      const items = model?.facts?.checklist?.items ?? [];
+      expect(
+        [...section.querySelectorAll("li[data-check]")].map((item) =>
+          Number(item.getAttribute("data-line")),
+        ),
+      ).toEqual(items);
+      const boxes = within(section).getAllByRole("checkbox", {
+        name: "Prerequisite",
+      });
+      expect(boxes).toHaveLength(items.length);
+      for (const box of boxes) {
+        expect(box).toHaveAttribute("aria-readonly", "true");
+      }
+    },
+  );
+});
+
+describe("last-verified", () => {
+  it.each(["runbook/runbook-0001", "runbook/legacy-onboarding"])(
+    "%s: holds the record in a card under the section's heading",
+    async (name) => {
+      const { container, layout } = await mountCorpus(name);
+      const section = sectionOf(container, "last-verified");
+      const model = layout.sections.find(
+        (s) => s.component === "last-verified",
+      );
+      const card = section.querySelector("[data-last-verified]");
+      expect(card?.querySelector("table")).toHaveAttribute(
+        "data-line",
+        String(model?.facts?.last_verified?.line),
+      );
+      expect(card?.querySelector("h2")).toBeNull();
+      expect(section.querySelector(":scope > h2")).toHaveAttribute(
+        "id",
+        model?.id,
+      );
+    },
+  );
+});

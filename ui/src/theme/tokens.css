@@ -783,3 +783,8 @@
 .docz-page .doc-part-prose :is(.codeblock, .table-wrap, .mermaid-figure) {
   margin: 0.5rem 0 0;
 }
+/* A table in a card is framed by the card. */
+.docz-page [data-slot="card"] .doc-part-prose > .table-wrap {
+  border: 0;
+  background: transparent;
+}
