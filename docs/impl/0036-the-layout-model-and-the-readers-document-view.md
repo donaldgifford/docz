@@ -340,7 +340,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   add the case to its tests.
 - [x] Check the MCP server: `get_doc` is unchanged, and no tool gains
   the model in this plan.
-- [ ] `api/CLAUDE.md`, `cmd/CLAUDE.md`, and `internal/httpapi/CLAUDE.md`.
+- [x] `api/CLAUDE.md`, `cmd/CLAUDE.md`, and `internal/httpapi/CLAUDE.md`.
 
 <!--docz:tasks:end-->
 

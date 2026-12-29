@@ -174,3 +174,29 @@ index/changelog precedents:
   search with `source: page` → disable-at-HEAD → empty list, 404s, index
   purged. This repo **dogfoods** the block (`.docz.yaml`: `api.enabled` +
   `additional_docs: [DEVELOPMENT.md]`).
+
+## The layout endpoint (IMPL-0036 Phase 4, DESIGN-0032 §2)
+
+`GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/layout`
+(`getDocLayout`, `layout.go`, spec 1.10.0) answers `pkg/layout`'s model of
+one document as JSON: its header, and its sections with their component,
+lines, headings, and facts. It carries no markup and no content, so the
+site renders the lines itself.
+
+- **`resolveDoc(w, r)`** is the lookup `getDocHTML` and `getDocLayout`
+  share: the repository, the type by name, prefix, or alias, and the
+  document, with `getDoc`'s 404 for anything hidden, unknown, or another
+  type's. It writes the error itself and returns `ok`.
+- **`buildLayout(repo, doc)`** calls `layout.Build` with the type's heading
+  spec from its embedded template (`headingSpec`, as the fragment does),
+  the type's name, and the repository's name as `Site`, which is what
+  `docz inspect` prints for the same file. A document `Build` refuses (no
+  frontmatter, a lone CR) is a 500 `{"error":"internal error"}`: ingest
+  stores only documents with frontmatter, so it is a server fault and not
+  a client's.
+- **Tests:** `layout_test.go` validates the answer for one document of
+  every built-in type and one holding a region of every component against
+  `api.LayoutSchema`, and covers the 404s and the refusal;
+  `openapi_contract_test.go` holds `getDocLayout` to the spec. The MCP
+  server gains nothing from the model: `get_doc` is unchanged.
+
