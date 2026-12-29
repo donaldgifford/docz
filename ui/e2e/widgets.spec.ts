@@ -1,5 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { forbidFragmentRequests } from "./checks";
+
+// The reader draws documents itself (IMPL-0036 Phase 7).
+forbidFragmentRequests();
+
 /*
  * docz-flow, docz-stepper, and docz-scorecard in the reader and on the
  * review page (IMPL-0030 Phase 5). The reader's blocks are the markdown

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import type { Page } from "@playwright/test";
 
@@ -36,4 +36,18 @@ export function watchFragmentRequests(page: Page): string[] {
     }
   });
   return seen;
+}
+
+/**
+ * forbidFragmentRequests holds every test of the spec that calls it, at
+ * its top level, to no request for a document's fragment.
+ */
+export function forbidFragmentRequests(): void {
+  let seen: string[] = [];
+  test.beforeEach(({ page }) => {
+    seen = watchFragmentRequests(page);
+  });
+  test.afterEach(() => {
+    expect(seen).toEqual([]);
+  });
 }
