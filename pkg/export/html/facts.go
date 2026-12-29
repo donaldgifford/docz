@@ -106,9 +106,7 @@ func (d *doc) phase(w *bytes.Buffer, s section) (bool, error) {
 
 	for _, tr := range tasks {
 		d.skipHeading(tr)
-		d.replaceLists(replace, tr, func(w *bytes.Buffer, _ ast.Node, id string) error {
-			return d.phaseTasks(w, ph, tr, id)
-		})
+		d.replaceLists(replace, tr, d.taskList(ph, tr))
 	}
 
 	from := h.Line + 1
@@ -170,13 +168,55 @@ func (d *doc) replaceLists(replace map[int]replacer, r docparse.Region, write fu
 	}
 }
 
-// phaseTasks writes the tasks of one tasks region in a phase.
-func (d *doc) phaseTasks(w *bytes.Buffer, ph *layout.Phase, r docparse.Region, id string) error {
+// taskList writes one top-level list of a phase's tasks region. A list owns
+// the tasks from its first line to the next block's, the first such list
+// takes the region heading's anchor, and a list holding no task is the
+// document's own and is written as itself.
+func (d *doc) taskList(ph *layout.Phase, tr docparse.Region) func(*bytes.Buffer, ast.Node, string) error {
+	id := idAttr(d.headingIn(tr.Start+1, tr.End-1))
+
+	return func(w *bytes.Buffer, n ast.Node, _ string) error {
+		from, before := d.md.startLine(n), tr.End
+
+		// A block with no text of its own (a rule) has no line.
+		for next := n.NextSibling(); next != nil; next = next.NextSibling() {
+			if line := d.md.startLine(next); line > from {
+				before = min(before, line)
+
+				break
+			}
+		}
+
+		if !holdsTask(ph, from, before) {
+			return d.md.render(w, n)
+		}
+
+		listID := id
+		id = ""
+
+		return d.phaseTasks(w, ph, from, before, listID)
+	}
+}
+
+// holdsTask reports whether a task of ph starts on a line in [from, before).
+func holdsTask(ph *layout.Phase, from, before int) bool {
+	for i := range ph.Tasks {
+		if l := ph.Tasks[i].Lines.Start; l >= from && l < before {
+			return true
+		}
+	}
+
+	return false
+}
+
+// phaseTasks writes the tasks of one list of a phase's tasks region: those
+// starting on a line in [from, before).
+func (d *doc) phaseTasks(w *bytes.Buffer, ph *layout.Phase, from, before int, id string) error {
 	put(w, `<ul class="tasks"`+id+">\n")
 
 	for i := range ph.Tasks {
 		t := &ph.Tasks[i]
-		if t.Lines.Start <= r.Start || t.Lines.Start >= r.End {
+		if t.Lines.Start < from || t.Lines.Start >= before {
 			continue
 		}
 

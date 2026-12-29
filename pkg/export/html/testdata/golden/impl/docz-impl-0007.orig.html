@@ -265,14 +265,18 @@ BenchmarkCmdUpdate/100-18        5714161 ns/op  -13% vs baseline (HEADLINE)
                                    18361 allocs -500
 </code></pre>
 <p>Interpretation:</p>
-<ul class="tasks">
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">Re-ran all three benchmarks; post-change numbers recorded below</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">Improvement targets: file-read halving met (1 read per doc, not 2). Dry-run double-parse eliminated. ≥30% wall-clock on <code>BenchmarkCmdUpdate/100</code> not met — measured -13%; the impl plan target was optimistic for the non-dry-run path</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text"><code>make ci</code> green</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">Smoke test: <code>docz update --dry-run</code> against this repo — produces correct dry-run output, no files modified</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">Smoke test: <code>docz update</code> against this repo — README index files unchanged byte-for-byte (only the IMPL-0007 doc itself changed because we just edited it)</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">Open PR with <code>dont-release</code> label — PR #43</span></li>
-<li data-state="done"><input type="checkbox" checked disabled><span class="text">INV-0002 status already <code>In Progress</code>; no flip needed until all waves merge</span></li>
+<ul>
+<li><code>BenchmarkCmdUpdate/100</code> is the headline number and shows the
+end-to-end improvement: the <code>updateToCs</code> second-read elimination
+and dry-run double-parse removal deliver -13% wall-clock, -95KB,
+-500 allocs on the path that actually matters to users.</li>
+<li><code>BenchmarkScanDocuments</code> shows the cost side of Decisions §1: with
+bytes cached on <code>DocEntry.Content</code>, scan latency increases modestly
+(~13-15% at 500-1000 docs). This is the deliberate trade — pay the
+cost once during scan so callers don't pay it twice.</li>
+<li><code>BenchmarkUpdateToC</code> shows the ~2-3% cost of the new <code>[]Heading</code>
+escape; this is overwhelmed by the dry-run savings on the path
+that exercises the duplicate-parse codepath.</li>
 </ul>
 <p>The ≥30% wall-clock target from Phase 3 was optimistic: most of the
 remaining time in <code>runUpdate</code> is <code>os.WriteFile</code> per touched document
