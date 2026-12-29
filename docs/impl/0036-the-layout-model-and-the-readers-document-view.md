@@ -338,7 +338,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   `cmd/review_fixture_test.go` holds.
 - [x] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;
   add the case to its tests.
-- [ ] Check the MCP server: `get_doc` is unchanged, and no tool gains
+- [x] Check the MCP server: `get_doc` is unchanged, and no tool gains
   the model in this plan.
 - [ ] `api/CLAUDE.md`, `cmd/CLAUDE.md`, and `internal/httpapi/CLAUDE.md`.
 
