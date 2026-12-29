@@ -48,12 +48,10 @@ jobs:
               - 'test/**'
               # cmd/review_fixture_test.go reads the review page's capture
               - 'ui/e2e/fixtures/review-**'
-              # internal/httpapi renders the MSW demo documents and the XSS
+              # internal/httpapi lays out the MSW demo documents and the XSS
               # payloads into these JSON files and fails when either is
-              # stale (IMPL-0032).
+              # stale (IMPL-0036).
               - 'ui/src/mocks/content/**'
-              - 'ui/src/mocks/__generated__/fragments.json'
-              - 'ui/src/mocks/__generated__/hostile-fragments.json'
               - 'ui/src/mocks/__generated__/layouts.json'
               - 'ui/src/mocks/__generated__/hostile-layouts.json'
               # pkg/theme and pkg/export/html hold charcoal.css and the

@@ -504,7 +504,7 @@ old path moves to the new one.
 - [x] Delete `doc-pane.tsx`, its tests, and the import of
   `pkg/theme/runtime.js`. Remove `pkg/theme` from what the site's build
   needs only if `gen-themes` no longer reads it (it still does).
-- [ ] Delete `mocks/__generated__/fragments.json` and
+- [x] Delete `mocks/__generated__/fragments.json` and
   `hostile-fragments.json`, `TestUIFragmentFixtures` and
   `TestUIHostileFragments`, and their entries in CI's path filters.
 - [x] `doc-pane.xss.test.tsx` becomes the document view's: every payload
