@@ -322,6 +322,10 @@
           "line": 176
         }
       ],
+      "count": {
+        "done": 0,
+        "total": 2
+      },
       "facts": {
         "questions": {
           "questions": [

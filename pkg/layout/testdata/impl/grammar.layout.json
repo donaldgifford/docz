@@ -172,6 +172,10 @@
           "line": 70
         }
       ],
+      "count": {
+        "done": 1,
+        "total": 4
+      },
       "facts": {
         "phases": {
           "phases": [

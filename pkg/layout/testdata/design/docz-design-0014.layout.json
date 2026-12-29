@@ -496,6 +496,10 @@
           "line": 2005
         }
       ],
+      "count": {
+        "done": 12,
+        "total": 12
+      },
       "facts": {
         "questions": {
           "questions": [

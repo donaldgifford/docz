@@ -67,6 +67,8 @@ func (b *builder) facts(secs []Section) {
 		if read, ok := readers[sec.Component]; ok && !read(b, sec) {
 			sec.Component, sec.Facts = Text, nil
 		}
+
+		sec.Count = count(sec.Facts)
 	}
 }
 
@@ -133,6 +135,36 @@ func (b *builder) headingAt(line int) *docparse.Heading {
 		if b.headings[i].Line == line {
 			return &b.headings[i]
 		}
+	}
+
+	return nil
+}
+
+// count is a section's count from its facts, nil for a component that
+// counts nothing.
+func count(f *Facts) *Count {
+	switch {
+	case f == nil:
+		return nil
+	case f.Phases != nil:
+		c := &Count{}
+
+		for i := range f.Phases.Phases {
+			c.Done += f.Phases.Phases[i].Done
+			c.Total += f.Phases.Phases[i].Total
+		}
+
+		return c
+	case f.Questions != nil:
+		c := &Count{Total: len(f.Questions.Questions)}
+
+		for i := range f.Questions.Questions {
+			if f.Questions.Questions[i].Resolved != nil {
+				c.Done++
+			}
+		}
+
+		return c
 	}
 
 	return nil

@@ -456,6 +456,10 @@
           "line": 471
         }
       ],
+      "count": {
+        "done": 0,
+        "total": 9
+      },
       "facts": {
         "questions": {
           "questions": [

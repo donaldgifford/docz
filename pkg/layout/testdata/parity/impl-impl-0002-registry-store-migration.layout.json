@@ -204,6 +204,10 @@
           "line": 158
         }
       ],
+      "count": {
+        "done": 6,
+        "total": 12
+      },
       "facts": {
         "phases": {
           "phases": [

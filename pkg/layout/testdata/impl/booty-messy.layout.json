@@ -68,6 +68,10 @@
           "line": 18
         }
       ],
+      "count": {
+        "done": 0,
+        "total": 0
+      },
       "facts": {
         "phases": {
           "phases": [

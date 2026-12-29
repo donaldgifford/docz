@@ -249,7 +249,7 @@
           "minimum": 0
         }
       },
-      "description": "The section's progress: phases complete of all phases, questions resolved of all questions"
+      "description": "The section's progress: for phases, tasks checked of every task but the skipped; for questions, those resolved of all"
     },
     "task": {
       "type": "object",

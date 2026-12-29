@@ -492,6 +492,10 @@
           "line": 1986
         }
       ],
+      "count": {
+        "done": 12,
+        "total": 12
+      },
       "facts": {
         "questions": {
           "questions": [

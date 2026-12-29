@@ -138,3 +138,38 @@ func TestSectionWithoutFactsIsText(t *testing.T) {
 		})
 	}
 }
+
+// TestSectionCount holds a section's count to its facts: an IMPL's tasks
+// as impl.Doc.Progress counts them, and the questions resolved of all.
+func TestSectionCount(t *testing.T) {
+	t.Parallel()
+
+	tasks := "#### Tasks\n\n- [x] One.\n- [ ] Two.\n- [ ] Three. **Deferred** — later.\n- [ ] ~~Four~~ — skipped: no need.\n"
+	body := region("phase", "### Phase 1: A\n\n"+region("tasks", tasks)) +
+		region("phase", "### Phase 2: B\n\n"+region("tasks", "#### Tasks\n\n- [x] Five.\n")) +
+		region("open-questions", "## Open Questions\n\n### 1. First?\n\n- a. Yes.\n- b. No.\n\n"+
+			"> **Resolved 2026-03-04: (a).**\n\n### 2. Second?\n\n- a. Yes.\n") +
+		region("risks", "## Risks\n\nNone.")
+
+	l, b, err := build([]byte(fm+body), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(l.Sections) != 3 {
+		t.Fatalf("sections %+v, want three", l.Sections)
+	}
+
+	done, total := b.impl.Progress()
+	if got := l.Sections[0].Count; got == nil || got.Done != done || got.Total != total || total != 4 || done != 2 {
+		t.Errorf("phases count %+v, want %d of %d", got, done, total)
+	}
+
+	if got := l.Sections[1].Count; got == nil || got.Done != 1 || got.Total != 2 {
+		t.Errorf("questions count %+v, want 1 of 2", got)
+	}
+
+	if got := l.Sections[2].Count; got != nil {
+		t.Errorf("risks count %+v, want none", got)
+	}
+}

@@ -28,8 +28,9 @@ type Facts struct {
 }
 
 // Count is a section's progress, for a rail or a heading to show beside
-// its title: phases complete of all phases, questions resolved of all
-// questions.
+// its title with no component code: for phases, tasks checked of every
+// task but the skipped, as impl.Doc.Progress counts them; for questions,
+// those resolved of all, so Total less Done are still open.
 type Count struct {
 	Done  int `json:"done"`
 	Total int `json:"total"`

@@ -448,6 +448,10 @@
           "line": 1132
         }
       ],
+      "count": {
+        "done": 1,
+        "total": 13
+      },
       "facts": {
         "questions": {
           "questions": [
