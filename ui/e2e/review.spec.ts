@@ -68,6 +68,8 @@ async function open(page: Page) {
 // end of `to` in the rendered document, then releases the mouse, which is
 // what opens the popover.
 async function select(page: Page, from: string, to = from, nth = 0) {
+  // The document's body renders after the page's title: wait for it.
+  await expect(page.locator("article")).toContainText(from);
   await page.evaluate(
     ([start, end, n]) => {
       const article = document.querySelector("article");
