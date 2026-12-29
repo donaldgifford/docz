@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "docz CLI Implementation",
+    "id": "IMPL-0001",
+    "status": "Completed",
+    "author": "Donald Gifford",
+    "created": "2026-02-22",
+    "summary": {
+      "start": 11,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 53
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 53
+          },
+          "body": 48
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 55,
+        "end": 76
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 55,
+            "end": 76
+          },
+          "body": 55
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 55
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 57
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 78,
+        "end": 350
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 78,
+            "end": 142
+          },
+          "body": 85
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 146,
+            "end": 203
+          },
+          "body": 146
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 207,
+            "end": 254
+          },
+          "body": 207
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 258,
+            "end": 305
+          },
+          "body": 258
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 309,
+            "end": 350
+          },
+          "body": 309
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 78
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Project Foundation",
+          "id": "phase-1-project-foundation",
+          "line": 85
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 91
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 134
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Core Commands -- init, create, version",
+          "id": "phase-2-core-commands----init-create-version",
+          "line": 146
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 151
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 192
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Index Generation -- update",
+          "id": "phase-3-index-generation----update",
+          "line": 207
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 212
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 244
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Listing and Template Management -- list, template",
+          "id": "phase-4-listing-and-template-management----list-template",
+          "line": 258
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 263
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 295
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: Polish, Error Handling, and CI Readiness",
+          "id": "phase-5-polish-error-handling-and-ci-readiness",
+          "line": 309
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 314
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 342
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 354,
+        "end": 415
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 354,
+            "end": 415
+          },
+          "body": 354
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 354
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1",
+          "id": "phase-1",
+          "line": 358
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2",
+          "id": "phase-2",
+          "line": 379
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3",
+          "id": "phase-3",
+          "line": 393
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4",
+          "id": "phase-4",
+          "line": 402
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5",
+          "id": "phase-5",
+          "line": 410
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 417,
+        "end": 431
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 417,
+            "end": 431
+          },
+          "body": 417
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 417
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 433,
+        "end": 438
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 433,
+            "end": 438
+          },
+          "body": 433
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 433
+        }
+      ]
+    },
+    {
+      "id": "resolved-decisions",
+      "title": "Resolved Decisions",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 440,
+        "end": 475
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 440,
+            "end": 475
+          },
+          "body": 440
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Resolved Decisions",
+          "id": "resolved-decisions",
+          "line": 440
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 477,
+        "end": 480
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 477,
+            "end": 480
+          },
+          "body": 477
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 477
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

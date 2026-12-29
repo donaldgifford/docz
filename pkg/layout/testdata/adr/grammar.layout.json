@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Read ADR sections by region rather than by heading",
+    "id": "ADR-0002",
+    "status": "Proposed",
+    "author": "Test Author",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 16,
+      "end": 19
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 14,
+        "end": 19
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 14,
+            "end": 19
+          },
+          "body": 14
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 23,
+        "end": 29
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 23,
+            "end": 29
+          },
+          "body": 23
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 33,
+        "end": 41
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 33,
+            "end": 41
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 33
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 45,
+        "end": 65
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 45,
+            "end": 65
+          },
+          "body": 45
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 45
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 48
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 55
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 69,
+        "end": 76
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 69,
+            "end": 76
+          },
+          "body": 69
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 80,
+        "end": 94
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 80,
+            "end": 94
+          },
+          "body": 80
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 80
+        },
+        {
+          "depth": 3,
+          "text": "1. Where does the fallback heading table live?",
+          "id": "1-where-does-the-fallback-heading-table-live",
+          "line": 82
+        },
+        {
+          "depth": 3,
+          "text": "2. Is an unmarked region a warning or an error?",
+          "id": "2-is-an-unmarked-region-a-warning-or-an-error",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 98,
+        "end": 103
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 98,
+            "end": 103
+          },
+          "body": 98
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 98
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

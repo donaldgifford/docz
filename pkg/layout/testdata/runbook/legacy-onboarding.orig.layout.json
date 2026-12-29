@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Runbook",
+    "title": "Onboard a repository to docz-api",
+    "id": "RUNBOOK-0003",
+    "status": "Active",
+    "author": "Jane Operator",
+    "created": "2025-11-12",
+    "summary": {
+      "start": 22,
+      "end": 23
+    }
+  },
+  "sections": [
+    {
+      "id": "last-verified",
+      "title": "Last Verified",
+      "kind": "last-verified",
+      "component": "last-verified",
+      "lines": {
+        "start": 11,
+        "end": 18
+      },
+      "regions": [
+        {
+          "kind": "last-verified",
+          "lines": {
+            "start": 11,
+            "end": 18
+          },
+          "body": 11
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Last Verified",
+          "id": "last-verified",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 20,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 20,
+            "end": 27
+          },
+          "body": 20
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use",
+      "kind": "when",
+      "component": "text",
+      "lines": {
+        "start": 29,
+        "end": 31
+      },
+      "regions": [
+        {
+          "kind": "when",
+          "lines": {
+            "start": 29,
+            "end": 31
+          },
+          "body": 29
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "When to Use",
+          "id": "when-to-use",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "kind": "prerequisites",
+      "component": "checklist",
+      "lines": {
+        "start": 33,
+        "end": 36
+      },
+      "regions": [
+        {
+          "kind": "prerequisites",
+          "lines": {
+            "start": 33,
+            "end": 36
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "procedures",
+      "title": "Procedures",
+      "kind": "procedure",
+      "component": "procedures",
+      "lines": {
+        "start": 38,
+        "end": 69
+      },
+      "regions": [
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 38,
+            "end": 62
+          },
+          "body": 40
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 64,
+            "end": 69
+          },
+          "body": 64
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Procedures",
+          "id": "procedures",
+          "line": 38
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 1: Onboard by hand",
+          "id": "procedure-1-onboard-by-hand",
+          "line": 40
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps",
+          "line": 44
+        },
+        {
+          "depth": 5,
+          "text": "Step 1: Find the installation ID",
+          "id": "step-1-find-the-installation-id",
+          "line": 46
+        },
+        {
+          "depth": 5,
+          "text": "Step 2: Run the onboard flag",
+          "id": "step-2-run-the-onboard-flag",
+          "line": 50
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification",
+          "line": 56
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 2: Re-index search",
+          "id": "procedure-2-re-index-search",
+          "line": 64
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-1",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "kind": "scenario",
+      "component": "scenarios",
+      "lines": {
+        "start": 71,
+        "end": 87
+      },
+      "regions": [
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 71,
+            "end": 87
+          },
+          "body": 73
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Troubleshooting",
+          "id": "troubleshooting",
+          "line": 71
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: The onboard flag exits with \"repo not found\"",
+          "id": "scenario-the-onboard-flag-exits-with-repo-not-found",
+          "line": 73
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-2",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "kind": "escalation",
+      "component": "text",
+      "lines": {
+        "start": 89,
+        "end": 93
+      },
+      "regions": [
+        {
+          "kind": "escalation",
+          "lines": {
+            "start": 89,
+            "end": 93
+          },
+          "body": 89
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Escalation",
+          "id": "escalation",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 95,
+        "end": 97
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 95,
+            "end": 97
+          },
+          "body": 95
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 95
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

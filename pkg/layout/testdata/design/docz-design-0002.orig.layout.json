@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Design",
+    "title": "Wiki Command for MkDocs TechDocs Integration",
+    "id": "DESIGN-0002",
+    "status": "Implemented",
+    "author": "Donald Gifford",
+    "created": "2026-03-11",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 1,
+            "end": 58
+          },
+          "body": 52
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "goals-and-non-goals",
+      "title": "Goals and Non-Goals",
+      "kind": "",
+      "component": "cards",
+      "lines": {
+        "start": 60,
+        "end": 76
+      },
+      "regions": [
+        {
+          "kind": "goals",
+          "lines": {
+            "start": 60,
+            "end": 69
+          },
+          "body": 62
+        },
+        {
+          "kind": "non-goals",
+          "lines": {
+            "start": 71,
+            "end": 76
+          },
+          "body": 71
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Goals and Non-Goals",
+          "id": "goals-and-non-goals",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "Goals",
+          "id": "goals",
+          "line": 62
+        },
+        {
+          "depth": 3,
+          "text": "Non-Goals",
+          "id": "non-goals",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "kind": "background",
+      "component": "text",
+      "lines": {
+        "start": 78,
+        "end": 119
+      },
+      "regions": [
+        {
+          "kind": "background",
+          "lines": {
+            "start": 78,
+            "end": 119
+          },
+          "body": 78
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Background",
+          "id": "background",
+          "line": 78
+        },
+        {
+          "depth": 3,
+          "text": "Backstage TechDocs mkdocs.yml Format",
+          "id": "backstage-techdocs-mkdocsyml-format",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "cli-interface",
+      "title": "CLI Interface",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 121,
+        "end": 208
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 121,
+            "end": 208
+          },
+          "body": 121
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "CLI Interface",
+          "id": "cli-interface",
+          "line": 121
+        },
+        {
+          "depth": 3,
+          "text": "Command Structure",
+          "id": "command-structure",
+          "line": 123
+        },
+        {
+          "depth": 3,
+          "text": "docz wiki init",
+          "id": "docz-wiki-init",
+          "line": 131
+        },
+        {
+          "depth": 4,
+          "text": "Generated mkdocs.yml",
+          "id": "generated-mkdocsyml",
+          "line": 152
+        },
+        {
+          "depth": 4,
+          "text": "Flags",
+          "id": "flags",
+          "line": 169
+        },
+        {
+          "depth": 3,
+          "text": "docz wiki update",
+          "id": "docz-wiki-update",
+          "line": 177
+        },
+        {
+          "depth": 4,
+          "text": "Flags",
+          "id": "flags-1",
+          "line": 190
+        },
+        {
+          "depth": 3,
+          "text": "Integration with docz create",
+          "id": "integration-with-docz-create",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "id": "nav-generation",
+      "title": "Nav Generation",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 209,
+        "end": 327
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 209,
+            "end": 327
+          },
+          "body": 209
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Nav Generation",
+          "id": "nav-generation",
+          "line": 209
+        },
+        {
+          "depth": 3,
+          "text": "Directory Scanning",
+          "id": "directory-scanning",
+          "line": 211
+        },
+        {
+          "depth": 3,
+          "text": "Nav Structure",
+          "id": "nav-structure",
+          "line": 231
+        },
+        {
+          "depth": 3,
+          "text": "Directory Title Mapping",
+          "id": "directory-title-mapping",
+          "line": 262
+        },
+        {
+          "depth": 3,
+          "text": "Ordering",
+          "id": "ordering",
+          "line": 281
+        },
+        {
+          "depth": 3,
+          "text": "Handling docs/index.md",
+          "id": "handling-docsindexmd",
+          "line": 297
+        },
+        {
+          "depth": 3,
+          "text": "Edge Cases",
+          "id": "edge-cases",
+          "line": 316
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 328,
+        "end": 354
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 328,
+            "end": 354
+          },
+          "body": 328
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Configuration",
+          "id": "configuration",
+          "line": 328
+        },
+        {
+          "depth": 3,
+          "text": "New Config Keys",
+          "id": "new-config-keys",
+          "line": 330
+        },
+        {
+          "depth": 3,
+          "text": "WikiConfig Struct",
+          "id": "wikiconfig-struct",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "id": "implementation",
+      "title": "Implementation",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 355,
+        "end": 417
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 355,
+            "end": 417
+          },
+          "body": 355
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation",
+          "id": "implementation",
+          "line": 355
+        },
+        {
+          "depth": 3,
+          "text": "Package Layout",
+          "id": "package-layout",
+          "line": 357
+        },
+        {
+          "depth": 3,
+          "text": "Key Types",
+          "id": "key-types",
+          "line": 369
+        },
+        {
+          "depth": 3,
+          "text": "MkDocs YAML Handling",
+          "id": "mkdocs-yaml-handling",
+          "line": 380
+        },
+        {
+          "depth": 3,
+          "text": "Nav Serialization",
+          "id": "nav-serialization",
+          "line": 392
+        },
+        {
+          "depth": 3,
+          "text": "Title Extraction from Documents",
+          "id": "title-extraction-from-documents",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 419,
+        "end": 426
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 419,
+            "end": 426
+          },
+          "body": 419
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Strategy",
+          "id": "testing-strategy",
+          "line": 419
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 428,
+        "end": 447
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 428,
+            "end": 447
+          },
+          "body": 428
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 428
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 449,
+        "end": 454
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 449,
+            "end": 454
+          },
+          "body": 449
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 449
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "A task inserted mid-run",
+    "id": "IMPL-9002",
+    "status": "In Progress",
+    "author": "Fixture",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 15,
+      "end": 17
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 13,
+        "end": 17
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 13,
+            "end": 17
+          },
+          "body": 13
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 19,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 19,
+            "end": 40
+          },
+          "body": 21
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 42,
+            "end": 51
+          },
+          "body": 42
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 19
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Already underway",
+          "id": "phase-1-already-underway",
+          "line": 21
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 29
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 38
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Not started",
+          "id": "phase-2-not-started",
+          "line": 42
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 44
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 53,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 53,
+            "end": 58
+          },
+          "body": 53
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 60,
+        "end": 62
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 60,
+            "end": 62
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 64,
+        "end": 66
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 64,
+            "end": 66
+          },
+          "body": 64
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 64
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

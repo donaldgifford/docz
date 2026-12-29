@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Error observability: log every failure, self-heal the queue, optional no-auth mode",
+    "id": "IMPL-0006",
+    "status": "In Progress",
+    "author": "Donald Gifford",
+    "created": "2026-08-22",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 58
+          },
+          "body": 47
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 60,
+        "end": 86
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 60,
+            "end": 86
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 62
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 88,
+        "end": 559
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 88,
+            "end": 145
+          },
+          "body": 90
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 147,
+            "end": 199
+          },
+          "body": 147
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 201,
+            "end": 249
+          },
+          "body": 201
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 251,
+            "end": 314
+          },
+          "body": 251
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 316,
+            "end": 404
+          },
+          "body": 316
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 406,
+            "end": 559
+          },
+          "body": 406
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 88
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Queue failure visibility — ErrorHandler, Logger, comment fix",
+          "id": "phase-1-queue-failure-visibility--errorhandler-logger-comment-fix",
+          "line": 90
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 95
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 118
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Queue self-heal — un-swallow the archived-task conflict",
+          "id": "phase-2-queue-self-heal--un-swallow-the-archived-task-conflict",
+          "line": 147
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 151
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 172
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Boot-time GitHub App credential self-check",
+          "id": "phase-3-boot-time-github-app-credential-self-check",
+          "line": 201
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 205
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 230
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: The four mute HTTP sinks",
+          "id": "phase-4-the-four-mute-http-sinks",
+          "line": 251
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 255
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 284
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: AUTH_PROVIDERS=none — first-setup no-auth mode",
+          "id": "phase-5-auth_providersnone--first-setup-no-auth-mode",
+          "line": 316
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 321
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 356
+        },
+        {
+          "depth": 3,
+          "text": "Phase 6: Deliberate-failure verification, deploy, close-out",
+          "id": "phase-6-deliberate-failure-verification-deploy-close-out",
+          "line": 406
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-5",
+          "line": 412
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-5",
+          "line": 443
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 561,
+        "end": 582
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 561,
+            "end": 582
+          },
+          "body": 561
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 561
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 584,
+        "end": 601
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 584,
+            "end": 601
+          },
+          "body": 584
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 584
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 603,
+        "end": 610
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 603,
+            "end": 610
+          },
+          "body": 603
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 603
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 612,
+        "end": 695
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 612,
+            "end": 695
+          },
+          "body": 612
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 612
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 697,
+        "end": 707
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 697,
+            "end": 707
+          },
+          "body": 697
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 697
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

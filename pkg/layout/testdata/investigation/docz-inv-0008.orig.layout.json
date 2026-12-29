@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Last Updated frontmatter field: scope, git semantics, and effort",
+    "id": "INV-0008",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-09-12"
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 56
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 58,
+        "end": 66
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 58,
+            "end": 66
+          },
+          "body": 58
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 68,
+        "end": 86
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 68,
+            "end": 86
+          },
+          "body": 68
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 88,
+        "end": 106
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 88,
+            "end": 106
+          },
+          "body": 88
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 108,
+        "end": 116
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 108,
+            "end": 116
+          },
+          "body": 108
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 118,
+        "end": 389
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 118,
+            "end": 389
+          },
+          "body": 118
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 118
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1 — the read side is one additive field",
+          "id": "observation-1--the-read-side-is-one-additive-field",
+          "line": 120
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2 — the write side needs a capability docwrite does not have",
+          "id": "observation-2--the-write-side-needs-a-capability-docwrite-does-not-have",
+          "line": 140
+        },
+        {
+          "depth": 3,
+          "text": "Observation 3 — templates: add the field at birth, or let update insert it",
+          "id": "observation-3--templates-add-the-field-at-birth-or-let-update-insert-it",
+          "line": 173
+        },
+        {
+          "depth": 3,
+          "text": "Observation 4 — docz update has a slot for the pass, with one ordering caveat",
+          "id": "observation-4--docz-update-has-a-slot-for-the-pass-with-one-ordering-caveat",
+          "line": 195
+        },
+        {
+          "depth": 3,
+          "text": "Observation 5 — git access exists but is minimal; extending it is cheap",
+          "id": "observation-5--git-access-exists-but-is-minimal-extending-it-is-cheap",
+          "line": 213
+        },
+        {
+          "depth": 3,
+          "text": "Observation 6 — the circularity problem, and why date and sha differ",
+          "id": "observation-6--the-circularity-problem-and-why-date-and-sha-differ",
+          "line": 265
+        },
+        {
+          "depth": 3,
+          "text": "Observation 7 — configuration shape and defaults",
+          "id": "observation-7--configuration-shape-and-defaults",
+          "line": 327
+        },
+        {
+          "depth": 3,
+          "text": "Observation 8 — consumer contract: additive, and the consumer cannot compute it alone",
+          "id": "observation-8--consumer-contract-additive-and-the-consumer-cannot-compute-it-alone",
+          "line": 348
+        },
+        {
+          "depth": 3,
+          "text": "Observation 9 — sizing against comparable past work",
+          "id": "observation-9--sizing-against-comparable-past-work",
+          "line": 373
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 391,
+        "end": 414
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 391,
+            "end": 414
+          },
+          "body": 391
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 391
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 416,
+        "end": 515
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 416,
+            "end": 515
+          },
+          "body": 416
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 416
+        },
+        {
+          "depth": 3,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 449
+        },
+        {
+          "depth": 3,
+          "text": "1. Field name?",
+          "id": "1-field-name",
+          "line": 467
+        },
+        {
+          "depth": 3,
+          "text": "2. Sha representation, if recorded?",
+          "id": "2-sha-representation-if-recorded",
+          "line": 477
+        },
+        {
+          "depth": 3,
+          "text": "3. Configurable key name per type (updated_field, like status_field)?",
+          "id": "3-configurable-key-name-per-type-updated_field-like-status_field",
+          "line": 486
+        },
+        {
+          "depth": 3,
+          "text": "4. Date source for the git-derived path?",
+          "id": "4-date-source-for-the-git-derived-path",
+          "line": 494
+        },
+        {
+          "depth": 3,
+          "text": "5. What does docz update do in a shallow clone?",
+          "id": "5-what-does-docz-update-do-in-a-shallow-clone",
+          "line": 502
+        },
+        {
+          "depth": 3,
+          "text": "6. Add an Updated column to the README index tables?",
+          "id": "6-add-an-updated-column-to-the-readme-index-tables",
+          "line": 509
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 517,
+        "end": 533
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 517,
+            "end": 533
+          },
+          "body": 517
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 517
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

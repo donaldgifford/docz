@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Runbook",
+    "title": "Cut a v2 beta release",
+    "id": "RUNBOOK-0001",
+    "status": "Active",
+    "author": "Donald Gifford",
+    "created": "2026-10-01",
+    "summary": {
+      "start": 53,
+      "end": 56
+    }
+  },
+  "sections": [
+    {
+      "id": "last-verified",
+      "title": "Last Verified",
+      "kind": "last-verified",
+      "component": "last-verified",
+      "lines": {
+        "start": 1,
+        "end": 48
+      },
+      "regions": [
+        {
+          "kind": "last-verified",
+          "lines": {
+            "start": 1,
+            "end": 48
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Last Verified",
+          "id": "last-verified",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 51,
+        "end": 60
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 51,
+            "end": 60
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use",
+      "kind": "when",
+      "component": "text",
+      "lines": {
+        "start": 63,
+        "end": 68
+      },
+      "regions": [
+        {
+          "kind": "when",
+          "lines": {
+            "start": 63,
+            "end": 68
+          },
+          "body": 63
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "When to Use",
+          "id": "when-to-use",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "kind": "prerequisites",
+      "component": "checklist",
+      "lines": {
+        "start": 71,
+        "end": 78
+      },
+      "regions": [
+        {
+          "kind": "prerequisites",
+          "lines": {
+            "start": 71,
+            "end": 78
+          },
+          "body": 71
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "procedures",
+      "title": "Procedures",
+      "kind": "procedure",
+      "component": "procedures",
+      "lines": {
+        "start": 81,
+        "end": 302
+      },
+      "regions": [
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 81,
+            "end": 141
+          },
+          "body": 83
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 144,
+            "end": 227
+          },
+          "body": 144
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 230,
+            "end": 302
+          },
+          "body": 230
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Procedures",
+          "id": "procedures",
+          "line": 81
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 1: Prepare",
+          "id": "procedure-1-prepare",
+          "line": 83
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps",
+          "line": 88
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification",
+          "line": 131
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback",
+          "line": 138
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 2: Tag and verify",
+          "id": "procedure-2-tag-and-verify",
+          "line": 144
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-1",
+          "line": 149
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification-1",
+          "line": 211
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback-1",
+          "line": 218
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 3: Install and smoke-test",
+          "id": "procedure-3-install-and-smoke-test",
+          "line": 230
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-2",
+          "line": 237
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification-2",
+          "line": 295
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback-2",
+          "line": 300
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "kind": "scenario",
+      "component": "scenarios",
+      "lines": {
+        "start": 305,
+        "end": 354
+      },
+      "regions": [
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 305,
+            "end": 332
+          },
+          "body": 307
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 335,
+            "end": 354
+          },
+          "body": 335
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Troubleshooting",
+          "id": "troubleshooting",
+          "line": 305
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: A chart push fails with 403 write_package",
+          "id": "scenario-a-chart-push-fails-with-403-write_package",
+          "line": 307
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-3",
+          "line": 314
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: Pods fail to pull the image after install",
+          "id": "scenario-pods-fail-to-pull-the-image-after-install",
+          "line": 335
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-4",
+          "line": 343
+        }
+      ]
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "kind": "escalation",
+      "component": "text",
+      "lines": {
+        "start": 357,
+        "end": 361
+      },
+      "regions": [
+        {
+          "kind": "escalation",
+          "lines": {
+            "start": 357,
+            "end": 361
+          },
+          "body": 357
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Escalation",
+          "id": "escalation",
+          "line": 357
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 364,
+        "end": 371
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 364,
+            "end": 371
+          },
+          "body": 364
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 364
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Design",
+    "title": "Token refresh flow",
+    "id": "DESIGN-0001",
+    "status": "Approved",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 29,
+        "end": 31
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 29,
+            "end": 31
+          },
+          "body": 29
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "goals-and-non-goals",
+      "title": "Goals and Non-Goals",
+      "kind": "",
+      "component": "cards",
+      "lines": {
+        "start": 34,
+        "end": 45
+      },
+      "regions": [
+        {
+          "kind": "goals",
+          "lines": {
+            "start": 34,
+            "end": 39
+          },
+          "body": 37
+        },
+        {
+          "kind": "non-goals",
+          "lines": {
+            "start": 43,
+            "end": 45
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Goals and Non-Goals",
+          "id": "goals-and-non-goals",
+          "line": 34
+        },
+        {
+          "depth": 3,
+          "text": "Goals",
+          "id": "goals",
+          "line": 37
+        },
+        {
+          "depth": 3,
+          "text": "Non-Goals",
+          "id": "non-goals",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "kind": "background",
+      "component": "text",
+      "lines": {
+        "start": 49,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "background",
+          "lines": {
+            "start": 49,
+            "end": 51
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Background",
+          "id": "background",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "detailed-design",
+      "title": "Detailed Design",
+      "kind": "detailed-design",
+      "component": "text",
+      "lines": {
+        "start": 55,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "detailed-design",
+          "lines": {
+            "start": 55,
+            "end": 58
+          },
+          "body": 55
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Detailed Design",
+          "id": "detailed-design",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "api--interface-changes",
+      "title": "API / Interface Changes",
+      "kind": "api-changes",
+      "component": "text",
+      "lines": {
+        "start": 62,
+        "end": 64
+      },
+      "regions": [
+        {
+          "kind": "api-changes",
+          "lines": {
+            "start": 62,
+            "end": 64
+          },
+          "body": 62
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "API / Interface Changes",
+          "id": "api--interface-changes",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "data-model",
+      "title": "Data Model",
+      "kind": "data-model",
+      "component": "text",
+      "lines": {
+        "start": 68,
+        "end": 70
+      },
+      "regions": [
+        {
+          "kind": "data-model",
+          "lines": {
+            "start": 68,
+            "end": 70
+          },
+          "body": 68
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Data Model",
+          "id": "data-model",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 74,
+        "end": 76
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 74,
+            "end": 76
+          },
+          "body": 74
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Strategy",
+          "id": "testing-strategy",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "migration--rollout-plan",
+      "title": "Migration / Rollout Plan",
+      "kind": "rollout",
+      "component": "text",
+      "lines": {
+        "start": 80,
+        "end": 82
+      },
+      "regions": [
+        {
+          "kind": "rollout",
+          "lines": {
+            "start": 80,
+            "end": 82
+          },
+          "body": 80
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Migration / Rollout Plan",
+          "id": "migration--rollout-plan",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 86,
+        "end": 88
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 86,
+            "end": 88
+          },
+          "body": 86
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 92,
+        "end": 94
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 92,
+            "end": 94
+          },
+          "body": 92
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 92
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

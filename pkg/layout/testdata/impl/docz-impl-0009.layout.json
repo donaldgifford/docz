@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Runner Pattern and DocType Registry Refactor",
+    "id": "IMPL-0009",
+    "status": "Completed",
+    "author": "Donald Gifford",
+    "created": "2026-05-15",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 83
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 83
+          },
+          "body": 63
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 87,
+        "end": 120
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 87,
+            "end": 120
+          },
+          "body": 87
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 87
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 90
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 123,
+        "end": 662
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 123,
+            "end": 181
+          },
+          "body": 128
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 187,
+            "end": 233
+          },
+          "body": 187
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 239,
+            "end": 284
+          },
+          "body": 239
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 290,
+            "end": 330
+          },
+          "body": 290
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 336,
+            "end": 362
+          },
+          "body": 336
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 368,
+            "end": 400
+          },
+          "body": 368
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 406,
+            "end": 446
+          },
+          "body": 406
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 452,
+            "end": 518
+          },
+          "body": 452
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 524,
+            "end": 555
+          },
+          "body": 524
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 561,
+            "end": 601
+          },
+          "body": 561
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 607,
+            "end": 662
+          },
+          "body": 607
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 123
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Author DESIGN doc",
+          "id": "phase-1-author-design-doc",
+          "line": 128
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 134
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 174
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Introduce Runner struct (no behavior change)",
+          "id": "phase-2-introduce-runner-struct-no-behavior-change",
+          "line": 187
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 192
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 228
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Migrate handlers to Runner methods + output writers",
+          "id": "phase-3-migrate-handlers-to-runner-methods--output-writers",
+          "line": 239
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 247
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 267
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Introduce log/slog logger; eliminate if verbose",
+          "id": "phase-4-introduce-logslog-logger-eliminate-if-verbose",
+          "line": 290
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 297
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 320
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: Inject time into document.CreateOptions",
+          "id": "phase-5-inject-time-into-documentcreateoptions",
+          "line": 336
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 341
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 358
+        },
+        {
+          "depth": 3,
+          "text": "Phase 6: Inject git resolution; propagate cmd.Context()",
+          "id": "phase-6-inject-git-resolution-propagate-cmdcontext",
+          "line": 368
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-5",
+          "line": 371
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-5",
+          "line": 390
+        },
+        {
+          "depth": 3,
+          "text": "Phase 7: Add repoRoot to config.Load",
+          "id": "phase-7-add-reporoot-to-configload",
+          "line": 406
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-6",
+          "line": 411
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-6",
+          "line": 441
+        },
+        {
+          "depth": 3,
+          "text": "Phase 8: Introduce DocType registry",
+          "id": "phase-8-introduce-doctype-registry",
+          "line": 452
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-7",
+          "line": 457
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-7",
+          "line": 512
+        },
+        {
+          "depth": 3,
+          "text": "Phase 9: Drive iteration from EnabledTypes()",
+          "id": "phase-9-drive-iteration-from-enabledtypes",
+          "line": 524
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-8",
+          "line": 530
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-8",
+          "line": 550
+        },
+        {
+          "depth": 3,
+          "text": "Phase 10: Introduce typed DocType and Status strings",
+          "id": "phase-10-introduce-typed-doctype-and-status-strings",
+          "line": 561
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-9",
+          "line": 566
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-9",
+          "line": 594
+        },
+        {
+          "depth": 3,
+          "text": "Phase 11: Verify and ship",
+          "id": "phase-11-verify-and-ship",
+          "line": 607
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-10",
+          "line": 610
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-10",
+          "line": 647
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 668,
+        "end": 683
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 668,
+            "end": 683
+          },
+          "body": 668
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 668
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 687,
+        "end": 722
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 687,
+            "end": 722
+          },
+          "body": 687
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 687
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 726,
+        "end": 763
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 726,
+            "end": 763
+          },
+          "body": 726
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 726
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 767,
+        "end": 772
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 767,
+            "end": 772
+          },
+          "body": 767
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 767
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 776,
+        "end": 784
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 776,
+            "end": 784
+          },
+          "body": 776
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 776
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

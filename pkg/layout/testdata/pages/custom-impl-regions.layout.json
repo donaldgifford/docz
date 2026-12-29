@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "A framework rollout carrying IMPL regions",
+    "id": "FW-0001",
+    "status": "Draft",
+    "author": "Test",
+    "created": "2026-03-04",
+    "summary": {
+      "start": 14,
+      "end": 15
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 12,
+        "end": 16
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 12,
+            "end": 16
+          },
+          "body": 12
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "phase-1-groundwork",
+      "title": "Phase 1: Groundwork",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 20,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 20,
+            "end": 39
+          },
+          "body": 20
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 43,
+            "end": 51
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 3,
+          "text": "Phase 1: Groundwork",
+          "id": "phase-1-groundwork",
+          "line": 20
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 25
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 35
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Rollout",
+          "id": "phase-2-rollout",
+          "line": 43
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 46
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Phase out the legacy scanner",
+    "id": "IMPL-0001",
+    "status": "In Progress",
+    "author": "Parity Fixture",
+    "created": "2026-03-04",
+    "summary": {
+      "start": 39,
+      "end": 39
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 35,
+        "end": 39
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 35,
+            "end": 39
+          },
+          "body": 35
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 43,
+        "end": 55
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 43,
+            "end": 55
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 43
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 46
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 58,
+        "end": 132
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 58,
+            "end": 84
+          },
+          "body": 66
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 90,
+            "end": 107
+          },
+          "body": 90
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 113,
+            "end": 132
+          },
+          "body": 113
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 58
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1:",
+          "id": "phase-1-",
+          "line": 66
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 72
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 80
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2:",
+          "id": "phase-2-",
+          "line": 90
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 95
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 103
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3:",
+          "id": "phase-3-",
+          "line": 113
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 118
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 138,
+        "end": 145
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 138,
+            "end": 145
+          },
+          "body": 138
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 149,
+        "end": 153
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 149,
+            "end": 153
+          },
+          "body": 149
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 157,
+        "end": 159
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 157,
+            "end": 159
+          },
+          "body": 157
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 163,
+        "end": 165
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 163,
+            "end": 165
+          },
+          "body": 163
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 163
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Per-package core requirements: docz CLI vs docz-api, docz-site, sdk-booty-sh",
+    "id": "INV-0006",
+    "status": "Open",
+    "author": "Donald Gifford",
+    "created": "2026-07-03",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 53
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 53
+          },
+          "body": 42
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 57,
+        "end": 65
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 57,
+            "end": 65
+          },
+          "body": 57
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 69,
+        "end": 81
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 69,
+            "end": 81
+          },
+          "body": 69
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 85,
+        "end": 97
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 85,
+            "end": 97
+          },
+          "body": 85
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 101,
+        "end": 107
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 101,
+            "end": 107
+          },
+          "body": 101
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 111,
+        "end": 258
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 111,
+            "end": 258
+          },
+          "body": 111
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 111
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1 — the consumer demand set, from primary sources",
+          "id": "observation-1--the-consumer-demand-set-from-primary-sources",
+          "line": 113
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2 — per-package matrix: cmd/ requires vs consumers require",
+          "id": "observation-2--per-package-matrix-cmd-requires-vs-consumers-require",
+          "line": 150
+        },
+        {
+          "depth": 3,
+          "text": "Observation 3 — the packages nobody outside asks for are also the CLI-shaped ones",
+          "id": "observation-3--the-packages-nobody-outside-asks-for-are-also-the-cli-shaped-ones",
+          "line": 169
+        },
+        {
+          "depth": 3,
+          "text": "Observation 4 — Create is the only coupling between the write side and the template engine",
+          "id": "observation-4--create-is-the-only-coupling-between-the-write-side-and-the-template-engine",
+          "line": 191
+        },
+        {
+          "depth": 3,
+          "text": "Observation 5 — toc vs docparse: one concern splits cleanly in half",
+          "id": "observation-5--toc-vs-docparse-one-concern-splits-cleanly-in-half",
+          "line": 215
+        },
+        {
+          "depth": 3,
+          "text": "Observation 6 — dependency and embed audit: the four-package core is clean",
+          "id": "observation-6--dependency-and-embed-audit-the-four-package-core-is-clean",
+          "line": 233
+        },
+        {
+          "depth": 3,
+          "text": "Observation 7 — the wholesale-move failure mode has already happened once, in miniature",
+          "id": "observation-7--the-wholesale-move-failure-mode-has-already-happened-once-in-miniature",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 262,
+        "end": 283
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 262,
+            "end": 283
+          },
+          "body": 262
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 287,
+        "end": 305
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 287,
+            "end": 305
+          },
+          "body": 287
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 309,
+        "end": 385
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 309,
+            "end": 385
+          },
+          "body": 309
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 309
+        },
+        {
+          "depth": 3,
+          "text": "1. Scope of the v1.0 public core?",
+          "id": "1-scope-of-the-v10-public-core",
+          "line": 314
+        },
+        {
+          "depth": 3,
+          "text": "2. Where does Create live at v1.0?",
+          "id": "2-where-does-create-live-at-v10",
+          "line": 331
+        },
+        {
+          "depth": 3,
+          "text": "3. One parser — does internal/toc delegate to docparse?",
+          "id": "3-one-parser--does-internaltoc-delegate-to-docparse",
+          "line": 352
+        },
+        {
+          "depth": 3,
+          "text": "4. The already-public CLI-shaped config helpers at v1.0?",
+          "id": "4-the-already-public-cli-shaped-config-helpers-at-v10",
+          "line": 369
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 389,
+        "end": 403
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 389,
+            "end": 403
+          },
+          "body": 389
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 389
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 407,
+        "end": 426
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 407,
+            "end": 426
+          },
+          "body": 407
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 407
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

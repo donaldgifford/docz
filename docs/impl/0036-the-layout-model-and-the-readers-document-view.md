@@ -179,7 +179,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   else it cannot lay out becomes a `text` section and a `problems` entry.
 - [x] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
   import the core and the type packages, and no renderer.
-- [ ] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
+- [x] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
   document in the six type packages' corpora and the parity fixtures,
   written by `-update`.
 - [ ] A test that validates every golden against the schema.

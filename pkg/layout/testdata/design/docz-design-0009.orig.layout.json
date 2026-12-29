@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Design",
+    "title": "docz-site: cross-repo docz viewer and search UI",
+    "id": "DESIGN-0009",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-06-23",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 73
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 1,
+            "end": 73
+          },
+          "body": 46
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "goals-and-non-goals",
+      "title": "Goals and Non-Goals",
+      "kind": "",
+      "component": "cards",
+      "lines": {
+        "start": 75,
+        "end": 115
+      },
+      "regions": [
+        {
+          "kind": "goals",
+          "lines": {
+            "start": 75,
+            "end": 96
+          },
+          "body": 77
+        },
+        {
+          "kind": "non-goals",
+          "lines": {
+            "start": 98,
+            "end": 115
+          },
+          "body": 98
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Goals and Non-Goals",
+          "id": "goals-and-non-goals",
+          "line": 75
+        },
+        {
+          "depth": 3,
+          "text": "Goals",
+          "id": "goals",
+          "line": 77
+        },
+        {
+          "depth": 3,
+          "text": "Non-Goals",
+          "id": "non-goals",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "kind": "background",
+      "component": "text",
+      "lines": {
+        "start": 117,
+        "end": 142
+      },
+      "regions": [
+        {
+          "kind": "background",
+          "lines": {
+            "start": 117,
+            "end": 142
+          },
+          "body": 117
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Background",
+          "id": "background",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "id": "detailed-design",
+      "title": "Detailed Design",
+      "kind": "detailed-design",
+      "component": "text",
+      "lines": {
+        "start": 144,
+        "end": 365
+      },
+      "regions": [
+        {
+          "kind": "detailed-design",
+          "lines": {
+            "start": 144,
+            "end": 365
+          },
+          "body": 144
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Detailed Design",
+          "id": "detailed-design",
+          "line": 144
+        },
+        {
+          "depth": 3,
+          "text": "Tech stack proposal",
+          "id": "tech-stack-proposal",
+          "line": 146
+        },
+        {
+          "depth": 3,
+          "text": "Information architecture and route map",
+          "id": "information-architecture-and-route-map",
+          "line": 171
+        },
+        {
+          "depth": 3,
+          "text": "Search UX and how it queries docz-api",
+          "id": "search-ux-and-how-it-queries-docz-api",
+          "line": 208
+        },
+        {
+          "depth": 3,
+          "text": "Document reader pipeline",
+          "id": "document-reader-pipeline",
+          "line": 235
+        },
+        {
+          "depth": 3,
+          "text": "Auth and session handling against docz-api",
+          "id": "auth-and-session-handling-against-docz-api",
+          "line": 276
+        },
+        {
+          "depth": 3,
+          "text": "Loading, empty, and error states",
+          "id": "loading-empty-and-error-states",
+          "line": 315
+        },
+        {
+          "depth": 3,
+          "text": "Responsive layout",
+          "id": "responsive-layout",
+          "line": 332
+        }
+      ]
+    },
+    {
+      "id": "api--interface-changes",
+      "title": "API / Interface Changes",
+      "kind": "api-changes",
+      "component": "text",
+      "lines": {
+        "start": 367,
+        "end": 465
+      },
+      "regions": [
+        {
+          "kind": "api-changes",
+          "lines": {
+            "start": 367,
+            "end": 465
+          },
+          "body": 367
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "API / Interface Changes",
+          "id": "api--interface-changes",
+          "line": 367
+        }
+      ]
+    },
+    {
+      "id": "data-model",
+      "title": "Data Model",
+      "kind": "data-model",
+      "component": "text",
+      "lines": {
+        "start": 467,
+        "end": 551
+      },
+      "regions": [
+        {
+          "kind": "data-model",
+          "lines": {
+            "start": 467,
+            "end": 551
+          },
+          "body": 467
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Data Model",
+          "id": "data-model",
+          "line": 467
+        }
+      ]
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 553,
+        "end": 577
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 553,
+            "end": 577
+          },
+          "body": 553
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Strategy",
+          "id": "testing-strategy",
+          "line": 553
+        }
+      ]
+    },
+    {
+      "id": "migration--rollout-plan",
+      "title": "Migration / Rollout Plan",
+      "kind": "rollout",
+      "component": "text",
+      "lines": {
+        "start": 579,
+        "end": 604
+      },
+      "regions": [
+        {
+          "kind": "rollout",
+          "lines": {
+            "start": 579,
+            "end": 604
+          },
+          "body": 579
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Migration / Rollout Plan",
+          "id": "migration--rollout-plan",
+          "line": 579
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 606,
+        "end": 689
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 606,
+            "end": 689
+          },
+          "body": 606
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 606
+        },
+        {
+          "depth": 3,
+          "text": "1. Which front-end framework?",
+          "id": "1-which-front-end-framework",
+          "line": 611
+        },
+        {
+          "depth": 3,
+          "text": "2. Which markdown renderer library?",
+          "id": "2-which-markdown-renderer-library",
+          "line": 620
+        },
+        {
+          "depth": 3,
+          "text": "3. SSR or SPA?",
+          "id": "3-ssr-or-spa",
+          "line": 629
+        },
+        {
+          "depth": 3,
+          "text": "4. How does the site integrate with Meilisearch search?",
+          "id": "4-how-does-the-site-integrate-with-meilisearch-search",
+          "line": 637
+        },
+        {
+          "depth": 3,
+          "text": "5. HTML sanitization approach?",
+          "id": "5-html-sanitization-approach",
+          "line": 648
+        },
+        {
+          "depth": 3,
+          "text": "6. Styling / design-system choice?",
+          "id": "6-styling--design-system-choice",
+          "line": 659
+        },
+        {
+          "depth": 3,
+          "text": "7. Where does the OIDC/OAuth token exchange happen?",
+          "id": "7-where-does-the-oidcoauth-token-exchange-happen",
+          "line": 669
+        },
+        {
+          "depth": 3,
+          "text": "8. How should docz's own ToC markers be handled?",
+          "id": "8-how-should-doczs-own-toc-markers-be-handled",
+          "line": 680
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 691,
+        "end": 709
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 691,
+            "end": 709
+          },
+          "body": 691
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 691
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · RFC",
+    "title": "AWS Access Triage Slack Bot",
+    "id": "RFC-0002",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 49
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 1,
+            "end": 49
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "Problem Statement",
+      "kind": "problem",
+      "component": "text",
+      "lines": {
+        "start": 51,
+        "end": 95
+      },
+      "regions": [
+        {
+          "kind": "problem",
+          "lines": {
+            "start": 51,
+            "end": 95
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Problem Statement",
+          "id": "problem-statement",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "proposed-solution",
+      "title": "Proposed Solution",
+      "kind": "proposal",
+      "component": "text",
+      "lines": {
+        "start": 97,
+        "end": 125
+      },
+      "regions": [
+        {
+          "kind": "proposal",
+          "lines": {
+            "start": 97,
+            "end": 125
+          },
+          "body": 97
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Proposed Solution",
+          "id": "proposed-solution",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 127,
+        "end": 375
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 127,
+            "end": 375
+          },
+          "body": 127
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Design",
+          "id": "design",
+          "line": 127
+        },
+        {
+          "depth": 3,
+          "text": "Architecture",
+          "id": "architecture",
+          "line": 129
+        },
+        {
+          "depth": 3,
+          "text": "Conversation flow",
+          "id": "conversation-flow",
+          "line": 196
+        },
+        {
+          "depth": 3,
+          "text": "Identity resolution",
+          "id": "identity-resolution",
+          "line": 217
+        },
+        {
+          "depth": 3,
+          "text": "Pattern classifier (Phase 1 coverage)",
+          "id": "pattern-classifier-phase-1-coverage",
+          "line": 238
+        },
+        {
+          "depth": 3,
+          "text": "Agent loop and tool belt",
+          "id": "agent-loop-and-tool-belt",
+          "line": 280
+        },
+        {
+          "depth": 3,
+          "text": "Three outcome paths",
+          "id": "three-outcome-paths",
+          "line": 324
+        },
+        {
+          "depth": 3,
+          "text": "Persistence and audit",
+          "id": "persistence-and-audit",
+          "line": 341
+        },
+        {
+          "depth": 3,
+          "text": "Privacy and safety controls",
+          "id": "privacy-and-safety-controls",
+          "line": 356
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 377,
+        "end": 415
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 377,
+            "end": 415
+          },
+          "body": 377
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 377
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 417,
+        "end": 476
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 417,
+            "end": 476
+          },
+          "body": 417
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 417
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Deterministic core (no LLM)",
+          "id": "phase-1-deterministic-core-no-llm",
+          "line": 419
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Agent loop",
+          "id": "phase-2-agent-loop",
+          "line": 436
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Deep investigation tool",
+          "id": "phase-3-deep-investigation-tool",
+          "line": 452
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Exception workflow integration",
+          "id": "phase-4-exception-workflow-integration",
+          "line": 465
+        }
+      ]
+    },
+    {
+      "id": "risks-and-mitigations",
+      "title": "Risks and Mitigations",
+      "kind": "risks",
+      "component": "risks",
+      "lines": {
+        "start": 478,
+        "end": 490
+      },
+      "regions": [
+        {
+          "kind": "risks",
+          "lines": {
+            "start": 478,
+            "end": 490
+          },
+          "body": 478
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Risks and Mitigations",
+          "id": "risks-and-mitigations",
+          "line": 478
+        }
+      ]
+    },
+    {
+      "id": "success-criteria",
+      "title": "Success Criteria",
+      "kind": "criteria",
+      "component": "criteria",
+      "lines": {
+        "start": 492,
+        "end": 526
+      },
+      "regions": [
+        {
+          "kind": "criteria",
+          "lines": {
+            "start": 492,
+            "end": 526
+          },
+          "body": 492
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 492
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 528,
+        "end": 547
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 528,
+            "end": 547
+          },
+          "body": 528
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 528
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

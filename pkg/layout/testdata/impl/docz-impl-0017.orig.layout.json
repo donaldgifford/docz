@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "v1.3.0 — updated frontmatter field and the docz update stamp pass",
+    "id": "IMPL-0017",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-09-12"
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 60
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 60
+          },
+          "body": 50
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 62,
+        "end": 92
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 62,
+            "end": 92
+          },
+          "body": 62
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 62
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 64
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 94,
+        "end": 461
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 94,
+            "end": 179
+          },
+          "body": 104
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 183,
+            "end": 234
+          },
+          "body": 183
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 238,
+            "end": 321
+          },
+          "body": 238
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 325,
+            "end": 399
+          },
+          "body": 325
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 403,
+            "end": 461
+          },
+          "body": 403
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 94
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: docwrite.SetUpdated",
+          "id": "phase-1-docwritesetupdated",
+          "line": 104
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 110
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 169
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: read side and the updated: config block",
+          "id": "phase-2-read-side-and-the-updated-config-block",
+          "line": 183
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 189
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 225
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: git resolver and the stream parser",
+          "id": "phase-3-git-resolver-and-the-stream-parser",
+          "line": 238
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 245
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 312
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: CLI integration",
+          "id": "phase-4-cli-integration",
+          "line": 325
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 330
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 390
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: living docs, consumer contract, release, dogfood",
+          "id": "phase-5-living-docs-consumer-contract-release-dogfood",
+          "line": 403
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 407
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 453
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 463,
+        "end": 488
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 463,
+            "end": 488
+          },
+          "body": 463
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 463
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 490,
+        "end": 505
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 490,
+            "end": 505
+          },
+          "body": 490
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 490
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 507,
+        "end": 515
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 507,
+            "end": 515
+          },
+          "body": 507
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 507
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 517,
+        "end": 640
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 517,
+            "end": 640
+          },
+          "body": 517
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 517
+        },
+        {
+          "depth": 3,
+          "text": "1. Where does the git log -p stream parser live?",
+          "id": "1-where-does-the-git-log--p-stream-parser-live",
+          "line": 523
+        },
+        {
+          "depth": 3,
+          "text": "2. PR and release strategy?",
+          "id": "2-pr-and-release-strategy",
+          "line": 540
+        },
+        {
+          "depth": 3,
+          "text": "3. Does the real-git integration test cover the shallow-clone path?",
+          "id": "3-does-the-real-git-integration-test-cover-the-shallow-clone-path",
+          "line": 557
+        },
+        {
+          "depth": 3,
+          "text": "4. Should docz update get a flag to skip the stamp pass?",
+          "id": "4-should-docz-update-get-a-flag-to-skip-the-stamp-pass",
+          "line": 570
+        },
+        {
+          "depth": 3,
+          "text": "5. Does the Updated column also appear in docz list --format=csv?",
+          "id": "5-does-the-updated-column-also-appear-in-docz-list---formatcsv",
+          "line": 583
+        },
+        {
+          "depth": 3,
+          "text": "6. Where does the dogfood backfill in this repo land?",
+          "id": "6-where-does-the-dogfood-backfill-in-this-repo-land",
+          "line": 596
+        },
+        {
+          "depth": 3,
+          "text": "7. Does the resolver stop reading git log -p early?",
+          "id": "7-does-the-resolver-stop-reading-git-log--p-early",
+          "line": 611
+        },
+        {
+          "depth": 3,
+          "text": "8. What clock does \"today\" use for an edit-time stamp?",
+          "id": "8-what-clock-does-today-use-for-an-edit-time-stamp",
+          "line": 629
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 642,
+        "end": 655
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 642,
+            "end": 655
+          },
+          "body": 642
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 642
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 657,
+        "end": 672
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 657,
+            "end": 672
+          },
+          "body": 657
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 657
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

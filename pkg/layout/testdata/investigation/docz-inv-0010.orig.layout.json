@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "IMPL plan parse and write-back API for doczcore (issue 100)",
+    "id": "INV-0010",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-09-13"
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 51
+          },
+          "body": 44
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 53,
+        "end": 64
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 53,
+            "end": 64
+          },
+          "body": 53
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 66,
+        "end": 92
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 66,
+            "end": 92
+          },
+          "body": 66
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 94,
+        "end": 110
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 94,
+            "end": 110
+          },
+          "body": 94
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 112,
+        "end": 119
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 112,
+            "end": 119
+          },
+          "body": 112
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 121,
+        "end": 295
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 121,
+            "end": 295
+          },
+          "body": 121
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 121
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1: the request reverses a recorded decision, and the reversal is justified",
+          "id": "observation-1-the-request-reverses-a-recorded-decision-and-the-reversal-is-justified",
+          "line": 123
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2: what already exists, and what doczwork already solved",
+          "id": "observation-2-what-already-exists-and-what-doczwork-already-solved",
+          "line": 145
+        },
+        {
+          "depth": 3,
+          "text": "Observation 3: what the corpus says the grammar must tolerate",
+          "id": "observation-3-what-the-corpus-says-the-grammar-must-tolerate",
+          "line": 162
+        },
+        {
+          "depth": 3,
+          "text": "Observation 4: the hand-written markers that \"must parse\" do not match the proposed spelling",
+          "id": "observation-4-the-hand-written-markers-that-must-parse-do-not-match-the-proposed-spelling",
+          "line": 176
+        },
+        {
+          "depth": 3,
+          "text": "Observation 5: \"starts with a backticked command\" misclassifies about a tenth of real criteria",
+          "id": "observation-5-starts-with-a-backticked-command-misclassifies-about-a-tenth-of-real-criteria",
+          "line": 213
+        },
+        {
+          "depth": 3,
+          "text": "Observation 6: write-back needs more than four splices",
+          "id": "observation-6-write-back-needs-more-than-four-splices",
+          "line": 233
+        },
+        {
+          "depth": 3,
+          "text": "Observation 7: DiffPlans needs an identity for tasks, and positional IDs are not one",
+          "id": "observation-7-diffplans-needs-an-identity-for-tasks-and-positional-ids-are-not-one",
+          "line": 257
+        },
+        {
+          "depth": 3,
+          "text": "Observation 8: there is no CLI task surface to agree with",
+          "id": "observation-8-there-is-no-cli-task-surface-to-agree-with",
+          "line": 270
+        },
+        {
+          "depth": 3,
+          "text": "Observation 9: sizing",
+          "id": "observation-9-sizing",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 297,
+        "end": 314
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 297,
+            "end": 314
+          },
+          "body": 297
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 316,
+        "end": 338
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 316,
+            "end": 338
+          },
+          "body": 316
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 316
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 340,
+        "end": 461
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 340,
+            "end": 461
+          },
+          "body": 340
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 340
+        },
+        {
+          "depth": 3,
+          "text": "1. Where does the model live, and what are the names?",
+          "id": "1-where-does-the-model-live-and-what-are-the-names",
+          "line": 342
+        },
+        {
+          "depth": 3,
+          "text": "2. How is the reversal of IMPL-0014 Decision 3(d) recorded?",
+          "id": "2-how-is-the-reversal-of-impl-0014-decision-3d-recorded",
+          "line": 357
+        },
+        {
+          "depth": 3,
+          "text": "3. What is a phase, and what is a task?",
+          "id": "3-what-is-a-phase-and-what-is-a-task",
+          "line": 367
+        },
+        {
+          "depth": 3,
+          "text": "4. How are continuation lines and verify: handled?",
+          "id": "4-how-are-continuation-lines-and-verify-handled",
+          "line": 385
+        },
+        {
+          "depth": 3,
+          "text": "5. Marker grammar, idempotency, and clearing a deferral",
+          "id": "5-marker-grammar-idempotency-and-clearing-a-deferral",
+          "line": 402
+        },
+        {
+          "depth": 3,
+          "text": "6. Criteria classification",
+          "id": "6-criteria-classification",
+          "line": 417
+        },
+        {
+          "depth": 3,
+          "text": "7. DiffPlans matching and shape",
+          "id": "7-diffplans-matching-and-shape",
+          "line": 431
+        },
+        {
+          "depth": 3,
+          "text": "8. CLI surface in the first release",
+          "id": "8-cli-surface-in-the-first-release",
+          "line": 443
+        },
+        {
+          "depth": 3,
+          "text": "9. Release sequencing against IMPL-0017",
+          "id": "9-release-sequencing-against-impl-0017",
+          "line": 454
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 463,
+        "end": 480
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 463,
+            "end": 480
+          },
+          "body": 463
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 463
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

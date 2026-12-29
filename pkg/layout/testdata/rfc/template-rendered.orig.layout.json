@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · RFC",
+    "title": "A placeholder title",
+    "id": "RFC-0001",
+    "status": "Draft",
+    "author": "Test Author",
+    "created": "2026-09-20"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 16,
+        "end": 18
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 16,
+            "end": 18
+          },
+          "body": 16
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "Problem Statement",
+      "kind": "problem",
+      "component": "text",
+      "lines": {
+        "start": 21,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "problem",
+          "lines": {
+            "start": 21,
+            "end": 27
+          },
+          "body": 21
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Problem Statement",
+          "id": "problem-statement",
+          "line": 21
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "proposed-solution",
+      "title": "Proposed Solution",
+      "kind": "proposal",
+      "component": "text",
+      "lines": {
+        "start": 30,
+        "end": 32
+      },
+      "regions": [
+        {
+          "kind": "proposal",
+          "lines": {
+            "start": 30,
+            "end": 32
+          },
+          "body": 30
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Proposed Solution",
+          "id": "proposed-solution",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 35,
+        "end": 37
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 35,
+            "end": 37
+          },
+          "body": 35
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "risks-and-mitigations",
+      "title": "Risks and Mitigations",
+      "kind": "risks",
+      "component": "risks",
+      "lines": {
+        "start": 40,
+        "end": 44
+      },
+      "regions": [
+        {
+          "kind": "risks",
+          "lines": {
+            "start": 40,
+            "end": 44
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Risks and Mitigations",
+          "id": "risks-and-mitigations",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "success-criteria",
+      "title": "Success Criteria",
+      "kind": "criteria",
+      "component": "criteria",
+      "lines": {
+        "start": 47,
+        "end": 49
+      },
+      "regions": [
+        {
+          "kind": "criteria",
+          "lines": {
+            "start": 47,
+            "end": 49
+          },
+          "body": 47
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 52,
+        "end": 54
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 52,
+            "end": 54
+          },
+          "body": 52
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 52
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

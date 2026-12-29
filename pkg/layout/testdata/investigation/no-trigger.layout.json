@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "One parity fixture repository per built-in type",
+    "id": "INV-0011",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 20
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 20
+          },
+          "body": 17
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 24,
+        "end": 28
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 24,
+            "end": 28
+          },
+          "body": 24
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 32,
+        "end": 38
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 32,
+            "end": 38
+          },
+          "body": 32
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 42,
+        "end": 46
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 42,
+            "end": 46
+          },
+          "body": 42
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 50,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 50,
+            "end": 56
+          },
+          "body": 50
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 60,
+        "end": 73
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 60,
+            "end": 73
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "The file tree is most of every golden",
+          "id": "the-file-tree-is-most-of-every-golden",
+          "line": 62
+        },
+        {
+          "depth": 3,
+          "text": "Collapsing does not change a single stdout",
+          "id": "collapsing-does-not-change-a-single-stdout",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 77,
+        "end": 83
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 77,
+            "end": 83
+          },
+          "body": 77
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 87,
+        "end": 90
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 87,
+            "end": 90
+          },
+          "body": 87
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 87
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

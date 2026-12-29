@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Grammar fixture",
+    "id": "IMPL-0001",
+    "status": "In Progress",
+    "author": "Test Author",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 16,
+      "end": 16
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 14,
+        "end": 20
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 14,
+            "end": 20
+          },
+          "body": 14
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 24,
+        "end": 37
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 24,
+            "end": 37
+          },
+          "body": 24
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 24
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 27
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 40,
+        "end": 75
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 40,
+            "end": 63
+          },
+          "body": 43
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 67,
+            "end": 75
+          },
+          "body": 67
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 40
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Foundations",
+          "id": "phase-1-foundations",
+          "line": 43
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 48
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 59
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2B: Cleanup",
+          "id": "phase-2b-cleanup",
+          "line": 67
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 79,
+        "end": 85
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 79,
+            "end": 85
+          },
+          "body": 79
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 89,
+        "end": 92
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 89,
+            "end": 92
+          },
+          "body": 89
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 96,
+        "end": 98
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 96,
+            "end": 98
+          },
+          "body": 96
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 102,
+        "end": 104
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 102,
+            "end": 104
+          },
+          "body": 102
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 102
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

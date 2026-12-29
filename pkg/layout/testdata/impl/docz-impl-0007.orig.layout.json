@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Eliminate Redundant File Reads and Heading Parses",
+    "id": "IMPL-0007",
+    "status": "In Progress",
+    "author": "Donald Gifford",
+    "created": "2026-05-15",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 56
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 58,
+        "end": 71
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 58,
+            "end": 71
+          },
+          "body": 58
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 58
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 73,
+        "end": 298
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 73,
+            "end": 113
+          },
+          "body": 77
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 117,
+            "end": 135
+          },
+          "body": 117
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 139,
+            "end": 180
+          },
+          "body": 139
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 184,
+            "end": 237
+          },
+          "body": 184
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 241,
+            "end": 298
+          },
+          "body": 241
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 73
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Baseline benchmarks",
+          "id": "phase-1-baseline-benchmarks",
+          "line": 77
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 82
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 109
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Cache bytes on DocEntry",
+          "id": "phase-2-cache-bytes-on-docentry",
+          "line": 117
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 122
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Refactor updateToCs to use cached bytes",
+          "id": "phase-3-refactor-updatetocs-to-use-cached-bytes",
+          "line": 139
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 144
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 171
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Change UpdateToC API to return []Heading",
+          "id": "phase-4-change-updatetoc-api-to-return-heading",
+          "line": 184
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 189
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 227
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: Verify and ship",
+          "id": "phase-5-verify-and-ship",
+          "line": 241
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 243
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 294
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 302,
+        "end": 311
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 302,
+            "end": 311
+          },
+          "body": 302
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 302
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 313,
+        "end": 327
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 313,
+            "end": 327
+          },
+          "body": 313
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 313
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 329,
+        "end": 346
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 329,
+            "end": 346
+          },
+          "body": 329
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 329
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 348,
+        "end": 352
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 348,
+            "end": 352
+          },
+          "body": 348
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 348
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 354,
+        "end": 358
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 354,
+            "end": 358
+          },
+          "body": 354
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 354
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

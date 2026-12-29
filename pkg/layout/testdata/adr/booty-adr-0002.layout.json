@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Use OPA (embedded) for scope policy evaluation",
+    "id": "ADR-0002",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 50,
+      "end": 52
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 28,
+        "end": 31
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 28,
+            "end": 31
+          },
+          "body": 28
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 33,
+        "end": 44
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 33,
+            "end": 44
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 48,
+        "end": 77
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 48,
+            "end": 77
+          },
+          "body": 48
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "decision-rationale",
+      "title": "Decision rationale",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 80,
+        "end": 107
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 80,
+            "end": 107
+          },
+          "body": 80
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision rationale",
+          "id": "decision-rationale",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 109,
+        "end": 151
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 109,
+            "end": 151
+          },
+          "body": 109
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 109
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 112
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 127
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 155,
+        "end": 178
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 155,
+            "end": 178
+          },
+          "body": 155
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "id": "implementation-notes",
+      "title": "Implementation notes",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 181,
+        "end": 201
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 181,
+            "end": 201
+          },
+          "body": 181
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation notes",
+          "id": "implementation-notes",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 203,
+        "end": 215
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 203,
+            "end": 215
+          },
+          "body": 203
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 203
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

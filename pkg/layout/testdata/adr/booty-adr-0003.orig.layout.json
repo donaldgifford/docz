@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Develop SDK, harness, and ADK layers in one repo; defer repo split",
+    "id": "ADR-0003",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-07-02",
+    "summary": {
+      "start": 34,
+      "end": 40
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 30
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 1,
+            "end": 30
+          },
+          "body": 28
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 32,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 32,
+            "end": 58
+          },
+          "body": 32
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 60,
+        "end": 105
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 60,
+            "end": 105
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "Layering rules (the split insurance)",
+          "id": "layering-rules-the-split-insurance",
+          "line": 74
+        },
+        {
+          "depth": 3,
+          "text": "Split triggers (when to revisit this ADR)",
+          "id": "split-triggers-when-to-revisit-this-adr",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 107,
+        "end": 136
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 107,
+            "end": 136
+          },
+          "body": 107
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 107
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 109
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 121
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 138,
+        "end": 150
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 138,
+            "end": 150
+          },
+          "body": 138
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 152,
+        "end": 167
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 152,
+            "end": 167
+          },
+          "body": 152
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 152
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

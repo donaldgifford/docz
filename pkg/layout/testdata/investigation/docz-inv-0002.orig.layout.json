@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Architectural Review and Cleanup Opportunities",
+    "id": "INV-0002",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-05-15",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 102
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 102
+          },
+          "body": 97
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 104,
+        "end": 124
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 104,
+            "end": 124
+          },
+          "body": 104
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 126,
+        "end": 140
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 126,
+            "end": 140
+          },
+          "body": 126
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 142,
+        "end": 161
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 142,
+            "end": 161
+          },
+          "body": 142
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 163,
+        "end": 172
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 163,
+            "end": 172
+          },
+          "body": 163
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 174,
+        "end": 843
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 174,
+            "end": 843
+          },
+          "body": 174
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 174
+        },
+        {
+          "depth": 3,
+          "text": "Critical: Testability blockers",
+          "id": "critical-testability-blockers",
+          "line": 179
+        },
+        {
+          "depth": 4,
+          "text": "F1. Package-level globals in cmd/ prevent parallel testing [multi-agent]",
+          "id": "f1-package-level-globals-in-cmd-prevent-parallel-testing-multi-agent",
+          "line": 181
+        },
+        {
+          "depth": 4,
+          "text": "F2. Direct fmt.Printf / os.Stdout instead of cmd.OutOrStdout() [multi-agent]",
+          "id": "f2-direct-fmtprintf--osstdout-instead-of-cmdoutorstdout-multi-agent",
+          "line": 197
+        },
+        {
+          "depth": 4,
+          "text": "F3. if verbose { fmt.Fprintf(os.Stderr, ...) } pattern repeated 20+ times [multi-agent]",
+          "id": "f3-if-verbose--fmtfprintfosstderr---pattern-repeated-20-times-multi-agent",
+          "line": 213
+        },
+        {
+          "depth": 4,
+          "text": "F4. internal/document/time.go uses mutable package-global timeNow [multi-agent]",
+          "id": "f4-internaldocumenttimego-uses-mutable-package-global-timenow-multi-agent",
+          "line": 224
+        },
+        {
+          "depth": 4,
+          "text": "F5. gitUserName() exec call not injectable",
+          "id": "f5-gitusername-exec-call-not-injectable",
+          "line": 236
+        },
+        {
+          "depth": 4,
+          "text": "F6. config.Load reads .docz.yaml from working directory implicitly [multi-agent]",
+          "id": "f6-configload-reads-doczyaml-from-working-directory-implicitly-multi-agent",
+          "line": 250
+        },
+        {
+          "depth": 3,
+          "text": "Critical: Correctness bugs",
+          "id": "critical-correctness-bugs",
+          "line": 261
+        },
+        {
+          "depth": 4,
+          "text": "F7. Config validation error swallowed at startup [multi-agent]",
+          "id": "f7-config-validation-error-swallowed-at-startup-multi-agent",
+          "line": 263
+        },
+        {
+          "depth": 4,
+          "text": "F8. mergeConfigFile silently swallows YAML parse errors",
+          "id": "f8-mergeconfigfile-silently-swallows-yaml-parse-errors",
+          "line": 279
+        },
+        {
+          "depth": 4,
+          "text": "F9. currentDate() calls timeNow() three times [multi-agent]",
+          "id": "f9-currentdate-calls-timenow-three-times-multi-agent",
+          "line": 302
+        },
+        {
+          "depth": 4,
+          "text": "F10. Bare return err without context wrap [multi-agent]",
+          "id": "f10-bare-return-err-without-context-wrap-multi-agent",
+          "line": 318
+        },
+        {
+          "depth": 4,
+          "text": "F11. DocTitle returns fallback value alongside non-nil error",
+          "id": "f11-doctitle-returns-fallback-value-alongside-non-nil-error",
+          "line": 327
+        },
+        {
+          "depth": 3,
+          "text": "High: Three-way duplication of defaults [multi-agent]",
+          "id": "high-three-way-duplication-of-defaults-multi-agent",
+          "line": 345
+        },
+        {
+          "depth": 4,
+          "text": "F12. cmd/init.go:writeDefaultConfig() hardcodes YAML that duplicates DefaultConfig()",
+          "id": "f12-cmdinitgowritedefaultconfig-hardcodes-yaml-that-duplicates-defaultconfig",
+          "line": 347
+        },
+        {
+          "depth": 3,
+          "text": "High: Library returns user-facing strings",
+          "id": "high-library-returns-user-facing-strings",
+          "line": 364
+        },
+        {
+          "depth": 4,
+          "text": "F13. internal/index returns user-facing messages as (msg, err) [multi-agent]",
+          "id": "f13-internalindex-returns-user-facing-messages-as-msg-err-multi-agent",
+          "line": 366
+        },
+        {
+          "depth": 3,
+          "text": "High: Domain modeling — DocType scattered",
+          "id": "high-domain-modeling--doctype-scattered",
+          "line": 379
+        },
+        {
+          "depth": 4,
+          "text": "F14. \"Document type\" expressed in 6+ locations with no compile-time enforcement [multi-agent]",
+          "id": "f14-document-type-expressed-in-6-locations-with-no-compile-time-enforcement-multi-agent",
+          "line": 381
+        },
+        {
+          "depth": 4,
+          "text": "F15. ValidTypes() iteration vs appCfg.Types map disconnect",
+          "id": "f15-validtypes-iteration-vs-appcfgtypes-map-disconnect",
+          "line": 402
+        },
+        {
+          "depth": 4,
+          "text": "F16. DocType and Status are bare string everywhere",
+          "id": "f16-doctype-and-status-are-bare-string-everywhere",
+          "line": 415
+        },
+        {
+          "depth": 3,
+          "text": "High: Stranded business logic in cmd/",
+          "id": "high-stranded-business-logic-in-cmd",
+          "line": 425
+        },
+        {
+          "depth": 4,
+          "text": "F17. cmd/wiki.go:writeMkDocsYAML is business logic, not command wiring",
+          "id": "f17-cmdwikigowritemkdocsyaml-is-business-logic-not-command-wiring",
+          "line": 427
+        },
+        {
+          "depth": 4,
+          "text": "F18. cmd/update.go:updateToCs is business logic stranded in cmd",
+          "id": "f18-cmdupdategoupdatetocs-is-business-logic-stranded-in-cmd",
+          "line": 439
+        },
+        {
+          "depth": 4,
+          "text": "F19. runWikiUpdateNav and runWikiUpdateDryRun duplicate nav-building logic",
+          "id": "f19-runwikiupdatenav-and-runwikiupdatedryrun-duplicate-nav-building-logic",
+          "line": 450
+        },
+        {
+          "depth": 3,
+          "text": "Medium: Package boundary issues",
+          "id": "medium-package-boundary-issues",
+          "line": 460
+        },
+        {
+          "depth": 4,
+          "text": "F20. internal/index has three responsibilities",
+          "id": "f20-internalindex-has-three-responsibilities",
+          "line": 462
+        },
+        {
+          "depth": 4,
+          "text": "F21. Frontmatter parsing duplicated across packages",
+          "id": "f21-frontmatter-parsing-duplicated-across-packages",
+          "line": 480
+        },
+        {
+          "depth": 4,
+          "text": "F22. Three different regexes for \"is this a docz file\"",
+          "id": "f22-three-different-regexes-for-is-this-a-docz-file",
+          "line": 489
+        },
+        {
+          "depth": 4,
+          "text": "F23. Two Slugify functions with different algorithms [multi-agent]",
+          "id": "f23-two-slugify-functions-with-different-algorithms-multi-agent",
+          "line": 501
+        },
+        {
+          "depth": 3,
+          "text": "Medium: Stutter and naming",
+          "id": "medium-stutter-and-naming",
+          "line": 514
+        },
+        {
+          "depth": 4,
+          "text": "F24. template.TemplateData stutters with package name [multi-agent]",
+          "id": "f24-templatetemplatedata-stutters-with-package-name-multi-agent",
+          "line": 516
+        },
+        {
+          "depth": 4,
+          "text": "F25. WikiIndexType / WikiIndexData stutter",
+          "id": "f25-wikiindextype--wikiindexdata-stutter",
+          "line": 523
+        },
+        {
+          "depth": 4,
+          "text": "F26. ToCConfig / ToC inconsistent initialism casing",
+          "id": "f26-tocconfig--toc-inconsistent-initialism-casing",
+          "line": 529
+        },
+        {
+          "depth": 4,
+          "text": "F27. Named return values used as variables in Validate()",
+          "id": "f27-named-return-values-used-as-variables-in-validate",
+          "line": 540
+        },
+        {
+          "depth": 3,
+          "text": "Medium: Mechanical / style fixes",
+          "id": "medium-mechanical--style-fixes",
+          "line": 553
+        },
+        {
+          "depth": 4,
+          "text": "F28. os.IsNotExist(err) instead of errors.Is(err, fs.ErrNotExist) [multi-agent]",
+          "id": "f28-osisnotexisterr-instead-of-errorsiserr-fserrnotexist-multi-agent",
+          "line": 555
+        },
+        {
+          "depth": 4,
+          "text": "F29. sort.Slice instead of slices.SortFunc",
+          "id": "f29-sortslice-instead-of-slicessortfunc",
+          "line": 562
+        },
+        {
+          "depth": 4,
+          "text": "F30. strings.NewReader(string(data)) instead of bytes.NewReader(data) [multi-agent]",
+          "id": "f30-stringsnewreaderstringdata-instead-of-bytesnewreaderdata-multi-agent",
+          "line": 570
+        },
+        {
+          "depth": 4,
+          "text": "F31. String concatenation for paths instead of filepath.Join [multi-agent]",
+          "id": "f31-string-concatenation-for-paths-instead-of-filepathjoin-multi-agent",
+          "line": 582
+        },
+        {
+          "depth": 4,
+          "text": "F32. Hand-rolled itoa instead of strconv.Itoa [multi-agent]",
+          "id": "f32-hand-rolled-itoa-instead-of-strconvitoa-multi-agent",
+          "line": 595
+        },
+        {
+          "depth": 4,
+          "text": "F33. defer enc.Close() missing in cmd/config.go",
+          "id": "f33-defer-encclose-missing-in-cmdconfiggo",
+          "line": 609
+        },
+        {
+          "depth": 4,
+          "text": "F34. Magic strings \"adr\" and \"csv\" without constants",
+          "id": "f34-magic-strings-adr-and-csv-without-constants",
+          "line": 625
+        },
+        {
+          "depth": 4,
+          "text": "F35. MinHeadings: 3 magic number",
+          "id": "f35-minheadings-3-magic-number",
+          "line": 642
+        },
+        {
+          "depth": 4,
+          "text": "F36. File mode 0o644 / 0o750 scattered across 17 sites",
+          "id": "f36-file-mode-0o644--0o750-scattered-across-17-sites",
+          "line": 648
+        },
+        {
+          "depth": 4,
+          "text": "F37. Literal filenames \".docz.yaml\" / \"README.md\" / \"mkdocs.yml\" / \"templates\" scattered",
+          "id": "f37-literal-filenames-doczyaml--readmemd--mkdocsyml--templates-scattered",
+          "line": 662
+        },
+        {
+          "depth": 3,
+          "text": "Medium: Duplication patterns",
+          "id": "medium-duplication-patterns",
+          "line": 680
+        },
+        {
+          "depth": 4,
+          "text": "F38. unknown document type %q (valid types: %s) error repeated 4 times [multi-agent]",
+          "id": "f38-unknown-document-type-q-valid-types-s-error-repeated-4-times-multi-agent",
+          "line": 682
+        },
+        {
+          "depth": 4,
+          "text": "F39. docType := config.ResolveTypeAlias(strings.ToLower(args[0])) repeated 6 times",
+          "id": "f39-doctype--configresolvetypealiasstringstolowerargs0-repeated-6-times",
+          "line": 693
+        },
+        {
+          "depth": 4,
+          "text": "F40. Enabled-type guard block repeated",
+          "id": "f40-enabled-type-guard-block-repeated",
+          "line": 700
+        },
+        {
+          "depth": 3,
+          "text": "Medium: Performance — actually worth fixing",
+          "id": "medium-performance--actually-worth-fixing",
+          "line": 714
+        },
+        {
+          "depth": 4,
+          "text": "F41. Files read twice during docz update [multi-agent]",
+          "id": "f41-files-read-twice-during-docz-update-multi-agent",
+          "line": 716
+        },
+        {
+          "depth": 4,
+          "text": "F42. ParseHeadings called twice on dry-run path [multi-agent]",
+          "id": "f42-parseheadings-called-twice-on-dry-run-path-multi-agent",
+          "line": 729
+        },
+        {
+          "depth": 3,
+          "text": "Low: Performance — leave alone",
+          "id": "low-performance--leave-alone",
+          "line": 742
+        },
+        {
+          "depth": 3,
+          "text": "Low: Minor cleanups",
+          "id": "low-minor-cleanups",
+          "line": 758
+        },
+        {
+          "depth": 4,
+          "text": "F43. Run vs RunE inconsistency",
+          "id": "f43-run-vs-rune-inconsistency",
+          "line": 760
+        },
+        {
+          "depth": 4,
+          "text": "F44. Missing SilenceUsage: true on root command",
+          "id": "f44-missing-silenceusage-true-on-root-command",
+          "line": 766
+        },
+        {
+          "depth": 4,
+          "text": "F45. Package comment in wrong file",
+          "id": "f45-package-comment-in-wrong-file",
+          "line": 774
+        },
+        {
+          "depth": 4,
+          "text": "F46. Pointer-to-options where value would suffice",
+          "id": "f46-pointer-to-options-where-value-would-suffice",
+          "line": 782
+        },
+        {
+          "depth": 4,
+          "text": "F47. No input validation in Create",
+          "id": "f47-no-input-validation-in-create",
+          "line": 791
+        },
+        {
+          "depth": 4,
+          "text": "F48. Frontmatter parse misses \\r\\n line endings",
+          "id": "f48-frontmatter-parse-misses-rn-line-endings",
+          "line": 798
+        },
+        {
+          "depth": 4,
+          "text": "F49. setDefaults does not cover all Config fields",
+          "id": "f49-setdefaults-does-not-cover-all-config-fields",
+          "line": 805
+        },
+        {
+          "depth": 4,
+          "text": "F50. ExistingNavOrder silently drops bare-string nav entries",
+          "id": "f50-existingnavorder-silently-drops-bare-string-nav-entries",
+          "line": 816
+        },
+        {
+          "depth": 3,
+          "text": "What's already good",
+          "id": "whats-already-good",
+          "line": 824
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 845,
+        "end": 866
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 845,
+            "end": 866
+          },
+          "body": 845
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 845
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 868,
+        "end": 985
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 868,
+            "end": 985
+          },
+          "body": 868
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 868
+        },
+        {
+          "depth": 3,
+          "text": "Wave 1 — Mechanical wins (1 PR, ~1 day)",
+          "id": "wave-1--mechanical-wins-1-pr-1-day",
+          "line": 873
+        },
+        {
+          "depth": 3,
+          "text": "Wave 2 — Correctness and duplication (1 PR, ~1 day)",
+          "id": "wave-2--correctness-and-duplication-1-pr-1-day",
+          "line": 893
+        },
+        {
+          "depth": 3,
+          "text": "Wave 3 — Performance worth fixing (1 PR, ~half day)",
+          "id": "wave-3--performance-worth-fixing-1-pr-half-day",
+          "line": 906
+        },
+        {
+          "depth": 3,
+          "text": "Wave 4 — Stranded business logic (2 PRs, ~2 days) — Done (IMPL-0008)",
+          "id": "wave-4--stranded-business-logic-2-prs-2-days--done-impl-0008",
+          "line": 911
+        },
+        {
+          "depth": 3,
+          "text": "Wave 5 — Architecture refactor — Done (DESIGN-0004 + IMPL-0009)",
+          "id": "wave-5--architecture-refactor--done-design-0004--impl-0009",
+          "line": 936
+        },
+        {
+          "depth": 3,
+          "text": "Low priority / defer",
+          "id": "low-priority--defer",
+          "line": 977
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 987,
+        "end": 1005
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 987,
+            "end": 1005
+          },
+          "body": 987
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 987
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

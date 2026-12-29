@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Adapt the helm chart, CI, and observability scaffolding",
+    "id": "IMPL-0004",
+    "status": "Completed",
+    "author": "Donald Gifford",
+    "created": "2026-07-13",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 57
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 57
+          },
+          "body": 50
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 61,
+        "end": 88
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 61,
+            "end": 88
+          },
+          "body": 61
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 61
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 64
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 92,
+        "end": 213
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 92,
+            "end": 213
+          },
+          "body": 92
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "executor-conventions-read-first",
+      "title": "Executor conventions (read first)",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 216,
+        "end": 255
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 216,
+            "end": 255
+          },
+          "body": 216
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Executor conventions (read first)",
+          "id": "executor-conventions-read-first",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "id": "reference-the-docz-api-target-surface",
+      "title": "Reference: the docz-api target surface",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 256,
+        "end": 294
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 256,
+            "end": 294
+          },
+          "body": 256
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Reference: the docz-api target surface",
+          "id": "reference-the-docz-api-target-surface",
+          "line": 256
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 295,
+        "end": 912
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 295,
+            "end": 399
+          },
+          "body": 303
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 405,
+            "end": 517
+          },
+          "body": 405
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 523,
+            "end": 592
+          },
+          "body": 523
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 598,
+            "end": 669
+          },
+          "body": 598
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 675,
+            "end": 726
+          },
+          "body": 675
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 732,
+            "end": 850
+          },
+          "body": 732
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 856,
+            "end": 912
+          },
+          "body": 856
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 295
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Repo plumbing quick fixes",
+          "id": "phase-1-repo-plumbing-quick-fixes",
+          "line": 303
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 309
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 392
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Chart core — helpers, deployment, values",
+          "id": "phase-2-chart-core--helpers-deployment-values",
+          "line": 405
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 412
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 506
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Backing services — store/queue rewire + Meilisearch",
+          "id": "phase-3-backing-services--storequeue-rewire--meilisearch",
+          "line": 523
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 529
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 584
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Chart observability, tests, and docs",
+          "id": "phase-4-chart-observability-tests-and-docs",
+          "line": 598
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 604
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 661
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: CI and release consolidation",
+          "id": "phase-5-ci-and-release-consolidation",
+          "line": 675
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 681
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 717
+        },
+        {
+          "depth": 3,
+          "text": "Phase 6: Local monitoring stack",
+          "id": "phase-6-local-monitoring-stack",
+          "line": 732
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-5",
+          "line": 738
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-5",
+          "line": 838
+        },
+        {
+          "depth": 3,
+          "text": "Phase 7: contrib/ rewrite",
+          "id": "phase-7-contrib-rewrite",
+          "line": 856
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-6",
+          "line": 861
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-6",
+          "line": 906
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 916,
+        "end": 957
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 916,
+            "end": 957
+          },
+          "body": 916
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 916
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 961,
+        "end": 971
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 961,
+            "end": 971
+          },
+          "body": 961
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 961
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

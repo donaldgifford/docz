@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Run the IMPL loop worker as its own repository",
+    "id": "ADR-0001",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-09-12",
+    "summary": {
+      "start": 31,
+      "end": 34
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 1,
+            "end": 27
+          },
+          "body": 25
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 29,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 29,
+            "end": 51
+          },
+          "body": 29
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 53,
+        "end": 60
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 53,
+            "end": 60
+          },
+          "body": 53
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 62,
+        "end": 84
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 62,
+            "end": 84
+          },
+          "body": 62
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 62
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 64
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 74
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 86,
+        "end": 94
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 86,
+            "end": 94
+          },
+          "body": 86
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 96,
+        "end": 99
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 96,
+            "end": 99
+          },
+          "body": 96
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 96
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

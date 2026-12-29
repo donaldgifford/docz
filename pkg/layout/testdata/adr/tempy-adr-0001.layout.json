@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Run the IMPL loop worker as its own repository",
+    "id": "ADR-0001",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-09-12",
+    "summary": {
+      "start": 32,
+      "end": 35
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 25,
+        "end": 28
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 25,
+            "end": 28
+          },
+          "body": 25
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 30,
+        "end": 52
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 30,
+            "end": 52
+          },
+          "body": 30
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 56,
+        "end": 63
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 56,
+            "end": 63
+          },
+          "body": 56
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 67,
+        "end": 95
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 67,
+            "end": 95
+          },
+          "body": 67
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 67
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 70
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 82
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 99,
+        "end": 107
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 99,
+            "end": 107
+          },
+          "body": 99
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 111,
+        "end": 114
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 111,
+            "end": 114
+          },
+          "body": 111
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 111
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

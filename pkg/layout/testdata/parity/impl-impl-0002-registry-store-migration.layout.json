@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Registry store migration",
+    "id": "IMPL-0002",
+    "status": "In Progress",
+    "author": "Parity Fixture",
+    "created": "2026-03-04",
+    "summary": {
+      "start": 37,
+      "end": 42
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 35,
+        "end": 44
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 35,
+            "end": 44
+          },
+          "body": 35
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 48,
+        "end": 66
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 48,
+            "end": 66
+          },
+          "body": 48
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 48
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 51
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 69,
+        "end": 163
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 69,
+            "end": 108
+          },
+          "body": 77
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 114,
+            "end": 137
+          },
+          "body": 114
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 143,
+            "end": 163
+          },
+          "body": 143
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 69
+        },
+        {
+          "depth": 3,
+          "text": "Phase 0: Schema and migrations",
+          "id": "phase-0-schema-and-migrations",
+          "line": 77
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 94
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 103
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Dual write",
+          "id": "phase-1-dual-write",
+          "line": 114
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 121
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 132
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Cut over and delete the file path",
+          "id": "phase-2-cut-over-and-delete-the-file-path",
+          "line": 143
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 149
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 169,
+        "end": 176
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 169,
+            "end": 176
+          },
+          "body": 169
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 180,
+        "end": 187
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 180,
+            "end": 187
+          },
+          "body": 180
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 191,
+        "end": 196
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 191,
+            "end": 196
+          },
+          "body": 191
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 191
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 200,
+        "end": 204
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 200,
+            "end": 204
+          },
+          "body": 200
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 200
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Remove plan from the built-in document types",
+    "id": "ADR-0003",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-09-14"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 39
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 1,
+            "end": 39
+          },
+          "body": 30
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 41,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 41,
+            "end": 56
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 58,
+        "end": 143
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 58,
+            "end": 143
+          },
+          "body": 58
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 58
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 107
+        },
+        {
+          "depth": 3,
+          "text": "What a legacy config does after removal",
+          "id": "what-a-legacy-config-does-after-removal",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 145,
+        "end": 176
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 145,
+            "end": 176
+          },
+          "body": 145
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 145
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 147
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 158
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 178,
+        "end": 191
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 178,
+            "end": 191
+          },
+          "body": 178
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 193,
+        "end": 229
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 193,
+            "end": 229
+          },
+          "body": 193
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 193
+        },
+        {
+          "depth": 3,
+          "text": "1. Semver treatment",
+          "id": "1-semver-treatment",
+          "line": 198
+        },
+        {
+          "depth": 3,
+          "text": "2. Sequencing against the API work",
+          "id": "2-sequencing-against-the-api-work",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 231,
+        "end": 244
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 231,
+            "end": 244
+          },
+          "body": 231
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 231
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "An invalid stepper widget",
+    "id": "DESIGN-0001",
+    "status": "Draft",
+    "author": "",
+    "created": ""
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 7,
+        "end": 21
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 7,
+            "end": 21
+          },
+          "body": 7
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 7
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

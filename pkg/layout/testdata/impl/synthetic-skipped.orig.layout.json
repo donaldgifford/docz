@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "A plan with abandoned work",
+    "id": "IMPL-9001",
+    "status": "In Progress",
+    "author": "Fixture",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 15,
+      "end": 16
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 13,
+        "end": 16
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 13,
+            "end": 16
+          },
+          "body": 13
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 18,
+        "end": 50
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 18,
+            "end": 37
+          },
+          "body": 20
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 39,
+            "end": 50
+          },
+          "body": 39
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 18
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Abandon some work",
+          "id": "phase-1-abandon-some-work",
+          "line": 20
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 25
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 34
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Defer the rest",
+          "id": "phase-2-defer-the-rest",
+          "line": 39
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 41
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 52,
+        "end": 54
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 52,
+            "end": 54
+          },
+          "body": 52
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 56,
+        "end": 58
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 56,
+            "end": 58
+          },
+          "body": 56
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 60,
+        "end": 62
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 60,
+            "end": 62
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 60
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}
