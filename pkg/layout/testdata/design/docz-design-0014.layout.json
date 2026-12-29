@@ -469,7 +469,492 @@
           "id": "12-hooks-for-wiki",
           "line": 2005
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Phase and task grammar",
+              "line": 1832,
+              "lines": {
+                "start": 1832,
+                "end": 1852
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1842,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1846,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1849,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1851,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1834
+              },
+              "resolutions": [
+                {
+                  "start": 1834,
+                  "end": 1840
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Continuation folding and verify lines",
+              "line": 1853,
+              "lines": {
+                "start": 1853,
+                "end": 1866
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1858,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1861,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1863,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1865,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1855
+              },
+              "resolutions": [
+                {
+                  "start": 1855,
+                  "end": 1856
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Marker parsing on the read side",
+              "line": 1867,
+              "lines": {
+                "start": 1867,
+                "end": 1877
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1871,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1875,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1876,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1869
+              },
+              "resolutions": [
+                {
+                  "start": 1869,
+                  "end": 1869
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Criteria classification",
+              "line": 1878,
+              "lines": {
+                "start": 1878,
+                "end": 1889
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1882,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1886,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1887,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1888,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1880
+              },
+              "resolutions": [
+                {
+                  "start": 1880,
+                  "end": 1880
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Creation without I/O",
+              "line": 1890,
+              "lines": {
+                "start": 1890,
+                "end": 1904
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1894,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1898,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1901,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1903,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1892
+              },
+              "resolutions": [
+                {
+                  "start": 1892,
+                  "end": 1892
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Resolving a document by ID",
+              "line": 1905,
+              "lines": {
+                "start": 1905,
+                "end": 1918
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1909,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1914,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1915,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1917,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1907
+              },
+              "resolutions": [
+                {
+                  "start": 1907,
+                  "end": 1907
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Where the status no-op short-circuit lives",
+              "line": 1919,
+              "lines": {
+                "start": 1919,
+                "end": 1934
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1927,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1931,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1933,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1921
+              },
+              "resolutions": [
+                {
+                  "start": 1921,
+                  "end": 1923
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "title": "How much of wiki is orchestration",
+              "line": 1935,
+              "lines": {
+                "start": 1935,
+                "end": 1948
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1939,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1943,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1945,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1947,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1937
+              },
+              "resolutions": [
+                {
+                  "start": 1937,
+                  "end": 1937
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "title": "Error shapes in repo",
+              "line": 1949,
+              "lines": {
+                "start": 1949,
+                "end": 1968
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1958,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1963,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1965,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1967,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-09-19",
+                "line": 1951
+              },
+              "resolutions": [
+                {
+                  "start": 1951,
+                  "end": 1956
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "title": "Generic facts for the next type package",
+              "line": 1969,
+              "lines": {
+                "start": 1969,
+                "end": 1991
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1986,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1989,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1990,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-09-19",
+                "line": 1971
+              },
+              "resolutions": [
+                {
+                  "start": 1971,
+                  "end": 1984
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "title": "Delivery granularity",
+              "line": 1992,
+              "lines": {
+                "start": 1992,
+                "end": 2004
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1999,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 2002,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 2003,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-09-19",
+                "line": 1994
+              },
+              "resolutions": [
+                {
+                  "start": 1994,
+                  "end": 1997
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "title": "Hooks for wiki",
+              "line": 2005,
+              "lines": {
+                "start": 2005,
+                "end": 2020
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 2013,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 2018,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 2020,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 2007
+              },
+              "resolutions": [
+                {
+                  "start": 2007,
+                  "end": 2011
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

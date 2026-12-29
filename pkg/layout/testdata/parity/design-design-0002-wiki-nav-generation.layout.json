@@ -295,7 +295,67 @@
           "id": "2-how-should-title-collisions-across-pages-be-reported",
           "line": 176
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Should nested type directories collapse into a single nav group?",
+              "line": 169,
+              "lines": {
+                "start": 169,
+                "end": 175
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 171,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 173,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 174,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "How should title collisions across pages be reported?",
+              "line": 176,
+              "lines": {
+                "start": 176,
+                "end": 182
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 178,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 180,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 182,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

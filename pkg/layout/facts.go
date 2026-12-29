@@ -104,6 +104,9 @@ type Question struct {
 	Options []Option `json:"options"`
 	// Resolved is its resolution, nil while it is open.
 	Resolved *Resolution `json:"resolved,omitempty"`
+	// Resolutions are the lines of each blockquote that records the
+	// resolution or a revision of it, in order.
+	Resolutions []Lines `json:"resolutions"`
 }
 
 // Option is one lettered option of a question.

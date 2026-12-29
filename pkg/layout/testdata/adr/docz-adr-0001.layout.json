@@ -291,7 +291,282 @@
           "id": "7-post-10-compatibility--deprecation-policy",
           "line": 431
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Package granularity — subpackage family or one flat package?",
+              "line": 342,
+              "lines": {
+                "start": 342,
+                "end": 355
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 347,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 352,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 354,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 344
+              },
+              "resolutions": [
+                {
+                  "start": 344,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Sequencing against the in-flight v0.6.0?",
+              "line": 356,
+              "lines": {
+                "start": 356,
+                "end": 370
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 364,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 367,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 369,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-07-03",
+                "line": 358
+              },
+              "resolutions": [
+                {
+                  "start": 358,
+                  "end": 362
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "How do we treat the CLI-shaped packages (template, index, wiki) at v1.0?",
+              "line": 371,
+              "lines": {
+                "start": 371,
+                "end": 388
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 377,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 380,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 383,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 387,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-07-03",
+                "line": 373
+              },
+              "resolutions": [
+                {
+                  "start": 373,
+                  "end": 375
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "toc vs docparse overlap in the public API?",
+              "line": 389,
+              "lines": {
+                "start": 389,
+                "end": 404
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 396,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 400,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 402,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 403,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 391
+              },
+              "resolutions": [
+                {
+                  "start": 391,
+                  "end": 394
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "What remains in internal/ after the move?",
+              "line": 405,
+              "lines": {
+                "start": 405,
+                "end": 417
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 410,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 414,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 416,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 407
+              },
+              "resolutions": [
+                {
+                  "start": 407,
+                  "end": 408
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Embedded templates — how public?",
+              "line": 418,
+              "lines": {
+                "start": 418,
+                "end": 430
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 423,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 427,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 429,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-07-03",
+                "line": 420
+              },
+              "resolutions": [
+                {
+                  "start": 420,
+                  "end": 421
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Post-1.0 compatibility & deprecation policy?",
+              "line": 431,
+              "lines": {
+                "start": 431,
+                "end": 443
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 438,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 442,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 443,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 433
+              },
+              "resolutions": [
+                {
+                  "start": 433,
+                  "end": 436
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

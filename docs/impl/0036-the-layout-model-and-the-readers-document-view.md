@@ -227,7 +227,7 @@ kind. Facts carry structure, state, and lines, and never content.
   counts, and tasks; per task its state, its skipped or deferred note,
   and its line range; the criteria region's lines. From `pkg/impl`, as
   `facts.go`'s `phase` and `phaseProgress` read it.
-- [ ] `questions`: per question its number, title line, option lines
+- [x] `questions`: per question its number, title line, option lines
   with the recommended one marked, and the resolution's choice, date,
   and lines. From `kinds`, as `questions.go` reads it.
 - [ ] `procedures` and `scenarios` from `pkg/runbook`; `decision`,

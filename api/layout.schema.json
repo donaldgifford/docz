@@ -3,7 +3,7 @@
   "$id": "https://github.com/donaldgifford/docz/schemas/layout/v1",
   "$version": "1.0",
   "title": "docz document layout",
-  "description": "One document's layout as pkg/layout computes it (DESIGN-0032 §2): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
+  "description": "One document's layout as pkg/layout computes it (DESIGN-0032 \u00a72): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -71,7 +71,7 @@
       "properties": {
         "eyebrow": {
           "type": "string",
-          "description": "\"<site> · <type label>\", or whichever of the two exists"
+          "description": "\"<site> \u00b7 <type label>\", or whichever of the two exists"
         },
         "title": {
           "type": "string"
@@ -388,7 +388,8 @@
         "title",
         "line",
         "lines",
-        "options"
+        "options",
+        "resolutions"
       ],
       "properties": {
         "number": {
@@ -413,6 +414,13 @@
         },
         "resolved": {
           "$ref": "#/$defs/resolution"
+        },
+        "resolutions": {
+          "description": "The lines of each blockquote that records the resolution or a revision of it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lines"
+          }
         }
       }
     },

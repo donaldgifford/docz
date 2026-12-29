@@ -215,7 +215,67 @@
           "id": "2-is-an-unmarked-region-a-warning-or-an-error",
           "line": 91
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where does the fallback heading table live?",
+              "line": 82,
+              "lines": {
+                "start": 82,
+                "end": 90
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 84,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 86,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-20",
+                "line": 88
+              },
+              "resolutions": [
+                {
+                  "start": 88,
+                  "end": 89
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Is an unmarked region a warning or an error?",
+              "line": 91,
+              "lines": {
+                "start": 91,
+                "end": 94
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 93,
+                  "recommended": false
+                },
+                {
+                  "letter": "b",
+                  "line": 94,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

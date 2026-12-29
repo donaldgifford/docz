@@ -287,7 +287,67 @@
           "id": "2-does-a-third-level-of-nesting-need-a-rule-of-its-own",
           "line": 100
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Should the readers report document lines themselves?",
+              "line": 93,
+              "lines": {
+                "start": 93,
+                "end": 99
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 95,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 96,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-20",
+                "line": 98
+              },
+              "resolutions": [
+                {
+                  "start": 98,
+                  "end": 98
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Does a third level of nesting need a rule of its own?",
+              "line": 100,
+              "lines": {
+                "start": 100,
+                "end": 103
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 102,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 103,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

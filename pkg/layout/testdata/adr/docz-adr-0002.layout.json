@@ -245,7 +245,223 @@
           "id": "5-are-document-types-built-on-generics",
           "line": 489
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "How is \"not yet frozen\" signalled on the new packages?",
+              "line": 406,
+              "lines": {
+                "start": 406,
+                "end": 421
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 413,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 417,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 420,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 408
+              },
+              "resolutions": [
+                {
+                  "start": 408,
+                  "end": 411
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "How is ADR-0001's record amended?",
+              "line": 422,
+              "lines": {
+                "start": 422,
+                "end": 433
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 426,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 430,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 432,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 424
+              },
+              "resolutions": [
+                {
+                  "start": 424,
+                  "end": 424
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "How are pre-releases cut before v2.0.0?",
+              "line": 434,
+              "lines": {
+                "start": 434,
+                "end": 460
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 449,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 454,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 457,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 459,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-09-19",
+                "line": 436
+              },
+              "resolutions": [
+                {
+                  "start": 436,
+                  "end": 447
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Does the swap ship a first-party consumer of the type layer?",
+              "line": 461,
+              "lines": {
+                "start": 461,
+                "end": 488
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 476,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 481,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 484,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 485,
+                  "recommended": false
+                },
+                {
+                  "letter": "e",
+                  "line": 487,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "e",
+                "date": "2026-09-19",
+                "line": 466
+              },
+              "resolutions": [
+                {
+                  "start": 466,
+                  "end": 474
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Are document types built on generics?",
+              "line": 489,
+              "lines": {
+                "start": 489,
+                "end": 542
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 509,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 529,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 535,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 539,
+                  "recommended": false
+                },
+                {
+                  "letter": "e",
+                  "line": 542,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 504
+              },
+              "resolutions": [
+                {
+                  "start": 504,
+                  "end": 507
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

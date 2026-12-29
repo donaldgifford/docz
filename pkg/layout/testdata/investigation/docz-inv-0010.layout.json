@@ -371,7 +371,291 @@
           "id": "9-release-sequencing-against-impl-0017",
           "line": 471
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where does the model live, and what are the names?",
+              "line": 359,
+              "lines": {
+                "start": 359,
+                "end": 373
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 361,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 367,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 369,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 370,
+                  "recommended": false
+                },
+                {
+                  "letter": "e",
+                  "line": 372,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "How is the reversal of IMPL-0014 Decision 3(d) recorded?",
+              "line": 374,
+              "lines": {
+                "start": 374,
+                "end": 383
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 376,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 381,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 382,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "What is a phase, and what is a task?",
+              "line": 384,
+              "lines": {
+                "start": 384,
+                "end": 401
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 386,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 395,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 398,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 400,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "How are continuation lines and verify: handled?",
+              "line": 402,
+              "lines": {
+                "start": 402,
+                "end": 418
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 404,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 411,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 414,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 417,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Marker grammar, idempotency, and clearing a deferral",
+              "line": 419,
+              "lines": {
+                "start": 419,
+                "end": 433
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 421,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 428,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 430,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 432,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "Criteria classification",
+              "line": 434,
+              "lines": {
+                "start": 434,
+                "end": 447
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 436,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 441,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 444,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 446,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "DiffPlans matching and shape",
+              "line": 448,
+              "lines": {
+                "start": 448,
+                "end": 459
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 450,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 456,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 458,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "CLI surface in the first release",
+              "line": 460,
+              "lines": {
+                "start": 460,
+                "end": 470
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 462,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 466,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 468,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 469,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 9,
+              "title": "Release sequencing against IMPL-0017",
+              "line": 471,
+              "lines": {
+                "start": 471,
+                "end": 478
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 473,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 476,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 478,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

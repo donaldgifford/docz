@@ -225,7 +225,67 @@
           "id": "2-should-an-empty-mitigation-be-an-error-rather-than-a-warning",
           "line": 82
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Should the risks table be read by column name?",
+              "line": 73,
+              "lines": {
+                "start": 73,
+                "end": 81
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 75,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 77,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-20",
+                "line": 79
+              },
+              "resolutions": [
+                {
+                  "start": 79,
+                  "end": 80
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Should an empty mitigation be an error rather than a warning?",
+              "line": 82,
+              "lines": {
+                "start": 82,
+                "end": 86
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 84,
+                  "recommended": false
+                },
+                {
+                  "letter": "b",
+                  "line": 86,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

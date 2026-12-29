@@ -31,6 +31,8 @@ func (b *builder) factsOf(component string) func(*Section) bool {
 	switch component {
 	case Phases:
 		return b.phases
+	case Questions:
+		return b.questions
 	default:
 		return nil
 	}

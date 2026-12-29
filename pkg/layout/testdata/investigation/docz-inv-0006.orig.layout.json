@@ -329,7 +329,176 @@
           "id": "4-the-already-public-cli-shaped-config-helpers-at-v10",
           "line": 352
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Scope of the v1.0 public core?",
+              "line": 297,
+              "lines": {
+                "start": 297,
+                "end": 313
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 304,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 308,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 310,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 312,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 299
+              },
+              "resolutions": [
+                {
+                  "start": 299,
+                  "end": 302
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Where does Create live at v1.0?",
+              "line": 314,
+              "lines": {
+                "start": 314,
+                "end": 334
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 323,
+                  "recommended": false
+                },
+                {
+                  "letter": "b",
+                  "line": 327,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 331,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 333,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-07-03",
+                "line": 316
+              },
+              "resolutions": [
+                {
+                  "start": 316,
+                  "end": 321
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "One parser — does internal/toc delegate to docparse?",
+              "line": 335,
+              "lines": {
+                "start": 335,
+                "end": 351
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 342,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 347,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 350,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 337
+              },
+              "resolutions": [
+                {
+                  "start": 337,
+                  "end": 340
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "The already-public CLI-shaped config helpers at v1.0?",
+              "line": 352,
+              "lines": {
+                "start": 352,
+                "end": 368
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 360,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 363,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 365,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 368,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 357
+              },
+              "resolutions": [
+                {
+                  "start": 357,
+                  "end": 358
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

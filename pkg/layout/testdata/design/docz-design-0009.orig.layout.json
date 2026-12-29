@@ -373,7 +373,269 @@
           "id": "8-how-should-doczs-own-toc-markers-be-handled",
           "line": 680
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Which front-end framework?",
+              "line": 611,
+              "lines": {
+                "start": 611,
+                "end": 619
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 613,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 615,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 617,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 618,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "Which markdown renderer library?",
+              "line": 620,
+              "lines": {
+                "start": 620,
+                "end": 628
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 622,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 624,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 626,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 627,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "SSR or SPA?",
+              "line": 629,
+              "lines": {
+                "start": 629,
+                "end": 636
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 631,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 633,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 634,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 635,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "How does the site integrate with Meilisearch search?",
+              "line": 637,
+              "lines": {
+                "start": 637,
+                "end": 647
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 639,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 642,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 645,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 646,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "HTML sanitization approach?",
+              "line": 648,
+              "lines": {
+                "start": 648,
+                "end": 658
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 650,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 652,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 654,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 657,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "Styling / design-system choice?",
+              "line": 659,
+              "lines": {
+                "start": 659,
+                "end": 668
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 661,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 664,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 666,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 667,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "Where does the OIDC/OAuth token exchange happen?",
+              "line": 669,
+              "lines": {
+                "start": 669,
+                "end": 679
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 671,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 674,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 676,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 678,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "How should docz's own ToC markers be handled?",
+              "line": 680,
+              "lines": {
+                "start": 680,
+                "end": 689
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 682,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 685,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 687,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 689,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

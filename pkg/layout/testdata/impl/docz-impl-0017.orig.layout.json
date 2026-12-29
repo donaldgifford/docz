@@ -867,7 +867,249 @@
           "id": "8-what-clock-does-today-use-for-an-edit-time-stamp",
           "line": 629
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where does the git log -p stream parser live?",
+              "line": 523,
+              "lines": {
+                "start": 523,
+                "end": 539
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 530,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 534,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 536,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 538,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "PR and release strategy?",
+              "line": 540,
+              "lines": {
+                "start": 540,
+                "end": 556
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 544,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 548,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 551,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 555,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Does the real-git integration test cover the shallow-clone path?",
+              "line": 557,
+              "lines": {
+                "start": 557,
+                "end": 569
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 561,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 566,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 568,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "Should docz update get a flag to skip the stamp pass?",
+              "line": 570,
+              "lines": {
+                "start": 570,
+                "end": 582
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 574,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 577,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 579,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 581,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Does the Updated column also appear in docz list --format=csv?",
+              "line": 583,
+              "lines": {
+                "start": 583,
+                "end": 595
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 590,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 592,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 594,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "Where does the dogfood backfill in this repo land?",
+              "line": 596,
+              "lines": {
+                "start": 596,
+                "end": 610
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 603,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 607,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 609,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "Does the resolver stop reading git log -p early?",
+              "line": 611,
+              "lines": {
+                "start": 611,
+                "end": 628
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 618,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 621,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 624,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 627,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "What clock does \"today\" use for an edit-time stamp?",
+              "line": 629,
+              "lines": {
+                "start": 629,
+                "end": 640
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 633,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 637,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 640,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

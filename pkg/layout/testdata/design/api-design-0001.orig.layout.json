@@ -421,7 +421,379 @@
           "id": "13-multi-org--multi-tenant-model",
           "line": 1113
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Reconcile the API path shape and versioning with docz-site?",
+              "line": 962,
+              "lines": {
+                "start": 962,
+                "end": 976
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 967,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 971,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 973,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "How is the docz parsing library pinned while building?",
+              "line": 977,
+              "lines": {
+                "start": 977,
+                "end": 999
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 989,
+                  "recommended": false
+                },
+                {
+                  "letter": "b",
+                  "line": 993,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 996,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-07-01",
+                "line": 979
+              },
+              "resolutions": [
+                {
+                  "start": 979,
+                  "end": 984
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "HTTP router / framework?",
+              "line": 1000,
+              "lines": {
+                "start": 1000,
+                "end": 1009
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1002,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1004,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1006,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "Postgres access layer?",
+              "line": 1010,
+              "lines": {
+                "start": 1010,
+                "end": 1021
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1012,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1015,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1017,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1018,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Database migration tool?",
+              "line": 1022,
+              "lines": {
+                "start": 1022,
+                "end": 1030
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1024,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1026,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1027,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "REST or GraphQL for the JSON API?",
+              "line": 1031,
+              "lines": {
+                "start": 1031,
+                "end": 1041
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1033,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1036,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1038,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "Synchronous ingest or a background worker?",
+              "line": 1042,
+              "lines": {
+                "start": 1042,
+                "end": 1054
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1044,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1049,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1051,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "Where are sessions stored?",
+              "line": 1055,
+              "lines": {
+                "start": 1055,
+                "end": 1065
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1057,
+                  "recommended": false
+                },
+                {
+                  "letter": "b",
+                  "line": 1059,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1062,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 9,
+              "title": "Webhook retry / idempotency strategy?",
+              "line": 1066,
+              "lines": {
+                "start": 1066,
+                "end": 1077
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1068,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1072,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1074,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 10,
+              "title": "How is Okta/Keycloak group to repo authorization configured?",
+              "line": 1078,
+              "lines": {
+                "start": 1078,
+                "end": 1088
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1080,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1083,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1085,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 11,
+              "title": "Meilisearch API-key scoping for any direct site access?",
+              "line": 1089,
+              "lines": {
+                "start": 1089,
+                "end": 1100
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1091,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1094,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1097,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 12,
+              "title": "Tag/release version snapshots now, or stay HEAD-only?",
+              "line": 1101,
+              "lines": {
+                "start": 1101,
+                "end": 1112
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1103,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1107,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1109,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 13,
+              "title": "Multi-org / multi-tenant model?",
+              "line": 1113,
+              "lines": {
+                "start": 1113,
+                "end": 1121
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1115,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1118,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1120,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

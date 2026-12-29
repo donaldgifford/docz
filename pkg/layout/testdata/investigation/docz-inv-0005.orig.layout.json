@@ -347,7 +347,269 @@
           "id": "8-scope-of-the-first-deliverable",
           "line": 353
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "How does docz-api fetch repo content?",
+              "line": 295,
+              "lines": {
+                "start": 295,
+                "end": 302
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 297,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 299,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 300,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 301,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "Where is markdown rendered to HTML?",
+              "line": 303,
+              "lines": {
+                "start": 303,
+                "end": 310
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 305,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 307,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 308,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 309,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Which renderer?",
+              "line": 311,
+              "lines": {
+                "start": 311,
+                "end": 318
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 313,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 315,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 316,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 317,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "What does \"version\" mean for a doc?",
+              "line": 319,
+              "lines": {
+                "start": 319,
+                "end": 326
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 321,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 323,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 324,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 325,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Which branch(es) are ingested?",
+              "line": 327,
+              "lines": {
+                "start": 327,
+                "end": 333
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 329,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 330,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 331,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 332,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "What is the visibility / access model?",
+              "line": 334,
+              "lines": {
+                "start": 334,
+                "end": 343
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 336,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 339,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 341,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 342,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "How does the API obtain the doc list without re-implementing docz?",
+              "line": 344,
+              "lines": {
+                "start": 344,
+                "end": 352
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 346,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 348,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 350,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 351,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "Scope of the first deliverable?",
+              "line": 353,
+              "lines": {
+                "start": 353,
+                "end": 359
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 355,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 357,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 358,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 359,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

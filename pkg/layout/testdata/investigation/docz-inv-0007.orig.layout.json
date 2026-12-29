@@ -319,7 +319,99 @@
           "id": "3-does-docz-need-to-expose-the-urlroute-mapping",
           "line": 346
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where should the H1/title extractor live?",
+              "line": 298,
+              "lines": {
+                "start": 298,
+                "end": 326
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 304,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 311,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 315,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 320,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "Should the path-validation rules be shared between changelog.file and additional_docs?",
+              "line": 327,
+              "lines": {
+                "start": 327,
+                "end": 345
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 332,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 336,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 338,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Does docz need to expose the URL/route mapping?",
+              "line": 346,
+              "lines": {
+                "start": 346,
+                "end": 363
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 351,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 356,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 360,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",

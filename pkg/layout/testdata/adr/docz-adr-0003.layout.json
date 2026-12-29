@@ -221,7 +221,97 @@
           "id": "2-sequencing-against-the-api-work",
           "line": 231
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Semver treatment",
+              "line": 215,
+              "lines": {
+                "start": 215,
+                "end": 230
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 222,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 226,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 227,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 229,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "c",
+                "date": "2026-09-19",
+                "line": 217
+              },
+              "resolutions": [
+                {
+                  "start": 217,
+                  "end": 220
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Sequencing against the API work",
+              "line": 231,
+              "lines": {
+                "start": 231,
+                "end": 246
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 238,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 243,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 245,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 246,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 233
+              },
+              "resolutions": [
+                {
+                  "start": 233,
+                  "end": 236
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

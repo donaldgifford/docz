@@ -307,7 +307,77 @@
           "id": "2-where-does-an-unresolved-questions-finding-point",
           "line": 99
         }
-      ]
+      ],
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Does the detailed design region keep its subsections?",
+              "line": 90,
+              "lines": {
+                "start": 90,
+                "end": 98
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 95,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 96,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 97,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-20",
+                "line": 92
+              },
+              "resolutions": [
+                {
+                  "start": 92,
+                  "end": 93
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Where does an unresolved question's finding point?",
+              "line": 99,
+              "lines": {
+                "start": 99,
+                "end": 103
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 101,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 102,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 103,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "decisions",
