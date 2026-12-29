@@ -467,7 +467,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] No count in the rail (question 4): each section shows its own,
   and an issue on the design system asks for a trailing slot on an
   outline item.
-- [ ] The widgets and mermaid diagrams inside a component still draw.
+- [x] The widgets and mermaid diagrams inside a component still draw.
 - [ ] Add each design-system part a component uses to `tokens.css` in
   order, so `parts.test.ts` passes.
 - [ ] A unit test per component over its Phase 2 test document's golden.
