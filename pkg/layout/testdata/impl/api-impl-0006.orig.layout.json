@@ -92,6 +92,16 @@
                 "end": 77
               },
               "heading": 62
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 79,
+                "end": 86
+              },
+              "heading": 79
             }
           ]
         }
@@ -337,7 +347,12 @@
                   "end": 116
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 118,
+                  "end": 145
+                }
+              ]
             },
             {
               "token": "2",
@@ -389,7 +404,12 @@
                   "end": 170
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 172,
+                  "end": 199
+                }
+              ]
             },
             {
               "token": "3",
@@ -449,7 +469,12 @@
                   "end": 228
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 230,
+                  "end": 249
+                }
+              ]
             },
             {
               "token": "4",
@@ -517,7 +542,12 @@
                   "end": 282
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 284,
+                  "end": 314
+                }
+              ]
             },
             {
               "token": "5",
@@ -585,7 +615,12 @@
                   "end": 354
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 356,
+                  "end": 404
+                }
+              ]
             },
             {
               "token": "6",
@@ -654,7 +689,12 @@
                   "end": 441
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 443,
+                  "end": 559
+                }
+              ]
             }
           ]
         }

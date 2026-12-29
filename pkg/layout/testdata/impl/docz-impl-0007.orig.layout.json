@@ -92,6 +92,16 @@
                 "end": 65
               },
               "heading": 60
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 67,
+                "end": 71
+              },
+              "heading": 67
             }
           ]
         }
@@ -305,7 +315,12 @@
                   "end": 107
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 109,
+                  "end": 113
+                }
+              ]
             },
             {
               "token": "2",
@@ -367,7 +382,12 @@
                   }
                 }
               ],
-              "task_lists": [],
+              "task_lists": [
+                {
+                  "start": 122,
+                  "end": 135
+                }
+              ],
               "criteria": []
             },
             {
@@ -420,7 +440,12 @@
                   "end": 169
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 171,
+                  "end": 180
+                }
+              ]
             },
             {
               "token": "4",
@@ -480,7 +505,12 @@
                   "end": 225
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 227,
+                  "end": 237
+                }
+              ]
             },
             {
               "token": "5",
@@ -556,7 +586,12 @@
                   "end": 292
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 294,
+                  "end": 298
+                }
+              ]
             }
           ]
         }

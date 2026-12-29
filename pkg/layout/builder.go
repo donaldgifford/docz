@@ -116,12 +116,13 @@ func (b *builder) region(r Region) (docparse.Region, bool) {
 }
 
 // childrenOf are the regions of kind directly inside r, each as the lines
-// between its markers.
+// between its markers. An inferred child can end on its parent's last
+// line, where a marked one always ends above it.
 func (b *builder) childrenOf(r docparse.Region, kind string) []Lines {
 	out := []Lines{}
 
 	for _, c := range b.regions {
-		if c.Depth == r.Depth+1 && c.Start > r.Start && c.End < r.End && c.Kind == kind {
+		if c.Depth == r.Depth+1 && c.Start > r.Start && c.End <= r.End && c.Kind == kind {
 			out = append(out, Lines{Start: c.Start + 1, End: c.End - 1})
 		}
 	}

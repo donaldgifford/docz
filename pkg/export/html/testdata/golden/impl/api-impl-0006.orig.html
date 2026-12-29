@@ -120,8 +120,8 @@ chart gating, docs. SPA untouched by design.</li>
 OQ-1 from logs.</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>The active-window drop's <em>mechanical</em> fix (INV-0007 OQ-5) — this plan makes
 it <strong>visible</strong> (Info log), not impossible; see OQ-6 below.</li>
@@ -130,6 +130,8 @@ funnel incidents) — separate feature, separate doc.</li>
 <li>RFC 7807 error envelopes, log sampling, or any log-pipeline work.</li>
 <li>Tailscale/ingress topology changes (handled elsewhere).</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-phases">
@@ -148,7 +150,7 @@ slog, and asynq's internal errors stop bypassing the structured pipeline.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Raise the coalesce log at <code>client.go:95</code> from Debug to Info and extend its message to name the active-window caveat (<code>client.go:70-73</code>), so the one place a push can vanish is visible at default log level.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Unit tests: capture slog output (swap <code>slog.SetDefault</code> handler for a recording one) — a failing fake ingestor produces an ErrorHandler line per attempt carrying repo + error; the Logger adapter routes asynq levels to slog levels.</span></li>
 </ul>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li>A job that fails N attempts emits N structured <code>ingest job failed</code> lines
 (repo, reason, error) plus the terminal archive WARN — proven by a queue
@@ -178,6 +180,7 @@ the cause rather than the symptom — and it avoids stopping the container
 <code>TestMain</code> shares with every other case in the package.</li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-2-queue-self-heal--un-swallow-the-archived-task-conflict">
 <div class="phase-head"><h3>Phase 2: Queue self-heal — un-swallow the archived-task conflict</h3><span class="progress">4 / 4</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -188,7 +191,7 @@ the cause rather than the symptom — and it avoids stopping the container
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Unit test the state-dispatch with a fake inspector seam (consumer-side interface, matching house style).</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Integration test (<code>queue_integration_test.go</code>, real Redis): drive a task to archived via a failing fake ingestor, then enqueue the same repo → assert the archived task is deleted, a fresh task runs, and the success path completes. Assert the pending-state coalesce still works (existing burst test keeps passing).</span></li>
 </ul>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul>
 <li>The INV-0007 F4 scenario is dead: after retry exhaustion, the <strong>next</strong>
 trigger ingests (proven by the new integration test), with an Info line
@@ -214,6 +217,7 @@ rather than through a re-implementation.</p>
 of waiting out five retries of asynq's default backoff, which would take
 minutes.</p>
 </div>
+</div>
 <div class="card phase" id="phase-3-boot-time-github-app-credential-self-check">
 <div class="phase-head"><h3>Phase 3: Boot-time GitHub App credential self-check</h3><span class="progress">5 / 5</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -225,7 +229,7 @@ minutes.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Unit tests with a stub <code>http.RoundTripper</code> (house pattern from <code>githubapp</code>): 200 → slug; 401 → credential-shaped error; connection refused → transport-shaped error.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Document the health-check trio in <code>deploy/README.md</code> (and the chart README's probes note): <code>/healthz</code> = liveness (&quot;pod is up&quot;, bare 200); <code>/readyz</code> = readiness (&quot;dependencies connected, can accept traffic&quot; — postgres/meili/redis, 503 names the offender); the boot self-check = startup credential validation (crashes the boot on bad creds, in <strong>neither</strong> probe — GitHub down must not pull the read API from rotation).</span></li>
 </ul>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul>
 <li>A deploy with a mangled PEM or wrong app id logs one unambiguous
 credential error at boot and (per OQ-1a) exits nonzero — observable in
@@ -245,6 +249,7 @@ the rejection class explicitly (<code>*github.RateLimitError</code> /
 <code>*github.AbuseRateLimitError</code> arrive as 4xx but are transient), so throttling
 can never be mistaken for a bad key and crash-loop a deploy.</p>
 </div>
+</div>
 <div class="card phase" id="phase-4-the-four-mute-http-sinks">
 <div class="phase-head"><h3>Phase 4: The four mute HTTP sinks</h3><span class="progress">6 / 6</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -257,7 +262,7 @@ can never be mistaken for a bad key and crash-loop a deploy.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Unit tests per sink with a recording slog handler: erroring fake authorizer / lookuper / marshal-poisoned DTO (<code>json.RawMessage</code> with invalid bytes) each produce exactly one error record; the session-middleware test pins 401-stays-quiet for <code>ErrSessionNotFound</code>.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Contract test still green; if OQ-2a (503) is chosen, confirm the spec needs no change (the contract test exercises defined scenarios only; 5xx paths are not specced per-op today).</span></li>
 </ul>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul>
 <li>A Postgres outage on <code>/api/v1</code> and a Redis outage on the session gate
 each produce structured error logs naming the failing dependency (proven
@@ -288,6 +293,7 @@ response envelope and the log line stay in one place per package.</li>
 only, and 5xx paths are not specced per-op today.</li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-5-auth_providersnone--first-setup-no-auth-mode">
 <div class="phase-head"><h3>Phase 5: AUTH_PROVIDERS=none — first-setup no-auth mode</h3><span class="progress">6 / 6</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -301,7 +307,7 @@ GitHub App credentials. Loud opt-in, documented as such.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Contract test: a none-mode handler variant asserting <code>/api/v1</code> reads succeed with no cookie and <code>/api/v1/auth/session</code> returns the synthetic identity (spec shape unchanged — <code>sessionDTO</code> already fits; no spec version bump expected, confirm during implementation).</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Docs: <code>deploy/README.md</code> first-setup section rewritten to lead with none-mode (&quot;get ingest working first, add login after&quot;), plus the revert path (set real providers, redeploy).</span></li>
 </ul>
-<h5 id="success-criteria-4">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-4"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>AUTH_PROVIDERS=none</code> with <strong>no</strong> session secret, redirect base, or
 provider credentials boots clean, serves <code>/api/v1</code> reads without a
@@ -350,6 +356,7 @@ the whole trade, and it should not be discoverable only by reading
 templates.</li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-6-deliberate-failure-verification-deploy-close-out">
 <div class="phase-head"><h3>Phase 6: Deliberate-failure verification, deploy, close-out</h3><span class="progress">5 / 6</span></div>
 <div class="bar"><i style="width: 83%"></i></div>
@@ -364,7 +371,7 @@ assuming it.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Downstream: file the docz-site configuration issue for the auth/no-auth surface — donaldgifford/docz-site#17 (none-mode login UI, the new 503 versus 401 split, re-vendoring the spec at <code>1.2.1</code>).</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Close-out: mark INV-0007 recommendations 1–6 as implemented in the INV; update CLAUDE.md (new conventions: asynq Logger/ErrorHandler contract, SelfCheck at boot, none-mode); <code>docz update</code>.</span></li>
 </ul>
-<h5 id="success-criteria-5">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-5"><p class="callout-title">Success criteria</p>
 <ul>
 <li>The full failure lifecycle — first failure, every retry, exhaustion,
 root-cause identification, fix, self-heal — is reconstructed <strong>from
@@ -471,6 +478,7 @@ answered locally: it needs the fixed binary running in the cluster and one
 re-trigger of the failing repo. With fix 1 in place the cause now appears
 directly in <code>kubectl logs</code>. The same deploy covers the docz-site none-mode
 smoke carried over from Phase 5.</p>
+</div>
 </div>
 
 </section>

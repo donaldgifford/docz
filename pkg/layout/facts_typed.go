@@ -245,13 +245,14 @@ type cardStyle struct {
 }
 
 // childCards are the cards of a section whose region holds child regions,
-// one per child of a kind in styles.
+// one per child of a kind in styles. The section's lines stop one short of
+// its region's end, which is where an inferred last child ends too.
 func (b *builder) childCards(sec *Section, styles map[string]cardStyle) *CardsFacts {
 	var out []Card
 
 	for _, c := range b.regions {
 		st, ok := styles[c.Kind]
-		if !ok || c.Depth != 1 || c.Start < sec.Regions[0].Body || c.End > sec.Lines.End {
+		if !ok || c.Depth != 1 || c.Start < sec.Regions[0].Body || c.End > sec.Lines.End+1 {
 			continue
 		}
 

@@ -99,12 +99,14 @@ func (d *doc) textWith(w *bytes.Buffer, from, through int, replace map[int]repla
 	return d.md.spanTo(w, from, through, d.skip, replace)
 }
 
-// children are the regions directly inside a depth-0 section's region.
+// children are the regions directly inside a depth-0 section's region. The
+// section stops one line short of its region's end, which is where an
+// inferred last child ends too.
 func (d *doc) children(s section) []docparse.Region {
 	var out []docparse.Region
 
 	for _, r := range d.regions {
-		if r.Depth == 1 && r.Start >= s.Body && r.End <= s.Through {
+		if r.Depth == 1 && r.Start >= s.Body && r.End <= s.Through+1 {
 			out = append(out, r)
 		}
 	}
@@ -117,7 +119,7 @@ func (d *doc) childrenOf(r docparse.Region, kind string) []docparse.Region {
 	var out []docparse.Region
 
 	for _, c := range d.regions {
-		if c.Depth == r.Depth+1 && c.Start > r.Start && c.End < r.End && c.Kind == kind {
+		if c.Depth == r.Depth+1 && c.Start > r.Start && c.End <= r.End && c.Kind == kind {
 			out = append(out, c)
 		}
 	}

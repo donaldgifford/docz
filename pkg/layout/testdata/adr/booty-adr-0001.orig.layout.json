@@ -169,6 +169,16 @@
                 "end": 115
               },
               "heading": 100
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 117,
+                "end": 123
+              },
+              "heading": 117
             }
           ]
         }

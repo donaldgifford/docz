@@ -177,7 +177,12 @@
                   "end": 36
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 38,
+                  "end": 40
+                }
+              ]
             },
             {
               "token": "2",
@@ -213,7 +218,12 @@
                   "end": 47
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 49,
+                  "end": 51
+                }
+              ]
             }
           ]
         }

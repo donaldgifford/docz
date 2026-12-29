@@ -92,6 +92,16 @@
                 "end": 70
               },
               "heading": 60
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 72,
+                "end": 81
+              },
+              "heading": 72
             }
           ]
         }
@@ -447,7 +457,12 @@
                   "end": 376
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 378,
+                  "end": 384
+                }
+              ]
             },
             {
               "token": "2",
@@ -547,7 +562,12 @@
                   "end": 484
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 486,
+                  "end": 496
+                }
+              ]
             },
             {
               "token": "3",
@@ -607,7 +627,12 @@
                   "end": 556
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 558,
+                  "end": 565
+                }
+              ]
             },
             {
               "token": "4",
@@ -675,7 +700,12 @@
                   "end": 627
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 629,
+                  "end": 636
+                }
+              ]
             },
             {
               "token": "5",
@@ -727,7 +757,12 @@
                   "end": 677
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 679,
+                  "end": 687
+                }
+              ]
             },
             {
               "token": "6",
@@ -819,7 +854,12 @@
                   "end": 792
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 794,
+                  "end": 805
+                }
+              ]
             },
             {
               "token": "7",
@@ -871,7 +911,12 @@
                   "end": 854
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 856,
+                  "end": 861
+                }
+              ]
             }
           ]
         }

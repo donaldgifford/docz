@@ -323,7 +323,12 @@
                   "end": 135
                 }
               ],
-              "rollback_lists": []
+              "rollback_lists": [
+                {
+                  "start": 138,
+                  "end": 141
+                }
+              ]
             },
             {
               "token": "2",
@@ -430,7 +435,12 @@
                   "end": 215
                 }
               ],
-              "rollback_lists": []
+              "rollback_lists": [
+                {
+                  "start": 218,
+                  "end": 227
+                }
+              ]
             },
             {
               "token": "3",
@@ -496,7 +506,12 @@
                   "end": 297
                 }
               ],
-              "rollback_lists": []
+              "rollback_lists": [
+                {
+                  "start": 300,
+                  "end": 302
+                }
+              ]
             }
           ]
         }
@@ -598,7 +613,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 314,
+                  "end": 332
+                }
+              ]
             },
             {
               "index": 2,
@@ -626,7 +646,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 343,
+                  "end": 354
+                }
+              ]
             }
           ]
         }

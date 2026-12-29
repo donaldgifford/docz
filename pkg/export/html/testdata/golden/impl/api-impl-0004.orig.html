@@ -115,8 +115,8 @@ a docz-api keycloak realm (Obs. 5).</li>
 6).</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>Any Go code changes (no new metrics, no OTel middleware — that is the separate
 OTel design doc; the alert/dashboard set here uses only the four existing
@@ -127,6 +127,8 @@ metrics).</li>
 branch merges and a release fires).</li>
 <li>docz-site consumption of the chart.</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-open-questions">
@@ -431,7 +433,7 @@ recipes later phases need for verification. No chart-template changes here.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>1.4 Delete the orphan</strong> <code>deploy/.env.dev.example</code> (byte-copy of <code>.env.local.example</code>, referenced by nothing). It is untracked — plain <code>rm</code>.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>1.5 justfile recipes.</strong> Add a <code># ─── Helm ───</code> section:</span></li>
 </ul>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>yamllint</code> clean on the four retagged files; <code>just lint-actions</code> passes.</li>
 <li><code>docker buildx bake dev --print</code> shows VERSION/COMMIT/DATE args reaching the
@@ -439,6 +441,7 @@ Dockerfile.</li>
 <li><code>deploy/.env.dev.example</code> gone; <code>just --list</code> shows the helm + lint-alerts
 recipes.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-2-chart-core--helpers-deployment-values">
 <div class="phase-head"><h3>Phase 2: Chart core — helpers, deployment, values</h3><span class="progress">10 / 10</span></div>
@@ -458,7 +461,7 @@ OQ-3, OQ-9.)</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>2.9 Rewrite <code>templates/NOTES.txt</code></strong> for docz-api: deployed message, how to port-forward (<code>kubectl port-forward svc/… 8080:{{ .Values.service.port }}</code>), probe/spec URLs (<code>/healthz</code>, <code>/readyz</code>, <code>/openapi.yaml</code>), webhook endpoint <code>/webhooks/github</code> (+ tailscale funnel URL block only when enabled).</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>2.10 Update <code>ci/ci-values.yaml</code>:</strong> keep busybox + <code>sleep 900</code> + nulled probes, and add dummies for every <code>required</code> value so render/lint pass: <code>config.appId: &quot;000000&quot;</code>, <code>config.authRedirectBase: &quot;http://localhost:8080&quot;</code>, <code>config.githubOAuthClientID: &quot;ci-dummy&quot;</code>, and <code>secrets.webhookSecret/privateKey/sessionSecret/oauthClientSecret: &quot;ci-dummy&quot;</code>.</span></li>
 </ul>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>just helm-template</code> renders with zero errors (impossible before — the
 undefined-helper failure from INV-0004 Obs. 2a is gone).</li>
@@ -470,6 +473,7 @@ prints nothing.</li>
 required env var from the Reference table
 (<code>just helm-template | grep -A2 'name: MEILI_HOST'</code> etc. spot-checks).</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-3-backing-services--storequeue-rewire--meilisearch">
 <div class="phase-head"><h3>Phase 3: Backing services — store/queue rewire + Meilisearch</h3><span class="progress">5 / 5</span></div>
@@ -483,7 +487,7 @@ missing third dependency. (INV-0004 Obs. 2b, 2c, 2h; OQ-1, OQ-2, OQ-6.)</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>3.4 Wire the deployment:</strong> <code>MEILI_HOST</code> = <code>http://&lt;fullname&gt;-meilisearch:7700</code> in baked mode, <code>search.meili.host</code> in external mode (helper mirroring the store/queue pattern); <code>MEILI_API_KEY</code> from the mode-appropriate secret. Add <code>search.meili.masterKey: &quot;ci-dummy&quot;</code> to <code>ci/ci-values.yaml</code>.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>3.5 Mode-matrix render check</strong> (all must render cleanly):</span></li>
 </ul>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul>
 <li>All three renders in 3.5 succeed; the default render contains a Meili
 StatefulSet + Service and env <code>DATABASE_URL</code>, <code>REDIS_URL</code>, <code>MEILI_HOST</code>,
@@ -492,6 +496,7 @@ StatefulSet + Service and env <code>DATABASE_URL</code>, <code>REDIS_URL</code>,
 <li><code>grep -rn 'repoguardian\|STORE_DSN\|QUEUE_VALKEY_DSN' charts/docz-api</code> prints
 nothing.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-4-chart-observability-tests-and-docs">
 <div class="phase-head"><h3>Phase 4: Chart observability, tests, and docs</h3><span class="progress">6 / 6</span></div>
@@ -506,7 +511,7 @@ test suite and docs. (INV-0004 Obs. 2e, 2g.)</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>4.5 Docs:</strong> rewrite <code>README.md.gotmpl</code> for docz-api (what it deploys, the three dependency modes, secrets contract incl. the five-key existing-secret shape, OCI install <code>helm install docz-api oci://ghcr.io/donaldgifford/charts/docz-api</code>, cosign verify with cert-identity-regexp <code>^https://github.com/donaldgifford/docz-api/.+</code>), regenerate with <code>just helm-docs</code>; fix <code>CHANGELOG.md</code> header and <code>cliff.toml</code>'s <code>[changelog].header</code> string to say docz-api.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>4.6 Full local gate:</strong> <code>just helm-lint &amp;&amp; just helm-template &amp;&amp; just helm-unittest</code> all green; <code>grep -ri 'repo.guardian\|repo_guardian' charts/</code> prints nothing (case-insensitive, both spellings).</span></li>
 </ul>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>just helm-unittest</code> passes with the rewritten suite (≥ 8 suite files).</li>
 <li><code>just helm-docs</code> produces a README with no repo-guardian text; committed
@@ -515,6 +520,7 @@ after running it).</li>
 <li>Rendered PrometheusRule contains only <code>docz_api_*</code>/<code>up</code> expressions.</li>
 <li><code>ct lint --config ct.yaml</code> passes locally.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-5-ci-and-release-consolidation">
 <div class="phase-head"><h3>Phase 5: CI and release consolidation</h3><span class="progress">4 / 4</span></div>
@@ -527,7 +533,7 @@ OQ-4, OQ-5, OQ-10.)</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>5.3 Re-home the ECR setup doc:</strong> create <code>docs/operations/ecr-publish-setup.md</code> (adapted from the deleted chart doc / ecr.yml's comment: IAM OIDC role trust for <code>repo:donaldgifford/docz-api:*</code>, two ECR repos, the three secrets, the <code>ECR_PUBLISH_ENABLED</code> repo variable) so <code>ecr.yml</code>'s reference is real. Run <code>prettier --write</code> + <code>markdownlint-cli2</code> on it.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>5.4 Sanity-check workflow wiring:</strong> <code>.github/workflows</code> contains no <code>make</code> invocations (<code>git grep -nE '\bmake [a-z-]+' .github/workflows</code> → empty), no duplicate workflow <code>name:</code> values (<code>grep -h '^name:' .github/workflows/*.yml | sort | uniq -d</code> → empty).</span></li>
 </ul>
-<h5 id="success-criteria-4">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-4"><p class="callout-title">Success criteria</p>
 <ul>
 <li>Exactly one CI workflow and one Release workflow; <code>ci2.yml</code>/<code>release2.yml</code>
 deleted; <code>just lint-actions</code> green.</li>
@@ -537,6 +543,7 @@ survives <code>ct install</code>.</li>
 <li>Publish workflows reference the bake args env (Phase 1.3) and remain
 dispatchable standalone.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-6-local-monitoring-stack">
 <div class="phase-head"><h3>Phase 6: Local monitoring stack</h3><span class="progress">9 / 9</span></div>
@@ -554,7 +561,7 @@ monitoring stack. (INV-0004 Obs. 5; OQ-7, OQ-8.)</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>6.8 justfile + env plumbing:</strong> recipes <code>monitor-up</code> (<code>docker compose -f deploy/compose.monitoring.yaml up -d --wait</code> + echo of the UI URLs), <code>monitor-auth-up</code> (same with <code>--profile auth</code>), <code>monitor-down</code> (<code>--profile auth down</code>), <code>monitor-logs</code>. In <code>.env.example</code> add commented <code>OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318</code>, <code>LOG_FORMAT=json</code> (needed for the alloy/loki log path), and a commented keycloak block (<code>AUTH_PROVIDERS=github,keycloak</code>, <code>KEYCLOAK_ISSUER=http://localhost:8180/realms/docz-api</code>, <code>KEYCLOAK_CLIENT_ID=docz-api</code>, <code>KEYCLOAK_CLIENT_SECRET=dev-docz-api-secret</code>). <strong>Done:</strong> four <code>[group('monitor')]</code> recipes added (mirroring the <code>local-*</code> <code>*_compose</code>-var style); smoke-tested <code>just monitor-up</code> (all backends Healthy + URL echo) → <code>just monitor-down</code>. <code>.env.example</code> gets a dedicated &quot;Local monitoring stack&quot; block with the concrete dev keycloak values + <code>LOG_FORMAT=json</code>. <strong>Deviation:</strong> the OTEL endpoint is <code>localhost:4318</code> <strong>without</strong> the <code>http://</code> scheme the task text shows — docz-api's telemetry uses <code>otlptracehttp.WithEndpoint</code>, which takes host:port (a scheme is parsed as the hostname and breaks export); this matches the pre-existing correct entry.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>6.9 Docs:</strong> DEVELOPMENT.md — new &quot;Local monitoring stack&quot; subsection (what runs where: grafana :3000, prometheus :9090, jaeger :16686, keycloak :8180; how it pairs with <code>just run</code> AND <code>just local-up</code>; the OTEL/LOG_FORMAT env to set; keycloak login walkthrough); deploy/README.md — Layout entries for <code>compose.monitoring.yaml</code> + <code>dev/</code>. prettier + markdownlint clean. <strong>Done:</strong> DEVELOPMENT.md gets the subsection with a backend/URL/purpose table + both run-mode env guidance + the keycloak walkthrough; deploy/README.md Layout gains <code>compose.monitoring.yaml</code> + <code>dev/</code> entries. <code>prettier --check</code> + <code>markdownlint-cli2</code> both clean (URLs backticked to satisfy MD034).</span></li>
 </ul>
-<h5 id="success-criteria-5">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-5"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>docker compose -f deploy/compose.monitoring.yaml config -q</code> passes; stack
 comes up healthy with and without <code>--profile auth</code>.</li>
@@ -568,6 +575,7 @@ completes a login round-trip with the seeded dev user.</li>
 empty.</li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-7-contrib-rewrite">
 <div class="phase-head"><h3>Phase 7: contrib/ rewrite</h3><span class="progress">4 / 4</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -578,13 +586,14 @@ empty.</li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>7.3 Rewrite <code>contrib/README.md</code>:</strong> document the four <code>docz_api_*</code> metrics + label sets (from the Reference section) and the Go/process defaults, scrape target <code>:8080/metrics</code> (+ <code>METRICS_ENABLED</code>), example PromQL (error rate, p99 latency, ingest failure rate), dashboard import instructions pointing at the REAL filename (<code>contrib/grafana/docz-api-dashboard.json</code>), alert-pack usage (file for vanilla prometheus, chart <code>prometheusRule.enabled</code> for operator setups). prettier + markdownlint clean. <strong>Done:</strong> the four <code>docz_api_*</code> metrics (verified against <code>internal/telemetry/metrics.go</code>) with exact label sets + the <code>go_*</code>/<code>process_*</code> note; <code>:8080/metrics</code> single-port + <code>METRICS_ENABLED</code></span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text"><strong>7.4 Final sweep:</strong> <code>grep -ri 'repo_guardian\|repo-guardian\|valkey' contrib/</code> → empty; <code>just lint-alerts</code> green; <code>docz update</code> to refresh doc indexes if any docs changed. <strong>Done:</strong> contrib sweep clean; <code>just lint-alerts</code> → &quot;6 rules found&quot;; <code>docz update</code> ran (index READMEs idempotent — no drift; only a cosmetic TOC reformat in this doc).</span></li>
 </ul>
-<h5 id="success-criteria-6">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-6"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>just lint-alerts</code> passes on the rewritten rules; every expression uses only
 metrics docz-api emits (the four <code>docz_api_*</code> names + <code>up</code>/<code>absent</code>).</li>
 <li>Dashboard JSON is valid and every query uses <code>docz_api_*</code>.</li>
 <li><code>contrib/README.md</code> references only files that exist.</li>
 </ul>
+</div>
 </div>
 
 </section>

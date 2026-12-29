@@ -92,6 +92,16 @@
                 "end": 105
               },
               "heading": 86
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 107,
+                "end": 113
+              },
+              "heading": 107
             }
           ]
         }
@@ -451,7 +461,12 @@
                   "end": 160
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 162,
+                  "end": 168
+                }
+              ]
             },
             {
               "token": "2",
@@ -511,7 +526,12 @@
                   "end": 208
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 210,
+                  "end": 214
+                }
+              ]
             },
             {
               "token": "3",
@@ -571,7 +591,12 @@
                   "end": 241
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 243,
+                  "end": 259
+                }
+              ]
             },
             {
               "token": "4",
@@ -631,7 +656,12 @@
                   "end": 288
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 290,
+                  "end": 299
+                }
+              ]
             },
             {
               "token": "5",
@@ -691,7 +721,12 @@
                   "end": 320
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 322,
+                  "end": 325
+                }
+              ]
             },
             {
               "token": "6",
@@ -767,7 +802,12 @@
                   "end": 346
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 348,
+                  "end": 357
+                }
+              ]
             },
             {
               "token": "7",
@@ -835,7 +875,12 @@
                   "end": 391
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 393,
+                  "end": 397
+                }
+              ]
             },
             {
               "token": "8",
@@ -943,7 +988,12 @@
                   "end": 456
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 458,
+                  "end": 463
+                }
+              ]
             },
             {
               "token": "9",
@@ -995,7 +1045,12 @@
                   "end": 488
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 490,
+                  "end": 494
+                }
+              ]
             },
             {
               "token": "10",
@@ -1079,7 +1134,12 @@
                   "end": 526
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 528,
+                  "end": 534
+                }
+              ]
             },
             {
               "token": "11",
@@ -1155,7 +1215,12 @@
                   "end": 573
                 }
               ],
-              "criteria": []
+              "criteria": [
+                {
+                  "start": 575,
+                  "end": 589
+                }
+              ]
             }
           ]
         }

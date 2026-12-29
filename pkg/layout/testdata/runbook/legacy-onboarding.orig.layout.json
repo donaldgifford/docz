@@ -255,7 +255,12 @@
                   "end": 58
                 }
               ],
-              "rollback_lists": []
+              "rollback_lists": [
+                {
+                  "start": 60,
+                  "end": 62
+                }
+              ]
             },
             {
               "token": "2",
@@ -267,7 +272,12 @@
               },
               "steps": [],
               "rollback": [],
-              "step_lists": [],
+              "step_lists": [
+                {
+                  "start": 66,
+                  "end": 69
+                }
+              ],
               "verification": [],
               "rollback_lists": []
             }
@@ -343,7 +353,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 79,
+                  "end": 87
+                }
+              ]
             }
           ]
         }

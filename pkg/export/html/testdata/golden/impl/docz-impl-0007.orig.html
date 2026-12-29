@@ -105,13 +105,15 @@ Effect: halves the file-read count and parse work on the <code>update</code> hot
 <li>Add baseline + post-change benchmarks</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>Parallelizing the update loop (rejected as premature in INV-0002)</li>
 <li>Optimizing <code>Slugify</code>, <code>strings.Split</code>, or other &quot;do-not-touch&quot; items</li>
 <li>Moving <code>updateToCs</code> into <code>internal/toc</code> (that's IMPL-0008)</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-phases">
@@ -139,32 +141,26 @@ BenchmarkUpdateToC/50-18          40365 ns/op     43254 B/op     929 allocs/op
 BenchmarkUpdateToC/200-18        164569 ns/op    177823 B/op    3639 allocs/op
 BenchmarkCmdUpdate/100-18       6575343 ns/op   1697682 B/op   18861 allocs/op
 </code></pre>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li>All three benchmarks compile and run</li>
 <li>Baseline numbers recorded in the doc for future comparison</li>
 <li>Benchmarks ignored by <code>go test ./...</code> (default — no <code>-bench</code> flag)</li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-2-cache-bytes-on-docentry">
 <div class="phase-head"><h3>Phase 2: Cache bytes on <code>DocEntry</code></h3><span class="progress">6 / 6</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
 <p>Capture the file bytes during <code>ScanDocuments</code> and expose them so callers
 that need the file content don't have to re-read.</p>
-<h5 id="tasks-1">Tasks</h5>
-<ul class="tasks">
-<li data-state="done"><input type="checkbox" checked disabled><div class="text">Add <code>Content []byte</code> to <code>index.DocEntry</code> (after the existing
-<code>Filename</code> field)</div></li>
-<li data-state="done"><input type="checkbox" checked disabled><div class="text">In <code>index.ScanDocuments</code>, populate <code>Content</code> from the bytes already
-read for <code>ParseFrontmatter</code> (no extra read)</div></li>
-<li data-state="done"><input type="checkbox" checked disabled><div class="text">Decision §1 honored: <code>Content</code> is always populated, no
-<code>ScanOptions</code> parameter introduced</div></li>
-<li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>index.GenerateTable</code> audit: it only reads <code>Frontmatter</code> +
-<code>Filename</code>, so the heavier <code>DocEntry</code> does not affect it</div></li>
-<li data-state="done"><input type="checkbox" checked disabled><div class="text">Memory implication and ~10MB ceiling at CLI scale documented in
-<code>DocEntry</code>'s doc comment</div></li>
-<li data-state="done"><input type="checkbox" checked disabled><div class="text">Regression test <code>TestScanDocuments_PopulatesContent</code> asserts
-<code>Content</code> equals the on-disk bytes byte-for-byte</div></li>
+<ul class="tasks" id="tasks-1">
+<li data-state="done"><input type="checkbox" checked disabled><span class="text">Add <code>Content []byte</code> to <code>index.DocEntry</code> (after the existing <code>Filename</code> field)</span></li>
+<li data-state="done"><input type="checkbox" checked disabled><span class="text">In <code>index.ScanDocuments</code>, populate <code>Content</code> from the bytes already read for <code>ParseFrontmatter</code> (no extra read)</span></li>
+<li data-state="done"><input type="checkbox" checked disabled><span class="text">Decision §1 honored: <code>Content</code> is always populated, no <code>ScanOptions</code> parameter introduced</span></li>
+<li data-state="done"><input type="checkbox" checked disabled><span class="text"><code>index.GenerateTable</code> audit: it only reads <code>Frontmatter</code> + <code>Filename</code>, so the heavier <code>DocEntry</code> does not affect it</span></li>
+<li data-state="done"><input type="checkbox" checked disabled><span class="text">Memory implication and ~10MB ceiling at CLI scale documented in <code>DocEntry</code>'s doc comment</span></li>
+<li data-state="done"><input type="checkbox" checked disabled><span class="text">Regression test <code>TestScanDocuments_PopulatesContent</code> asserts <code>Content</code> equals the on-disk bytes byte-for-byte</span></li>
 </ul>
 </div>
 <div class="card phase" id="phase-3-refactor-updatetocs-to-use-cached-bytes">
@@ -190,7 +186,7 @@ them once and we reuse the bytes). The dry-run double-parse is
 addressed in Phase 4. The remaining non-dry-run cost is dominated by
 <code>os.WriteFile</code> on each touched doc and <code>index.UpdateReadme</code>'s splice;
 both are unavoidable at this layer.</p>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul>
 <li>A repo with 1000 docs runs <code>docz update</code> with 1000 file reads of doc
 bodies, not 2000 (eliminated the <code>os.ReadFile</code> per <code>updateToCs</code>
@@ -201,6 +197,7 @@ for the non-dry-run path — most remaining cost is <code>os.WriteFile</code> an
 README splicing, not re-reads)</li>
 <li>All existing <code>cmd/update_test.go</code> tests pass</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-4-change-updatetoc-api-to-return-heading">
 <div class="phase-head"><h3>Phase 4: Change <code>UpdateToC</code> API to return <code>[]Heading</code></h3><span class="progress">5 / 5</span></div>
@@ -230,7 +227,7 @@ ParseHeadings twice on the same input, so net dry-run cost on a
 200-heading doc drops from ~280µs (164µs UpdateToC + ~115µs second
 ParseHeadings) to ~177µs — a ~37% improvement on the path that
 actually paid the duplicate-parse cost.</p>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>grep -rn 'ParseHeadings' .</code> shows one production call site inside
 <code>UpdateToC</code> itself (<code>internal/toc/toc.go:210</code>); the rest are
@@ -242,6 +239,7 @@ duplicate <code>toc.ParseHeadings(original)</code> call in
 slice escaping to heap — acceptable trade since the dry-run path
 net-wins ≈37%</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-5-verify-and-ship">
 <div class="phase-head"><h3>Phase 5: Verify and ship</h3><span class="progress">7 / 7</span></div>
@@ -281,12 +279,13 @@ remaining time in <code>runUpdate</code> is <code>os.WriteFile</code> per touche
 and <code>index.UpdateReadme</code>'s splice work, neither of which is the
 subject of this wave. The architectural goal — halve the file-read
 count, surface heading metadata in the return value — is met.</p>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>BenchmarkCmdUpdate/100</code> ≥30% faster than baseline</li>
 <li>No golden-file regression</li>
 <li>No memory leak under repeated invocation (sanity check)</li>
 </ul>
+</div>
 </div>
 
 </section>

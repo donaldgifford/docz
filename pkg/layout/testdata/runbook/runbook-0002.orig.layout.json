@@ -250,7 +250,12 @@
                   "end": 114
                 }
               ],
-              "rollback_lists": []
+              "rollback_lists": [
+                {
+                  "start": 117,
+                  "end": 120
+                }
+              ]
             }
           ]
         }
@@ -428,7 +433,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 133,
+                  "end": 164
+                }
+              ]
             },
             {
               "index": 2,
@@ -472,7 +482,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 174,
+                  "end": 194
+                }
+              ]
             },
             {
               "index": 3,
@@ -508,7 +523,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 204,
+                  "end": 223
+                }
+              ]
             },
             {
               "index": 4,
@@ -544,7 +564,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 234,
+                  "end": 251
+                }
+              ]
             },
             {
               "index": 5,
@@ -580,7 +605,12 @@
                   "children": []
                 }
               ],
-              "step_lists": []
+              "step_lists": [
+                {
+                  "start": 262,
+                  "end": 274
+                }
+              ]
             }
           ]
         }
