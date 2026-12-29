@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/donaldgifford/docz/schemas/layout/v1",
+  "$version": "1.0",
+  "title": "docz document layout",
+  "description": "One document's layout as pkg/layout computes it (DESIGN-0032 §2): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "header", "sections", "inferred", "problems"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "header": { "$ref": "#/$defs/header" },
+    "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "inferred": {
+      "type": "boolean",
+      "description": "The regions were inferred from headings; the document has no markers"
+    },
+    "problems": {
+      "type": "array",
+      "description": "What fell back to a text section, such as facts a type package could not read",
+      "items": { "$ref": "#/$defs/problem" }
+    }
+  },
+  "$defs": {
+    "lines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 1 },
+        "end": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eyebrow", "title", "id", "status", "author", "created"],
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "description": "\"<site> · <type label>\", or whichever of the two exists"
+        },
+        "title": { "type": "string" },
+        "id": { "type": "string" },
+        "status": { "type": "string" },
+        "author": { "type": "string" },
+        "created": { "type": "string" },
+        "summary": {
+          "$ref": "#/$defs/lines",
+          "description": "The lead paragraph a surface lifts into the header; absent when the document opens with anything else"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "kind", "component", "lines", "regions", "headings"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The anchor the section is linked by: its H2's id when it has one"
+        },
+        "title": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "description": "The region kind its regions share, or empty"
+        },
+        "component": {
+          "type": "string",
+          "description": "The component that draws the section. A surface draws a name it does not know as text",
+          "enum": [
+            "text", "cards", "scope", "decision", "consequences",
+            "alternatives", "risks", "criteria", "checklist", "phases",
+            "findings", "verdict", "procedures", "scenarios",
+            "last-verified", "questions"
+          ]
+        },
+        "lines": { "$ref": "#/$defs/lines" },
+        "regions": {
+          "type": "array",
+          "description": "The spans the section is made of, in order: a depth-0 region with the text that introduces it, or text outside every region",
+          "items": { "$ref": "#/$defs/region" }
+        },
+        "headings": { "type": "array", "items": { "$ref": "#/$defs/heading" } },
+        "facts": {
+          "type": "object",
+          "description": "The component's typed data; absent for text"
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "lines", "body"],
+      "properties": {
+        "kind": { "type": "string", "description": "Empty for text outside every region" },
+        "lines": { "$ref": "#/$defs/lines" },
+        "body": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The first line of the region itself; lines.start is earlier when text introduces it"
+        }
+      }
+    },
+    "heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["depth", "text", "id", "line"],
+      "properties": {
+        "depth": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "text": { "type": "string" },
+        "id": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["message", "line"],
+      "properties": {
+        "message": { "type": "string" },
+        "line": { "type": "integer", "minimum": 0, "description": "0 when the problem has no one line" }
+      }
+    }
+  }
+}
