@@ -412,7 +412,7 @@ for now. This phase alone fixes the missing rail.
 - [x] Fallback: when the layout request fails or answers 404 for a
   document that exists, draw today's flat render with its rail, and log
   nothing to the user.
-- [ ] `?tab=<name>` on an old link redirects, with `replace`, to the
+- [x] `?tab=<name>` on an old link redirects, with `replace`, to the
   section's hash.
 - [ ] The document view and its components load behind the route's lazy
   boundary; run `just ui bundle-budget`.

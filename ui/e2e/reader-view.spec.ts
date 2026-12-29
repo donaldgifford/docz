@@ -112,6 +112,19 @@ for (const shell of SHELL_MODES) {
       }
     });
 
+    test("an old ?tab= link lands on the tab's section", async ({ page }) => {
+      await page.goto(`${SITE}/design/DESIGN-0001?tab=testing`);
+      await expect(page).toHaveURL(
+        new RegExp(`${SITE}/design/DESIGN-0001#testing-strategy$`),
+      );
+      await expect(page.locator("#testing-strategy")).toBeInViewport();
+    });
+
+    test("a link to a heading lands on it", async ({ page }) => {
+      await page.goto(`${SITE}/design/DESIGN-0001#open-questions`);
+      await expect(page.locator("#open-questions")).toBeInViewport();
+    });
+
     test("a widget draws and a diagram renders with the site's mermaid", async ({
       page,
     }) => {

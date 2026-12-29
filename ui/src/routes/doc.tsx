@@ -1,5 +1,10 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { Navigate, useLocation, useParams } from "react-router";
+import {
+  Navigate,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router";
 
 import {
   useGetDoc,
@@ -22,7 +27,9 @@ import { RepoFrame } from "@/components/repo-frame";
 import { DocSurface } from "@/components/doc-surface";
 import { useRepoDocIndex } from "@/hooks/useRepoDocIndex";
 import { DocumentView } from "@/layout/document-view";
+import { sectionForTab } from "@/layout/old-tabs";
 import { headingIds, railEntries, splitSummary } from "@/layout/place";
+import { useScrollToHash } from "@/layout/use-scroll-to-hash";
 import { typeColor } from "@/lib/colors";
 import { recordRecentDoc } from "@/lib/recentDocs";
 import { useRenderedMarkdown } from "@/markdown/useRenderedMarkdown";
@@ -253,6 +260,12 @@ export function Component() {
     () => (layout === undefined ? undefined : railEntries(layout)),
     [layout],
   );
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const oldTab = searchParams.get("tab");
+  // A link to a heading lands on it once the document is drawn, which
+  // for an old ?tab= link is after its redirect has named the heading.
+  useScrollToHash(rendered.data !== undefined && oldTab === null);
   const [format, setFormat] = useState<DocFormat>("html");
 
   // Successful loads feed the palette's empty-query "recent" group.
@@ -291,6 +304,26 @@ export function Component() {
     );
   }
   const repoId = `${owner}/${repo}`;
+
+  // An old link to one of the tabbed page's tabs: the tab's first
+  // section, by hash, once the model says which that is. With no model,
+  // or a name no section answers to, the parameter is dropped.
+  if (oldTab !== null && layoutSettled) {
+    const rest = new URLSearchParams(searchParams);
+    rest.delete("tab");
+    const target =
+      layout === undefined ? undefined : sectionForTab(layout, oldTab);
+    return (
+      <Navigate
+        replace
+        to={{
+          pathname: location.pathname,
+          search: rest.toString(),
+          hash: target === undefined ? location.hash : `#${target.id}`,
+        }}
+      />
+    );
+  }
 
   // Reader inside the repository's frame: the article, with its outline
   // to the right; the repository's navigation is the shell's sidebar.

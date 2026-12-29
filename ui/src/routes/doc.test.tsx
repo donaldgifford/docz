@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router";
 import { DEMO_DOCS } from "@/mocks/fixtures";
@@ -558,6 +558,76 @@ describe("without a layout model", () => {
     mountAt(DOC_URL);
     await findRenderedDesign0001();
     expect(asked).toBe(1);
+  });
+});
+
+describe("an old ?tab= link", () => {
+  function mountRouter(path: string) {
+    const router = createMemoryRouter(routes, { initialEntries: [path] });
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+    return router;
+  }
+
+  it("redirects, with replace, to the hash of the tab's section", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    const router = mountRouter(
+      "/donaldgifford/docz-site/impl/IMPL-0001?tab=phases",
+    );
+    await screen.findByTestId("document-view", undefined, { timeout: 10_000 });
+
+    expect(router.state.location.search).toBe("");
+    expect(router.state.location.hash).toBe("#implementation-phases");
+    // Replaced: the old link is not left in the history to bounce off.
+    expect(router.state.historyAction).toBe("REPLACE");
+    // And the reader is taken there.
+    const target = document.getElementById("implementation-phases");
+    expect(target?.tagName).toBe("H2");
+    expect(scrolled.mock.instances).toContain(target);
+    scrolled.mockRestore();
+  });
+
+  it("keeps the rest of the query and drops a tab no section has", async () => {
+    const router = mountRouter(`${DOC_URL}?tab=no-such-tab&x=1#overview`);
+    await findRenderedDesign0001();
+    expect(router.state.location.search).toBe("?x=1");
+    expect(router.state.location.hash).toBe("#overview");
+  });
+
+  it("drops the tab when there is no model to place it in", async () => {
+    failDocLayouts();
+    const router = mountRouter(`${DOC_URL}?tab=testing`);
+    await findRenderedDesign0001();
+    expect(router.state.location.search).toBe("");
+    expect(router.state.location.hash).toBe("");
+  });
+});
+
+describe("a link to a heading", () => {
+  it("lands on it once the document is drawn", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    mountAt(`${DOC_URL}#testing-strategy`);
+    await findRenderedDesign0001();
+    await waitFor(() => {
+      expect(scrolled.mock.instances).toContain(
+        document.getElementById("testing-strategy"),
+      );
+    });
+    scrolled.mockRestore();
+  });
+
+  it("does nothing for a hash the document has no element for", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    mountAt(`${DOC_URL}#%E0%A4%A`);
+    await findRenderedDesign0001();
+    expect(scrolled).not.toHaveBeenCalled();
+    scrolled.mockRestore();
   });
 });
 
