@@ -48,7 +48,10 @@ bare-semver test says so.
   `api/openapi.yaml`, `api/cli/**`, `pkg/theme/**`, `pkg/layout/testdata/**`
   (the layout model's goldens, which `ui/src/layout/rail.types.test.ts`
   reads), and `pkg/export/html/layout.go` (the tab table
-  `old-tabs.test.ts` holds its copy to), so a spec or CLI-schema change runs
+  `old-tabs.test.ts` holds its copy to), and the corpus
+  `ui/src/layout/parity.test.tsx` draws and compares with the exporter's
+  golden pages (`pkg/*/testdata/**`, `pkg/export/html/testdata/**`,
+  `test/parity/fixtures/**`), so a spec or CLI-schema change runs
   both halves; `ui-e2e` also runs on the `go` filter, since its docz-review
   spec drives a docz it builds. The `go` filter includes
   `ui/e2e/fixtures/review-**`, which `cmd/review_fixture_test.go` reads,

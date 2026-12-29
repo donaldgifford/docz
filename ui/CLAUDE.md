@@ -312,7 +312,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   - `renderMarkdown`'s `lines` stamps `data-line` outside the review mode
     and returns `blocks`, the top-level nodes with their start lines.
     Shiki leaves each block it highlights inside a ROOT of its own, so
-    `topLevelBlocks` reads through a nested root, and a wrapper the
+    `elementsOf` reads through a nested root, and a wrapper the
     pipeline added (a code block's chrome, a table's scroller) takes its
     first stamped child's line. `headingIds` (line → id) sets a heading's
     id from the model in place of rehype-slug's; a heading the model does
@@ -327,7 +327,47 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   - `DocumentView` draws one `<section data-section data-component>` per
     section. A `SectionDrawer` returns `undefined` when its facts do not
     match its nodes and the view draws the section as text; a component
-    with no drawer is text too. `SECTION_DRAWERS` is empty until Phase 6.
+    with no drawer is text too.
+  - **The components** (`layout/components/`, Phase 6) are the drawers,
+    listed in `drawers.ts`'s `SECTION_DRAWERS` by the model's component
+    name. A drawer PLACES the pipeline's nodes inside the design system's
+    parts (Card, Alert, Badge, Checkbox, Disclosure, ProgressBar,
+    SegmentedControl) and never renders markdown, copies text, or sets
+    HTML: a `RenderedBlock` carries its `tag`, `checked` for a task item,
+    `children()` (its element children as blocks, so a list's items can
+    be placed one by one), and `inner()` (its content without the element
+    and without a task item's checkbox). `parts.tsx` has the shared
+    helpers (`inLines`, `runs`, `split`, `groupBy`, `headingId`). What a
+    drawer marks is data attributes (`data-phase`, `data-task` with
+    `data-state`, `data-question`, `data-card` with `data-variant`,
+    `data-decision`, `data-finding`, `data-verdict`, `data-step`,
+    `data-check`, `data-scenario`, `data-last-verified`), which tests and
+    the parity reduction read. `keeps-nodes.test.tsx` holds, over the
+    whole corpus, that every stamped node of the text view is in the
+    component view, that every drawer draws for some corpus document, and
+    that no component file renders markdown or carries a colour or a
+    `style`.
+  - **The parts' CSS is unlayered.** `page.css` (pkg/theme under
+    `.docz-page`) is not in a cascade layer, so it outranks every
+    Tailwind utility on an element inside a document and re-points
+    `--font-sans` and `--font-mono`. A margin or font utility on a `p`,
+    `ul`, `li`, or `h3` inside a part does nothing. The rules that undo
+    the document's styling inside a part are at the END of `tokens.css`,
+    unlayered, under `.docz-page .doc-parts` (`doc-part-prose`,
+    `doc-part-list`); add to them, not to a utility.
+  - **Two writers, one model.** `layout/parity.test.tsx` draws every
+    corpus document with the view, reads the Go exporter's golden page
+    for the same document, and reduces both to the outline the model
+    decides (heading ids, section ids, what each component drew, phase
+    counts, task states). A rule one writer has and the other lacks
+    fails there; it found four such bugs when written, three in Go. Its
+    header comment lists what the Go page has no mark for.
+    `src/test/layout-corpus.tsx` is the corpus reader (`corpus()`,
+    `renderCorpus`, `mountCorpus`, `mountSection`), over
+    `pkg/<type>/testdata`, the parity fixtures, and
+    `pkg/export/html/testdata/pages`, with goldens from `pkg/layout` and
+    `pkg/export/html`. Those directories are in CI's `ui` path filter;
+    a new corpus directory needs the filter widened.
   - The header is the model's (`DocHeader`): id line, title, the lifted
     summary, and the status, author, and created row. Under it sit two
     closed disclosures, `Lifecycle` and `Details` (`DocDetails` in
@@ -449,7 +489,8 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   `aliases: null` deliberately so the suites exercise the real shape.
   Upstream ask: marshal `[]` or mark the fields nullable in the spec.
 - Markdown rendering lives in `src/markdown/` and ONLY there:
-  `preprocess.ts` (strip frontmatter + docz toc block) →
+  `preprocess.ts` (strip frontmatter + docz toc block, cut only between
+  markers on lines of their own, since a document may quote one) →
   `processor.ts` `renderMarkdown()` (remark-parse → remark-gfm →
   github-alerts (`> [!KIND]` blockquotes → div.admonition.kind, five
   kinds) → capture-code-meta (fence meta → `metastring` property) →

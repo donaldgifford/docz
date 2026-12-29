@@ -94,6 +94,11 @@ jobs:
               # old-tabs.test.ts the exporter's tab table (IMPL-0036).
               - 'pkg/layout/testdata/**'
               - 'pkg/export/html/layout.go'
+              # parity.test.tsx and keeps-nodes.test.tsx draw the corpus
+              # and read the exporter's golden pages (IMPL-0036 Phase 6).
+              - 'pkg/*/testdata/**'
+              - 'pkg/export/html/testdata/**'
+              - 'test/parity/fixtures/**'
               - 'ui.just'
               - 'Dockerfile.ui'
             # The plugin's tests run its hooks against ui/review/ from source,
