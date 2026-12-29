@@ -107,7 +107,7 @@
       "id": "alternatives-considered",
       "title": "Alternatives Considered",
       "kind": "alternatives",
-      "component": "alternatives",
+      "component": "text",
       "lines": {
         "start": 107,
         "end": 114

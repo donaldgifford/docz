@@ -283,7 +283,7 @@
       "id": "open-questions",
       "title": "Open Questions",
       "kind": "open-questions",
-      "component": "questions",
+      "component": "text",
       "lines": {
         "start": 86,
         "end": 88

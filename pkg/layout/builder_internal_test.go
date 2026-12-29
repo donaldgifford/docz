@@ -79,3 +79,62 @@ func TestTypePackagesAreReadLazilyAndOnce(t *testing.T) {
 		})
 	}
 }
+
+// TestSectionWithoutFactsIsText holds a section whose component found
+// nothing to lay out, or whose type package failed, to the text component
+// with no facts, and a failed read to a problem at the section's line.
+func TestSectionWithoutFactsIsText(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name     string
+		body     string
+		problems []string
+	}{
+		{"a phase region with no phase heading", region("phase", "Prose with no heading.\n"), []string{"impl layout: "}},
+		{"an open-questions region with no question", region("open-questions", "## Open Questions\n\nNone."), nil},
+		{"a decision with nothing under its heading", region("decision", "## Decision\n"), nil},
+		{"a scope with no child region", region("scope", "## Scope\n\nAll of it."), nil},
+		{"criteria with no list", region("criteria", "## Success Criteria\n\nIt works."), nil},
+		{"a checklist with no list", region("prerequisites", "## Prerequisites\n\nNone."), nil},
+		{"findings with no finding", region("findings", "## Findings\n\nNothing yet."), nil},
+		{"a conclusion with no answer", region("conclusion", "## Conclusion\n\nStill looking."), nil},
+		{"alternatives with none", region("alternatives", "## Alternatives\n\nNone weighed."), nil},
+		{
+			"procedures claiming one token",
+			region("procedure", "### Procedure 1: A\n\n"+region("steps", "1. Run it.")) +
+				region("procedure", "### Procedure 1: B\n\n"+region("steps", "1. Run it.")),
+			[]string{"runbook layout: "},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			l, err := Build([]byte(fm+tt.body), Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			if len(l.Sections) != 1 {
+				t.Fatalf("sections %+v, want one", l.Sections)
+			}
+
+			sec := l.Sections[0]
+			if sec.Component != Text || sec.Facts != nil {
+				t.Errorf("component %q with facts %+v, want text and none", sec.Component, sec.Facts)
+			}
+
+			if len(l.Problems) != len(tt.problems) {
+				t.Fatalf("problems %+v, want %d", l.Problems, len(tt.problems))
+			}
+
+			for i, p := range l.Problems {
+				if !strings.HasPrefix(p.Message, tt.problems[i]) || p.Line != sec.Lines.Start {
+					t.Errorf("problem %+v, want %q at line %d", p, tt.problems[i], sec.Lines.Start)
+				}
+			}
+		})
+	}
+}

@@ -56,13 +56,16 @@ var readers = map[string]func(*builder, *Section) bool{
 	LastVerified: (*builder).lastVerified,
 }
 
-// facts reads the facts of every section.
+// facts reads the facts of every section. A section whose reader found
+// nothing it can lay out, or whose type package could not read the
+// document, is left as text, so nothing in the document is lost; the
+// failed read is in problems.
 func (b *builder) facts(secs []Section) {
 	for i := range secs {
 		sec := &secs[i]
 
-		if read, ok := readers[sec.Component]; ok {
-			read(b, sec)
+		if read, ok := readers[sec.Component]; ok && !read(b, sec) {
+			sec.Component, sec.Facts = Text, nil
 		}
 	}
 }

@@ -237,7 +237,7 @@ kind. Facts carry structure, state, and lines, and never content.
   lay out (the two cards of `scope`, each criterion, each risk row).
 - [x] Read each type package lazily and once, by region kind and never
   by type name, as `facts.go`'s `once` does.
-- [ ] Facts that do not parse leave the section as `text` with a
+- [x] Facts that do not parse leave the section as `text` with a
   `problems` entry naming the line.
 - [ ] A section's count for the rail (done of total, questions open) is
   a field of the section, so a surface needs no component code to show

@@ -289,7 +289,7 @@
       "id": "conclusion",
       "title": "Conclusion",
       "kind": "conclusion",
-      "component": "verdict",
+      "component": "text",
       "lines": {
         "start": 249,
         "end": 270

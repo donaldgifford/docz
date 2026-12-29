@@ -744,7 +744,7 @@
       "id": "open-questions",
       "title": "Open Questions",
       "kind": "open-questions",
-      "component": "questions",
+      "component": "text",
       "lines": {
         "start": 612,
         "end": 695
