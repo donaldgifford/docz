@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
-## [unreleased]
+## [2.10.0] - 2026-12-29
 
 ### Features
 
@@ -63,8 +63,6 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Documentation
 
-- Add DESIGN-0032 and its two implementation plans
-- *(ui)* Add the DESIGN-0032 mockup
 - Amend DESIGN-0032 for what IMPL-0036's questions decided
 - *(pkg)* Describe pkg/layout, and fix two lint findings
 - *(pkg)* Describe the layout model's facts
@@ -126,6 +124,16 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Miscellaneous Tasks
 
 - *(chart)* Bump charts/docz to 1.8.0 for 2.10.0
+
+## [2.9.2] - 2026-12-29
+
+### Documentation
+
+- Add DESIGN-0032 and its two implementation plans
+- *(ui)* Add the DESIGN-0032 mockup
+
+### Miscellaneous Tasks
+
 - *(ui)* Bump the design system to 0.7.0
 
 ## [2.9.1] - 2026-12-28
