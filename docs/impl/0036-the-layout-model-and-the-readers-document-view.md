@@ -281,7 +281,7 @@ page it writes does not change by one byte.
   those lines. Their own calls into the type packages go.
 - [x] Delete what moved: the cutting code in `outline.go`, the component
   table in `layout.go`, and the parsing half of `facts.go`.
-- [ ] Keep `Render`, `Export`, `Page`, and every option's signature.
+- [x] Keep `Render`, `Export`, `Page`, and every option's signature.
 - [ ] Run the package's goldens, the page hashes, `FuzzRender`, and the
   safety tests with no `-update`.
 - [ ] Run `go test ./internal/httpapi` with no `-update`: the fragment
