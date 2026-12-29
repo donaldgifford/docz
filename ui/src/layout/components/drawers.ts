@@ -1,4 +1,10 @@
-import { drawGoals, drawScope } from "@/layout/components/cards";
+import { drawAlternatives } from "@/layout/components/alternatives";
+import {
+  drawConsequences,
+  drawGoals,
+  drawScope,
+} from "@/layout/components/cards";
+import { drawDecision } from "@/layout/components/decision";
 import type { SectionDrawer } from "@/layout/components/parts";
 import { drawPhases } from "@/layout/components/phases";
 import { drawQuestions } from "@/layout/components/questions";
@@ -9,7 +15,10 @@ import { drawQuestions } from "@/layout/components/questions";
  */
 export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
   {
+    alternatives: drawAlternatives,
     cards: drawGoals,
+    consequences: drawConsequences,
+    decision: drawDecision,
     phases: drawPhases,
     questions: drawQuestions,
     scope: drawScope,

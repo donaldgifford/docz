@@ -10,7 +10,10 @@ import { headingIds, splitSummary } from "@/layout/place";
 import { preprocessDoczMarkdown } from "@/markdown/preprocess";
 import { renderMarkdown } from "@/markdown/processor";
 
-import type { DocumentLayout } from "@/api/__generated__/docz-api.schemas";
+import type {
+  DocumentLayout,
+  LayoutSection,
+} from "@/api/__generated__/docz-api.schemas";
 
 /*
  * The documents pkg/layout's goldens cover, read from the repository in
@@ -91,12 +94,8 @@ export function corpusDoc(name: string): CorpusDoc {
   return doc;
 }
 
-/** A corpus document rendered as the reader renders one. */
-export async function renderCorpus(name: string) {
-  const doc = corpusDoc(name);
-  const layout = JSON.parse(readFileSync(doc.layout, "utf8")) as DocumentLayout;
-  // The corpus has CRLF twins; docz-api's lines are of the LF document.
-  const source = readFileSync(doc.markdown, "utf8").replace(/\r+\n/g, "\n");
+/** A document rendered as the reader renders one, for its model. */
+export async function renderFor(source: string, layout: DocumentLayout) {
   const rendered = await renderMarkdown(
     preprocessDoczMarkdown(source, {
       stripLeadingH1: true,
@@ -104,8 +103,59 @@ export async function renderCorpus(name: string) {
     }),
     { lines: true, headingIds: headingIds(layout) },
   );
-  const { body } = splitSummary(layout, rendered.blocks ?? []);
-  return { doc, layout, blocks: body };
+  return splitSummary(layout, rendered.blocks ?? []).body;
+}
+
+/** A corpus document rendered as the reader renders one. */
+export async function renderCorpus(name: string) {
+  const doc = corpusDoc(name);
+  const layout = JSON.parse(readFileSync(doc.layout, "utf8")) as DocumentLayout;
+  // The corpus has CRLF twins; docz-api's lines are of the LF document.
+  const source = readFileSync(doc.markdown, "utf8").replace(/\r+\n/g, "\n");
+  return { doc, layout, blocks: await renderFor(source, layout) };
+}
+
+/**
+ * A document that is one section, drawn from facts written by hand: for
+ * a shape of a component no corpus document has. `lines` are the
+ * markdown's own, one-based.
+ */
+export async function mountSection(
+  markdown: string,
+  section: Pick<LayoutSection, "component" | "facts"> & Partial<LayoutSection>,
+) {
+  const count = markdown.split("\n").length;
+  const layout: DocumentLayout = {
+    schema_version: 1,
+    inferred: false,
+    header: {
+      eyebrow: "docz",
+      id: "X-0001",
+      title: "A document",
+      status: "Draft",
+      author: "Test",
+      created: "2026-03-04",
+    },
+    sections: [
+      {
+        id: "section",
+        title: "Section",
+        kind: section.component,
+        lines: { start: 1, end: count },
+        regions: [],
+        headings: [],
+        ...section,
+      },
+    ],
+    problems: [],
+  };
+  const blocks = await renderFor(markdown, layout);
+  const view = render(
+    <MemoryRouter>
+      <DocumentView layout={layout} blocks={blocks} />
+    </MemoryRouter>,
+  );
+  return { layout, blocks, ...view };
 }
 
 /** A corpus document drawn by the document view, components and all. */
