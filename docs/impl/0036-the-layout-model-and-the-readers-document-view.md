@@ -292,7 +292,7 @@ page it writes does not change by one byte.
   two binaries run in turn six times, best of each: DESIGN-0014
   (101 KB) 2.58 ms before and 2.60 ms after; the largest IMPL (52 KB)
   4.26 ms before and 3.84 ms after. Allocations rise 5% and 1%.
-- [ ] Update `pkg/export/CLAUDE.md` and `pkg/CLAUDE.md` for where the
+- [x] Update `pkg/export/CLAUDE.md` and `pkg/CLAUDE.md` for where the
   layout now lives.
 
 <!--docz:tasks:end-->
