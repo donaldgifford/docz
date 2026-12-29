@@ -82,10 +82,15 @@ func sections(groups [][]span, headings []docparse.Heading) []Section {
 		}
 
 		for _, s := range g {
+			// A region whose end marker is missing and whose start marker
+			// is the document's last line has no lines of its own; its
+			// span is empty, at the line after it.
 			sec.Regions = append(sec.Regions, Region{
-				Kind: s.Kind, Lines: Lines{Start: s.From, End: s.Through}, Body: s.Body, Heading: s.Heading,
+				Kind: s.Kind, Lines: Lines{Start: min(s.From, s.Through+1), End: s.Through}, Body: s.Body, Heading: s.Heading,
 			})
 		}
+
+		sec.Lines.Start = sec.Regions[0].Lines.Start
 
 		for _, h := range headings {
 			if h.Line >= sec.Lines.Start && h.Line <= sec.Lines.End {

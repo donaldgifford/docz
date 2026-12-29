@@ -183,7 +183,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   document in the six type packages' corpora and the parity fixtures,
   written by `-update`.
 - [x] A test that validates every golden against the schema.
-- [ ] `FuzzBuild`: never panics; section and heading lines are ordered,
+- [x] `FuzzBuild`: never panics; section and heading lines are ordered,
   in bounds, and do not overlap; ids are unique.
 - [ ] Add `pkg/layout` to the consumer module's smoke test
   (`test/consumer`).
