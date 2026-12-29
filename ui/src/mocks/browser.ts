@@ -40,6 +40,18 @@ const refuseReader = http.all("*/api/v1/admin/*", () =>
     : HttpResponse.json({ error: "forbidden" }, { status: 403 }),
 );
 
+// e2e hook: every document's layout model fails under this flag, so a
+// spec reaches the reader's flat render, the fallback for a docz-api
+// that does not serve the model (IMPL-0036 Phase 5).
+const FAIL_LAYOUT_FLAG = "docz:e2e:fail-layout";
+const failLayout = http.get(
+  "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout",
+  () =>
+    sessionStorage.getItem(FAIL_LAYOUT_FLAG) === "1"
+      ? HttpResponse.json({ error: "boom" }, { status: 500 })
+      : undefined,
+);
+
 // e2e hook: a rendering-pipeline fixture (alert + code chrome + two
 // mermaid diagrams with hostile labels) served only under its flag,
 // so the demo-org doc counts every other suite asserts stay stable.
@@ -106,6 +118,7 @@ const renderingDoc = http.get(
 // this reaches the production bundle.
 export const worker = setupWorker(
   force401,
+  failLayout,
   renderingDoc,
   adminSession,
   refuseReader,

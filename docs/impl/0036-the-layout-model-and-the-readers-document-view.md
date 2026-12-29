@@ -409,7 +409,7 @@ for now. This phase alone fixes the missing rail.
   with the json link.
 - [x] Below 1181px the rail is the "On this page" disclosure above the
   article, as on a markdown page.
-- [ ] Fallback: when the layout request fails or answers 404 for a
+- [x] Fallback: when the layout request fails or answers 404 for a
   document that exists, draw today's flat render with its rail, and log
   nothing to the user.
 - [ ] `?tab=<name>` on an old link redirects, with `replace`, to the

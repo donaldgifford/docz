@@ -86,6 +86,32 @@ for (const shell of SHELL_MODES) {
       await expect(page.locator("#testing-strategy")).toBeInViewport();
     });
 
+    test("with the layout failing a document renders flat, with a rail", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1400, height: 800 });
+      await page.addInitScript(() => {
+        sessionStorage.setItem("docz:e2e:fail-layout", "1");
+      });
+      for (const path of [
+        `${SITE}/design/DESIGN-0001`,
+        `${SITE}/impl/IMPL-0001`,
+        `${SITE}/runbook/RUNBOOK-0001`,
+        `${API}/rfc/RFC-0001`,
+      ]) {
+        await page.goto(path);
+        await expect(
+          page.locator("article.doc-prose h2").first(),
+        ).toBeVisible();
+        await expect(page.getByTestId("document-view")).toHaveCount(0);
+        await expect(page.getByRole("alert")).toHaveCount(0);
+        const rail = page
+          .getByRole("navigation", { name: "On this page" })
+          .first();
+        await expect(rail.getByRole("link").first()).toBeVisible();
+      }
+    });
+
     test("a widget draws and a diagram renders with the site's mermaid", async ({
       page,
     }) => {

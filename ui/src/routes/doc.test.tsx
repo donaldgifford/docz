@@ -494,6 +494,73 @@ describe("filename URL fallback", () => {
   });
 });
 
+describe("without a layout model", () => {
+  const LAYOUT_ENDPOINT =
+    "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout";
+
+  async function expectFlat() {
+    await findRenderedDesign0001();
+    // The whole document as one piece of markdown, no sections.
+    expect(screen.queryByTestId("document-view")).not.toBeInTheDocument();
+    expect(document.querySelector("section[data-section]")).toBeNull();
+    const article = document.querySelector("article.doc-prose");
+    expect(article?.querySelector("h2")).toHaveTextContent("Overview");
+
+    // Its rail is the render's own headings, each with a target.
+    const rail = screen.getAllByRole("navigation", { name: "On this page" })[0];
+    if (rail === undefined) {
+      throw new Error("no rail");
+    }
+    const links = within(rail).getAllByRole("link");
+    expect(links.length).toBeGreaterThan(5);
+    for (const link of links) {
+      const id = link.getAttribute("href")?.slice(1) ?? "";
+      expect(document.getElementById(id), `#${id}`).not.toBeNull();
+    }
+
+    // Nothing tells the reader: no error panel, no note.
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("doc-fallback-note")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /retry/i })).toBeNull();
+  }
+
+  it("draws the flat render with its rail when the layout fails", async () => {
+    failDocLayouts();
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("draws it when the layout answers 404 for a document that exists", async () => {
+    // A docz-api older than the route.
+    server.use(
+      http.get(LAYOUT_ENDPOINT, () =>
+        HttpResponse.json({ error: "not found" }, { status: 404 }),
+      ),
+    );
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("draws it when the layout answers something that is not a model", async () => {
+    server.use(http.get(LAYOUT_ENDPOINT, () => HttpResponse.error()));
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("asks for the layout once and does not retry it", async () => {
+    let asked = 0;
+    server.use(
+      http.get(LAYOUT_ENDPOINT, () => {
+        asked += 1;
+        return HttpResponse.json({ error: "boom" }, { status: 500 });
+      }),
+    );
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    expect(asked).toBe(1);
+  });
+});
+
 describe("the narrow rail", () => {
   it("is a closed disclosure above the article, built from the model", async () => {
     mountAt(DOC_URL);

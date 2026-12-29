@@ -215,7 +215,9 @@ export function Component() {
   // The document's layout model (DESIGN-0032 §4), fetched beside the
   // document: which lines each section holds and which component draws
   // it. A failure of any kind, an older API without the route included,
-  // leaves the flat render below.
+  // leaves the flat render below: the document as one piece of markdown
+  // with the rail of its own headings, and nothing said about it, since
+  // the reader has the whole document either way.
   const layoutQuery = useGetDocLayout(owner, repo, type, docId, {
     query: { retry: false },
   });
@@ -345,15 +347,6 @@ export function Component() {
         <DocDetails doc={doc} format={format} onFormatChange={setFormat} />
       </div>
 
-      {layout === undefined && (
-        <p
-          data-testid="doc-fallback-note"
-          className="mb-4 text-[12px] text-muted-foreground"
-        >
-          Shown in the site&apos;s own rendering: the document&apos;s page did
-          not load.
-        </p>
-      )}
       {/* Narrow viewports: ToC as a disclosure above the article
           (the right rail hides below the frame's 1181px breakpoint). */}
       <Disclosure
