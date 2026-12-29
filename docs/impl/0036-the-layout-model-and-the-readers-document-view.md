@@ -164,7 +164,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   `Options` (the type's heading spec, as `html.RenderOptions` takes it),
   `Layout`, `Header`, `Section`, `Heading`, and `Problem`, all with
   snake_case JSON tags.
-- [ ] Move the cutting rules from `pkg/export/html/outline.go` into it:
+- [x] Move the cutting rules from `pkg/export/html/outline.go` into it:
   the gap rules, intro attachment, dropped ToC, and what counts as
   content. Keep the behaviour, including for a document with no regions.
 - [ ] Group the spans into sections by question 1's answer, and record
