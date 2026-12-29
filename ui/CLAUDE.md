@@ -57,7 +57,14 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   matrix) and the document stylesheet through these files alone
 - `just gen-charcoal` (at the ROOT, not `just ui`) — writes
   `../pkg/theme/tokens/charcoal.css` from the installed design system's
-  `tokens.json` dark set (`scripts/gen-charcoal.ts`, IMPL-0033 Phase 3).
+  `tokens.json` dark set (`scripts/gen-charcoal.ts`, IMPL-0033 Phase 3),
+  and `docz.css` beside it from both sets (IMPL-0036 Phase 5):
+  `doczThemeTokens` reads the same table against the light set and
+  `docz-tokens.css`'s `:root` block, and `scripts/docz.template.css`
+  holds its header; light is the theme block and dark is written under
+  `data-mode="dark"` and under `prefers-color-scheme`, as paper's is. Its
+  dark mode is charcoal's values, and `code-fg` is the dark foreground in
+  both modes because `code-bg` is dark in both.
   The table of where each of the 58 names comes from is
   `src/theme/charcoal.ts` (pure, unit-tested; the script is the file
   I/O), the header prose and font block are
@@ -276,11 +283,15 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   toggle alone (`useAppearance(refreshMermaidTheme)`, the mode and
   nothing else; the review page wears the same toggle). A document's theme is on
   its own `.docz-page` (`DocSurface`, `DocPane`), never on `<html>`.
-  `src/lib/theme.ts`'s `defaultTheme()` is the theme documents render in:
-  runtime `__DOCZ_CONFIG__.theme` (from `DOCZ_THEME`) → build-time
-  `VITE_THEME` → `paper`, each validated against the generated `THEMES`.
-  `server/serve.ts`'s `resolveTheme` checks `DOCZ_THEME` at startup and an
-  unknown value is a config error that fails `/readyz`. `refreshMermaidTheme`'s
+  `src/lib/theme.ts`'s `defaultTheme()` is the theme documents render in,
+  and since IMPL-0036 Phase 5 it is always `docz` (`SITE_THEME`):
+  `pkg/theme`'s generated theme that is the shell's look under
+  `pkg/theme`'s names, light and dark, so a document and the frame are
+  one set of colours. The deployment no longer picks: `DOCZ_THEME` is
+  still read, `server/serve.ts`'s `resolveTheme` still checks it at
+  startup (an unknown value is a config error that fails `/readyz`), the
+  value is still injected and ignored, and `themeNotice` logs
+  `config.theme_unused` once when it is set. There is no `VITE_THEME`. `refreshMermaidTheme`'s
   signal lives in `src/lib/diagram-theme.ts` so the eager bundle never
   imports `mermaid-block`. The file is NOT named for mermaid: the
   bundler can emit it as a preloaded chunk named for the module, and

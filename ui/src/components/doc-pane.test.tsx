@@ -56,13 +56,13 @@ afterEach(() => {
 });
 
 describe("the document pane", () => {
-  it("shows the fragment in the deployment's document theme", async () => {
+  it("shows the fragment in the docz theme, whatever the deployment set", async () => {
     window.__DOCZ_CONFIG__ = { theme: "classic" };
     mountAt(RFC);
     const pane = await findPane();
     const doc = page(pane);
     expect(doc).toHaveAttribute("data-doc", "RFC-0001");
-    expect(doc).toHaveAttribute("data-theme", "classic");
+    expect(doc).toHaveAttribute("data-theme", "docz");
     // The runtime mounted: it marks the page and selects a tab.
     expect(doc).toHaveClass("js");
     expect(

@@ -7,6 +7,7 @@ import {
   resolveLogLevel,
   resolveMermaidLayout,
   resolveTheme,
+  themeNotice,
   resolveNavLinks,
   runtimeConfigScript,
   type RuntimeConfig,
@@ -116,6 +117,18 @@ describe("resolveTheme", () => {
   test("keeps a theme pkg/theme has, folded", () => {
     expect(resolveTheme("classic")).toBe("classic");
     expect(resolveTheme(" Paper ")).toBe("paper");
+  });
+
+  test("says a set DOCZ_THEME has no effect, and nothing when unset", () => {
+    expect(themeNotice(undefined)).toBeUndefined();
+    expect(themeNotice("  ")).toBeUndefined();
+    expect(themeNotice("classic")).toEqual({
+      message:
+        "DOCZ_THEME is set and has no effect: documents are drawn in the docz theme",
+      theme: "classic",
+    });
+    // The value logged is the resolved name, never the variable's text.
+    expect(themeNotice('neon"</script>')?.theme).toBe("paper");
   });
 
   test("publishes the theme in the runtime config", () => {

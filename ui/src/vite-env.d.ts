@@ -10,12 +10,6 @@ interface ImportMetaEnv {
    * DOCZ_MERMAID_LAYOUT wins over this.
    */
   readonly VITE_MERMAID_LAYOUT?: string;
-  /**
-   * Build-time document theme, a pkg/theme name. Untrusted like any env
-   * var — `src/lib/theme.ts` validates it. The runtime DOCZ_THEME wins
-   * over this.
-   */
-  readonly VITE_THEME?: string;
 }
 
 interface ImportMeta {

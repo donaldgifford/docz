@@ -381,7 +381,7 @@ for now. This phase alone fixes the missing rail.
   `pkg/theme/tokens/docz.css`, light and dark, with its drift check and
   its contrast rows. The export's default theme does not change here
   (question 3).
-- [ ] The site draws every document surface in `docz`. `DOCZ_THEME` is
+- [x] The site draws every document surface in `docz`. `DOCZ_THEME` is
   still read and checked, changes nothing, and the server logs one line
   saying so at startup.
 - [ ] Generate the model's TypeScript types from the spec with orval,
