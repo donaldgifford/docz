@@ -351,6 +351,10 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   `gen-cli-check` pass.
 - Against the compose stack, the endpoint's answer for a document equals
   `docz inspect --format json`'s `layout` for the same file.
+  **Deferred - human required:** Docker is not running in this session
+  and the stack ingests with the GitHub App's credentials. Both outlets
+  call `layout.Build` with the type's template spec, the type's name, and
+  the repository's name, and each is tested against the schema.
 - The review page's suite passes untouched, against output with and
   without `layout`.
 
