@@ -185,7 +185,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
 - [x] A test that validates every golden against the schema.
 - [x] `FuzzBuild`: never panics; section and heading lines are ordered,
   in bounds, and do not overlap; ids are unique.
-- [ ] Add `pkg/layout` to the consumer module's smoke test
+- [x] Add `pkg/layout` to the consumer module's smoke test
   (`test/consumer`).
 - [ ] Amend DESIGN-0032 §2 and "API / Interface Changes" with the two
   corrections above, and §5 and rollout step 3 with questions 2 and 3's
