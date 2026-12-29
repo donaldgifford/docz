@@ -228,6 +228,9 @@ type doc struct {
 	md       *markdown
 	rendered []panel
 	summary  []byte
+	// summaryLine is the line of the paragraph the header lifted, 0 for
+	// none.
+	summaryLine int
 
 	// skip holds the lines a panel leaves out: the header summary's
 	// paragraph, and each heading an element stands for.

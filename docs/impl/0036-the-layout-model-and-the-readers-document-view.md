@@ -279,7 +279,7 @@ page it writes does not change by one byte.
 - [x] `components.go`, `facts.go`, and `questions.go` take structure
   from the model's facts and keep writing content from the nodes at
   those lines. Their own calls into the type packages go.
-- [ ] Delete what moved: the cutting code in `outline.go`, the component
+- [x] Delete what moved: the cutting code in `outline.go`, the component
   table in `layout.go`, and the parsing half of `facts.go`.
 - [ ] Keep `Render`, `Export`, `Page`, and every option's signature.
 - [ ] Run the package's goldens, the page hashes, `FuzzRender`, and the

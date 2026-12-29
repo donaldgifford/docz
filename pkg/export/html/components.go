@@ -146,7 +146,7 @@ func (d *doc) headingIn(from, through int) *docparse.Heading {
 func (d *doc) headingText(h *docparse.Heading) ([]byte, error) {
 	n := d.md.topAt(h.Line)
 	if n == nil {
-		return []byte(html.EscapeString(strings.TrimSpace(stripComments(h.Text)))), nil
+		return []byte(html.EscapeString(strings.TrimSpace(layout.StripComments(h.Text)))), nil
 	}
 
 	var out bytes.Buffer

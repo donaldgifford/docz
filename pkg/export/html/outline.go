@@ -71,8 +71,8 @@ func tabsOf(spans []section) []tab {
 
 // sectionLabel is the section's heading text, else its kind as words.
 func sectionLabel(s section) string {
-	if s.Heading != nil && strings.TrimSpace(stripComments(s.Heading.Text)) != "" {
-		return strings.TrimSpace(stripComments(s.Heading.Text))
+	if s.Heading != nil && strings.TrimSpace(layout.StripComments(s.Heading.Text)) != "" {
+		return strings.TrimSpace(layout.StripComments(s.Heading.Text))
 	}
 
 	if s.Kind == "" {
@@ -138,22 +138,4 @@ func firstHeading(headings []docparse.Heading, from, through int) *docparse.Head
 	}
 
 	return &headings[i]
-}
-
-// stripComments removes HTML comments from heading text, which keeps them:
-// a template's placeholder heading "Phase 1: <!-- Name -->" reads "Phase 1:".
-func stripComments(s string) string {
-	for {
-		i := strings.Index(s, "<!--")
-		if i < 0 {
-			return s
-		}
-
-		j := strings.Index(s[i:], "-->")
-		if j < 0 {
-			return s[:i]
-		}
-
-		s = s[:i] + s[i+j+3:]
-	}
 }

@@ -43,7 +43,7 @@ func (d *doc) panels() ([]panel, error) {
 
 		for i := 0; i < len(tb.Sections); i++ {
 			s := tb.Sections[i]
-			if i == 0 && s.Heading != nil && strings.EqualFold(strings.TrimSpace(stripComments(s.Heading.Text)), tb.Label) {
+			if i == 0 && s.Heading != nil && strings.EqualFold(strings.TrimSpace(layout.StripComments(s.Heading.Text)), tb.Label) {
 				d.skip[s.Heading.Line] = true
 				p.Anchor = s.Heading.Slug
 			}
@@ -114,7 +114,7 @@ func (d *doc) contents(tb tab, title string) []docparse.Heading {
 
 	for _, h := range in {
 		if h.Level == top {
-			h.Text = strings.TrimSpace(stripComments(h.Text))
+			h.Text = strings.TrimSpace(layout.StripComments(h.Text))
 			out = append(out, h)
 		}
 	}
@@ -150,7 +150,7 @@ func (d *doc) findSummary(skip map[int]bool) error {
 			}
 
 			if line > 0 {
-				d.summary = para
+				d.summary, d.summaryLine = para, line
 				skip[line] = true
 			}
 

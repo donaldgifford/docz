@@ -15,6 +15,7 @@ import (
 	"github.com/yuin/goldmark/util"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // nodeRenderer overrides the nodes a docz page treats differently from
@@ -295,7 +296,7 @@ func (nr *nodeRenderer) rawHTML(w util.BufWriter, src []byte, n ast.Node, enteri
 // isComment reports a fragment that is one or more comments and nothing
 // else.
 func isComment(raw string) bool {
-	return strings.HasPrefix(raw, "<!--") && strings.TrimSpace(stripComments(raw)) == ""
+	return strings.HasPrefix(raw, "<!--") && strings.TrimSpace(layout.StripComments(raw)) == ""
 }
 
 // alertMarker matches a GitHub alert's first line.
