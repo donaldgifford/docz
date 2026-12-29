@@ -9,8 +9,7 @@ import (
 func renderBody(t *testing.T, src string, opts *RenderOptions) (string, *doc) {
 	t.Helper()
 
-	body := blankFrontmatter([]byte("---\nid: X-0001\ntitle: T\n---\n" + src))
-	d := prepare(body, opts)
+	d := mustPrepare(t, []byte("---\nid: X-0001\ntitle: T\n---\n"+src), opts)
 
 	panels, err := d.panels()
 	if err != nil {
@@ -23,6 +22,18 @@ func renderBody(t *testing.T, src string, opts *RenderOptions) (string, *doc) {
 	}
 
 	return b.String(), d
+}
+
+// mustPrepare is prepare, failing t for a document it cannot lay out.
+func mustPrepare(t *testing.T, src []byte, opts *RenderOptions) *doc {
+	t.Helper()
+
+	d, err := prepare(src, opts)
+	if err != nil {
+		t.Fatalf("prepare: %v", err)
+	}
+
+	return d
 }
 
 func TestMarkdownNodes(t *testing.T) {

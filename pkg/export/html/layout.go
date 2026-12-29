@@ -60,7 +60,7 @@ type row struct {
 // tab it goes to, and how. Tabs appear in the order their first region
 // does, so the table carries no order of its own. A kind it does not list
 // gets a tab of its own named by its heading, laid out as text.
-var layout = map[string]row{
+var rows = map[string]row{
 	kindSummary:  {tabOverview, compText},
 	"overview":   {tabOverview, compText},
 	"objective":  {tabOverview, compText},
@@ -106,7 +106,7 @@ var layout = map[string]row{
 
 // rowFor is a kind's row, and false for a kind the table does not list.
 func rowFor(kind string) (row, bool) {
-	r, ok := layout[kind]
+	r, ok := rows[kind]
 
 	return r, ok
 }

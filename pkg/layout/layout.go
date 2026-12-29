@@ -21,6 +21,13 @@ type Layout struct {
 	Inferred bool `json:"inferred"`
 	// Problems lists what fell back to a text section.
 	Problems []Problem `json:"problems"`
+
+	// Headings and Regions are the document's, as Build read them: every
+	// heading docparse finds and every region, nested ones included. They
+	// are for a Go writer, which so reads the document once, and are not
+	// in the JSON.
+	Headings []docparse.Heading `json:"-"`
+	Regions  []docparse.Region  `json:"-"`
 }
 
 // Lines is a span of the source: 1-based, inclusive, the frontmatter's

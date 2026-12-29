@@ -273,7 +273,7 @@ page it writes does not change by one byte.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `render.go` calls `layout.Build` once per document and builds its
+- [x] `render.go` calls `layout.Build` once per document and builds its
   tabs from the model's sections and their regions, with the tab labels
   it keeps.
 - [ ] `components.go`, `facts.go`, and `questions.go` take structure

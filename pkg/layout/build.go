@@ -84,5 +84,7 @@ func build(src []byte, opts Options) (Layout, *builder, error) {
 		Sections: secs,
 		Inferred: inferred,
 		Problems: b.problems,
+		Headings: headings,
+		Regions:  regions,
 	}, b, nil
 }
