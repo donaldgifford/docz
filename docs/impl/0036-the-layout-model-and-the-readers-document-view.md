@@ -326,7 +326,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
 - [x] `internal/httpapi/layout.go`: the handler, computing the model per
   request from the stored markdown with the type's heading spec, sharing
   the lookup `fragment.go` uses. A hidden document is `getDoc`'s 404.
-- [ ] Register the route beside `…/html` and add it to the OpenAPI
+- [x] Register the route beside `…/html` and add it to the OpenAPI
   contract test.
 - [ ] Handler tests with the standard library's `testing`: a document of
   each type, a hidden one, an unknown type, and a document `Build`
