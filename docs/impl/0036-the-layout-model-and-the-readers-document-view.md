@@ -328,7 +328,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   the lookup `fragment.go` uses. A hidden document is `getDoc`'s 404.
 - [x] Register the route beside `…/html` and add it to the OpenAPI
   contract test.
-- [ ] Handler tests with the standard library's `testing`: a document of
+- [x] Handler tests with the standard library's `testing`: a document of
   each type, a hidden one, an unknown type, and a document `Build`
   refuses.
 - [ ] `cmd/inspect.go`: the `layout` field, by question 5's answer.
