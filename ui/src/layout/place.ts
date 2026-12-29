@@ -1,0 +1,72 @@
+import type {
+  DocumentLayout,
+  LayoutSection,
+} from "@/api/__generated__/docz-api.schemas";
+import type { RenderedBlock, TocEntry } from "@/markdown/processor";
+
+/*
+ * Where a rendered document's nodes go in its layout model (DESIGN-0032
+ * §4). docz-api's model says which lines each section holds; the site's
+ * own markdown render says which line each top-level node starts on.
+ * This module joins the two and has no React in it.
+ */
+
+/** One section of the model with the rendered nodes that fall in it. */
+export interface PlacedSection {
+  section: LayoutSection;
+  blocks: RenderedBlock[];
+  /**
+   * The section's own H2 is among its blocks and carries the section's
+   * id. When false (a document with no H2, text before the first one)
+   * the element around the section carries the id instead.
+   */
+  titled: boolean;
+}
+
+/**
+ * placeBlocks gives every block to the section whose lines hold its
+ * start line. Sections are in document order and do not overlap, so a
+ * block goes to the last section that starts at or before it: one that
+ * sits between two sections (a rule between phases) stays with the
+ * section above it, and one above the first section goes to the first.
+ * No block is dropped, and a section with none keeps its place.
+ */
+export function placeBlocks(
+  layout: DocumentLayout,
+  blocks: readonly RenderedBlock[],
+): PlacedSection[] {
+  const placed: PlacedSection[] = layout.sections.map((section) => ({
+    section,
+    blocks: [],
+    titled: section.headings[0]?.depth === 2,
+  }));
+  let at = 0;
+  for (const block of blocks) {
+    while (
+      at + 1 < placed.length &&
+      (placed[at + 1]?.section.lines.start ?? Infinity) <= block.line
+    ) {
+      at += 1;
+    }
+    placed[at]?.blocks.push(block);
+  }
+  return placed;
+}
+
+/**
+ * railEntries is "On this page" from the model: each section, and under
+ * it its headings one level down. A section's entry is its id, which is
+ * its H2's id when it has one.
+ */
+export function railEntries(layout: DocumentLayout): TocEntry[] {
+  return layout.sections.flatMap((section): TocEntry[] => [
+    { depth: 2, text: section.title, id: section.id },
+    ...section.headings
+      .filter((heading) => heading.depth === 3)
+      .map((heading): TocEntry => ({
+        depth: 3,
+        text: heading.text,
+        id: heading.id,
+      })),
+  ]);
+}

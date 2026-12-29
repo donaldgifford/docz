@@ -391,7 +391,7 @@ for now. This phase alone fixes the missing rail.
 - [x] The markdown pipeline renders a document with line stamps on
   outside the review mode (`preserveLines` and `data-line`), and returns
   its top-level nodes with their start lines.
-- [ ] `ui/src/layout/document-view.tsx`: assign each top-level node to a
+- [x] `ui/src/layout/document-view.tsx`: assign each top-level node to a
   section by start line, draw each section under its title, and return
   the content and the rail's entries.
 - [ ] Set every heading's id from the model's `headings[].id` by line,
