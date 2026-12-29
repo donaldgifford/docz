@@ -187,7 +187,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   in bounds, and do not overlap; ids are unique.
 - [x] Add `pkg/layout` to the consumer module's smoke test
   (`test/consumer`).
-- [ ] Amend DESIGN-0032 §2 and "API / Interface Changes" with the two
+- [x] Amend DESIGN-0032 §2 and "API / Interface Changes" with the two
   corrections above, and §5 and rollout step 3 with questions 2 and 3's
   answers: the reader is built from the design system's parts and ships
   in the `docz` look.
