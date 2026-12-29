@@ -398,7 +398,7 @@ for now. This phase alone fixes the missing rail.
   not from `rehype-slug`.
 - [x] A section whose component the view does not know, or whose facts
   do not match its nodes, is drawn as text.
-- [ ] `routes/doc.tsx`: fetch the document and its layout together, and
+- [x] `routes/doc.tsx`: fetch the document and its layout together, and
   hand `RepoFrame` a `TocList` built from the model: sections, and under
   each its headings one level down.
 - [ ] One header from the model's `header`: the id line, title, summary
