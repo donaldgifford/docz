@@ -510,7 +510,7 @@ old path moves to the new one.
 - [x] `doc-pane.xss.test.tsx` becomes the document view's: every payload
   in `xss-payloads.json`, as a document's markdown, through
   `DocumentView` with a model built for it.
-- [ ] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
+- [x] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
   `MermaidBlock`, and add a test that fails on another use.
 - [ ] Add the reader's document view, in each component's state, to
   `src/a11y/axe.test.tsx`.
