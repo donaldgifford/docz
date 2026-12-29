@@ -333,7 +333,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   refuses.
 - [x] `cmd/inspect.go`: the `layout` field, by question 5's answer.
   `inspect.schema.json` to `$version` 1.3, the field optional.
-- [ ] Regenerate the CLI contract fixtures, and the review page's
+- [x] Regenerate the CLI contract fixtures, and the review page's
   captured session (`just build && just ui gen-review-fixture`), which
   `cmd/review_fixture_test.go` holds.
 - [ ] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;

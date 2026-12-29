@@ -64,5 +64,66 @@
   ],
   "open_questions": [],
   "tasks": [],
-  "content": "---\nid: FW-0001\ntitle: \"Adopt the internal auth framework\"\nstatus: Active\nauthor: Parity Fixture\ncreated: 2026-03-04\n---\n\n\u003c!-- markdownlint-disable-file MD025 MD041 --\u003e\n\n# FW-0001: Adopt the internal auth framework\n\n\u003c!--toc:start--\u003e\n- [Summary](#summary)\n- [Owner](#owner)\n- [Adoption](#adoption)\n- [References](#references)\n\u003c!--toc:end--\u003e\n\n## Summary\n\n\u003c!-- What the framework is and which problem it covers --\u003e\n\n## Owner\n\n\u003c!-- Team or person accountable for the framework --\u003e\n\n## Adoption\n\n\u003c!-- Which services use it today, and what adopting it costs --\u003e\n\n\u003c!--docz:references:start--\u003e\n## References\n\n\u003c!-- Links to the upstream project, internal guides, related decisions --\u003e\n\u003c!--docz:references:end--\u003e\n"
+  "content": "---\nid: FW-0001\ntitle: \"Adopt the internal auth framework\"\nstatus: Active\nauthor: Parity Fixture\ncreated: 2026-03-04\n---\n\n\u003c!-- markdownlint-disable-file MD025 MD041 --\u003e\n\n# FW-0001: Adopt the internal auth framework\n\n\u003c!--toc:start--\u003e\n- [Summary](#summary)\n- [Owner](#owner)\n- [Adoption](#adoption)\n- [References](#references)\n\u003c!--toc:end--\u003e\n\n## Summary\n\n\u003c!-- What the framework is and which problem it covers --\u003e\n\n## Owner\n\n\u003c!-- Team or person accountable for the framework --\u003e\n\n## Adoption\n\n\u003c!-- Which services use it today, and what adopting it costs --\u003e\n\n\u003c!--docz:references:start--\u003e\n## References\n\n\u003c!-- Links to the upstream project, internal guides, related decisions --\u003e\n\u003c!--docz:references:end--\u003e\n",
+  "layout": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "fixture · frameworks",
+      "title": "Adopt the internal auth framework",
+      "id": "FW-0001",
+      "status": "Active",
+      "author": "Parity Fixture",
+      "created": "2026-03-04"
+    },
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Summary",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 20,
+          "end": 35
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 20,
+              "end": 35
+            },
+            "body": 33
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Summary",
+            "id": "summary",
+            "line": 20
+          },
+          {
+            "depth": 2,
+            "text": "Owner",
+            "id": "owner",
+            "line": 24
+          },
+          {
+            "depth": 2,
+            "text": "Adoption",
+            "id": "adoption",
+            "line": 28
+          },
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 33
+          }
+        ]
+      }
+    ],
+    "inferred": false,
+    "problems": []
+  }
 }
