@@ -464,7 +464,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] `checklist` and `last-verified`.
 - [x] Every component keeps the nodes it places, with their `data-line`,
   and never re-renders or copies their text.
-- [ ] No count in the rail (question 4): each section shows its own,
+- [x] No count in the rail (question 4): each section shows its own,
   and an issue on the design system asks for a trailing slot on an
   outline item.
 - [ ] The widgets and mermaid diagrams inside a component still draw.

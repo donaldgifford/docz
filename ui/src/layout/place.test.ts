@@ -119,6 +119,17 @@ describe("placeBlocks", () => {
 });
 
 describe("railEntries", () => {
+  it("carries no count: a section shows its own (IMPL-0036 question 4)", () => {
+    const counted = section("phases", 1, 20);
+    counted.count = { done: 3, total: 9 };
+    // The entry is the section's title and nothing else, so the number
+    // is never part of the link's name. design-system#72 asks for a
+    // trailing slot on an outline item.
+    expect(railEntries(layoutOf([counted]))).toEqual([
+      { depth: 2, text: counted.title, id: "phases" },
+    ]);
+  });
+
   it("lists each section and its headings one level down", () => {
     const entries = railEntries(
       layoutOf([
