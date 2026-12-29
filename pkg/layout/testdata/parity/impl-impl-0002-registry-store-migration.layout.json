@@ -177,7 +177,184 @@
           "id": "success-criteria-2",
           "line": 158
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "0",
+              "title": "Schema and migrations",
+              "line": 77,
+              "lines": {
+                "start": 69,
+                "end": 108
+              },
+              "done": 4,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "0.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 96,
+                    "end": 96
+                  }
+                },
+                {
+                  "id": "0.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 97,
+                    "end": 97
+                  }
+                },
+                {
+                  "id": "0.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 98,
+                    "end": 98
+                  }
+                },
+                {
+                  "id": "0.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 99,
+                    "end": 99
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 94,
+                  "end": 99
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 103,
+                  "end": 107
+                }
+              ]
+            },
+            {
+              "token": "1",
+              "title": "Dual write",
+              "line": 114,
+              "lines": {
+                "start": 114,
+                "end": 137
+              },
+              "done": 2,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 123,
+                    "end": 123
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 124,
+                    "end": 124
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 125,
+                    "end": 125
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 127,
+                    "end": 128
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 121,
+                  "end": 128
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 132,
+                  "end": 136
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Cut over and delete the file path",
+              "line": 143,
+              "lines": {
+                "start": 143,
+                "end": 163
+              },
+              "done": 0,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 151,
+                    "end": 151
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 152,
+                    "end": 152
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 153,
+                    "end": 153
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 154,
+                    "end": 154
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 149,
+                  "end": 154
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 158,
+                  "end": 162
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "file-changes",

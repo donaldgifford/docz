@@ -85,7 +85,46 @@
           "id": "success-criteria",
           "line": 29
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "A",
+              "title": "One",
+              "line": 20,
+              "lines": {
+                "start": 17,
+                "end": 32
+              },
+              "done": 0,
+              "total": 1,
+              "tasks": [
+                {
+                  "id": "A.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 25,
+                    "end": 25
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 23,
+                  "end": 25
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 29,
+                  "end": 31
+                }
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "inferred": false,

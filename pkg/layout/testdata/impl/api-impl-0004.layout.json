@@ -365,7 +365,532 @@
           "id": "success-criteria-6",
           "line": 906
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Repo plumbing quick fixes",
+              "line": 303,
+              "lines": {
+                "start": 295,
+                "end": 399
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 311,
+                    "end": 324
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 325,
+                    "end": 326
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 339,
+                    "end": 340
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 353,
+                    "end": 355
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 356,
+                    "end": 356
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 309,
+                  "end": 388
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 392,
+                  "end": 398
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Chart core — helpers, deployment, values",
+              "line": 405,
+              "lines": {
+                "start": 405,
+                "end": 517
+              },
+              "done": 10,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 414,
+                    "end": 418
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 419,
+                    "end": 427
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 428,
+                    "end": 456
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 457,
+                    "end": 475
+                  }
+                },
+                {
+                  "id": "2.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 476,
+                    "end": 481
+                  }
+                },
+                {
+                  "id": "2.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 482,
+                    "end": 483
+                  }
+                },
+                {
+                  "id": "2.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 484,
+                    "end": 489
+                  }
+                },
+                {
+                  "id": "2.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 490,
+                    "end": 491
+                  }
+                },
+                {
+                  "id": "2.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 492,
+                    "end": 496
+                  }
+                },
+                {
+                  "id": "2.10",
+                  "state": "done",
+                  "lines": {
+                    "start": 497,
+                    "end": 502
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 412,
+                  "end": 502
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 506,
+                  "end": 516
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "Backing services — store/queue rewire + Meilisearch",
+              "line": 523,
+              "lines": {
+                "start": 523,
+                "end": 592
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 531,
+                    "end": 537
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 538,
+                    "end": 541
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 542,
+                    "end": 550
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 564,
+                    "end": 568
+                  }
+                },
+                {
+                  "id": "3.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 569,
+                    "end": 569
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 529,
+                  "end": 580
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 584,
+                  "end": 591
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "Chart observability, tests, and docs",
+              "line": 598,
+              "lines": {
+                "start": 598,
+                "end": 669
+              },
+              "done": 6,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 606,
+                    "end": 608
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 609,
+                    "end": 611
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 625,
+                    "end": 639
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 640,
+                    "end": 645
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 646,
+                    "end": 653
+                  }
+                },
+                {
+                  "id": "4.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 654,
+                    "end": 657
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 604,
+                  "end": 657
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 661,
+                  "end": 668
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "CI and release consolidation",
+              "line": 675,
+              "lines": {
+                "start": 675,
+                "end": 726
+              },
+              "done": 4,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 683,
+                    "end": 689
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 697,
+                    "end": 703
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 704,
+                    "end": 709
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 710,
+                    "end": 713
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 681,
+                  "end": 713
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 717,
+                  "end": 725
+                }
+              ]
+            },
+            {
+              "token": "6",
+              "title": "Local monitoring stack",
+              "line": 732,
+              "lines": {
+                "start": 732,
+                "end": 850
+              },
+              "done": 9,
+              "total": 9,
+              "tasks": [
+                {
+                  "id": "6.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 740,
+                    "end": 740
+                  }
+                },
+                {
+                  "id": "6.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 741,
+                    "end": 756
+                  }
+                },
+                {
+                  "id": "6.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 757,
+                    "end": 759
+                  }
+                },
+                {
+                  "id": "6.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 760,
+                    "end": 762
+                  }
+                },
+                {
+                  "id": "6.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 763,
+                    "end": 773
+                  }
+                },
+                {
+                  "id": "6.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 774,
+                    "end": 789
+                  }
+                },
+                {
+                  "id": "6.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 790,
+                    "end": 806
+                  }
+                },
+                {
+                  "id": "6.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 807,
+                    "end": 824
+                  }
+                },
+                {
+                  "id": "6.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 825,
+                    "end": 834
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 738,
+                  "end": 834
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 838,
+                  "end": 849
+                }
+              ]
+            },
+            {
+              "token": "7",
+              "title": "contrib/ rewrite",
+              "line": 856,
+              "lines": {
+                "start": 856,
+                "end": 912
+              },
+              "done": 4,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "7.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 863,
+                    "end": 873
+                  }
+                },
+                {
+                  "id": "7.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 874,
+                    "end": 883
+                  }
+                },
+                {
+                  "id": "7.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 884,
+                    "end": 893
+                  }
+                },
+                {
+                  "id": "7.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 897,
+                    "end": 902
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 861,
+                  "end": 902
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 906,
+                  "end": 911
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "testing-plan",

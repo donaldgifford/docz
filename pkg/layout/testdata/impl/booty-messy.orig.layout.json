@@ -67,7 +67,27 @@
           "id": "phase-a-untidy",
           "line": 15
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "A",
+              "title": "Untidy",
+              "line": 15,
+              "lines": {
+                "start": 15,
+                "end": 26
+              },
+              "done": 0,
+              "total": 0,
+              "tasks": [],
+              "task_lists": [],
+              "criteria": []
+            }
+          ]
+        }
+      }
     }
   ],
   "inferred": true,

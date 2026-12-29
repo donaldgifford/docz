@@ -61,6 +61,10 @@ func Build(src []byte, opts Options) (Layout, error) {
 	regions, inferred := kinds.ResolveRegions(body, opts.Spec)
 
 	spans := cut(lines, regions, headings)
+	secs := sections(group(spans, headings), headings)
+
+	b := &builder{src: src, body: body, lines: lines, headings: headings, regions: regions, problems: []Problem{}}
+	b.facts(secs)
 
 	return Layout{
 		SchemaVersion: SchemaVersion,
@@ -70,8 +74,8 @@ func Build(src []byte, opts Options) (Layout, error) {
 			Author: fm.Author, Created: fm.Created,
 			Summary: summary(lines, spans),
 		},
-		Sections: sections(group(spans, headings), headings),
+		Sections: secs,
 		Inferred: inferred,
-		Problems: []Problem{},
+		Problems: b.problems,
 	}, nil
 }

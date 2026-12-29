@@ -177,7 +177,168 @@
           "id": "success-criteria-2",
           "line": 127
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "",
+              "line": 66,
+              "lines": {
+                "start": 58,
+                "end": 84
+              },
+              "done": 0,
+              "total": 3,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 74,
+                    "end": 74
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 75,
+                    "end": 75
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 76,
+                    "end": 76
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 72,
+                  "end": 76
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 80,
+                  "end": 83
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "",
+              "line": 90,
+              "lines": {
+                "start": 90,
+                "end": 107
+              },
+              "done": 0,
+              "total": 3,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 97,
+                    "end": 97
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 98,
+                    "end": 98
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 99,
+                    "end": 99
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 95,
+                  "end": 99
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 103,
+                  "end": 106
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "",
+              "line": 113,
+              "lines": {
+                "start": 113,
+                "end": 132
+              },
+              "done": 0,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 120,
+                    "end": 120
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 121,
+                    "end": 121
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 122,
+                    "end": 122
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 123,
+                    "end": 123
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 118,
+                  "end": 123
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 127,
+                  "end": 131
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "file-changes",

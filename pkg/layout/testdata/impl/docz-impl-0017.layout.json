@@ -229,7 +229,514 @@
           "id": "success-criteria-4",
           "line": 489
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "docwrite.SetUpdated",
+              "line": 113,
+              "lines": {
+                "start": 102,
+                "end": 192
+              },
+              "done": 0,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 122,
+                    "end": 125
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 126,
+                    "end": 133
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 134,
+                    "end": 136
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 137,
+                    "end": 143
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 144,
+                    "end": 152
+                  }
+                },
+                {
+                  "id": "1.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 153,
+                    "end": 160
+                  }
+                },
+                {
+                  "id": "1.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 161,
+                    "end": 166
+                  }
+                },
+                {
+                  "id": "1.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 167,
+                    "end": 173
+                  }
+                },
+                {
+                  "id": "1.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 174,
+                    "end": 176
+                  }
+                },
+                {
+                  "id": "1.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 177,
+                    "end": 177
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 120,
+                  "end": 177
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 181,
+                  "end": 191
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "read side and the updated: config block",
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 253
+              },
+              "done": 0,
+              "total": 7,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 207,
+                    "end": 211
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 212,
+                    "end": 216
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 217,
+                    "end": 222
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 223,
+                    "end": 225
+                  }
+                },
+                {
+                  "id": "2.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 226,
+                    "end": 233
+                  }
+                },
+                {
+                  "id": "2.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 234,
+                    "end": 237
+                  }
+                },
+                {
+                  "id": "2.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 238,
+                    "end": 239
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 205,
+                  "end": 239
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 243,
+                  "end": 252
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "git resolver and the stream parser",
+              "line": 259,
+              "lines": {
+                "start": 259,
+                "end": 346
+              },
+              "done": 0,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 269,
+                    "end": 271
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 272,
+                    "end": 281
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 282,
+                    "end": 289
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 290,
+                    "end": 294
+                  }
+                },
+                {
+                  "id": "3.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 295,
+                    "end": 305
+                  }
+                },
+                {
+                  "id": "3.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 306,
+                    "end": 310
+                  }
+                },
+                {
+                  "id": "3.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 311,
+                    "end": 317
+                  }
+                },
+                {
+                  "id": "3.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 318,
+                    "end": 329
+                  }
+                },
+                {
+                  "id": "3.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 330,
+                    "end": 331
+                  }
+                },
+                {
+                  "id": "3.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 332,
+                    "end": 332
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 267,
+                  "end": 332
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 336,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "CLI integration",
+              "line": 352,
+              "lines": {
+                "start": 352,
+                "end": 430
+              },
+              "done": 0,
+              "total": 11,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 360,
+                    "end": 365
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 366,
+                    "end": 377
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 378,
+                    "end": 383
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 384,
+                    "end": 387
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 388,
+                    "end": 392
+                  }
+                },
+                {
+                  "id": "4.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 393,
+                    "end": 395
+                  }
+                },
+                {
+                  "id": "4.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 396,
+                    "end": 401
+                  }
+                },
+                {
+                  "id": "4.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 402,
+                    "end": 405
+                  }
+                },
+                {
+                  "id": "4.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 406,
+                    "end": 410
+                  }
+                },
+                {
+                  "id": "4.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 411,
+                    "end": 414
+                  }
+                },
+                {
+                  "id": "4.11",
+                  "state": "open",
+                  "lines": {
+                    "start": 415,
+                    "end": 416
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 358,
+                  "end": 416
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 420,
+                  "end": 429
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "living docs, consumer contract, release, dogfood",
+              "line": 436,
+              "lines": {
+                "start": 436,
+                "end": 498
+              },
+              "done": 0,
+              "total": 9,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 443,
+                    "end": 450
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 451,
+                    "end": 454
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 455,
+                    "end": 456
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 457,
+                    "end": 464
+                  }
+                },
+                {
+                  "id": "5.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 465,
+                    "end": 469
+                  }
+                },
+                {
+                  "id": "5.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 470,
+                    "end": 473
+                  }
+                },
+                {
+                  "id": "5.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 474,
+                    "end": 481
+                  }
+                },
+                {
+                  "id": "5.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 482,
+                    "end": 484
+                  }
+                },
+                {
+                  "id": "5.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 485,
+                    "end": 485
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 441,
+                  "end": 485
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 489,
+                  "end": 497
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "file-changes",

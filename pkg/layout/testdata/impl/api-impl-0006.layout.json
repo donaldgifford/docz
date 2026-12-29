@@ -255,7 +255,420 @@
           "id": "success-criteria-5",
           "line": 485
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Queue failure visibility — ErrorHandler, Logger, comment fix",
+              "line": 99,
+              "lines": {
+                "start": 96,
+                "end": 158
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 107,
+                    "end": 111
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 112,
+                    "end": 116
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 117,
+                    "end": 119
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 120,
+                    "end": 122
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 123,
+                    "end": 126
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 105,
+                  "end": 126
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 130,
+                  "end": 157
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Queue self-heal — un-swallow the archived-task conflict",
+              "line": 162,
+              "lines": {
+                "start": 162,
+                "end": 218
+              },
+              "done": 4,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 169,
+                    "end": 170
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 171,
+                    "end": 179
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 180,
+                    "end": 181
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 182,
+                    "end": 186
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 167,
+                  "end": 186
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 190,
+                  "end": 217
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "Boot-time GitHub App credential self-check",
+              "line": 222,
+              "lines": {
+                "start": 222,
+                "end": 274
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 229,
+                    "end": 232
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 233,
+                    "end": 238
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 239,
+                    "end": 240
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 241,
+                    "end": 243
+                  }
+                },
+                {
+                  "id": "3.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 244,
+                    "end": 250
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 227,
+                  "end": 250
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 254,
+                  "end": 273
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "The four mute HTTP sinks",
+              "line": 278,
+              "lines": {
+                "start": 278,
+                "end": 345
+              },
+              "done": 6,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 285,
+                    "end": 287
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 288,
+                    "end": 292
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 293,
+                    "end": 296
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 297,
+                    "end": 302
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 303,
+                    "end": 307
+                  }
+                },
+                {
+                  "id": "4.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 308,
+                    "end": 310
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 283,
+                  "end": 310
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 314,
+                  "end": 344
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "AUTH_PROVIDERS=none — first-setup no-auth mode",
+              "line": 349,
+              "lines": {
+                "start": 349,
+                "end": 441
+              },
+              "done": 6,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 357,
+                    "end": 362
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 363,
+                    "end": 371
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 372,
+                    "end": 375
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 376,
+                    "end": 381
+                  }
+                },
+                {
+                  "id": "5.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 382,
+                    "end": 385
+                  }
+                },
+                {
+                  "id": "5.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 386,
+                    "end": 388
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 355,
+                  "end": 388
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 392,
+                  "end": 440
+                }
+              ]
+            },
+            {
+              "token": "6",
+              "title": "Deliberate-failure verification, deploy, close-out",
+              "line": 445,
+              "lines": {
+                "start": 445,
+                "end": 602
+              },
+              "done": 5,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "6.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 454,
+                    "end": 459
+                  }
+                },
+                {
+                  "id": "6.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 460,
+                    "end": 462
+                  }
+                },
+                {
+                  "id": "6.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 463,
+                    "end": 465
+                  }
+                },
+                {
+                  "id": "6.4",
+                  "state": "deferred",
+                  "note": "blocked, no cluster available — redeploy the new image + chart; re-trigger the INV-0007 failing repo; close INV-0007 OQ-1 from the logs — record the actual root cause in INV-0007 (edit the OQ, note \"answered via the Phase 6 deploy\"). Confirmed blocked on 2026-08-26, not assumed: no reachable cluster context (only the unreachable homelab ones) and no AWS credentials, and the operator confirmed there is no cluster to use at present. INV-0007's runbook path — reading the archived task straight out of Valkey — needs the same access, so OQ-1 cannot be answered by any route until a cluster exists. Nothing in the branch depends on this; it is the last verification step, not a prerequisite.",
+                  "lines": {
+                    "start": 466,
+                    "end": 475
+                  }
+                },
+                {
+                  "id": "6.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 476,
+                    "end": 478
+                  }
+                },
+                {
+                  "id": "6.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 479,
+                    "end": 481
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 452,
+                  "end": 481
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 485,
+                  "end": 601
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "file-changes",

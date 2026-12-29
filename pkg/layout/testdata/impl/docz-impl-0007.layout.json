@@ -223,7 +223,349 @@
           "id": "success-criteria-3",
           "line": 328
         }
-      ]
+      ],
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Baseline benchmarks",
+              "line": 86,
+              "lines": {
+                "start": 81,
+                "end": 126
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 94,
+                    "end": 95
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 96,
+                    "end": 97
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 98,
+                    "end": 100
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 101,
+                    "end": 101
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 102,
+                    "end": 105
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 92,
+                  "end": 117
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 121,
+                  "end": 125
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Cache bytes on DocEntry",
+              "line": 132,
+              "lines": {
+                "start": 132,
+                "end": 152
+              },
+              "done": 6,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 140,
+                    "end": 141
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 142,
+                    "end": 143
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 144,
+                    "end": 145
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 146,
+                    "end": 147
+                  }
+                },
+                {
+                  "id": "2.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 148,
+                    "end": 149
+                  }
+                },
+                {
+                  "id": "2.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 150,
+                    "end": 151
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 138,
+                  "end": 151
+                }
+              ],
+              "criteria": []
+            },
+            {
+              "token": "3",
+              "title": "Refactor updateToCs to use cached bytes",
+              "line": 158,
+              "lines": {
+                "start": 158,
+                "end": 203
+              },
+              "done": 4,
+              "total": 4,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 166,
+                    "end": 167
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 168,
+                    "end": 169
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 170,
+                    "end": 171
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 172,
+                    "end": 173
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 164,
+                  "end": 189
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 193,
+                  "end": 202
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "Change UpdateToC API to return []Heading",
+              "line": 209,
+              "lines": {
+                "start": 209,
+                "end": 266
+              },
+              "done": 5,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 217,
+                    "end": 218
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 219,
+                    "end": 221
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 222,
+                    "end": 224
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 225,
+                    "end": 227
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 228,
+                    "end": 231
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 215,
+                  "end": 251
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 255,
+                  "end": 265
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "Verify and ship",
+              "line": 272,
+              "lines": {
+                "start": 272,
+                "end": 333
+              },
+              "done": 7,
+              "total": 7,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 277,
+                    "end": 277
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 278,
+                    "end": 281
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 282,
+                    "end": 282
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 283,
+                    "end": 284
+                  }
+                },
+                {
+                  "id": "5.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 285,
+                    "end": 287
+                  }
+                },
+                {
+                  "id": "5.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 288,
+                    "end": 288
+                  }
+                },
+                {
+                  "id": "5.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 289,
+                    "end": 290
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 275,
+                  "end": 324
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 328,
+                  "end": 332
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "file-changes",

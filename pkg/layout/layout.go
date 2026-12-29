@@ -105,4 +105,7 @@ type Problem struct {
 	Message string `json:"message"`
 	// Line is where, or 0 when the problem has no one line.
 	Line int `json:"line"`
+
+	// Err is the error behind the message, for a Go caller to match.
+	Err error `json:"-"`
 }

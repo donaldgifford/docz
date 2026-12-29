@@ -223,7 +223,7 @@ kind. Facts carry structure, state, and lines, and never content.
   in the schema: `phases`, `questions`, `scope`, `cards`, `decision`,
   `consequences`, `alternatives`, `risks`, `criteria`, `checklist`,
   `findings`, `verdict`, `procedures`, `scenarios`, `last-verified`.
-- [ ] `phases`: per phase its token, title, heading line, done and total
+- [x] `phases`: per phase its token, title, heading line, done and total
   counts, and tasks; per task its state, its skipped or deferred note,
   and its line range; the criteria region's lines. From `pkg/impl`, as
   `facts.go`'s `phase` and `phaseProgress` read it.
