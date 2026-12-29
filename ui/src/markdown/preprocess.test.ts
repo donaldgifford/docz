@@ -42,6 +42,33 @@ describe("preprocessDoczMarkdown", () => {
     expect(preprocessDoczMarkdown(raw)).toBe("# Title\n\n\nBody text.");
   });
 
+  it("leaves a marker quoted in prose or shown in a code block", () => {
+    const raw = [
+      "<!--toc:start-->",
+      "- [Section](#section)",
+      "<!--toc:end-->",
+      "",
+      "Does it rewrite the `<!--toc:start-->` /",
+      "`<!--toc:end-->` fence? See:",
+      "",
+      "```",
+      "<!--toc:start-->",
+      "- stale",
+      "<!--toc:end-->",
+      "```",
+      "",
+      "## Section",
+    ].join("\n");
+
+    const out = preprocessDoczMarkdown(raw, { preserveLines: true });
+    expect(out.split("\n")).toEqual(["", "", "", ...raw.split("\n").slice(3)]);
+  });
+
+  it("keeps a document that only talks about the markers whole", () => {
+    const raw = "The `<!--toc:start-->` marker opens it.\n\n## Section\n";
+    expect(preprocessDoczMarkdown(raw)).toBe(raw);
+  });
+
   it("strips frontmatter and toc together (real docz shape)", () => {
     const raw = [
       "---",

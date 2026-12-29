@@ -11,10 +11,34 @@
 // break from being swallowed when no closing fence exists.
 const FRONTMATTER_RE = /^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/;
 
-// docz ToC markers, including everything between them. Global: docz
-// writes one block, but stray extras shouldn't survive either.
-const TOC_BLOCK_RE =
-  /[ \t]*<!--toc:start-->[\s\S]*?<!--toc:end-->[ \t]*\r?\n?/g;
+// docz's ToC block: the first line that is the start marker and nothing
+// else, through the next line that is the end marker. docz writes one
+// block, each marker on a line of its own, and finds it the same way
+// (pkg/doczcore/toc), so a marker quoted in a sentence or shown in a
+// code block is text: a document ABOUT the ToC (docz's own INV-0009)
+// names the markers in prose, and matching those cut a hundred lines
+// out of it. Found by walking lines, so it is linear in the document.
+const TOC_START = "<!--toc:start-->";
+const TOC_END = "<!--toc:end-->";
+
+function tocBlock(raw: string): { from: number; to: number } | undefined {
+  let from: number | undefined;
+  let at = 0;
+  while (at < raw.length) {
+    const newline = raw.indexOf("\n", at);
+    const next = newline === -1 ? raw.length : newline + 1;
+    const line = raw.slice(at, next).trim();
+    if (from === undefined) {
+      if (line === TOC_START) {
+        from = at;
+      }
+    } else if (line === TOC_END) {
+      return { from, to: next };
+    }
+    at = next;
+  }
+  return undefined;
+}
 
 // The first ATX h1 when it's the document's opening content — the
 // reader header already renders the structured title, so keeping the
@@ -50,7 +74,14 @@ export function preprocessDoczMarkdown(
   options: PreprocessOptions = {},
 ): string {
   const cut = options.preserveLines === true ? blankLines : () => "";
-  let out = raw.replace(FRONTMATTER_RE, cut).replace(TOC_BLOCK_RE, cut);
+  let out = raw.replace(FRONTMATTER_RE, cut);
+  const toc = tocBlock(out);
+  if (toc !== undefined) {
+    out =
+      out.slice(0, toc.from) +
+      cut(out.slice(toc.from, toc.to)) +
+      out.slice(toc.to);
+  }
   if (options.stripLeadingH1 === true) {
     out = out.replace(LEADING_H1_RE, (match, lead: string) =>
       options.preserveLines === true
