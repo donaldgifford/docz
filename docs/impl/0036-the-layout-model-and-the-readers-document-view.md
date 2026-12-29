@@ -244,7 +244,7 @@ kind. Facts carry structure, state, and lines, and never content.
   it.
 - [x] Regenerate the goldens and extend `FuzzBuild`: every line range in
   facts lies inside its section.
-- [ ] A test per component over a small document written for it, beside
+- [x] A test per component over a small document written for it, beside
   the corpus goldens.
 
 <!--docz:tasks:end-->
