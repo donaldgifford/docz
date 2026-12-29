@@ -336,7 +336,7 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
 - [x] Regenerate the CLI contract fixtures, and the review page's
   captured session (`just build && just ui gen-review-fixture`), which
   `cmd/review_fixture_test.go` holds.
-- [ ] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;
+- [x] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;
   add the case to its tests.
 - [ ] Check the MCP server: `get_doc` is unchanged, and no tool gains
   the model in this plan.

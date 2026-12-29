@@ -60,6 +60,27 @@ describe("parse functions", () => {
     expect(() => parseInspect(JSON.stringify(value))).not.toThrow();
   });
 
+  it("accepts an inspect with a layout and one without", () => {
+    const value = JSON.parse(fixture("inspect-design.json")) as Record<
+      string,
+      unknown
+    >;
+    expect(value.layout).toBeDefined();
+    expect(() => parseInspect(JSON.stringify(value))).not.toThrow();
+    // A docz older than 2.10 prints no layout; the page still reads it.
+    delete value.layout;
+    expect(() => parseInspect(JSON.stringify(value))).not.toThrow();
+  });
+
+  it("refuses a layout of the wrong shape", () => {
+    const value = JSON.parse(fixture("inspect-design.json")) as Record<
+      string,
+      unknown
+    >;
+    value.layout = { sections: "none" };
+    expect(() => parseInspect(JSON.stringify(value))).toThrow(ContractError);
+  });
+
   it("refuses a missing required field", () => {
     const value = JSON.parse(fixture("inspect-design.json")) as Record<
       string,
