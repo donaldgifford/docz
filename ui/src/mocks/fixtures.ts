@@ -35,11 +35,16 @@ import { resolveDocType } from "@/lib/docTypes";
 // (internal/httpapi TestUIFragmentFixtures, regenerated with -update), so
 // the reader embeds exactly what the server would send (IMPL-0032).
 import fragments from "./__generated__/fragments.json";
+// And each one's layout model, by docz-api's own builder
+// (TestUILayoutFixtures, the same -update), which is what the reader
+// draws a document from (IMPL-0036 Phase 5).
+import layouts from "./__generated__/layouts.json";
 
 import type {
   DocType,
   Document,
   DocumentHtml,
+  DocumentLayout,
   Page,
   RepoDetail,
   RepoSummary,
@@ -168,6 +173,15 @@ const DEMO_TYPES: Record<string, DocType[]> = {
 export const DEMO_FRAGMENTS: Readonly<
   Record<string, DocumentHtml | undefined>
 > = fragments;
+
+/**
+ * The demo documents' layout models, keyed `owner/name/DOC-ID`. The JSON
+ * is docz-api's own output; the cast is because a JSON import widens the
+ * model's string unions and its `schema_version` to their base types.
+ */
+export const DEMO_LAYOUTS = layouts as unknown as Readonly<
+  Record<string, DocumentLayout | undefined>
+>;
 
 export const DEMO_DOCS: Document[] = [
   makeDoc({
@@ -563,6 +577,29 @@ export const demoOrgHandlers = [
         return HttpResponse.json({ error: "doc not found" }, { status: 404 });
       }
       return HttpResponse.json(fragment);
+    },
+  ),
+  http.get(
+    "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout",
+    ({ params }) => {
+      const key = repoKey(str(params.owner), str(params.name));
+      const types = DEMO_TYPES[key];
+      if (types === undefined) {
+        return undefined;
+      }
+      const docType = resolveDocType(types, str(params.type));
+      const doc = DEMO_DOCS.find(
+        (candidate) =>
+          candidate.repo === key &&
+          candidate.type === docType?.name &&
+          candidate.doc_id.toLowerCase() === str(params.docId).toLowerCase(),
+      );
+      const layout =
+        doc === undefined ? undefined : DEMO_LAYOUTS[`${key}/${doc.doc_id}`];
+      if (layout === undefined) {
+        return HttpResponse.json({ error: "doc not found" }, { status: 404 });
+      }
+      return HttpResponse.json(layout);
     },
   ),
   http.get(

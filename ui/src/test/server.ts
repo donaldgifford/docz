@@ -15,6 +15,19 @@ export const server = setupServer(...demoOrgHandlers, ...getDoczApiMock());
  * test reaches the reader's own markdown render, the fallback for a
  * fragment that does not load (DESIGN-0026 §7).
  */
+/**
+ * failDocLayouts makes every document's layout model a 500, so a test
+ * reaches the reader's flat render, the fallback for a layout that does
+ * not load (IMPL-0036 Phase 5).
+ */
+export function failDocLayouts(): void {
+  server.use(
+    http.get("*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout", () =>
+      HttpResponse.json({ error: "boom" }, { status: 500 }),
+    ),
+  );
+}
+
 export function failDocFragments(): void {
   server.use(
     http.get("*/api/v1/repos/:owner/:name/types/:type/docs/:docId/html", () =>

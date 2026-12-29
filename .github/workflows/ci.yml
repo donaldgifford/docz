@@ -54,6 +54,7 @@ jobs:
               - 'ui/src/mocks/content/**'
               - 'ui/src/mocks/__generated__/fragments.json'
               - 'ui/src/mocks/__generated__/hostile-fragments.json'
+              - 'ui/src/mocks/__generated__/layouts.json'
               # pkg/theme and pkg/export/html hold charcoal.css and the
               # vendored mermaid to the versions this lockfile pins, so a
               # pull request that only bumps one has to run them.

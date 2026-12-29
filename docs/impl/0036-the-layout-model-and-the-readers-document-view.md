@@ -384,7 +384,7 @@ for now. This phase alone fixes the missing rail.
 - [x] The site draws every document surface in `docz`. `DOCZ_THEME` is
   still read and checked, changes nothing, and the server logs one line
   saying so at startup.
-- [ ] Generate the model's TypeScript types from the spec with orval,
+- [x] Generate the model's TypeScript types from the spec with orval,
   and add a demo `layout` handler to the MSW fixtures, fed by generated
   JSON from a Go test with `-update`, as the fragment fixtures are
   today.

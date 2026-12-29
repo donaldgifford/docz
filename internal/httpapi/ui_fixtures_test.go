@@ -10,9 +10,10 @@ import (
 
 	"github.com/donaldgifford/docz/v2/internal/store"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
-var update = flag.Bool("update", false, "regenerate ui/src/mocks/__generated__/fragments.json")
+var update = flag.Bool("update", false, "regenerate the fixtures under ui/src/mocks/__generated__")
 
 // uiFixture is one of docz-site's MSW demo documents
 // (ui/src/mocks/fixtures.ts DEMO_DOCS): its repository, type, path, and
@@ -100,6 +101,65 @@ func TestUIFragmentFixtures(t *testing.T) {
 
 	if !bytes.Equal(got, want) {
 		t.Errorf("%s is stale; run go test ./internal/httpapi/ -run TestUIFragmentFixtures -update", golden)
+	}
+}
+
+// TestUILayoutFixtures lays out docz-site's demo documents through the
+// handler's own buildLayout into the JSON its MSW mode serves for
+// getDocLayout, so the site's dev, unit, and e2e runs draw from exactly
+// the model docz-api would send (IMPL-0036 Phase 5). Regenerate with
+// go test -update.
+func TestUILayoutFixtures(t *testing.T) {
+	t.Parallel()
+
+	content := filepath.Join("..", "..", "ui", "src", "mocks", "content")
+	out := make(map[string]layout.Layout, len(uiFixtures))
+
+	for _, f := range uiFixtures {
+		raw, err := os.ReadFile(filepath.Join(content, f.file))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		fm, err := document.ParseFrontmatter(raw)
+		if err != nil {
+			t.Fatalf("%s: %v", f.file, err)
+		}
+
+		repo := &store.Repo{Owner: "donaldgifford", Name: f.repo, DocsDir: "docs"}
+		doc := &store.Document{Type: f.typ, DocID: fm.ID, Path: f.path, RawMd: string(raw)}
+
+		model, err := buildLayout(repo, doc)
+		if err != nil {
+			t.Fatalf("%s: %v", f.file, err)
+		}
+
+		out["donaldgifford/"+f.repo+"/"+fm.ID] = model
+	}
+
+	got, err := json.MarshalIndent(out, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got = append(got, '\n')
+	golden := filepath.Join("..", "..", "ui", "src", "mocks", "__generated__", "layouts.json")
+
+	if *update {
+		if err := os.WriteFile(golden, got, 0o600); err != nil {
+			t.Fatal(err)
+		}
+
+		return
+	}
+
+	want, err := os.ReadFile(golden)
+	if err != nil {
+		t.Fatalf("%v (run go test ./internal/httpapi/ -update)", err)
+	}
+
+	if !bytes.Equal(got, want) {
+		t.Errorf("%s is stale; run go test ./internal/httpapi/ -run TestUILayoutFixtures -update", golden)
 	}
 }
 
