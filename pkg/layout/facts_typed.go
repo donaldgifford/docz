@@ -227,7 +227,9 @@ func (b *builder) firstContentLine(from, through int) int {
 // card is the lines from through through as a card: labelled by its
 // heading when that is the first thing in it, else by label.
 func (b *builder) card(kind, variant, label string, from, through int) Card {
-	c := Card{Kind: kind, Variant: variant, Label: label, Lines: Lines{Start: from, End: through}}
+	// A region with nothing between its markers is empty, at the line
+	// after its end.
+	c := Card{Kind: kind, Variant: variant, Label: label, Lines: Lines{Start: min(from, through+1), End: through}}
 
 	if h := firstHeading(b.headings, from, through); h != nil && h.Line == b.firstContentLine(from, through) {
 		c.Heading = h.Line

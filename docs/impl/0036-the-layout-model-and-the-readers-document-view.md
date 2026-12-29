@@ -242,7 +242,7 @@ kind. Facts carry structure, state, and lines, and never content.
 - [x] A section's count for the rail (done of total, questions open) is
   a field of the section, so a surface needs no component code to show
   it.
-- [ ] Regenerate the goldens and extend `FuzzBuild`: every line range in
+- [x] Regenerate the goldens and extend `FuzzBuild`: every line range in
   facts lies inside its section.
 - [ ] A test per component over a small document written for it, beside
   the corpus goldens.

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -125,6 +126,14 @@ func check(t *testing.T, src []byte, l *layout.Layout) {
 			at = max(at, r.Lines.End)
 		}
 
+		if s.Component == layout.Text && (s.Facts != nil || s.Count != nil) {
+			t.Fatalf("text section %s has facts or a count", s.ID)
+		}
+
+		if s.Facts != nil {
+			checkFacts(t, s, reflect.ValueOf(s.Facts))
+		}
+
 		line := s.Lines.Start - 1
 
 		for _, h := range s.Headings {
@@ -134,5 +143,61 @@ func check(t *testing.T, src []byte, l *layout.Layout) {
 
 			line = h.Line
 		}
+	}
+}
+
+// checkFacts walks a section's facts and fails t for a line or a line
+// range outside the section. A line of 0 says "none" where the type's
+// comment allows it: a card's heading, the Last Verified table's line.
+func checkFacts(t *testing.T, s *layout.Section, v reflect.Value) {
+	t.Helper()
+
+	line := func(what string, n int) {
+		t.Helper()
+
+		if n < s.Lines.Start || n > s.Lines.End {
+			t.Fatalf("section %s (%s, lines %d-%d): %s is line %d", s.ID, s.Component, s.Lines.Start, s.Lines.End, what, n)
+		}
+	}
+
+	switch v.Kind() {
+	case reflect.Pointer:
+		if !v.IsNil() {
+			checkFacts(t, s, v.Elem())
+		}
+	case reflect.Slice:
+		for i := range v.Len() {
+			checkFacts(t, s, v.Index(i))
+		}
+	case reflect.Struct:
+		if ln, ok := v.Interface().(layout.Lines); ok {
+			if ln.Start < s.Lines.Start || ln.End > s.Lines.End || ln.Start > ln.End+1 {
+				t.Fatalf(
+					"section %s (%s, lines %d-%d): a range is lines %d-%d",
+					s.ID, s.Component, s.Lines.Start, s.Lines.End, ln.Start, ln.End,
+				)
+			}
+
+			return
+		}
+
+		for i := range v.NumField() {
+			f, name := v.Field(i), v.Type().Field(i).Name
+
+			switch name {
+			case "Line", "Heading", "NoteLine":
+				none := name != "Line" || v.Type() == reflect.TypeFor[layout.LastVerifiedFacts]()
+				if n := int(f.Int()); n != 0 || !none {
+					line(v.Type().Name()+"."+name, n)
+				}
+			case "Items":
+				for j := range f.Len() {
+					line("a checklist item", int(f.Index(j).Int()))
+				}
+			default:
+				checkFacts(t, s, f)
+			}
+		}
+	default:
 	}
 }
