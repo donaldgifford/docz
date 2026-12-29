@@ -53,6 +53,15 @@ func cut(lines []string, regions []docparse.Region, headings []docparse.Heading)
 			continue
 		}
 
+		// Inference can give two regions that overlap, for two headings
+		// of one kind with nothing between them. The first already holds
+		// the second's lines, so the second is not a span of its own. An
+		// inferred region may start on the line the one before ends on:
+		// both lines are synthetic markers, and that is no overlap.
+		if r.Start < next-2 {
+			continue
+		}
+
 		gap(next, r.Start-1, &regions[i])
 
 		next = r.End + 1
