@@ -97,4 +97,18 @@ describe("DocumentView", () => {
     expect(section).toHaveAttribute("data-component", "text");
     expect(section?.querySelector("h3")).not.toBeNull();
   });
+
+  it("draws a component it does not know as text", async () => {
+    // The model names sixteen components; the view may know fewer, and a
+    // newer docz-api may name one this build has never heard of.
+    const { container } = await mount("donaldgifford/docz-site/RUNBOOK-0001", {
+      "not-a-component": () => <p>never drawn</p>,
+    });
+    const components = [
+      ...container.querySelectorAll("section[data-section]"),
+    ].map((el) => el.getAttribute("data-component"));
+    expect(components.length).toBeGreaterThan(0);
+    expect(new Set(components)).toEqual(new Set(["text"]));
+    expect(screen.queryByText("never drawn")).toBeNull();
+  });
 });
