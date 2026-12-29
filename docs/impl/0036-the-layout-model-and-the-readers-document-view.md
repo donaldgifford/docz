@@ -558,7 +558,7 @@ old path moves to the new one.
 - [ ] Check the endpoint's latency on the largest document served there
   against the fragment's, from the server's metrics.
 - [ ] File an issue for anything the walk finds that is not a blocker.
-- [ ] Revisit IMPL-0037 with what this plan taught: read its seven
+- [x] Revisit IMPL-0037 with what this plan taught: read its seven
   provisional answers again and revise its phases before it starts.
 - [ ] Set this plan to Completed. DESIGN-0032 stays Draft until
   IMPL-0037 is done.
