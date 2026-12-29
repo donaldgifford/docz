@@ -279,7 +279,17 @@
           "id": "risks-and-mitigations",
           "line": 586
         }
-      ]
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 588,
+              "rows": 10
+            }
+          ]
+        }
+      }
     },
     {
       "id": "success-criteria",
@@ -307,7 +317,89 @@
           "id": "success-criteria",
           "line": 601
         }
-      ]
+      ],
+      "facts": {
+        "criteria": {
+          "criteria": [
+            {
+              "line": 605,
+              "executable": false
+            },
+            {
+              "line": 607,
+              "executable": false
+            },
+            {
+              "line": 609,
+              "executable": false
+            },
+            {
+              "line": 613,
+              "executable": false
+            },
+            {
+              "line": 615,
+              "executable": false
+            },
+            {
+              "line": 616,
+              "executable": false
+            },
+            {
+              "line": 620,
+              "executable": false
+            },
+            {
+              "line": 622,
+              "executable": false
+            },
+            {
+              "line": 623,
+              "executable": false
+            },
+            {
+              "line": 627,
+              "executable": false
+            },
+            {
+              "line": 628,
+              "executable": false
+            },
+            {
+              "line": 629,
+              "executable": false
+            },
+            {
+              "line": 633,
+              "executable": false
+            },
+            {
+              "line": 634,
+              "executable": false
+            },
+            {
+              "line": 635,
+              "executable": false
+            },
+            {
+              "line": 636,
+              "executable": false
+            },
+            {
+              "line": 640,
+              "executable": false
+            },
+            {
+              "line": 642,
+              "executable": false
+            },
+            {
+              "line": 644,
+              "executable": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

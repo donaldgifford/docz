@@ -233,7 +233,7 @@ kind. Facts carry structure, state, and lines, and never content.
 - [x] `procedures` and `scenarios` from `pkg/runbook`; `decision`,
   `consequences`, and `alternatives` from `pkg/adr`; `findings` and
   `verdict` from `pkg/investigation`.
-- [ ] The remaining components' facts are line ranges of the parts they
+- [x] The remaining components' facts are line ranges of the parts they
   lay out (the two cards of `scope`, each criterion, each risk row).
 - [ ] Read each type package lazily and once, by region kind and never
   by type name, as `facts.go`'s `once` does.

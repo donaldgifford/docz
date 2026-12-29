@@ -79,7 +79,33 @@
           "id": "out-of-scope",
           "line": 34
         }
-      ]
+      ],
+      "facts": {
+        "scope": {
+          "cards": [
+            {
+              "kind": "in-scope",
+              "variant": "ok",
+              "label": "In scope",
+              "lines": {
+                "start": 27,
+                "end": 30
+              },
+              "heading": 27
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 34,
+                "end": 36
+              },
+              "heading": 34
+            }
+          ]
+        }
+      }
     },
     {
       "id": "implementation-phases",

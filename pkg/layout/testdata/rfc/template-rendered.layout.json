@@ -153,7 +153,17 @@
           "id": "risks-and-mitigations",
           "line": 49
         }
-      ]
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 51,
+              "rows": 1
+            }
+          ]
+        }
+      }
     },
     {
       "id": "success-criteria",

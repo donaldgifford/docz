@@ -79,7 +79,23 @@
           "id": "out-of-scope",
           "line": 72
         }
-      ]
+      ],
+      "facts": {
+        "scope": {
+          "cards": [
+            {
+              "kind": "in-scope",
+              "variant": "ok",
+              "label": "In scope",
+              "lines": {
+                "start": 60,
+                "end": 70
+              },
+              "heading": 60
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

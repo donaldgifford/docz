@@ -279,7 +279,17 @@
           "id": "risks-and-mitigations",
           "line": 478
         }
-      ]
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 480,
+              "rows": 9
+            }
+          ]
+        }
+      }
     },
     {
       "id": "success-criteria",
@@ -307,7 +317,69 @@
           "id": "success-criteria",
           "line": 492
         }
-      ]
+      ],
+      "facts": {
+        "criteria": {
+          "criteria": [
+            {
+              "line": 496,
+              "executable": false
+            },
+            {
+              "line": 497,
+              "executable": false
+            },
+            {
+              "line": 499,
+              "executable": false
+            },
+            {
+              "line": 500,
+              "executable": false
+            },
+            {
+              "line": 504,
+              "executable": false
+            },
+            {
+              "line": 505,
+              "executable": false
+            },
+            {
+              "line": 506,
+              "executable": false
+            },
+            {
+              "line": 507,
+              "executable": false
+            },
+            {
+              "line": 511,
+              "executable": false
+            },
+            {
+              "line": 513,
+              "executable": false
+            },
+            {
+              "line": 517,
+              "executable": false
+            },
+            {
+              "line": 519,
+              "executable": false
+            },
+            {
+              "line": 523,
+              "executable": false
+            },
+            {
+              "line": 525,
+              "executable": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

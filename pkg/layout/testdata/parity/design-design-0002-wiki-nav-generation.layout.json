@@ -87,7 +87,33 @@
           "id": "non-goals",
           "line": 62
         }
-      ]
+      ],
+      "facts": {
+        "cards": {
+          "cards": [
+            {
+              "kind": "goals",
+              "variant": "ok",
+              "label": "Goals",
+              "lines": {
+                "start": 47,
+                "end": 58
+              },
+              "heading": 47
+            },
+            {
+              "kind": "non-goals",
+              "variant": "neutral",
+              "label": "Non-goals",
+              "lines": {
+                "start": 62,
+                "end": 68
+              },
+              "heading": 62
+            }
+          ]
+        }
+      }
     },
     {
       "id": "background",

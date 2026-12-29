@@ -39,7 +39,12 @@
           "id": "last-verified",
           "line": 11
         }
-      ]
+      ],
+      "facts": {
+        "last_verified": {
+          "line": 13
+        }
+      }
     },
     {
       "id": "overview",
@@ -123,7 +128,15 @@
           "id": "prerequisites",
           "line": 33
         }
-      ]
+      ],
+      "facts": {
+        "checklist": {
+          "items": [
+            35,
+            36
+          ]
+        }
+      }
     },
     {
       "id": "procedures",

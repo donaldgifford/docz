@@ -28,34 +28,32 @@ type builder struct {
 	adr     *adr.Doc
 	inv     *investigation.Doc
 
+	// tables and items are the document's, read the first time a section
+	// asks.
+	tables []docparse.Table
+	items  []docparse.ListItem
+
 	problems []Problem
 }
 
-// factsOf maps a component to the reader of its facts. A reader sets the
+// readers maps a component to the reader of its facts. A reader sets the
 // section's facts and reports whether it found anything to lay out.
-func (b *builder) factsOf(component string) func(*Section) bool {
-	switch component {
-	case Phases:
-		return b.phases
-	case Questions:
-		return b.questions
-	case Procedures:
-		return b.procedures
-	case Scenarios:
-		return b.scenarios
-	case Decision:
-		return b.decision
-	case Consequences:
-		return b.consequences
-	case Alternatives:
-		return b.alternatives
-	case Findings:
-		return b.findings
-	case Verdict:
-		return b.verdict
-	default:
-		return nil
-	}
+var readers = map[string]func(*builder, *Section) bool{
+	Phases:       (*builder).phases,
+	Questions:    (*builder).questions,
+	Procedures:   (*builder).procedures,
+	Scenarios:    (*builder).scenarios,
+	Decision:     (*builder).decision,
+	Consequences: (*builder).consequences,
+	Alternatives: (*builder).alternatives,
+	Findings:     (*builder).findings,
+	Verdict:      (*builder).verdict,
+	Cards:        (*builder).cards,
+	Scope:        (*builder).scope,
+	Risks:        (*builder).risks,
+	Criteria:     (*builder).criteria,
+	Checklist:    (*builder).checklist,
+	LastVerified: (*builder).lastVerified,
 }
 
 // facts reads the facts of every section.
@@ -63,8 +61,8 @@ func (b *builder) facts(secs []Section) {
 	for i := range secs {
 		sec := &secs[i]
 
-		if read := b.factsOf(sec.Component); read != nil {
-			read(sec)
+		if read, ok := readers[sec.Component]; ok {
+			read(b, sec)
 		}
 	}
 }

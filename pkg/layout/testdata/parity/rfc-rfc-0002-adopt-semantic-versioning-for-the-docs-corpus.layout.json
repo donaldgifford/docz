@@ -157,7 +157,17 @@
           "id": "risks-and-mitigations",
           "line": 118
         }
-      ]
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 120,
+              "rows": 3
+            }
+          ]
+        }
+      }
     },
     {
       "id": "success-criteria",
@@ -185,7 +195,25 @@
           "id": "success-criteria",
           "line": 128
         }
-      ]
+      ],
+      "facts": {
+        "criteria": {
+          "criteria": [
+            {
+              "line": 130,
+              "executable": false
+            },
+            {
+              "line": 132,
+              "executable": false
+            },
+            {
+              "line": 134,
+              "executable": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",
