@@ -455,7 +455,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] `questions`: one disclosure per question, the recommended option
   marked, a resolved one closed with its choice, and the open and
   resolved counts.
-- [ ] `scope` and `cards`: the paired cards.
+- [x] `scope` and `cards`: the paired cards.
 - [ ] `decision`, `consequences`, `alternatives`.
 - [ ] `risks` and `criteria`.
 - [ ] `findings` and `verdict`.
