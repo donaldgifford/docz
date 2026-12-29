@@ -182,7 +182,9 @@ func scenarioName(sc *runbook.Scenario, h *docparse.Heading) string {
 }
 
 // decision reads an ADR's decision: the first line of the first block
-// after the region's heading.
+// after the region's heading. A region that opens with another heading
+// (a template nobody filled in, whose first content is "Supporting Data")
+// states no decision, and is text.
 func (b *builder) decision(sec *Section) bool {
 	lr := sec.Regions[0]
 
@@ -192,7 +194,7 @@ func (b *builder) decision(sec *Section) bool {
 	}
 
 	line := b.firstContentLine(from, lr.Lines.End)
-	if line == 0 {
+	if line == 0 || firstHeading(b.headings, line, line) != nil {
 		return false
 	}
 

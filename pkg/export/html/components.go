@@ -317,10 +317,11 @@ func (d *doc) firstBlock(s section) int {
 }
 
 // decision writes an ADR's decision: its first block in a callout, then
-// the rest as text.
+// the rest as text. A region whose first block is a heading states no
+// decision, as the model reads it.
 func (d *doc) decision(w *bytes.Buffer, s section) (bool, error) {
 	first := d.firstBlock(s)
-	if first == 0 {
+	if first == 0 || d.headingAt(first) != nil {
 		return false, nil
 	}
 
