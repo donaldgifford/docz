@@ -167,7 +167,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
 - [x] Move the cutting rules from `pkg/export/html/outline.go` into it:
   the gap rules, intro attachment, dropped ToC, and what counts as
   content. Keep the behaviour, including for a document with no regions.
-- [ ] Group the spans into sections by question 1's answer, and record
+- [x] Group the spans into sections by question 1's answer, and record
   each section's regions.
 - [x] Move `layout.go`'s kind-to-component table. The tab labels stay in
   `pkg/export/html`, which still needs them until IMPL-0037.

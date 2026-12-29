@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"strings"
 
+	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 )
@@ -55,13 +57,19 @@ func Build(src []byte, opts Options) (Layout, error) {
 		return Layout{}, fmt.Errorf("layout: %w", err)
 	}
 
+	body := blankFrontmatter(src)
+	lines := strings.Split(string(body), "\n")
+	headings := docparse.Headings(body)
+	regions, inferred := kinds.ResolveRegions(body, opts.Spec)
+
 	return Layout{
 		SchemaVersion: SchemaVersion,
 		Header: Header{
 			Title: fm.Title, ID: fm.ID, Status: string(fm.Status),
 			Author: fm.Author, Created: fm.Created,
 		},
-		Sections: []Section{},
+		Sections: sections(group(cut(lines, regions, headings), headings), headings),
+		Inferred: inferred,
 		Problems: []Problem{},
 	}, nil
 }
