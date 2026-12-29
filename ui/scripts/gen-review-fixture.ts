@@ -33,8 +33,7 @@ export const FIXTURE_VERSION = "fixture";
  */
 function stampEyebrow(inspect: Record<string, unknown>): void {
   const layout = inspect.layout as
-    | { header?: { eyebrow?: string } }
-    | undefined;
+    { header?: { eyebrow?: string } } | undefined;
   const eyebrow = layout?.header?.eyebrow;
   if (layout?.header === undefined || eyebrow === undefined) {
     return;
