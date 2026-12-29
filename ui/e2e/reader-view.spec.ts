@@ -59,6 +59,25 @@ for (const shell of SHELL_MODES) {
       await expect(target).toHaveAttribute("aria-current", "location");
     });
 
+    test("below 1181px the rail is a disclosure above the article", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1000, height: 800 });
+      await page.goto(`${API}/design/DESIGN-0001`);
+      await expect(page.getByTestId("document-view")).toBeVisible();
+      await expect(
+        page.getByRole("navigation", { name: "On this page" }),
+      ).toBeHidden();
+
+      const trigger = page.getByRole("button", { name: /^On this page/ });
+      await expect(trigger).toBeVisible();
+      await trigger.click();
+      const list = page.getByRole("navigation", { name: "Sections" });
+      await list.getByRole("link", { name: "Testing Strategy" }).click();
+      await expect(page).toHaveURL(/#testing-strategy$/);
+      await expect(page.locator("#testing-strategy")).toBeInViewport();
+    });
+
     test("a widget draws and a diagram renders with the site's mermaid", async ({
       page,
     }) => {

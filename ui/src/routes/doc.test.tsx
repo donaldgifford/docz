@@ -494,6 +494,36 @@ describe("filename URL fallback", () => {
   });
 });
 
+describe("the narrow rail", () => {
+  it("is a closed disclosure above the article, built from the model", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    const sections = [
+      ...document.querySelectorAll("section[data-section]"),
+    ].map((el) => el.getAttribute("data-section"));
+
+    const trigger = screen.getByRole("button", {
+      name: new RegExp(`^On this page\\s*${String(sections.length)} sections$`),
+    });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    // Shown only below the frame's 1181px breakpoint, where the rail hides.
+    expect(trigger.closest('[class*="min-[1181px]:hidden"]')).not.toBeNull();
+    expect(
+      trigger.compareDocumentPosition(screen.getByTestId("document-view")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await userEvent.click(trigger);
+    const list = screen.getByRole("navigation", { name: "Sections" });
+    const hrefs = within(list)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    for (const id of sections) {
+      expect(hrefs).toContain(`#${id ?? ""}`);
+    }
+  });
+});
+
 describe("ToC anchor navigation", () => {
   it("links every collected heading to a real anchor in the article", async () => {
     mountAt(DOC_URL);

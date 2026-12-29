@@ -407,7 +407,7 @@ for now. This phase alone fixes the missing rail.
 - [x] Replace the open metadata table with a closed `Details` disclosure
   beside `Lifecycle`: repository, source path, and the html/md switch
   with the json link.
-- [ ] Below 1181px the rail is the "On this page" disclosure above the
+- [x] Below 1181px the rail is the "On this page" disclosure above the
   article, as on a markdown page.
 - [ ] Fallback: when the layout request fails or answers 404 for a
   document that exists, draw today's flat render with its rail, and log

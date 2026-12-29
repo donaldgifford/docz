@@ -359,7 +359,7 @@ export function Component() {
       <Disclosure
         className="mb-6 min-[1181px]:hidden"
         label="On this page"
-        value={`${String(toc.length)} sections`}
+        value={`${String(toc.filter((entry) => entry.depth === 2).length)} sections`}
       >
         <TocList toc={toc} label="Sections" />
       </Disclosure>
