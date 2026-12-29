@@ -64,6 +64,10 @@ type Section struct {
 	Regions []Region `json:"regions"`
 	// Headings are every heading inside the section.
 	Headings []Heading `json:"headings"`
+	// Count is the section's progress, nil for a section with none.
+	Count *Count `json:"count,omitempty"`
+	// Facts are the component's typed data, nil for text.
+	Facts *Facts `json:"facts,omitempty"`
 }
 
 // Region is one span of a section: a depth-0 region together with the

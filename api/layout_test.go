@@ -11,12 +11,6 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
-// openObjects are the schema paths allowed to stay open. facts is closed
-// in IMPL-0036 Phase 2, with one type per component.
-var openObjects = map[string]bool{
-	"#/$defs/section/properties/facts": true,
-}
-
 func TestLayoutSchema(t *testing.T) {
 	t.Parallel()
 
@@ -49,7 +43,7 @@ func walkClosed(t *testing.T, path string, node any) {
 
 	switch v := node.(type) {
 	case map[string]any:
-		if v["type"] == "object" && !openObjects[path] {
+		if v["type"] == "object" {
 			if ap, ok := v["additionalProperties"].(bool); !ok || ap {
 				t.Errorf("%s: object without additionalProperties: false", path)
 			}

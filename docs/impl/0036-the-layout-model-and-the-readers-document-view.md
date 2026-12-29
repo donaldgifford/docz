@@ -219,7 +219,7 @@ kind. Facts carry structure, state, and lines, and never content.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Define one facts type per component that has facts, and close each
+- [x] Define one facts type per component that has facts, and close each
   in the schema: `phases`, `questions`, `scope`, `cards`, `decision`,
   `consequences`, `alternatives`, `risks`, `criteria`, `checklist`,
   `findings`, `verdict`, `procedures`, `scenarios`, `last-verified`.
