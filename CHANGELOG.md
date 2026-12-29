@@ -10,6 +10,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Add DESIGN-0032 and its two implementation plans
 - *(ui)* Add the DESIGN-0032 mockup
 
+### Miscellaneous Tasks
+
+- *(ui)* Bump the design system to 0.7.0
+
 ## [2.9.1] - 2026-12-28
 
 ### Bug Fixes
