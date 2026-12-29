@@ -95,7 +95,12 @@
           "id": "decision",
           "line": 59
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 61
+        }
+      }
     },
     {
       "id": "consequences",
@@ -141,7 +146,33 @@
           "id": "neutral",
           "line": 117
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 85,
+                "end": 98
+              },
+              "heading": 85
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 100,
+                "end": 115
+              },
+              "heading": 100
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",

@@ -229,7 +229,85 @@
           "id": "observation-9--sizing-against-comparable-past-work",
           "line": 373
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1 — the read side is one additive field",
+              "line": 120,
+              "lines": {
+                "start": 120,
+                "end": 139
+              }
+            },
+            {
+              "title": "Observation 2 — the write side needs a capability docwrite does not have",
+              "line": 140,
+              "lines": {
+                "start": 140,
+                "end": 172
+              }
+            },
+            {
+              "title": "Observation 3 — templates: add the field at birth, or let update insert it",
+              "line": 173,
+              "lines": {
+                "start": 173,
+                "end": 194
+              }
+            },
+            {
+              "title": "Observation 4 — docz update has a slot for the pass, with one ordering caveat",
+              "line": 195,
+              "lines": {
+                "start": 195,
+                "end": 212
+              }
+            },
+            {
+              "title": "Observation 5 — git access exists but is minimal; extending it is cheap",
+              "line": 213,
+              "lines": {
+                "start": 213,
+                "end": 264
+              }
+            },
+            {
+              "title": "Observation 6 — the circularity problem, and why date and sha differ",
+              "line": 265,
+              "lines": {
+                "start": 265,
+                "end": 326
+              }
+            },
+            {
+              "title": "Observation 7 — configuration shape and defaults",
+              "line": 327,
+              "lines": {
+                "start": 327,
+                "end": 347
+              }
+            },
+            {
+              "title": "Observation 8 — consumer contract: additive, and the consumer cannot compute it alone",
+              "line": 348,
+              "lines": {
+                "start": 348,
+                "end": 372
+              }
+            },
+            {
+              "title": "Observation 9 — sizing against comparable past work",
+              "line": 373,
+              "lines": {
+                "start": 373,
+                "end": 389
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -257,7 +335,13 @@
           "id": "conclusion",
           "line": 391
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 393,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "recommendation",

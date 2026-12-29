@@ -107,7 +107,12 @@
           "id": "what-a-legacy-config-does-after-removal",
           "line": 123
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 65
+        }
+      }
     },
     {
       "id": "consequences",
@@ -153,7 +158,43 @@
           "id": "neutral",
           "line": 182
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 155,
+                "end": 164
+              },
+              "heading": 155
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 168,
+                "end": 178
+              },
+              "heading": 168
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 182,
+                "end": 188
+              },
+              "heading": 182
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -181,7 +222,46 @@
           "id": "alternatives-considered",
           "line": 193
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 195,
+              "lines": {
+                "start": 195,
+                "end": 195
+              },
+              "chosen": false
+            },
+            {
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 198
+              },
+              "chosen": false
+            },
+            {
+              "line": 202,
+              "lines": {
+                "start": 202,
+                "end": 202
+              },
+              "chosen": false
+            },
+            {
+              "line": 205,
+              "lines": {
+                "start": 205,
+                "end": 205
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

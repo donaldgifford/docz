@@ -97,7 +97,12 @@
           "id": "supporting-data",
           "line": 43
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 43
+        }
+      }
     },
     {
       "id": "consequences",
@@ -143,7 +148,43 @@
           "id": "neutral",
           "line": 66
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 54,
+                "end": 56
+              },
+              "heading": 54
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 60,
+                "end": 62
+              },
+              "heading": 60
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 66,
+                "end": 68
+              },
+              "heading": 66
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",

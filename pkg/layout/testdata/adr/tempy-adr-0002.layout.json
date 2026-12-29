@@ -95,7 +95,12 @@
           "id": "decision",
           "line": 57
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 59
+        }
+      }
     },
     {
       "id": "consequences",
@@ -141,7 +146,43 @@
           "id": "neutral",
           "line": 119
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 90,
+                "end": 100
+              },
+              "heading": 90
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 104,
+                "end": 115
+              },
+              "heading": 104
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 119,
+                "end": 125
+              },
+              "heading": 119
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -169,7 +210,46 @@
           "id": "alternatives-considered",
           "line": 130
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 132,
+              "lines": {
+                "start": 132,
+                "end": 132
+              },
+              "chosen": false
+            },
+            {
+              "line": 135,
+              "lines": {
+                "start": 135,
+                "end": 135
+              },
+              "chosen": false
+            },
+            {
+              "line": 138,
+              "lines": {
+                "start": 138,
+                "end": 138
+              },
+              "chosen": false
+            },
+            {
+              "line": 139,
+              "lines": {
+                "start": 139,
+                "end": 139
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

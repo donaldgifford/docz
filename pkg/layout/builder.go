@@ -1,8 +1,11 @@
 package layout
 
 import (
+	"github.com/donaldgifford/docz/v2/pkg/adr"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v2/pkg/investigation"
+	"github.com/donaldgifford/docz/v2/pkg/runbook"
 )
 
 // builder holds one document while its sections' facts are read.
@@ -19,8 +22,11 @@ type builder struct {
 	headings  []docparse.Heading
 	regions   []docparse.Region
 
-	parsed map[string]bool
-	impl   *impl.Doc
+	parsed  map[string]bool
+	impl    *impl.Doc
+	runbook *runbook.Doc
+	adr     *adr.Doc
+	inv     *investigation.Doc
 
 	problems []Problem
 }
@@ -33,6 +39,20 @@ func (b *builder) factsOf(component string) func(*Section) bool {
 		return b.phases
 	case Questions:
 		return b.questions
+	case Procedures:
+		return b.procedures
+	case Scenarios:
+		return b.scenarios
+	case Decision:
+		return b.decision
+	case Consequences:
+		return b.consequences
+	case Alternatives:
+		return b.alternatives
+	case Findings:
+		return b.findings
+	case Verdict:
+		return b.verdict
 	default:
 		return nil
 	}

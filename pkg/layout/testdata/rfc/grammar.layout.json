@@ -129,7 +129,38 @@
           "id": "alternatives-considered",
           "line": 43
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 45,
+              "lines": {
+                "start": 45,
+                "end": 45
+              },
+              "chosen": false
+            },
+            {
+              "line": 47,
+              "lines": {
+                "start": 47,
+                "end": 47
+              },
+              "chosen": false
+            },
+            {
+              "line": 49,
+              "lines": {
+                "start": 49,
+                "end": 49
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "risks-and-mitigations",

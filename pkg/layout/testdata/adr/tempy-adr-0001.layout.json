@@ -95,7 +95,12 @@
           "id": "decision",
           "line": 56
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 58
+        }
+      }
     },
     {
       "id": "consequences",
@@ -141,7 +146,43 @@
           "id": "neutral",
           "line": 90
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 70,
+                "end": 78
+              },
+              "heading": 70
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 82,
+                "end": 86
+              },
+              "heading": 82
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 90,
+                "end": 94
+              },
+              "heading": 90
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -169,7 +210,38 @@
           "id": "alternatives-considered",
           "line": 99
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 101,
+              "lines": {
+                "start": 101,
+                "end": 101
+              },
+              "chosen": false
+            },
+            {
+              "line": 103,
+              "lines": {
+                "start": 103,
+                "end": 103
+              },
+              "chosen": false
+            },
+            {
+              "line": 106,
+              "lines": {
+                "start": 106,
+                "end": 106
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

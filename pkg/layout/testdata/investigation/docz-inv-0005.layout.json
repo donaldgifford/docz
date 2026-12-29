@@ -215,7 +215,61 @@
           "id": "observation-6--why-docz-site-is-not-just-mkdocs-per-repo",
           "line": 257
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1 — docz hands the ingester a manifest, not a haystack",
+              "line": 138,
+              "lines": {
+                "start": 138,
+                "end": 155
+              }
+            },
+            {
+              "title": "Observation 2 — the rfc-api/rfc-site model maps cleanly, minus the hard parsing",
+              "line": 156,
+              "lines": {
+                "start": 156,
+                "end": 168
+              }
+            },
+            {
+              "title": "Observation 3 — proposed architecture",
+              "line": 169,
+              "lines": {
+                "start": 169,
+                "end": 207
+              }
+            },
+            {
+              "title": "Observation 4 — the docz-side enabler: don't re-implement the parser",
+              "line": 208,
+              "lines": {
+                "start": 208,
+                "end": 226
+              }
+            },
+            {
+              "title": "Observation 5 — the hard part is visibility/auth, and it is not docz-specific",
+              "line": 227,
+              "lines": {
+                "start": 227,
+                "end": 256
+              }
+            },
+            {
+              "title": "Observation 6 — why docz-site is not \"just MkDocs per repo\"",
+              "line": 257,
+              "lines": {
+                "start": 257,
+                "end": 263
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",

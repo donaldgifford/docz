@@ -103,7 +103,12 @@
           "id": "what-a-legacy-config-does-after-removal",
           "line": 118
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 60
+        }
+      }
     },
     {
       "id": "consequences",
@@ -149,7 +154,33 @@
           "id": "neutral",
           "line": 170
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 147,
+                "end": 156
+              },
+              "heading": 147
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 158,
+                "end": 168
+              },
+              "heading": 158
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -177,7 +208,46 @@
           "id": "alternatives-considered",
           "line": 178
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 180,
+              "lines": {
+                "start": 180,
+                "end": 180
+              },
+              "chosen": false
+            },
+            {
+              "line": 183,
+              "lines": {
+                "start": 183,
+                "end": 183
+              },
+              "chosen": false
+            },
+            {
+              "line": 187,
+              "lines": {
+                "start": 187,
+                "end": 187
+              },
+              "chosen": false
+            },
+            {
+              "line": 190,
+              "lines": {
+                "start": 190,
+                "end": 190
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

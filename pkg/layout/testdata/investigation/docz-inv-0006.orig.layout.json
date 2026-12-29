@@ -221,7 +221,69 @@
           "id": "observation-7--the-wholesale-move-failure-mode-has-already-happened-once-in-miniature",
           "line": 238
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1 — the consumer demand set, from primary sources",
+              "line": 102,
+              "lines": {
+                "start": 102,
+                "end": 138
+              }
+            },
+            {
+              "title": "Observation 2 — per-package matrix: cmd/ requires vs consumers require",
+              "line": 139,
+              "lines": {
+                "start": 139,
+                "end": 157
+              }
+            },
+            {
+              "title": "Observation 3 — the packages nobody outside asks for are also the CLI-shaped ones",
+              "line": 158,
+              "lines": {
+                "start": 158,
+                "end": 179
+              }
+            },
+            {
+              "title": "Observation 4 — Create is the only coupling between the write side and the template engine",
+              "line": 180,
+              "lines": {
+                "start": 180,
+                "end": 203
+              }
+            },
+            {
+              "title": "Observation 5 — toc vs docparse: one concern splits cleanly in half",
+              "line": 204,
+              "lines": {
+                "start": 204,
+                "end": 221
+              }
+            },
+            {
+              "title": "Observation 6 — dependency and embed audit: the four-package core is clean",
+              "line": 222,
+              "lines": {
+                "start": 222,
+                "end": 237
+              }
+            },
+            {
+              "title": "Observation 7 — the wholesale-move failure mode has already happened once, in miniature",
+              "line": 238,
+              "lines": {
+                "start": 238,
+                "end": 247
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",

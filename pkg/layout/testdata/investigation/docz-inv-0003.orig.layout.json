@@ -197,7 +197,37 @@
           "id": "why-impl-0006-alone-does-not-fix-this",
           "line": 152
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Reproduction",
+              "line": 100,
+              "lines": {
+                "start": 100,
+                "end": 130
+              }
+            },
+            {
+              "title": "Root cause",
+              "line": 131,
+              "lines": {
+                "start": 131,
+                "end": 151
+              }
+            },
+            {
+              "title": "Why IMPL-0006 alone does not fix this",
+              "line": 152,
+              "lines": {
+                "start": 152,
+                "end": 167
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -225,7 +255,13 @@
           "id": "conclusion",
           "line": 169
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 171,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "options",

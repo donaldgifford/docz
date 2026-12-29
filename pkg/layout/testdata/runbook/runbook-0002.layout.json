@@ -175,7 +175,76 @@
           "id": "rollback",
           "line": 131
         }
-      ]
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Redeliver and confirm",
+              "line": 91,
+              "lines": {
+                "start": 88,
+                "end": 135
+              },
+              "steps": [
+                {
+                  "id": "1.1",
+                  "lines": {
+                    "start": 98,
+                    "end": 100
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.2",
+                  "lines": {
+                    "start": 101,
+                    "end": 109
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.3",
+                  "lines": {
+                    "start": 111,
+                    "end": 118
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 133,
+                    "end": 134
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 96,
+                  "end": 118
+                }
+              ],
+              "verification": [
+                {
+                  "start": 123,
+                  "end": 126
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 131,
+                  "end": 134
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "troubleshooting",
@@ -295,7 +364,242 @@
           "id": "steps-5",
           "line": 296
         }
-      ]
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "GitHub reports a TLS EOF on every delivery",
+              "line": 142,
+              "lines": {
+                "start": 139,
+                "end": 183
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 153,
+                    "end": 160
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 162,
+                    "end": 169
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.3",
+                  "lines": {
+                    "start": 171,
+                    "end": 178
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.4",
+                  "lines": {
+                    "start": 180,
+                    "end": 181
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.5",
+                  "lines": {
+                    "start": 182,
+                    "end": 182
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 151,
+                  "end": 182
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "name": "The Ingress has no hostname",
+              "line": 188,
+              "lines": {
+                "start": 188,
+                "end": 217
+              },
+              "steps": [
+                {
+                  "id": "S2.1",
+                  "lines": {
+                    "start": 198,
+                    "end": 204
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.2",
+                  "lines": {
+                    "start": 206,
+                    "end": 210
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.3",
+                  "lines": {
+                    "start": 212,
+                    "end": 213
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.4",
+                  "lines": {
+                    "start": 214,
+                    "end": 216
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 196,
+                  "end": 216
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "name": "Deliveries are answered 401",
+              "line": 222,
+              "lines": {
+                "start": 222,
+                "end": 250
+              },
+              "steps": [
+                {
+                  "id": "S3.1",
+                  "lines": {
+                    "start": 232,
+                    "end": 239
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.2",
+                  "lines": {
+                    "start": 241,
+                    "end": 243
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.3",
+                  "lines": {
+                    "start": 244,
+                    "end": 249
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 230,
+                  "end": 249
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "name": "Deliveries succeed but the change never appears",
+              "line": 255,
+              "lines": {
+                "start": 255,
+                "end": 282
+              },
+              "steps": [
+                {
+                  "id": "S4.1",
+                  "lines": {
+                    "start": 266,
+                    "end": 269
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.2",
+                  "lines": {
+                    "start": 270,
+                    "end": 277
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.3",
+                  "lines": {
+                    "start": 279,
+                    "end": 281
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 264,
+                  "end": 281
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "name": "A repository stopped re-ingesting after repeated failures",
+              "line": 287,
+              "lines": {
+                "start": 287,
+                "end": 309
+              },
+              "steps": [
+                {
+                  "id": "S5.1",
+                  "lines": {
+                    "start": 298,
+                    "end": 303
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.2",
+                  "lines": {
+                    "start": 305,
+                    "end": 305
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.3",
+                  "lines": {
+                    "start": 306,
+                    "end": 308
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 296,
+                  "end": 308
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "escalation",

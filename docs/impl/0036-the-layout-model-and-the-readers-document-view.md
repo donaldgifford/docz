@@ -230,7 +230,7 @@ kind. Facts carry structure, state, and lines, and never content.
 - [x] `questions`: per question its number, title line, option lines
   with the recommended one marked, and the resolution's choice, date,
   and lines. From `kinds`, as `questions.go` reads it.
-- [ ] `procedures` and `scenarios` from `pkg/runbook`; `decision`,
+- [x] `procedures` and `scenarios` from `pkg/runbook`; `decision`,
   `consequences`, and `alternatives` from `pkg/adr`; `findings` and
   `verdict` from `pkg/investigation`.
 - [ ] The remaining components' facts are line ranges of the parts they

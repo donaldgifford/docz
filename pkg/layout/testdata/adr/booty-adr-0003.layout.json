@@ -107,7 +107,12 @@
           "id": "split-triggers-when-to-revisit-this-adr",
           "line": 96
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 65
+        }
+      }
     },
     {
       "id": "consequences",
@@ -153,7 +158,43 @@
           "id": "neutral",
           "line": 142
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 115,
+                "end": 125
+              },
+              "heading": 115
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 129,
+                "end": 138
+              },
+              "heading": 129
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 142,
+                "end": 146
+              },
+              "heading": 142
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -181,7 +222,38 @@
           "id": "alternatives-considered",
           "line": 151
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 153,
+              "lines": {
+                "start": 153,
+                "end": 153
+              },
+              "chosen": false
+            },
+            {
+              "line": 157,
+              "lines": {
+                "start": 157,
+                "end": 157
+              },
+              "chosen": false
+            },
+            {
+              "line": 161,
+              "lines": {
+                "start": 161,
+                "end": 161
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

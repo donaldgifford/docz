@@ -101,7 +101,12 @@
           "id": "supporting-data",
           "line": 38
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 35
+        }
+      }
     },
     {
       "id": "consequences",
@@ -147,7 +152,43 @@
           "id": "neutral",
           "line": 62
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 48,
+                "end": 51
+              },
+              "heading": 48
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 55,
+                "end": 58
+              },
+              "heading": 55
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 62,
+                "end": 64
+              },
+              "heading": 62
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -175,7 +216,38 @@
           "id": "alternatives-considered",
           "line": 69
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 71,
+              "lines": {
+                "start": 71,
+                "end": 71
+              },
+              "chosen": false
+            },
+            {
+              "line": 73,
+              "lines": {
+                "start": 73,
+                "end": 73
+              },
+              "chosen": false
+            },
+            {
+              "line": 75,
+              "lines": {
+                "start": 75,
+                "end": 75
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

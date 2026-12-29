@@ -217,7 +217,69 @@
           "id": "observation-7-side-finding-doubled-index-markers-in-two-generated-readmes",
           "line": 274
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1: docz update regenerates ToC fences — the excerpt is wrong",
+              "line": 123,
+              "lines": {
+                "start": 123,
+                "end": 161
+              }
+            },
+            {
+              "title": "Observation 2: the pass is silent and undocumented where an agent looks",
+              "line": 162,
+              "lines": {
+                "start": 162,
+                "end": 182
+              }
+            },
+            {
+              "title": "Observation 3: cases where a fence really is left stale, with no signal",
+              "line": 183,
+              "lines": {
+                "start": 183,
+                "end": 199
+              }
+            },
+            {
+              "title": "Observation 4: MD051 fires right after a successful docz update",
+              "line": 200,
+              "lines": {
+                "start": 200,
+                "end": 238
+              }
+            },
+            {
+              "title": "Observation 5: the marker format is Marksman's, and README names the wrong plugin",
+              "line": 239,
+              "lines": {
+                "start": 239,
+                "end": 260
+              }
+            },
+            {
+              "title": "Observation 6: nothing gates drift, so MD051 in a downstream CI is the first alarm",
+              "line": 261,
+              "lines": {
+                "start": 261,
+                "end": 273
+              }
+            },
+            {
+              "title": "Observation 7 (side finding): doubled index markers in two generated READMEs",
+              "line": 274,
+              "lines": {
+                "start": 274,
+                "end": 283
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -245,7 +307,13 @@
           "id": "conclusion",
           "line": 285
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 287,
+          "verdict": "no"
+        }
+      }
     },
     {
       "id": "recommendation",

@@ -227,7 +227,77 @@
           "id": "tui-vs-cli-mode-selection",
           "line": 263
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Bubble Tea v2 — what changed and what we need",
+              "line": 121,
+              "lines": {
+                "start": 121,
+                "end": 138
+              }
+            },
+            {
+              "title": "Bubbles v2 components catalog vs docz workflows",
+              "line": 139,
+              "lines": {
+                "start": 139,
+                "end": 157
+              }
+            },
+            {
+              "title": "Glow / Glamour for in-TUI markdown rendering",
+              "line": 158,
+              "lines": {
+                "start": 158,
+                "end": 171
+              }
+            },
+            {
+              "title": "mdp integration approach",
+              "line": 172,
+              "lines": {
+                "start": 172,
+                "end": 197
+              }
+            },
+            {
+              "title": "lstk reference architecture",
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 224
+              }
+            },
+            {
+              "title": "Mapping docz workflows to TUI screens",
+              "line": 225,
+              "lines": {
+                "start": 225,
+                "end": 239
+              }
+            },
+            {
+              "title": "Proposed package layout",
+              "line": 240,
+              "lines": {
+                "start": 240,
+                "end": 262
+              }
+            },
+            {
+              "title": "TUI vs CLI mode selection",
+              "line": 263,
+              "lines": {
+                "start": 263,
+                "end": 275
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -255,7 +325,13 @@
           "id": "conclusion",
           "line": 277
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 279,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "recommendation",

@@ -119,7 +119,12 @@
           "id": "the-compatibility-contract-what-v10-promises",
           "line": 190
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 106
+        }
+      }
     },
     {
       "id": "consequences",
@@ -165,7 +170,33 @@
           "id": "neutral",
           "line": 241
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 200,
+                "end": 213
+              },
+              "heading": 200
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 215,
+                "end": 239
+              },
+              "heading": 215
+            }
+          ]
+        }
+      }
     },
     {
       "id": "corner-cases",
@@ -221,7 +252,46 @@
           "id": "alternatives-considered",
           "line": 298
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 300,
+              "lines": {
+                "start": 300,
+                "end": 300
+              },
+              "chosen": false
+            },
+            {
+              "line": 305,
+              "lines": {
+                "start": 305,
+                "end": 305
+              },
+              "chosen": false
+            },
+            {
+              "line": 309,
+              "lines": {
+                "start": 309,
+                "end": 309
+              },
+              "chosen": false
+            },
+            {
+              "line": 312,
+              "lines": {
+                "start": 312,
+                "end": 312
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

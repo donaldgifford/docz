@@ -175,7 +175,45 @@
           "id": "finding-4-template-system-already-supports-wiki-style-templates",
           "line": 154
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Finding 1: ensureDocsIndex() is fully hardcoded",
+              "line": 93,
+              "lines": {
+                "start": 93,
+                "end": 112
+              }
+            },
+            {
+              "title": "Finding 2: writeMkDocsYAML() hardcodes techdocs-core",
+              "line": 113,
+              "lines": {
+                "start": 113,
+                "end": 133
+              }
+            },
+            {
+              "title": "Finding 3: runInit() skips enabled check",
+              "line": 134,
+              "lines": {
+                "start": 134,
+                "end": 153
+              }
+            },
+            {
+              "title": "Finding 4: Template system already supports wiki-style templates",
+              "line": 154,
+              "lines": {
+                "start": 154,
+                "end": 160
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -203,7 +241,13 @@
           "id": "conclusion",
           "line": 164
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 166,
+          "verdict": "unknown"
+        }
+      }
     },
     {
       "id": "recommendation",

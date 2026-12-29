@@ -197,7 +197,37 @@
           "id": "overlap-window-correlates-with-failure-nights",
           "line": 109
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Cache directory is shared across jobs",
+              "line": 89,
+              "lines": {
+                "start": 89,
+                "end": 95
+              }
+            },
+            {
+              "title": "Failure signature matches a truncated manifest read",
+              "line": 96,
+              "lines": {
+                "start": 96,
+                "end": 108
+              }
+            },
+            {
+              "title": "Overlap window correlates with failure nights",
+              "line": 109,
+              "lines": {
+                "start": 109,
+                "end": 119
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -225,7 +255,13 @@
           "id": "conclusion",
           "line": 123
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 125,
+          "verdict": "unknown"
+        }
+      }
     },
     {
       "id": "recommendation",

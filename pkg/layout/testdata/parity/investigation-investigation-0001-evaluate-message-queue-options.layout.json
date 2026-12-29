@@ -187,7 +187,29 @@
           "id": "observation-2",
           "line": 82
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1",
+              "line": 80,
+              "lines": {
+                "start": 80,
+                "end": 81
+              }
+            },
+            {
+              "title": "Observation 2",
+              "line": 82,
+              "lines": {
+                "start": 82,
+                "end": 82
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",

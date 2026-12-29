@@ -217,7 +217,69 @@
           "id": "f7-wiki-exclude-and-api-additional_docs-disagree-about-examples",
           "line": 253
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "F1. The config block itself is genuinely small",
+              "line": 96,
+              "lines": {
+                "start": 96,
+                "end": 113
+              }
+            },
+            {
+              "title": "F2. There is no public way to get a title out of a frontmatter-less markdown file",
+              "line": 114,
+              "lines": {
+                "start": 114,
+                "end": 161
+              }
+            },
+            {
+              "title": "F3. The path-validation rules exist but are not reusable",
+              "line": 162,
+              "lines": {
+                "start": 162,
+                "end": 185
+              }
+            },
+            {
+              "title": "F4. Additional docs have no id, and the whole downstream contract is keyed on id",
+              "line": 186,
+              "lines": {
+                "start": 186,
+                "end": 219
+              }
+            },
+            {
+              "title": "F5. The ingestion fetcher filters the tree by type dir, so additional docs are invisible to it",
+              "line": 220,
+              "lines": {
+                "start": 220,
+                "end": 239
+              }
+            },
+            {
+              "title": "F6. Globs cannot be expanded by docz in the consumer's model",
+              "line": 240,
+              "lines": {
+                "start": 240,
+                "end": 252
+              }
+            },
+            {
+              "title": "F7. wiki exclude and api additional_docs disagree about examples",
+              "line": 253,
+              "lines": {
+                "start": 253,
+                "end": 260
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",

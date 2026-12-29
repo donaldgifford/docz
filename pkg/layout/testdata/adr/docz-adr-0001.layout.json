@@ -119,7 +119,12 @@
           "id": "the-compatibility-contract-what-v10-promises",
           "line": 193
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 109
+        }
+      }
     },
     {
       "id": "consequences",
@@ -165,7 +170,43 @@
           "id": "neutral",
           "line": 251
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 206,
+                "end": 219
+              },
+              "heading": 206
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 223,
+                "end": 247
+              },
+              "heading": 223
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 251,
+                "end": 260
+              },
+              "heading": 251
+            }
+          ]
+        }
+      }
     },
     {
       "id": "corner-cases",
@@ -221,7 +262,46 @@
           "id": "alternatives-considered",
           "line": 311
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 313,
+              "lines": {
+                "start": 313,
+                "end": 313
+              },
+              "chosen": false
+            },
+            {
+              "line": 318,
+              "lines": {
+                "start": 318,
+                "end": 318
+              },
+              "chosen": false
+            },
+            {
+              "line": 322,
+              "lines": {
+                "start": 322,
+                "end": 322
+              },
+              "chosen": false
+            },
+            {
+              "line": 325,
+              "lines": {
+                "start": 325,
+                "end": 325
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

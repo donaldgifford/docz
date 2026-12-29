@@ -563,7 +563,125 @@
           "id": "whats-already-good",
           "line": 835
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Critical: Testability blockers",
+              "line": 190,
+              "lines": {
+                "start": 190,
+                "end": 271
+              }
+            },
+            {
+              "title": "Critical: Correctness bugs",
+              "line": 272,
+              "lines": {
+                "start": 272,
+                "end": 355
+              }
+            },
+            {
+              "title": "High: Three-way duplication of defaults [multi-agent]",
+              "line": 356,
+              "lines": {
+                "start": 356,
+                "end": 374
+              }
+            },
+            {
+              "title": "High: Library returns user-facing strings",
+              "line": 375,
+              "lines": {
+                "start": 375,
+                "end": 389
+              }
+            },
+            {
+              "title": "High: Domain modeling — DocType scattered",
+              "line": 390,
+              "lines": {
+                "start": 390,
+                "end": 435
+              }
+            },
+            {
+              "title": "High: Stranded business logic in cmd/",
+              "line": 436,
+              "lines": {
+                "start": 436,
+                "end": 470
+              }
+            },
+            {
+              "title": "Medium: Package boundary issues",
+              "line": 471,
+              "lines": {
+                "start": 471,
+                "end": 524
+              }
+            },
+            {
+              "title": "Medium: Stutter and naming",
+              "line": 525,
+              "lines": {
+                "start": 525,
+                "end": 563
+              }
+            },
+            {
+              "title": "Medium: Mechanical / style fixes",
+              "line": 564,
+              "lines": {
+                "start": 564,
+                "end": 690
+              }
+            },
+            {
+              "title": "Medium: Duplication patterns",
+              "line": 691,
+              "lines": {
+                "start": 691,
+                "end": 724
+              }
+            },
+            {
+              "title": "Medium: Performance — actually worth fixing",
+              "line": 725,
+              "lines": {
+                "start": 725,
+                "end": 752
+              }
+            },
+            {
+              "title": "Low: Performance — leave alone",
+              "line": 753,
+              "lines": {
+                "start": 753,
+                "end": 768
+              }
+            },
+            {
+              "title": "Low: Minor cleanups",
+              "line": 769,
+              "lines": {
+                "start": 769,
+                "end": 834
+              }
+            },
+            {
+              "title": "What's already good",
+              "line": 835,
+              "lines": {
+                "start": 835,
+                "end": 854
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -591,7 +709,13 @@
           "id": "conclusion",
           "line": 858
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 860,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "recommendation",

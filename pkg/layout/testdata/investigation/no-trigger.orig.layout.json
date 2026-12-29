@@ -191,7 +191,29 @@
           "id": "collapsing-does-not-change-a-single-stdout",
           "line": 58
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "The file tree is most of every golden",
+              "line": 51,
+              "lines": {
+                "start": 51,
+                "end": 57
+              }
+            },
+            {
+              "title": "Collapsing does not change a single stdout",
+              "line": 58,
+              "lines": {
+                "start": 58,
+                "end": 62
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -219,7 +241,13 @@
           "id": "conclusion",
           "line": 64
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 69,
+          "verdict": "no"
+        }
+      }
     },
     {
       "id": "references",

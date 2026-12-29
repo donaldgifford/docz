@@ -95,7 +95,12 @@
           "id": "decision",
           "line": 54
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 56
+        }
+      }
     },
     {
       "id": "consequences",
@@ -141,7 +146,33 @@
           "id": "neutral",
           "line": 109
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 84,
+                "end": 94
+              },
+              "heading": 84
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 96,
+                "end": 107
+              },
+              "heading": 96
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -169,7 +200,46 @@
           "id": "alternatives-considered",
           "line": 117
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 119,
+              "lines": {
+                "start": 119,
+                "end": 119
+              },
+              "chosen": false
+            },
+            {
+              "line": 122,
+              "lines": {
+                "start": 122,
+                "end": 122
+              },
+              "chosen": false
+            },
+            {
+              "line": 125,
+              "lines": {
+                "start": 125,
+                "end": 125
+              },
+              "chosen": false
+            },
+            {
+              "line": 126,
+              "lines": {
+                "start": 126,
+                "end": 126
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

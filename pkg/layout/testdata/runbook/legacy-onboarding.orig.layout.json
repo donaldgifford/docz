@@ -207,7 +207,60 @@
           "id": "steps-1",
           "line": 66
         }
-      ]
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Onboard by hand",
+              "line": 40,
+              "lines": {
+                "start": 38,
+                "end": 62
+              },
+              "steps": [],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 62,
+                    "end": 62
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 44,
+                  "end": 54
+                }
+              ],
+              "verification": [
+                {
+                  "start": 56,
+                  "end": 58
+                }
+              ],
+              "rollback_lists": []
+            },
+            {
+              "token": "2",
+              "title": "Re-index search",
+              "line": 64,
+              "lines": {
+                "start": 64,
+                "end": 69
+              },
+              "steps": [],
+              "rollback": [],
+              "step_lists": [],
+              "verification": [],
+              "rollback_lists": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "troubleshooting",
@@ -247,7 +300,41 @@
           "id": "steps-2",
           "line": 79
         }
-      ]
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "The onboard flag exits with \"repo not found\"",
+              "line": 73,
+              "lines": {
+                "start": 71,
+                "end": 87
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 81,
+                    "end": 85
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 87,
+                    "end": 87
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "escalation",

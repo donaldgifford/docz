@@ -107,7 +107,12 @@
           "id": "split-triggers-when-to-revisit-this-adr",
           "line": 93
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 62
+        }
+      }
     },
     {
       "id": "consequences",
@@ -153,7 +158,33 @@
           "id": "neutral",
           "line": 132
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 109,
+                "end": 119
+              },
+              "heading": 109
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 121,
+                "end": 130
+              },
+              "heading": 121
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -181,7 +212,38 @@
           "id": "alternatives-considered",
           "line": 138
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 140,
+              "lines": {
+                "start": 140,
+                "end": 140
+              },
+              "chosen": false
+            },
+            {
+              "line": 144,
+              "lines": {
+                "start": 144,
+                "end": 144
+              },
+              "chosen": false
+            },
+            {
+              "line": 148,
+              "lines": {
+                "start": 148,
+                "end": 148
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "references",

@@ -431,7 +431,8 @@
         "kind",
         "variant",
         "label",
-        "lines"
+        "lines",
+        "heading"
       ],
       "properties": {
         "kind": {
@@ -450,6 +451,11 @@
         },
         "lines": {
           "$ref": "#/$defs/lines"
+        },
+        "heading": {
+          "description": "The line of the heading that labels the card, 0 when it has none and label stands.",
+          "type": "integer",
+          "minimum": 0
         }
       }
     },

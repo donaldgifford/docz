@@ -113,7 +113,12 @@
           "id": "the-compatibility-contract-before-and-after-the-swap",
           "line": 299
         }
-      ]
+      ],
+      "facts": {
+        "decision": {
+          "line": 84
+        }
+      }
     },
     {
       "id": "consequences",
@@ -159,7 +164,43 @@
           "id": "neutral",
           "line": 356
         }
-      ]
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 317,
+                "end": 332
+              },
+              "heading": 317
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 336,
+                "end": 352
+              },
+              "heading": 336
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 356,
+                "end": 370
+              },
+              "heading": 356
+            }
+          ]
+        }
+      }
     },
     {
       "id": "alternatives-considered",
@@ -187,7 +228,62 @@
           "id": "alternatives-considered",
           "line": 375
         }
-      ]
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 377,
+              "lines": {
+                "start": 377,
+                "end": 377
+              },
+              "chosen": false
+            },
+            {
+              "line": 382,
+              "lines": {
+                "start": 382,
+                "end": 382
+              },
+              "chosen": false
+            },
+            {
+              "line": 386,
+              "lines": {
+                "start": 386,
+                "end": 386
+              },
+              "chosen": false
+            },
+            {
+              "line": 390,
+              "lines": {
+                "start": 390,
+                "end": 390
+              },
+              "chosen": false
+            },
+            {
+              "line": 394,
+              "lines": {
+                "start": 394,
+                "end": 394
+              },
+              "chosen": false
+            },
+            {
+              "line": 396,
+              "lines": {
+                "start": 396,
+                "end": 396
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
     },
     {
       "id": "open-questions",

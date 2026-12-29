@@ -191,7 +191,29 @@
           "id": "adding-it-in-the-reader-double-counts-a-nested-region",
           "line": 67
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "The offset belongs to the caller",
+              "line": 61,
+              "lines": {
+                "start": 61,
+                "end": 66
+              }
+            },
+            {
+              "title": "Adding it in the reader double-counts a nested region",
+              "line": 67,
+              "lines": {
+                "start": 67,
+                "end": 71
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -219,7 +241,13 @@
           "id": "conclusion",
           "line": 75
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 80,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "recommendation",

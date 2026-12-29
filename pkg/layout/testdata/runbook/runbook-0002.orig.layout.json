@@ -175,7 +175,71 @@
           "id": "rollback",
           "line": 117
         }
-      ]
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Redeliver and confirm",
+              "line": 82,
+              "lines": {
+                "start": 80,
+                "end": 120
+              },
+              "steps": [
+                {
+                  "id": "1.1",
+                  "lines": {
+                    "start": 88,
+                    "end": 90
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.2",
+                  "lines": {
+                    "start": 91,
+                    "end": 99
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.3",
+                  "lines": {
+                    "start": 101,
+                    "end": 108
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 119,
+                    "end": 120
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 86,
+                  "end": 108
+                }
+              ],
+              "verification": [
+                {
+                  "start": 111,
+                  "end": 114
+                }
+              ],
+              "rollback_lists": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "troubleshooting",
@@ -295,7 +359,217 @@
           "id": "steps-5",
           "line": 262
         }
-      ]
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "GitHub reports a TLS EOF on every delivery",
+              "line": 125,
+              "lines": {
+                "start": 123,
+                "end": 164
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 135,
+                    "end": 142
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 144,
+                    "end": 151
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.3",
+                  "lines": {
+                    "start": 153,
+                    "end": 160
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.4",
+                  "lines": {
+                    "start": 162,
+                    "end": 163
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.5",
+                  "lines": {
+                    "start": 164,
+                    "end": 164
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            },
+            {
+              "index": 2,
+              "name": "The Ingress has no hostname",
+              "line": 167,
+              "lines": {
+                "start": 167,
+                "end": 194
+              },
+              "steps": [
+                {
+                  "id": "S2.1",
+                  "lines": {
+                    "start": 176,
+                    "end": 182
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.2",
+                  "lines": {
+                    "start": 184,
+                    "end": 188
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.3",
+                  "lines": {
+                    "start": 190,
+                    "end": 191
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.4",
+                  "lines": {
+                    "start": 192,
+                    "end": 194
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            },
+            {
+              "index": 3,
+              "name": "Deliveries are answered 401",
+              "line": 197,
+              "lines": {
+                "start": 197,
+                "end": 223
+              },
+              "steps": [
+                {
+                  "id": "S3.1",
+                  "lines": {
+                    "start": 206,
+                    "end": 213
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.2",
+                  "lines": {
+                    "start": 215,
+                    "end": 217
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.3",
+                  "lines": {
+                    "start": 218,
+                    "end": 223
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            },
+            {
+              "index": 4,
+              "name": "Deliveries succeed but the change never appears",
+              "line": 226,
+              "lines": {
+                "start": 226,
+                "end": 251
+              },
+              "steps": [
+                {
+                  "id": "S4.1",
+                  "lines": {
+                    "start": 236,
+                    "end": 239
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.2",
+                  "lines": {
+                    "start": 240,
+                    "end": 247
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.3",
+                  "lines": {
+                    "start": 249,
+                    "end": 251
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            },
+            {
+              "index": 5,
+              "name": "A repository stopped re-ingesting after repeated failures",
+              "line": 254,
+              "lines": {
+                "start": 254,
+                "end": 274
+              },
+              "steps": [
+                {
+                  "id": "S5.1",
+                  "lines": {
+                    "start": 264,
+                    "end": 269
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.2",
+                  "lines": {
+                    "start": 271,
+                    "end": 271
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.3",
+                  "lines": {
+                    "start": 272,
+                    "end": 274
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": []
+            }
+          ]
+        }
+      }
     },
     {
       "id": "escalation",

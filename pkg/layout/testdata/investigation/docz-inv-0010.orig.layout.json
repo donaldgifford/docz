@@ -229,7 +229,85 @@
           "id": "observation-9-sizing",
           "line": 283
         }
-      ]
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1: the request reverses a recorded decision, and the reversal is justified",
+              "line": 123,
+              "lines": {
+                "start": 123,
+                "end": 144
+              }
+            },
+            {
+              "title": "Observation 2: what already exists, and what doczwork already solved",
+              "line": 145,
+              "lines": {
+                "start": 145,
+                "end": 161
+              }
+            },
+            {
+              "title": "Observation 3: what the corpus says the grammar must tolerate",
+              "line": 162,
+              "lines": {
+                "start": 162,
+                "end": 175
+              }
+            },
+            {
+              "title": "Observation 4: the hand-written markers that \"must parse\" do not match the proposed spelling",
+              "line": 176,
+              "lines": {
+                "start": 176,
+                "end": 212
+              }
+            },
+            {
+              "title": "Observation 5: \"starts with a backticked command\" misclassifies about a tenth of real criteria",
+              "line": 213,
+              "lines": {
+                "start": 213,
+                "end": 232
+              }
+            },
+            {
+              "title": "Observation 6: write-back needs more than four splices",
+              "line": 233,
+              "lines": {
+                "start": 233,
+                "end": 256
+              }
+            },
+            {
+              "title": "Observation 7: DiffPlans needs an identity for tasks, and positional IDs are not one",
+              "line": 257,
+              "lines": {
+                "start": 257,
+                "end": 269
+              }
+            },
+            {
+              "title": "Observation 8: there is no CLI task surface to agree with",
+              "line": 270,
+              "lines": {
+                "start": 270,
+                "end": 282
+              }
+            },
+            {
+              "title": "Observation 9: sizing",
+              "line": 283,
+              "lines": {
+                "start": 283,
+                "end": 295
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "id": "conclusion",
@@ -257,7 +335,13 @@
           "id": "conclusion",
           "line": 297
         }
-      ]
+      ],
+      "facts": {
+        "verdict": {
+          "line": 299,
+          "verdict": "yes"
+        }
+      }
     },
     {
       "id": "recommendation",

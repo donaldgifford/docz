@@ -147,6 +147,9 @@ type Card struct {
 	Label string `json:"label"`
 	// Lines are the region's lines.
 	Lines Lines `json:"lines"`
+	// Heading is the line of the heading that labels the card, the first
+	// thing in it; 0 when it has none and Label stands.
+	Heading int `json:"heading"`
 }
 
 // DecisionFacts is an ADR's decision.
