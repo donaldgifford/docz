@@ -23,7 +23,7 @@ for (const shell of SHELL_MODES) {
       page,
     }) => {
       await page.setViewportSize({ width: 1400, height: 800 });
-      await page.goto(`${API}/design/DESIGN-0001`);
+      await page.goto(`${SITE}/design/DESIGN-0001`);
       const view = page.getByTestId("document-view");
       await expect(view).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute(
@@ -63,7 +63,9 @@ for (const shell of SHELL_MODES) {
       page,
     }) => {
       await page.setViewportSize({ width: 1000, height: 800 });
-      await page.goto(`${API}/design/DESIGN-0001`);
+      // A document with no diagram: one drawn late above the target
+      // would move it after the browser scrolled there.
+      await page.goto(`${SITE}/design/DESIGN-0001`);
       await expect(page.getByTestId("document-view")).toBeVisible();
       await expect(
         page.getByRole("navigation", { name: "On this page" }),
@@ -73,6 +75,12 @@ for (const shell of SHELL_MODES) {
       await expect(trigger).toBeVisible();
       await trigger.click();
       const list = page.getByRole("navigation", { name: "Sections" });
+      await expect(list).toBeVisible();
+      // The panel opens with an animation; a link followed while it is
+      // still growing would be aimed at where the heading was.
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
       await list.getByRole("link", { name: "Testing Strategy" }).click();
       await expect(page).toHaveURL(/#testing-strategy$/);
       await expect(page.locator("#testing-strategy")).toBeInViewport();
