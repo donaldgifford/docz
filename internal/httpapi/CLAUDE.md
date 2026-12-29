@@ -201,6 +201,15 @@ site renders the lines itself.
   server gains nothing from the model: `get_doc` is unchanged.
 - **The site's fixture:** `TestUILayoutFixtures` (`ui_fixtures_test.go`)
   writes `ui/src/mocks/__generated__/layouts.json` for docz-site's demo
-  documents with `buildLayout`, beside the fragment fixtures and under the
-  same `-update`, so the site's unit, dev, and e2e runs draw from the model
-  docz-api would send. The file is in the `go` path filter.
+  documents (and the rendering e2e fixture, `docz-site-design-0777.md`)
+  with `buildLayout`, so the site's unit, dev, and e2e runs draw from the
+  model docz-api would send. `TestUIHostileLayouts` writes
+  `hostile-layouts.json` beside it: each of the site's XSS payloads
+  (`ui/src/mocks/content/xss-payloads.json`) as an IMPL document, by
+  `hostileDoc`, with the payload in the lead paragraph, a scope card, a
+  phase's tasks and criteria, and a question's options, and the model
+  `buildLayout` gives it, which the site's `document-view.xss.test.tsx`
+  draws. Both regenerate with `-update` and are in the `go` path filter.
+  The fragment fixtures (`TestUIFragmentFixtures`,
+  `TestUIHostileFragments`) went with the site's pane in IMPL-0036 Phase
+  7; the endpoint itself is still served and still held by its own tests.

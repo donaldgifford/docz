@@ -55,8 +55,9 @@ bare-semver test says so.
   both halves; `ui-e2e` also runs on the `go` filter, since its docz-review
   spec drives a docz it builds. The `go` filter includes
   `ui/e2e/fixtures/review-**`, which `cmd/review_fixture_test.go` reads,
-  the three JSON files under `ui/src/mocks/__generated__/` that
-  `internal/httpapi` writes (`layouts.json` since IMPL-0036), and
+  the two JSON files under `ui/src/mocks/__generated__/` that
+  `internal/httpapi` writes (`layouts.json` and `hostile-layouts.json`,
+  IMPL-0036), and
   `ui/bun.lock`, which `pkg/theme` and `pkg/export/html` hold `charcoal.css`,
   `docz.css`, and the vendored mermaid to (so a lockfile bump runs the Go tests), and
   the `plugin` job runs on `plugins/**`, `.claude-plugin/**`, and

@@ -170,8 +170,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   shell's chrome and **JetBrains Mono Variable** (`--font-mono`) every
   mono surface (DESIGN-0026 §2; the mono's true italic is what Shiki's
   italic scopes use); **Source Serif 4 Variable** (`--font-serif`) sets
-  markdown the site renders itself. A document's fragment brings
-  pkg/theme's own stacks. Every variable family needs the wght AND
+  markdown the site renders itself. Every variable family needs the wght AND
   wght-italic imports.
   Prose sizing is dialed in on the specimen page, not in the abstract:
   body 19px/1.78 on a 66ch measure, headings in em so the hierarchy
@@ -214,7 +213,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   a rule reads; it is a cycle, which CSS treats as no value. So a
   document-scoped utility written in chrome paints nothing, and
   `vocabulary.test.ts` fails on one outside `src/markdown`,
-  `doc-pane.tsx`, `doc-surface.tsx`, and `review/regions.tsx`. There is
+  `doc-surface.tsx`, and `review/regions.tsx`. There is
   NO alias from a docz name to a package token anywhere in a
   stylesheet: `shell.css` is gone, and the only table mapping the two is
   `src/theme/charcoal.ts`'s. Four of `pkg/theme`'s names are not
@@ -276,13 +275,12 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   theme does) converts it with `oklchToHex` first, and a spec that
   compares a token to a painted colour paints it onto a canvas and reads
   the pixel. Code the site renders follows the page (see the markdown
-  pipeline); code inside a document fragment is `pkg/theme`'s and stays
-  dark.
+  pipeline); an exported page's code is `pkg/theme`'s and stays dark.
   There is no theme selector and no `docz:theme`: the top bar's
   `ModeToggle` (the package's `shell/mode-toggle`) is the light/dark
   toggle alone (`useAppearance(refreshMermaidTheme)`, the mode and
   nothing else; the review page wears the same toggle). A document's theme is on
-  its own `.docz-page` (`DocSurface`, `DocPane`), never on `<html>`.
+  its own `.docz-page` (`DocSurface`), never on `<html>`.
   `src/lib/theme.ts`'s `defaultTheme()` is the theme documents render in,
   and since IMPL-0036 Phase 5 it is always `docz` (`SITE_THEME`):
   `pkg/theme`'s generated theme that is the shell's look under
@@ -392,32 +390,32 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
     `go test ./internal/httpapi -update`), and `rail.types.test.ts` reads
     `pkg/layout/testdata` for a document of each type. Both paths are in
     the `ui` path filter.
-  `DocPane` below is no longer mounted by the reader and goes in
-  IMPL-0036 Phase 7.
-- **The document pane** (`src/components/doc-pane.tsx`, DESIGN-0026 §7).
-  The reader's html view WAS `useGetDocHtml`'s fragment, injected with
-  `dangerouslySetInnerHTML` — the one place outside MermaidBlock that
-  sets HTML, and only docz-api's renderer's output, which escapes raw
-  HTML and drops unsafe URLs. Its gate is `doc-pane.xss.test.tsx`, which
-  mounts every payload in `mocks/content/xss-payloads.json` as docz-api
-  really renders it (`mocks/__generated__/hostile-fragments.json`, from
-  `TestUIHostileFragments`; `fragments.json` is the demo documents', from
-  `TestUIFragmentFixtures`, both `go test ./internal/httpapi -update`).
-  Three React 19 traps: the `{__html}` object must be memoised (React
-  compares it by identity and rewrites innerHTML on a new one, wiping
-  what the runtime and mermaid did); `setSearchParams` changes identity
-  on every navigation, so the pane reads it through `useEffectEvent` and
-  remounts only on `[html, accent]`; and the runtime announces the tab
-  it opens while mounting, which the pane ignores so a plain URL stays
-  plain. The runtime is `pkg/theme/runtime.js`'s `docz.mount` with
-  `hash: false` (the tab lives in `?tab=`); each `pre.mermaid` becomes a
-  `MermaidBlock` root; a click on a `/`-path with no `target` routes
-  in-app. A fragment that fails renders the site's own markdown in a
-  `DocSurface` with `doc-fallback-note`; tests that exercise that render
-  call `failDocFragments()` (`src/test/server.ts`). Pages, the repo home,
-  the changelog, and a type's index render in a `DocSurface` too.
-  Tailwind's preflight strips link underlines, so pkg/theme underlines
-  links itself (axe link-in-text-block).
+  - **The reader sets no HTML** (Phase 7). The document pane, which
+    injected docz-api's fragment, is deleted with its fixtures, and the
+    site no longer imports `pkg/theme/runtime.js` or asks for
+    `…/docs/{id}/html` (docz-api still serves it; e2e's
+    `watchFragmentRequests` in `e2e/checks.ts` fails a spec that sees a
+    request). `markdown/html-sinks.test.ts` reads the shipped source and
+    allows one HTML sink, MermaidBlock's `innerHTML` for mermaid's SVG; a
+    second is a decision made by changing that list and the XSS suites.
+    The view's XSS gate is `layout/document-view.xss.test.tsx`: every
+    payload in `mocks/content/xss-payloads.json` as a document, written
+    into each place a component draws from, with the model docz-api's
+    builder gives it (`mocks/__generated__/hostile-layouts.json`, from
+    `TestUIHostileLayouts`, `go test ./internal/httpapi -update`). Its
+    allowances are the parts' own marks (a `tabler-icon` svg, a style on
+    a progress bar, a collapsible panel, or Base UI's hidden checkbox
+    input), none of which a document can write past the sanitizer. With
+    the sanitizer removed by hand 22 of the 28 payloads fail it.
+    `src/a11y/axe.test.tsx` sweeps each component in each of its states
+    over the smallest corpus document that has it.
+  - Pages, the repo home, the changelog, and a type's index render in a
+    `DocSurface`. Tailwind's preflight strips link underlines, so
+    pkg/theme underlines links itself (axe link-in-text-block).
+  - `e2e/rendering.spec.ts`'s fixture is `mocks/content/docz-site-design-0777.md`,
+    a real document with a model in `layouts.json`, served only under its
+    flag (`browser.ts`); it is not a demo document, so `DEMO_LAYOUTS` has
+    one key (`RENDERING_DOC_KEY`) that `DEMO_DOCS` lacks.
 - **The design system's parts** (DESIGN-0028 §7, IMPL-0033 Phase 4 on).
   Import a part by its subpath (`…/components/button`,
   `…/blocks/empty-state`, `…/shell/…`), never a barrel, and add its
@@ -577,8 +575,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   h2–h4 map to `markdown-heading.tsx`, which appends the
   hover/focus-revealed copy-link button (a labeled BUTTON, not a
   link — the underline rule for prose links stays untouched).
-  No `dangerouslySetInnerHTML` in the markdown pipeline (the document
-  pane's fragment is the one use, below). Never widen
+  No `dangerouslySetInnerHTML` anywhere (`html-sinks.test.ts`). Never widen
   `schema.ts` without extending the XSS suite — its only non-default
   allowances are `language-*` classes + the charset-validated
   `metastring` on `code`, and value-RESTRICTED admonition classNames
@@ -1323,8 +1320,7 @@ DESIGN-0017, ADR-0004). Publishing and CI's path filters are in
   for `gen-cli`, since `tsc -b` checks the review page too. `pkg/theme` arrives
   as a second named context, `theme`, copied to `/pkg/theme`, where
   `gen-themes` reads the token files and writes `page.css` (pkg/theme
-  scoped to `.docz-page`) and the pane imports `runtime.js`
-  (IMPL-0028, IMPL-0032); `just ui docker-build` passes the same
+  scoped to `.docz-page`; IMPL-0028, IMPL-0032); `just ui docker-build` passes the same
   `--build-context`, and `vite.config.ts` lists `../pkg/theme` in
   `server.fs.allow` beside the workspace root. **Both pages wear the
   shell** (DESIGN-0026, DESIGN-0028): the design system's tokens through
@@ -1339,24 +1335,18 @@ DESIGN-0017, ADR-0004). Publishing and CI's path filters are in
   mode to 4.5:1, reading `pkg/theme`. Only the spec, the CLI schemas, and
   the themes cross the boundary; `.dockerignore` excludes `ui` from the
   api image's root context.
-- **The reader shows a document as its docz-html fragment** (DESIGN-0026,
-  IMPL-0032). `pkg/export/html`'s `RenderOptions.Fragment` writes the
-  page's `div.wrap` inside one `div.docz-page` with no stylesheet, runtime,
-  mermaid loader, or mode toggle (`docz export html --fragment`; the page
-  and the fragment share one template, so the page goldens pin both).
-  docz-api serves it at `GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/html`
-  (`internal/httpapi/fragment.go`, spec 1.8.0): the type's heading spec
-  from its embedded template, `html.theme` from the config snapshot,
-  relative links mapped to docz-site's routes, and the same 404 as
-  `getDoc` for a hidden document. `pkg/theme/runtime.js`'s
-  `docz.mount(scope, opts)` runs the runtime inside one element (`hash`,
-  `tab`, `onTab`; returns `showTab`, `unmount`) and starts itself only when
-  `<html>` has `data-doc`, so exported pages are unchanged. `ui`'s
-  `DocPane` injects the fragment, mounts the runtime with the tab in
-  `?tab=`, draws `pre.mermaid` with the site's mermaid, routes `/`-paths
-  in-app, and falls back to the site's own render with a note when the
-  fragment fails. `TestUIFragmentFixtures` and `TestUIHostileFragments`
-  (`internal/httpapi/ui_fixtures_test.go`, `-update`) render the MSW demo
-  documents and the XSS payloads through the handler's `renderFragment`
-  into `ui/src/mocks/__generated__/`, so the site's tests embed what
-  docz-api sends; both files are in the `go` path filter.
+- **docz-api still serves a document's docz-html fragment, and the site
+  no longer reads it** (DESIGN-0026, IMPL-0032; IMPL-0036 Phase 7).
+  `pkg/export/html`'s `RenderOptions.Fragment` writes the page's
+  `div.wrap` inside one `div.docz-page` with no stylesheet, runtime,
+  mermaid loader, or mode toggle (`docz export html --fragment`), and
+  docz-api serves it at
+  `GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/html`
+  (`internal/httpapi/fragment.go`, spec 1.8.0). `pkg/theme/runtime.js`'s
+  `docz.mount(scope, opts)` runs the runtime inside one element, which
+  `ui/src/theme/runtime.test.ts` still holds over the exporter's fragment
+  golden. The reader draws a document from `getDocLayout`'s model and its
+  own markdown render (the document view, above); what crosses from Go to
+  the site's tests is `layouts.json` and `hostile-layouts.json`
+  (`internal/httpapi/ui_fixtures_test.go`, `-update`), both in the `go`
+  path filter.
