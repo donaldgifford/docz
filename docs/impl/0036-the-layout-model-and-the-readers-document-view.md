@@ -512,7 +512,7 @@ old path moves to the new one.
   `DocumentView` with a model built for it.
 - [x] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
   `MermaidBlock`, and add a test that fails on another use.
-- [ ] Add the reader's document view, in each component's state, to
+- [x] Add the reader's document view, in each component's state, to
   `src/a11y/axe.test.tsx`.
 - [ ] Rewrite `e2e/reader-pane.spec.ts`: the rail lists the sections,
   marks the current one on scroll, and reaches a heading from a link;
