@@ -285,3 +285,26 @@ func TestLayerRules_PkgNeverImportsInternal(t *testing.T) {
 		})
 	}
 }
+
+// TestLayerRules_LayoutImportsNoRenderer holds pkg/layout above the core
+// and below every surface (DESIGN-0032 §2). It reads the core and the type
+// packages and decides a document's layout; it draws nothing. So it may
+// import no exporter and, by the third-party allow-list above, no markdown
+// parser: docz-api and cmd/ import it to hand the layout out as JSON and
+// must not pull a renderer in with it. pkg/theme is not in the rule: the
+// core's config imports it for its theme names.
+func TestLayerRules_LayoutImportsNoRenderer(t *testing.T) {
+	t.Parallel()
+
+	pkg := modulePath + "/pkg/layout"
+
+	for _, dep := range deps(t, pkg) {
+		if strings.HasPrefix(dep, modulePath+"/pkg/export/") || dep == modulePath+"/pkg/wiki" || strings.HasPrefix(dep, modulePath+"/cmd") {
+			t.Errorf("%s imports %s; the layout draws nothing and imports no surface", pkg, dep)
+		}
+
+		if strings.HasPrefix(dep, "github.com/yuin/goldmark") {
+			t.Errorf("%s imports %s; the layout needs no markdown parser", pkg, dep)
+		}
+	}
+}

@@ -2,15 +2,11 @@ package httpapi
 
 import (
 	"encoding/json"
-	"errors"
 	"net/http"
 	"path"
 	"regexp"
 	"slices"
 	"strings"
-
-	"github.com/go-chi/chi/v5"
-	"github.com/jackc/pgx/v5"
 
 	"github.com/donaldgifford/docz/v2/internal/store"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
@@ -39,21 +35,8 @@ type DocumentHTMLDTO struct {
 // repository, type, and document exactly as getDoc does, so a document the
 // caller may not read is the same 404.
 func (h *Handler) getDocHTML(w http.ResponseWriter, r *http.Request) {
-	repo, canonical, ok := h.resolveRepoType(w, r)
+	repo, doc, ok := h.resolveDoc(w, r)
 	if !ok {
-		return
-	}
-	row, err := h.store.GetDocumentByID(r.Context(), repo.ID, chi.URLParam(r, "doc_id"))
-	if errors.Is(err, pgx.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "document not found")
-		return
-	}
-	if err != nil {
-		serverError(w, "get document", err)
-		return
-	}
-	if row.Document.Type != canonical {
-		writeError(w, http.StatusNotFound, "document not found")
 		return
 	}
 	types, err := h.store.GetDocTypesForRepo(r.Context(), repo.ID)
@@ -67,7 +50,7 @@ func (h *Handler) getDocHTML(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	out, err := renderFragment(&repo, &row.Document, types, pages)
+	out, err := renderFragment(&repo, &doc, types, pages)
 	if err != nil {
 		// A stored document always has frontmatter and LF endings (ingest
 		// parsed it), so a failure here is the server's, not the caller's.

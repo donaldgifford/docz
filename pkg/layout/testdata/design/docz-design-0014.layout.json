@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Design",
+    "title": "The docz API as one unit: packages, types, functions, and the cmd swap",
+    "id": "DESIGN-0014",
+    "status": "Approved",
+    "author": "Donald Gifford",
+    "created": "2026-09-14",
+    "summary": {
+      "start": 62,
+      "end": 75
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 60,
+        "end": 75
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 60,
+            "end": 75
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "goals-and-non-goals",
+      "title": "Goals and Non-Goals",
+      "kind": "",
+      "component": "cards",
+      "lines": {
+        "start": 78,
+        "end": 122
+      },
+      "regions": [
+        {
+          "kind": "goals",
+          "lines": {
+            "start": 78,
+            "end": 102
+          },
+          "body": 81
+        },
+        {
+          "kind": "non-goals",
+          "lines": {
+            "start": 106,
+            "end": 122
+          },
+          "body": 106
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Goals and Non-Goals",
+          "id": "goals-and-non-goals",
+          "line": 78
+        },
+        {
+          "depth": 3,
+          "text": "Goals",
+          "id": "goals",
+          "line": 81
+        },
+        {
+          "depth": 3,
+          "text": "Non-Goals",
+          "id": "non-goals",
+          "line": 106
+        }
+      ],
+      "facts": {
+        "cards": {
+          "cards": [
+            {
+              "kind": "goals",
+              "variant": "ok",
+              "label": "Goals",
+              "lines": {
+                "start": 81,
+                "end": 102
+              },
+              "heading": 81
+            },
+            {
+              "kind": "non-goals",
+              "variant": "neutral",
+              "label": "Non-goals",
+              "lines": {
+                "start": 106,
+                "end": 122
+              },
+              "heading": 106
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "kind": "background",
+      "component": "text",
+      "lines": {
+        "start": 126,
+        "end": 158
+      },
+      "regions": [
+        {
+          "kind": "background",
+          "lines": {
+            "start": 126,
+            "end": 158
+          },
+          "body": 126
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Background",
+          "id": "background",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "detailed-design",
+      "title": "Detailed Design",
+      "kind": "detailed-design",
+      "component": "text",
+      "lines": {
+        "start": 162,
+        "end": 1429
+      },
+      "regions": [
+        {
+          "kind": "detailed-design",
+          "lines": {
+            "start": 162,
+            "end": 1429
+          },
+          "body": 162
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Detailed Design",
+          "id": "detailed-design",
+          "line": 162
+        },
+        {
+          "depth": 3,
+          "text": "1. Module layout and dependency graph",
+          "id": "1-module-layout-and-dependency-graph",
+          "line": 164
+        },
+        {
+          "depth": 3,
+          "text": "2. Package specifications",
+          "id": "2-package-specifications",
+          "line": 253
+        },
+        {
+          "depth": 4,
+          "text": "2.1 config (L0, unchanged)",
+          "id": "21-config-l0-unchanged",
+          "line": 259
+        },
+        {
+          "depth": 4,
+          "text": "2.2 document (L0, additive)",
+          "id": "22-document-l0-additive",
+          "line": 296
+        },
+        {
+          "depth": 4,
+          "text": "2.3 docparse (L0, additive)",
+          "id": "23-docparse-l0-additive",
+          "line": 319
+        },
+        {
+          "depth": 4,
+          "text": "2.4 docwrite (L1, additive)",
+          "id": "24-docwrite-l1-additive",
+          "line": 356
+        },
+        {
+          "depth": 4,
+          "text": "2.5 toc (L1, unchanged surface)",
+          "id": "25-toc-l1-unchanged-surface",
+          "line": 396
+        },
+        {
+          "depth": 4,
+          "text": "2.6 index (L1, promoted)",
+          "id": "26-index-l1-promoted",
+          "line": 422
+        },
+        {
+          "depth": 4,
+          "text": "2.7 doctemplate (L1, promoted)",
+          "id": "27-doctemplate-l1-promoted",
+          "line": 462
+        },
+        {
+          "depth": 4,
+          "text": "2.8 repo (L3, new)",
+          "id": "28-repo-l3-new",
+          "line": 503
+        },
+        {
+          "depth": 4,
+          "text": "2.9 Type packages: impl, rfc, adr, design, investigation (L2, new)",
+          "id": "29-type-packages-impl-rfc-adr-design-investigation-l2-new",
+          "line": 686
+        },
+        {
+          "depth": 4,
+          "text": "2.10 wiki (integration, promoted)",
+          "id": "210-wiki-integration-promoted",
+          "line": 934
+        },
+        {
+          "depth": 4,
+          "text": "2.11 validate (L2, new)",
+          "id": "211-validate-l2-new",
+          "line": 981
+        },
+        {
+          "depth": 4,
+          "text": "2.12 kinds (L2, new)",
+          "id": "212-kinds-l2-new",
+          "line": 1009
+        },
+        {
+          "depth": 3,
+          "text": "3. The IMPL grammar",
+          "id": "3-the-impl-grammar",
+          "line": 1071
+        },
+        {
+          "depth": 3,
+          "text": "4. The cmd swap",
+          "id": "4-the-cmd-swap",
+          "line": 1160
+        },
+        {
+          "depth": 3,
+          "text": "5. Consumer map",
+          "id": "5-consumer-map",
+          "line": 1218
+        },
+        {
+          "depth": 3,
+          "text": "6. Enforcing the layer rules",
+          "id": "6-enforcing-the-layer-rules",
+          "line": 1261
+        },
+        {
+          "depth": 3,
+          "text": "7. Context, cancellation, and hooks",
+          "id": "7-context-cancellation-and-hooks",
+          "line": 1271
+        }
+      ]
+    },
+    {
+      "id": "api--interface-changes",
+      "title": "API / Interface Changes",
+      "kind": "api-changes",
+      "component": "text",
+      "lines": {
+        "start": 1433,
+        "end": 1461
+      },
+      "regions": [
+        {
+          "kind": "api-changes",
+          "lines": {
+            "start": 1433,
+            "end": 1461
+          },
+          "body": 1433
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "API / Interface Changes",
+          "id": "api--interface-changes",
+          "line": 1433
+        }
+      ]
+    },
+    {
+      "id": "data-model",
+      "title": "Data Model",
+      "kind": "data-model",
+      "component": "text",
+      "lines": {
+        "start": 1465,
+        "end": 1638
+      },
+      "regions": [
+        {
+          "kind": "data-model",
+          "lines": {
+            "start": 1465,
+            "end": 1638
+          },
+          "body": 1465
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Data Model",
+          "id": "data-model",
+          "line": 1465
+        }
+      ]
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 1642,
+        "end": 1705
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 1642,
+            "end": 1705
+          },
+          "body": 1642
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Strategy",
+          "id": "testing-strategy",
+          "line": 1642
+        }
+      ]
+    },
+    {
+      "id": "migration--rollout-plan",
+      "title": "Migration / Rollout Plan",
+      "kind": "rollout",
+      "component": "text",
+      "lines": {
+        "start": 1709,
+        "end": 1803
+      },
+      "regions": [
+        {
+          "kind": "rollout",
+          "lines": {
+            "start": 1709,
+            "end": 1803
+          },
+          "body": 1709
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Migration / Rollout Plan",
+          "id": "migration--rollout-plan",
+          "line": 1709
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 1807,
+        "end": 2020
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 1807,
+            "end": 2020
+          },
+          "body": 1807
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 1807
+        },
+        {
+          "depth": 3,
+          "text": "1. Phase and task grammar",
+          "id": "1-phase-and-task-grammar",
+          "line": 1832
+        },
+        {
+          "depth": 3,
+          "text": "2. Continuation folding and verify lines",
+          "id": "2-continuation-folding-and-verify-lines",
+          "line": 1853
+        },
+        {
+          "depth": 3,
+          "text": "3. Marker parsing on the read side",
+          "id": "3-marker-parsing-on-the-read-side",
+          "line": 1867
+        },
+        {
+          "depth": 3,
+          "text": "4. Criteria classification",
+          "id": "4-criteria-classification",
+          "line": 1878
+        },
+        {
+          "depth": 3,
+          "text": "5. Creation without I/O",
+          "id": "5-creation-without-io",
+          "line": 1890
+        },
+        {
+          "depth": 3,
+          "text": "6. Resolving a document by ID",
+          "id": "6-resolving-a-document-by-id",
+          "line": 1905
+        },
+        {
+          "depth": 3,
+          "text": "7. Where the status no-op short-circuit lives",
+          "id": "7-where-the-status-no-op-short-circuit-lives",
+          "line": 1919
+        },
+        {
+          "depth": 3,
+          "text": "8. How much of wiki is orchestration",
+          "id": "8-how-much-of-wiki-is-orchestration",
+          "line": 1935
+        },
+        {
+          "depth": 3,
+          "text": "9. Error shapes in repo",
+          "id": "9-error-shapes-in-repo",
+          "line": 1949
+        },
+        {
+          "depth": 3,
+          "text": "10. Generic facts for the next type package",
+          "id": "10-generic-facts-for-the-next-type-package",
+          "line": 1969
+        },
+        {
+          "depth": 3,
+          "text": "11. Delivery granularity",
+          "id": "11-delivery-granularity",
+          "line": 1992
+        },
+        {
+          "depth": 3,
+          "text": "12. Hooks for wiki",
+          "id": "12-hooks-for-wiki",
+          "line": 2005
+        }
+      ],
+      "count": {
+        "done": 12,
+        "total": 12
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Phase and task grammar",
+              "line": 1832,
+              "lines": {
+                "start": 1832,
+                "end": 1852
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1842,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1846,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1849,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1851,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1834
+              },
+              "resolutions": [
+                {
+                  "start": 1834,
+                  "end": 1840
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Continuation folding and verify lines",
+              "line": 1853,
+              "lines": {
+                "start": 1853,
+                "end": 1866
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1858,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1861,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1863,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1865,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1855
+              },
+              "resolutions": [
+                {
+                  "start": 1855,
+                  "end": 1856
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Marker parsing on the read side",
+              "line": 1867,
+              "lines": {
+                "start": 1867,
+                "end": 1877
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1871,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1875,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1876,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1869
+              },
+              "resolutions": [
+                {
+                  "start": 1869,
+                  "end": 1869
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Criteria classification",
+              "line": 1878,
+              "lines": {
+                "start": 1878,
+                "end": 1889
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1882,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1886,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1887,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1888,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1880
+              },
+              "resolutions": [
+                {
+                  "start": 1880,
+                  "end": 1880
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Creation without I/O",
+              "line": 1890,
+              "lines": {
+                "start": 1890,
+                "end": 1904
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1894,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1898,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1901,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1903,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1892
+              },
+              "resolutions": [
+                {
+                  "start": 1892,
+                  "end": 1892
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Resolving a document by ID",
+              "line": 1905,
+              "lines": {
+                "start": 1905,
+                "end": 1918
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1909,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1914,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1915,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1917,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1907
+              },
+              "resolutions": [
+                {
+                  "start": 1907,
+                  "end": 1907
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Where the status no-op short-circuit lives",
+              "line": 1919,
+              "lines": {
+                "start": 1919,
+                "end": 1934
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1927,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1931,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1933,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1921
+              },
+              "resolutions": [
+                {
+                  "start": 1921,
+                  "end": 1923
+                }
+              ]
+            },
+            {
+              "number": 8,
+              "title": "How much of wiki is orchestration",
+              "line": 1935,
+              "lines": {
+                "start": 1935,
+                "end": 1948
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1939,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1943,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1945,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1947,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 1937
+              },
+              "resolutions": [
+                {
+                  "start": 1937,
+                  "end": 1937
+                }
+              ]
+            },
+            {
+              "number": 9,
+              "title": "Error shapes in repo",
+              "line": 1949,
+              "lines": {
+                "start": 1949,
+                "end": 1968
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1958,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1963,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1965,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 1967,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-09-19",
+                "line": 1951
+              },
+              "resolutions": [
+                {
+                  "start": 1951,
+                  "end": 1956
+                }
+              ]
+            },
+            {
+              "number": 10,
+              "title": "Generic facts for the next type package",
+              "line": 1969,
+              "lines": {
+                "start": 1969,
+                "end": 1991
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1986,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 1989,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 1990,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-09-19",
+                "line": 1971
+              },
+              "resolutions": [
+                {
+                  "start": 1971,
+                  "end": 1984
+                }
+              ]
+            },
+            {
+              "number": 11,
+              "title": "Delivery granularity",
+              "line": 1992,
+              "lines": {
+                "start": 1992,
+                "end": 2004
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 1999,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 2002,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 2003,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-09-19",
+                "line": 1994
+              },
+              "resolutions": [
+                {
+                  "start": 1994,
+                  "end": 1997
+                }
+              ]
+            },
+            {
+              "number": 12,
+              "title": "Hooks for wiki",
+              "line": 2005,
+              "lines": {
+                "start": 2005,
+                "end": 2020
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 2013,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 2018,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 2020,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 2007
+              },
+              "resolutions": [
+                {
+                  "start": 2007,
+                  "end": 2011
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 2024,
+        "end": 2058
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 2024,
+            "end": 2058
+          },
+          "body": 2024
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 2024
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

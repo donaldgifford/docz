@@ -170,10 +170,12 @@ just api release-check
 <li data-state="open"><input type="checkbox" disabled><span class="text">Both release checks pass</span></li>
 </ul>
 <h5 id="rollback">Rollback</h5>
-<ol>
-<li>Nothing has been published yet. Fix forward on a branch and merge
-again.</li>
+<div class="callout bad"><p class="callout-title">Rollback</p>
+<ol class="steps">
+<li id="step-1-r1"><span class="step-id">1.R1</span> Nothing has been published yet. Fix forward on a branch and merge again.
+</li>
 </ol>
+</div>
 <h4 id="procedure-2-tag-and-verify">Procedure 2: Tag and verify</h4>
 <p>Push the tag, let <code>prerelease.yml</code> publish, and check every artifact it
 was supposed to produce.</p>
@@ -228,16 +230,18 @@ done
 <li data-state="open"><input type="checkbox" disabled><span class="text"><code>charts/docz</code> is published at its new version, signed and attested</span></li>
 </ul>
 <h5 id="rollback-1">Rollback</h5>
-<ol>
-<li><p>Do not delete or move the tag: a consumer may already have pulled it.</p>
+<div class="callout bad"><p class="callout-title">Rollback</p>
+<ol class="steps">
+<li id="step-2-r1"><span class="step-id">2.R1</span> Do not delete or move the tag: a consumer may already have pulled it.
 </li>
-<li><p>Mark the GitHub release as broken in its notes.</p>
+<li id="step-2-r2"><span class="step-id">2.R2</span> Mark the GitHub release as broken in its notes.
 <pre><code class="language-sh">gh release edit v2.0.0-beta.N --notes &#34;Broken: see v2.0.0-beta.N+1&#34;
 </code></pre>
 </li>
-<li><p>Fix forward and cut the next beta with this runbook.</p>
+<li id="step-2-r3"><span class="step-id">2.R3</span> Fix forward and cut the next beta with this runbook.
 </li>
 </ol>
+</div>
 <h4 id="procedure-3-install-and-smoke-test">Procedure 3: Install and smoke-test</h4>
 <p>Install the published chart on a throwaway kind cluster and check that the
 site reaches the API. This is optional for a beta (IMPL-0022 OQ 7). The
@@ -288,9 +292,12 @@ helm test docz --kube-context kind-docz-beta -n docz
 <li data-state="open"><input type="checkbox" disabled><span class="text">The site answers <code>/api/v1/repos</code> with 200, and <code>helm test</code> succeeds</span></li>
 </ul>
 <h5 id="rollback-2">Rollback</h5>
-<ol>
-<li>Not applicable: the cluster is throwaway. Delete it.</li>
+<div class="callout bad"><p class="callout-title">Rollback</p>
+<ol class="steps">
+<li id="step-3-r1"><span class="step-id">3.R1</span> Not applicable: the cluster is throwaway. Delete it.
+</li>
 </ol>
+</div>
 
 </section>
 <section class="panel" id="p-scenarios">
@@ -304,18 +311,15 @@ helm test docz --kube-context kind-docz-beta -n docz
 <dt>Likely cause</dt><dd>the GHCR package is new and this repository has no Actions access to it yet</dd>
 </dl>
 <h5 id="steps-3">Steps</h5>
-<ol>
-<li><p>Confirm the failure is the access grant, not a token or login problem.</p>
+<ol class="steps">
+<li id="step-s1-1"><span class="step-id">S1.1</span> Confirm the failure is the access grant, not a token or login problem.
 <pre><code class="language-sh">gh run view &lt;run&gt; --log-failed | grep -i &#39;write_package\|403&#39;
 </code></pre>
-<p><strong>Expected:</strong> a <code>403</code> naming <code>write_package</code></p>
+<p class="expected"><b>Expected:</b> a <code>403</code> naming <code>write_package</code></p>
 </li>
-<li><p>In GitHub, open Packages, then <code>charts/&lt;name&gt;</code>, then Package settings,
-then Manage Actions access. Add <code>donaldgifford/docz</code> with the <strong>Write</strong>
-role.</p>
+<li id="step-s1-2"><span class="step-id">S1.2</span> In GitHub, open Packages, then <code>charts/&lt;name&gt;</code>, then Package settings, then Manage Actions access. Add <code>donaldgifford/docz</code> with the <strong>Write</strong> role.
 </li>
-<li><p>Re-run only the failed job. The chart job is idempotent, and nothing
-else in the run depends on it.</p>
+<li id="step-s1-3"><span class="step-id">S1.3</span> Re-run only the failed job. The chart job is idempotent, and nothing else in the run depends on it.
 <pre><code class="language-sh">gh run rerun &lt;run&gt; --failed
 </code></pre>
 </li>
@@ -330,14 +334,13 @@ else in the run depends on it.</p>
 <dt>Likely cause</dt><dd>a <code>v</code>-prefixed <code>appVersion</code>. The image tag is bare semver (<code>2.0.0-beta.N</code>), because the publish workflow's metadata action strips the <code>v</code>.</dd>
 </dl>
 <h5 id="steps-4">Steps</h5>
-<ol>
-<li><p>Read the chart's <code>appVersion</code>.</p>
+<ol class="steps">
+<li id="step-s2-1"><span class="step-id">S2.1</span> Read the chart's <code>appVersion</code>.
 <pre><code class="language-sh">helm show chart oci://ghcr.io/donaldgifford/charts/docz --version &lt;version&gt; | grep appVersion
 </code></pre>
-<p><strong>Expected:</strong> no leading <code>v</code></p>
+<p class="expected"><b>Expected:</b> no leading <code>v</code></p>
 </li>
-<li><p>If it has one, fix <code>charts/docz/Chart.yaml</code>, bump the chart <code>version</code>,
-and cut the next beta. A published chart version is never overwritten.</p>
+<li id="step-s2-2"><span class="step-id">S2.2</span> If it has one, fix <code>charts/docz/Chart.yaml</code>, bump the chart <code>version</code>, and cut the next beta. A published chart version is never overwritten.
 </li>
 </ol>
 </div>

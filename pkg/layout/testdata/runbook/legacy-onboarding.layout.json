@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Runbook",
+    "title": "Onboard a repository to docz-api",
+    "id": "RUNBOOK-0003",
+    "status": "Active",
+    "author": "Jane Operator",
+    "created": "2025-11-12",
+    "summary": {
+      "start": 25,
+      "end": 26
+    }
+  },
+  "sections": [
+    {
+      "id": "last-verified",
+      "title": "Last Verified",
+      "kind": "last-verified",
+      "component": "last-verified",
+      "lines": {
+        "start": 12,
+        "end": 19
+      },
+      "regions": [
+        {
+          "kind": "last-verified",
+          "lines": {
+            "start": 12,
+            "end": 19
+          },
+          "body": 12
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Last Verified",
+          "id": "last-verified",
+          "line": 12
+        }
+      ],
+      "facts": {
+        "last_verified": {
+          "line": 14
+        }
+      }
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 23,
+        "end": 30
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 23,
+            "end": 30
+          },
+          "body": 23
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use",
+      "kind": "when",
+      "component": "text",
+      "lines": {
+        "start": 34,
+        "end": 36
+      },
+      "regions": [
+        {
+          "kind": "when",
+          "lines": {
+            "start": 34,
+            "end": 36
+          },
+          "body": 34
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "When to Use",
+          "id": "when-to-use",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "kind": "prerequisites",
+      "component": "checklist",
+      "lines": {
+        "start": 40,
+        "end": 43
+      },
+      "regions": [
+        {
+          "kind": "prerequisites",
+          "lines": {
+            "start": 40,
+            "end": 43
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites",
+          "line": 40
+        }
+      ],
+      "facts": {
+        "checklist": {
+          "items": [
+            42,
+            43
+          ]
+        }
+      }
+    },
+    {
+      "id": "procedures",
+      "title": "Procedures",
+      "kind": "procedure",
+      "component": "procedures",
+      "lines": {
+        "start": 46,
+        "end": 88
+      },
+      "regions": [
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 46,
+            "end": 77
+          },
+          "body": 49
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 81,
+            "end": 88
+          },
+          "body": 81
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Procedures",
+          "id": "procedures",
+          "line": 46
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 1: Onboard by hand",
+          "id": "procedure-1-onboard-by-hand",
+          "line": 49
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps",
+          "line": 54
+        },
+        {
+          "depth": 5,
+          "text": "Step 1: Find the installation ID",
+          "id": "step-1-find-the-installation-id",
+          "line": 56
+        },
+        {
+          "depth": 5,
+          "text": "Step 2: Run the onboard flag",
+          "id": "step-2-run-the-onboard-flag",
+          "line": 60
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification",
+          "line": 68
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback",
+          "line": 74
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 2: Re-index search",
+          "id": "procedure-2-re-index-search",
+          "line": 81
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-1",
+          "line": 84
+        }
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Onboard by hand",
+              "line": 49,
+              "lines": {
+                "start": 46,
+                "end": 77
+              },
+              "steps": [],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 76,
+                    "end": 76
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 54,
+                  "end": 64
+                }
+              ],
+              "verification": [
+                {
+                  "start": 68,
+                  "end": 70
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 74,
+                  "end": 76
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Re-index search",
+              "line": 81,
+              "lines": {
+                "start": 81,
+                "end": 88
+              },
+              "steps": [],
+              "rollback": [],
+              "step_lists": [
+                {
+                  "start": 84,
+                  "end": 87
+                }
+              ],
+              "verification": [],
+              "rollback_lists": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "kind": "scenario",
+      "component": "scenarios",
+      "lines": {
+        "start": 91,
+        "end": 110
+      },
+      "regions": [
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 91,
+            "end": 110
+          },
+          "body": 94
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Troubleshooting",
+          "id": "troubleshooting",
+          "line": 91
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: The onboard flag exits with \"repo not found\"",
+          "id": "scenario-the-onboard-flag-exits-with-repo-not-found",
+          "line": 94
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-2",
+          "line": 101
+        }
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "The onboard flag exits with \"repo not found\"",
+              "line": 94,
+              "lines": {
+                "start": 91,
+                "end": 110
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 103,
+                    "end": 107
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 109,
+                    "end": 109
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 101,
+                  "end": 109
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "kind": "escalation",
+      "component": "text",
+      "lines": {
+        "start": 114,
+        "end": 118
+      },
+      "regions": [
+        {
+          "kind": "escalation",
+          "lines": {
+            "start": 114,
+            "end": 118
+          },
+          "body": 114
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Escalation",
+          "id": "escalation",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 122,
+        "end": 124
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 122,
+            "end": 124
+          },
+          "body": 122
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 122
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

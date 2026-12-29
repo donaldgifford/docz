@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Vendor the markdown walker",
+    "id": "ADR-0002",
+    "status": "Accepted",
+    "author": "Parity Fixture",
+    "created": "2026-03-04",
+    "summary": {
+      "start": 29,
+      "end": 34
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 27,
+        "end": 34
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 27,
+            "end": 34
+          },
+          "body": 27
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 38,
+        "end": 54
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 38,
+            "end": 54
+          },
+          "body": 38
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 58,
+        "end": 109
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 58,
+            "end": 109
+          },
+          "body": 58
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 58
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 94
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 60
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 113,
+        "end": 153
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 113,
+            "end": 153
+          },
+          "body": 113
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 113
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 123
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 137
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 148
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 123,
+                "end": 133
+              },
+              "heading": 123
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 137,
+                "end": 144
+              },
+              "heading": 137
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 148,
+                "end": 152
+              },
+              "heading": 148
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 157,
+        "end": 177
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 157,
+            "end": 177
+          },
+          "body": 157
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 157
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 159,
+              "lines": {
+                "start": 159,
+                "end": 159
+              },
+              "chosen": false
+            },
+            {
+              "line": 166,
+              "lines": {
+                "start": 166,
+                "end": 166
+              },
+              "chosen": false
+            },
+            {
+              "line": 172,
+              "lines": {
+                "start": 172,
+                "end": 172
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 181,
+        "end": 186
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 181,
+            "end": 186
+          },
+          "body": 181
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 181
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

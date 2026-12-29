@@ -155,39 +155,39 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Write `api/layout.schema.json` (JSON Schema 2020-12, every object
+- [x] Write `api/layout.schema.json` (JSON Schema 2020-12, every object
   closed): `schema_version`, `header`, `sections[]`, `inferred`,
   `problems[]`, with `facts` left as an open object until Phase 2.
-- [ ] Embed it from the `api` package beside the CLI's schemas, and add
+- [x] Embed it from the `api` package beside the CLI's schemas, and add
   it to the test that holds every schema closed.
-- [ ] Create `pkg/layout` with `doc.go` (marked experimental), `Build`,
+- [x] Create `pkg/layout` with `doc.go` (marked experimental), `Build`,
   `Options` (the type's heading spec, as `html.RenderOptions` takes it),
   `Layout`, `Header`, `Section`, `Heading`, and `Problem`, all with
   snake_case JSON tags.
-- [ ] Move the cutting rules from `pkg/export/html/outline.go` into it:
+- [x] Move the cutting rules from `pkg/export/html/outline.go` into it:
   the gap rules, intro attachment, dropped ToC, and what counts as
   content. Keep the behaviour, including for a document with no regions.
-- [ ] Group the spans into sections by question 1's answer, and record
+- [x] Group the spans into sections by question 1's answer, and record
   each section's regions.
-- [ ] Move `layout.go`'s kind-to-component table. The tab labels stay in
+- [x] Move `layout.go`'s kind-to-component table. The tab labels stay in
   `pkg/export/html`, which still needs them until IMPL-0037.
-- [ ] Section ids: slug the title with `docparse`'s slugger, unique in
+- [x] Section ids: slug the title with `docparse`'s slugger, unique in
   the document. Heading ids from `docparse.Headings`.
-- [ ] `header`: eyebrow, title, id, status, author, created, and the
+- [x] `header`: eyebrow, title, id, status, author, created, and the
   line range of the lead paragraph, by the rule `page.go` uses today.
-- [ ] `Build` fails only for what the type packages fail for. Anything
+- [x] `Build` fails only for what the type packages fail for. Anything
   else it cannot lay out becomes a `text` section and a `problems` entry.
-- [ ] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
+- [x] Add `pkg/layout` to `pkg/doczcore/layer_test.go`'s rules: it may
   import the core and the type packages, and no renderer.
-- [ ] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
+- [x] Goldens: `pkg/layout/testdata/<type>/<name>.layout.json` for every
   document in the six type packages' corpora and the parity fixtures,
   written by `-update`.
-- [ ] A test that validates every golden against the schema.
-- [ ] `FuzzBuild`: never panics; section and heading lines are ordered,
+- [x] A test that validates every golden against the schema.
+- [x] `FuzzBuild`: never panics; section and heading lines are ordered,
   in bounds, and do not overlap; ids are unique.
-- [ ] Add `pkg/layout` to the consumer module's smoke test
+- [x] Add `pkg/layout` to the consumer module's smoke test
   (`test/consumer`).
-- [ ] Amend DESIGN-0032 §2 and "API / Interface Changes" with the two
+- [x] Amend DESIGN-0032 §2 and "API / Interface Changes" with the two
   corrections above, and §5 and rollout step 3 with questions 2 and 3's
   answers: the reader is built from the design system's parts and ships
   in the `docz` look.
@@ -219,32 +219,32 @@ kind. Facts carry structure, state, and lines, and never content.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Define one facts type per component that has facts, and close each
+- [x] Define one facts type per component that has facts, and close each
   in the schema: `phases`, `questions`, `scope`, `cards`, `decision`,
   `consequences`, `alternatives`, `risks`, `criteria`, `checklist`,
   `findings`, `verdict`, `procedures`, `scenarios`, `last-verified`.
-- [ ] `phases`: per phase its token, title, heading line, done and total
+- [x] `phases`: per phase its token, title, heading line, done and total
   counts, and tasks; per task its state, its skipped or deferred note,
   and its line range; the criteria region's lines. From `pkg/impl`, as
   `facts.go`'s `phase` and `phaseProgress` read it.
-- [ ] `questions`: per question its number, title line, option lines
+- [x] `questions`: per question its number, title line, option lines
   with the recommended one marked, and the resolution's choice, date,
   and lines. From `kinds`, as `questions.go` reads it.
-- [ ] `procedures` and `scenarios` from `pkg/runbook`; `decision`,
+- [x] `procedures` and `scenarios` from `pkg/runbook`; `decision`,
   `consequences`, and `alternatives` from `pkg/adr`; `findings` and
   `verdict` from `pkg/investigation`.
-- [ ] The remaining components' facts are line ranges of the parts they
+- [x] The remaining components' facts are line ranges of the parts they
   lay out (the two cards of `scope`, each criterion, each risk row).
-- [ ] Read each type package lazily and once, by region kind and never
+- [x] Read each type package lazily and once, by region kind and never
   by type name, as `facts.go`'s `once` does.
-- [ ] Facts that do not parse leave the section as `text` with a
+- [x] Facts that do not parse leave the section as `text` with a
   `problems` entry naming the line.
-- [ ] A section's count for the rail (done of total, questions open) is
+- [x] A section's count for the rail (done of total, questions open) is
   a field of the section, so a surface needs no component code to show
   it.
-- [ ] Regenerate the goldens and extend `FuzzBuild`: every line range in
+- [x] Regenerate the goldens and extend `FuzzBuild`: every line range in
   facts lies inside its section.
-- [ ] A test per component over a small document written for it, beside
+- [x] A test per component over a small document written for it, beside
   the corpus goldens.
 
 <!--docz:tasks:end-->
@@ -273,22 +273,26 @@ page it writes does not change by one byte.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `render.go` calls `layout.Build` once per document and builds its
+- [x] `render.go` calls `layout.Build` once per document and builds its
   tabs from the model's sections and their regions, with the tab labels
   it keeps.
-- [ ] `components.go`, `facts.go`, and `questions.go` take structure
+- [x] `components.go`, `facts.go`, and `questions.go` take structure
   from the model's facts and keep writing content from the nodes at
   those lines. Their own calls into the type packages go.
-- [ ] Delete what moved: the cutting code in `outline.go`, the component
+- [x] Delete what moved: the cutting code in `outline.go`, the component
   table in `layout.go`, and the parsing half of `facts.go`.
-- [ ] Keep `Render`, `Export`, `Page`, and every option's signature.
-- [ ] Run the package's goldens, the page hashes, `FuzzRender`, and the
+- [x] Keep `Render`, `Export`, `Page`, and every option's signature.
+- [x] Run the package's goldens, the page hashes, `FuzzRender`, and the
   safety tests with no `-update`.
-- [ ] Run `go test ./internal/httpapi` with no `-update`: the fragment
+- [x] Run `go test ./internal/httpapi` with no `-update`: the fragment
   fixtures the UI embeds must not move either.
-- [ ] Benchmark `Render` on the largest corpus document before and
+- [x] Benchmark `Render` on the largest corpus document before and
   after, and record both numbers in the pull request.
-- [ ] Update `pkg/export/CLAUDE.md` and `pkg/CLAUDE.md` for where the
+  `BenchmarkRender` (`pkg/export/html/bench_test.go`), one CPU, the
+  two binaries run in turn six times, best of each: DESIGN-0014
+  (101 KB) 2.58 ms before and 2.60 ms after; the largest IMPL (52 KB)
+  4.26 ms before and 3.84 ms after. Allocations rise 5% and 1%.
+- [x] Update `pkg/export/CLAUDE.md` and `pkg/CLAUDE.md` for where the
   layout now lives.
 
 <!--docz:tasks:end-->
@@ -315,28 +319,28 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `api/openapi.yaml` 1.10.0: `getDocLayout` at
+- [x] `api/openapi.yaml` 1.10.0: `getDocLayout` at
   `/api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/layout`, the
   `DocumentLayout` schema referring to `layout.schema.json`'s shapes,
   and the same 401, 403, and 404 answers as `getDoc`.
-- [ ] `internal/httpapi/layout.go`: the handler, computing the model per
+- [x] `internal/httpapi/layout.go`: the handler, computing the model per
   request from the stored markdown with the type's heading spec, sharing
   the lookup `fragment.go` uses. A hidden document is `getDoc`'s 404.
-- [ ] Register the route beside `…/html` and add it to the OpenAPI
+- [x] Register the route beside `…/html` and add it to the OpenAPI
   contract test.
-- [ ] Handler tests with the standard library's `testing`: a document of
+- [x] Handler tests with the standard library's `testing`: a document of
   each type, a hidden one, an unknown type, and a document `Build`
   refuses.
-- [ ] `cmd/inspect.go`: the `layout` field, by question 5's answer.
+- [x] `cmd/inspect.go`: the `layout` field, by question 5's answer.
   `inspect.schema.json` to `$version` 1.3, the field optional.
-- [ ] Regenerate the CLI contract fixtures, and the review page's
+- [x] Regenerate the CLI contract fixtures, and the review page's
   captured session (`just build && just ui gen-review-fixture`), which
   `cmd/review_fixture_test.go` holds.
-- [ ] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;
+- [x] `ui/src/cli/validate.ts` keeps accepting a docz with no `layout`;
   add the case to its tests.
-- [ ] Check the MCP server: `get_doc` is unchanged, and no tool gains
+- [x] Check the MCP server: `get_doc` is unchanged, and no tool gains
   the model in this plan.
-- [ ] `api/CLAUDE.md`, `cmd/CLAUDE.md`, and `internal/httpapi/CLAUDE.md`.
+- [x] `api/CLAUDE.md`, `cmd/CLAUDE.md`, and `internal/httpapi/CLAUDE.md`.
 
 <!--docz:tasks:end-->
 
@@ -347,6 +351,10 @@ docz-api and the CLI hand the model out. Nothing reads it yet.
   `gen-cli-check` pass.
 - Against the compose stack, the endpoint's answer for a document equals
   `docz inspect --format json`'s `layout` for the same file.
+  **Deferred - human required:** Docker is not running in this session
+  and the stack ingests with the GitHub App's credentials. Both outlets
+  call `layout.Build` with the type's template spec, the type's name, and
+  the repository's name, and each is tested against the schema.
 - The review page's suite passes untouched, against output with and
   without `layout`.
 
@@ -368,46 +376,47 @@ for now. This phase alone fixes the missing rail.
   design system to its newest version, with the lockfile,
   `just gen-charcoal`, and `go test ./... -update` together
   (question 7).
-- [ ] Extend the generator behind `just gen-charcoal` to also write
+  deferred - human required: 0.7.0 is out and the site pins 0.6.0; the bump is its own pull request to push, label, and merge, so this phase is built on 0.6.0 and `just gen-charcoal` is run again after it
+- [x] Extend the generator behind `just gen-charcoal` to also write
   `pkg/theme/tokens/docz.css`, light and dark, with its drift check and
   its contrast rows. The export's default theme does not change here
   (question 3).
-- [ ] The site draws every document surface in `docz`. `DOCZ_THEME` is
+- [x] The site draws every document surface in `docz`. `DOCZ_THEME` is
   still read and checked, changes nothing, and the server logs one line
   saying so at startup.
-- [ ] Generate the model's TypeScript types from the spec with orval,
+- [x] Generate the model's TypeScript types from the spec with orval,
   and add a demo `layout` handler to the MSW fixtures, fed by generated
   JSON from a Go test with `-update`, as the fragment fixtures are
   today.
-- [ ] The markdown pipeline renders a document with line stamps on
+- [x] The markdown pipeline renders a document with line stamps on
   outside the review mode (`preserveLines` and `data-line`), and returns
   its top-level nodes with their start lines.
-- [ ] `ui/src/layout/document-view.tsx`: assign each top-level node to a
+- [x] `ui/src/layout/document-view.tsx`: assign each top-level node to a
   section by start line, draw each section under its title, and return
   the content and the rail's entries.
-- [ ] Set every heading's id from the model's `headings[].id` by line,
+- [x] Set every heading's id from the model's `headings[].id` by line,
   not from `rehype-slug`.
-- [ ] A section whose component the view does not know, or whose facts
+- [x] A section whose component the view does not know, or whose facts
   do not match its nodes, is drawn as text.
-- [ ] `routes/doc.tsx`: fetch the document and its layout together, and
+- [x] `routes/doc.tsx`: fetch the document and its layout together, and
   hand `RepoFrame` a `TocList` built from the model: sections, and under
   each its headings one level down.
-- [ ] One header from the model's `header`: the id line, title, summary
+- [x] One header from the model's `header`: the id line, title, summary
   from the lead paragraph's lines, and the status, author, and created
   row. The body no longer repeats the lead paragraph.
-- [ ] Replace the open metadata table with a closed `Details` disclosure
+- [x] Replace the open metadata table with a closed `Details` disclosure
   beside `Lifecycle`: repository, source path, and the html/md switch
   with the json link.
-- [ ] Below 1181px the rail is the "On this page" disclosure above the
+- [x] Below 1181px the rail is the "On this page" disclosure above the
   article, as on a markdown page.
-- [ ] Fallback: when the layout request fails or answers 404 for a
+- [x] Fallback: when the layout request fails or answers 404 for a
   document that exists, draw today's flat render with its rail, and log
   nothing to the user.
-- [ ] `?tab=<name>` on an old link redirects, with `replace`, to the
+- [x] `?tab=<name>` on an old link redirects, with `replace`, to the
   section's hash.
-- [ ] The document view and its components load behind the route's lazy
+- [x] The document view and its components load behind the route's lazy
   boundary; run `just ui bundle-budget`.
-- [ ] Tests: the rail's entries for a document of each type, the header,
+- [x] Tests: the rail's entries for a document of each type, the header,
   both disclosures, the fallback, and the redirect.
 
 <!--docz:tasks:end-->
@@ -439,30 +448,30 @@ the design system's parts, as the mockup is (question 2).
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] `phases`: a card per phase with its progress and count, its tasks
+- [x] `phases`: a card per phase with its progress and count, its tasks
   as read-only checkboxes with skipped and deferred notes, its success
   criteria, and the All / Open / Done filter with "N of M phases
   complete".
-- [ ] `questions`: one disclosure per question, the recommended option
+- [x] `questions`: one disclosure per question, the recommended option
   marked, a resolved one closed with its choice, and the open and
   resolved counts.
-- [ ] `scope` and `cards`: the paired cards.
-- [ ] `decision`, `consequences`, `alternatives`.
-- [ ] `risks` and `criteria`.
-- [ ] `findings` and `verdict`.
-- [ ] `procedures` (numbered steps with verification and rollback) and
+- [x] `scope` and `cards`: the paired cards.
+- [x] `decision`, `consequences`, `alternatives`.
+- [x] `risks` and `criteria`.
+- [x] `findings` and `verdict`.
+- [x] `procedures` (numbered steps with verification and rollback) and
   `scenarios`.
-- [ ] `checklist` and `last-verified`.
-- [ ] Every component keeps the nodes it places, with their `data-line`,
+- [x] `checklist` and `last-verified`.
+- [x] Every component keeps the nodes it places, with their `data-line`,
   and never re-renders or copies their text.
-- [ ] No count in the rail (question 4): each section shows its own,
+- [x] No count in the rail (question 4): each section shows its own,
   and an issue on the design system asks for a trailing slot on an
   outline item.
-- [ ] The widgets and mermaid diagrams inside a component still draw.
-- [ ] Add each design-system part a component uses to `tokens.css` in
+- [x] The widgets and mermaid diagrams inside a component still draw.
+- [x] Add each design-system part a component uses to `tokens.css` in
   order, so `parts.test.ts` passes.
-- [ ] A unit test per component over its Phase 2 test document's golden.
-- [ ] The parity test: for every corpus document, the view's reduced
+- [x] A unit test per component over its Phase 2 test document's golden.
+- [x] The parity test: for every corpus document, the view's reduced
   outline (section ids, component names, heading ids, task states,
   counts) equals the one reduced from the Go writer's golden page.
 
@@ -492,27 +501,27 @@ old path moves to the new one.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Delete `doc-pane.tsx`, its tests, and the import of
+- [x] Delete `doc-pane.tsx`, its tests, and the import of
   `pkg/theme/runtime.js`. Remove `pkg/theme` from what the site's build
   needs only if `gen-themes` no longer reads it (it still does).
-- [ ] Delete `mocks/__generated__/fragments.json` and
+- [x] Delete `mocks/__generated__/fragments.json` and
   `hostile-fragments.json`, `TestUIFragmentFixtures` and
   `TestUIHostileFragments`, and their entries in CI's path filters.
-- [ ] `doc-pane.xss.test.tsx` becomes the document view's: every payload
+- [x] `doc-pane.xss.test.tsx` becomes the document view's: every payload
   in `xss-payloads.json`, as a document's markdown, through
   `DocumentView` with a model built for it.
-- [ ] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
+- [x] Confirm `dangerouslySetInnerHTML` appears in `ui/src` only in
   `MermaidBlock`, and add a test that fails on another use.
-- [ ] Add the reader's document view, in each component's state, to
+- [x] Add the reader's document view, in each component's state, to
   `src/a11y/axe.test.tsx`.
-- [ ] Rewrite `e2e/reader-pane.spec.ts`: the rail lists the sections,
+- [x] Rewrite `e2e/reader-pane.spec.ts`: the rail lists the sections,
   marks the current one on scroll, and reaches a heading from a link;
   the task filter, a question, a widget, and a diagram work; full-rule
   axe passes in both shell modes.
-- [ ] `e2e/a11y.spec.ts` and `e2e/rendering.spec.ts` for the new page.
-- [ ] `ui/CLAUDE.md`: replace the document pane's section with the
+- [x] `e2e/a11y.spec.ts` and `e2e/rendering.spec.ts` for the new page.
+- [x] `ui/CLAUDE.md`: replace the document pane's section with the
   document view's, and `internal/httpapi/CLAUDE.md` for the fixtures.
-- [ ] Withdraw IMPL-0031 (`docz status set IMPL-0031 Cancelled`) with a
+- [x] Withdraw IMPL-0031 (`docz status set IMPL-0031 Cancelled`) with a
   line pointing here, and repoint issue #212 at IMPL-0037.
 
 <!--docz:tasks:end-->
@@ -538,21 +547,29 @@ old path moves to the new one.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to the
+- [x] Bump `charts/docz/Chart.yaml`'s `version` and `appVersion` to the
   release, and regenerate the changelog last.
 - [ ] Label and merge by question 6's answer.
+  deferred - human required: nothing on `feat/layout-model` is pushed;
+  splitting it into the three pull requests, labelling, and merging are
+  the maintainer's.
 - [ ] Deploy the API before the site on the homelab, and check the site
   falls back to the flat render in between.
+  deferred - human required: needs the release above and the homelab.
 - [ ] Walk the homelab: one document of each type in both modes, a
   document with a widget and a diagram, an old `?tab=` link, and a link
   to a heading.
+  deferred - human required: needs the deployment above.
 - [ ] Check the endpoint's latency on the largest document served there
   against the fragment's, from the server's metrics.
+  deferred - human required: needs the deployment above.
 - [ ] File an issue for anything the walk finds that is not a blocker.
-- [ ] Revisit IMPL-0037 with what this plan taught: read its seven
+  deferred - human required: there is no walk yet.
+- [x] Revisit IMPL-0037 with what this plan taught: read its seven
   provisional answers again and revise its phases before it starts.
 - [ ] Set this plan to Completed. DESIGN-0032 stays Draft until
   IMPL-0037 is done.
+  deferred - human required: the release and the walk above come first.
 
 <!--docz:tasks:end-->
 
@@ -600,21 +617,22 @@ old path moves to the new one.
 <!--docz:testing:start-->
 ## Testing Plan
 
-- [ ] Goldens for every corpus document in `pkg/layout`, validated
+- [x] Goldens for every corpus document in `pkg/layout`, validated
   against the closed schema.
-- [ ] `FuzzBuild` for panics and line-range rules.
-- [ ] `pkg/export/html`'s goldens and page hashes unchanged after the
+- [x] `FuzzBuild` for panics and line-range rules.
+- [x] `pkg/export/html`'s goldens and page hashes unchanged after the
   refactor.
-- [ ] Handler tests and the OpenAPI contract test for the endpoint.
-- [ ] The CLI's contract fixtures and the review page's captured
+- [x] Handler tests and the OpenAPI contract test for the endpoint.
+- [x] The CLI's contract fixtures and the review page's captured
   session, with and without `layout`.
-- [ ] Unit tests per React component, and the parity test between the
+- [x] Unit tests per React component, and the parity test between the
   view and the Go writer over the whole corpus.
-- [ ] The XSS suite through `DocumentView`, and a test that no other
+- [x] The XSS suite through `DocumentView`, and a test that no other
   file sets HTML.
-- [ ] axe in jsdom and full-rule axe in the browser, both shell modes.
-- [ ] The rewritten reader e2e spec.
+- [x] axe in jsdom and full-rule axe in the browser, both shell modes.
+- [x] The rewritten reader e2e spec.
 - [ ] The homelab walk of Phase 8.
+  deferred - human required: with Phase 8's walk.
 
 <!--docz:testing:end-->
 

@@ -145,6 +145,51 @@ what IMPL-0036 left.
 provisional. They are read again when IMPL-0036 is complete, and this
 plan's phases are revised for what that work taught.
 
+**Revised 2026-12-29**, when IMPL-0036's Phases 1 to 7 were built (its
+release and homelab walk were still to come). What that work taught, and
+what changed here:
+
+- **The theme half of Phase 1 exists.** `just gen-charcoal` already
+  writes `pkg/theme/tokens/docz.css` in light and dark from one table,
+  the drift check and `contrast.test.ts` cover it, and the site draws
+  every document in it. Those tasks are checked. The generated theme
+  names no fonts, so the fonts task is still open.
+- **The site ignores `DOCZ_THEME` already.** It is read, checked, and
+  logged once as unused. Phase 1 has the chart's value left.
+- **The reader marks what it draws with data attributes**
+  (`data-phase`, `data-task` with `data-state`, `data-question`,
+  `data-card` with `data-variant`, `data-decision`, `data-finding`,
+  `data-verdict`, `data-step`, `data-check`, `data-scenario`,
+  `data-last-verified`). Phase 3 now has the Go writer emit the same
+  ones, so Phase 4's comparison and the parity test read both pages with
+  one set of selectors.
+- **The parity test exists** (`ui/src/layout/parity.test.tsx`) and found
+  three exporter bugs before any style was compared. It reads the old
+  page's classes and leaves out what that page has no mark for (a risks
+  table, a checklist's boxes). Phase 4 rewrites its Go half and closes
+  both gaps.
+- **`pkg/theme`'s page rules are unlayered and outrank every utility**
+  inside a `.docz-page`. The reader's component rules are therefore an
+  unlayered block at the end of `tokens.css` under
+  `.docz-page .doc-parts`. Phase 2's generator has two marked blocks to
+  read, the prose and that one.
+- **The site no longer loads `runtime.js` or asks for a fragment**, and
+  the fragment fixtures are deleted. Phase 3's fixture task is gone, and
+  `docz.mount` is held only by `ui/src/theme/runtime.test.ts`.
+- **A closed disclosure's content is not in the DOM, and the task
+  filter removes rows.** An annotation or a finding inside a resolved
+  question, a scenario, or a filtered-out task has nothing to paint on.
+  Phase 5 has a task for it.
+- **The review render and the reader's differ in two options**
+  (`review` against `lines` with `headingIds`). Phase 5 names the change.
+- **IMPL-0031 is Cancelled and issue #212 points here**, so Phase 6 only
+  closes the issue.
+- **The design system is still pinned at 0.6.0.** The bump to 0.7.0 was
+  left as its own pull request and is a dependency here.
+
+The seven answers were read again and each has a dated note. None is
+changed; question 6's condition is not met until IMPL-0036 is released.
+
 ---
 
 <!--docz:phase:start-->
@@ -155,15 +200,19 @@ One look, named `docz`, generated and not written.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Extend the generator behind `just gen-charcoal` to write
+- [x] Extend the generator behind `just gen-charcoal` to write
   `pkg/theme/tokens/docz.css` with a light and a dark set, from the
   package's `tokens.json` and both blocks of
-  `ui/src/theme/docz-tokens.css`. Rename the recipe and its drift check
-  to say what they now write.
-- [ ] `src/theme/charcoal.ts`'s table gains the light column. It stays
-  the one place the two vocabularies are mapped.
+  `ui/src/theme/docz-tokens.css`. Done in IMPL-0036 Phase 5.
+- [ ] Rename the recipe and its drift check (`gen-charcoal`,
+  `gen-charcoal-check`) to say what they now write, in the justfiles,
+  CI, and every `CLAUDE.md` that names them.
+- [x] `src/theme/charcoal.ts`'s table gains the light column
+  (`doczThemeTokens`). Done in IMPL-0036 Phase 5.
 - [ ] The theme names the site's three faces with system fallbacks and
-  embeds nothing.
+  embeds nothing. `docz.css` names no fonts today, and the reader's
+  parts re-point `--font-sans` and `--font-mono` inside a `.docz-page`
+  to undo the theme's; settle one place for both.
 - [ ] `pkg/theme`: `docz` is the default. `charcoal`, `paper`, and
   `classic` resolve to it. Delete the three token files once nothing
   reads them.
@@ -172,13 +221,15 @@ One look, named `docz`, generated and not written.
   `charcoal` writes no note.
 - [ ] `docz inspect`'s `theme` reports the name the config holds;
   consumers treat every known name as `docz`.
-- [ ] The site: `gen-themes` output, `defaultTheme()`, the server's
-  `DOCZ_THEME` check, and the chart's `site.config.theme`, by question
-  5's answer.
+- [ ] The site: `gen-themes` output and the chart's
+  `site.config.theme`, by question 5's answer. `defaultTheme()` is
+  `docz` and `DOCZ_THEME` is read, checked, and logged as unused since
+  IMPL-0036 Phase 5; `test/archive` pins the chart's enum to
+  `theme.Names()`, so the two move together.
 - [ ] `theme_test.go`'s rules hold for `docz` in both modes: every token
   present, no literal colour in `components.css`.
-- [ ] `contrast.test.ts` covers `docz` light and dark, and loses the
-  themes that are gone.
+- [ ] `contrast.test.ts` loses the themes that are gone. It covers
+  `docz` in both modes already.
 - [ ] Regenerate the goldens.
 
 <!--docz:tasks:end-->
@@ -210,11 +261,20 @@ stylesheet Go embeds.
 - [ ] Mark the reading column's prose rules in
   `ui/src/theme/tokens.css` and have the generator write them into
   `pkg/theme`, scoped for the exported page, with the drift check
-  covering the result.
+  covering the result. The unlayered `.docz-page .doc-parts` block at
+  the file's end is the second marked block: it is what a card, a list,
+  and prose inside a component look like in the reader.
 - [ ] Rewrite `components.css` for the look the reader shipped with in
   IMPL-0036: phase cards, progress, task rows, the filter, question
   disclosures, the paired cards, callouts, tables, the verdict, steps,
-  and scenarios.
+  and scenarios. The reference for each is its file under
+  `ui/src/layout/components/` and the design-system part it places
+  (Card, Alert, Badge, Checkbox, Disclosure, ProgressBar,
+  SegmentedControl); select by the data attributes Phase 3 emits.
+- [ ] Remember the cascade: these rules are unlayered, so on the site
+  they outrank every utility inside a `.docz-page`. A rule added here
+  for the export can restyle the reader's parts; run the site's e2e
+  after the rewrite.
 - [ ] New rules for the frame: the top bar, the two-column grid, the
   rail and its current entry, the header, and the footer line.
 - [ ] Print rules: no top bar, no rail, every disclosure open.
@@ -256,7 +316,15 @@ The page itself: one scrolling document with a rail.
 - [ ] The rail is plain links to section and heading ids, with a count
   where the model has one, so it works with no script.
 - [ ] Remove the tab bar, the panels, and `panels.go`'s tab grouping;
-  the tab label table goes with them.
+  the tab label table goes with them, and with it
+  `ui/src/layout/old-tabs.ts`'s test against the Go source (the site
+  keeps its own copy for old `?tab=` links) and the
+  `pkg/export/html/layout.go` entry in CI's `ui` path filter.
+- [ ] Each component's element carries the data attribute the reader's
+  carries, with the same values (a phase's token, a task's id and
+  state, a question's resolved mark, a card's variant, a step's id, a
+  verdict's kind), and a risks table and a checklist's boxes get marks
+  too. The list is in `ui/CLAUDE.md`'s document view section.
 - [ ] `runtime.js`: remove the tab code; mark the rail's current entry
   on scroll; keep the task filter, copy buttons, the mode toggle, and
   the widgets. `docz.showTab(name)` stays and scrolls to that section.
@@ -266,8 +334,12 @@ The page itself: one scrolling document with a rail.
 - [ ] `index.go`: the multi-document run's `index.html` in the same
   frame.
 - [ ] The content security policy is unchanged; assert it in a test.
-- [ ] Regenerate every golden and page hash once, and the fixtures
-  `internal/httpapi` generates for the fragment endpoint.
+- [ ] Regenerate every golden and page hash once. The fragment
+  endpoint's fixtures for the site are gone (IMPL-0036 Phase 7); its own
+  handler tests remain.
+- [ ] `ui/src/theme/runtime.test.ts` mounts the runtime on the fragment
+  golden and is the only test of `docz.mount` left; rewrite it for the
+  runtime without tabs.
 - [ ] `FuzzRender` and the safety tests run against the new page.
 - [ ] `e2e/export-html.spec.ts`: from `file://` with no network
   request, the rail lists the sections, marks the current one, and
@@ -311,12 +383,19 @@ keeps them there, by question 1's answer.
 - [ ] A Playwright spec that opens each document on both surfaces, in
   both modes, and compares each component by the method question 1
   chooses.
-- [ ] The parity test from IMPL-0036 Phase 6 is re-pointed at the new
-  golden pages, which no longer have tabs.
+- [ ] The parity test from IMPL-0036 Phase 6
+  (`ui/src/layout/parity.test.tsx`) is re-pointed at the new golden
+  pages: its `ofPage` reads the old page's classes and is rewritten to
+  read the data attributes, after which both reducers are one function.
+  Remove its two documented exclusions (a risks table, a checklist's
+  boxes) now that the Go page marks them.
+- [ ] The comparison selects a component by its data attribute on both
+  surfaces, never by a class of either.
 - [ ] Fix what the comparison finds, in `components.css` unless the
   reader is the one that is wrong.
-- [ ] Add the spec to `just ui e2e` and to CI's path filters for
-  `pkg/theme` and `pkg/export/html`.
+- [ ] Add the spec to `just ui e2e`. CI's `ui` filter already has
+  `pkg/theme/**` and `pkg/export/html/testdata/**`; add
+  `pkg/export/html/**` for the writer itself.
 
 <!--docz:tasks:end-->
 
@@ -346,7 +425,23 @@ outline.
   session; `fake-server.ts` and the captured session do the same.
 - [ ] The document column renders with `DocumentView` over the
   line-stamped render it already makes. Regions keep their
-  `data-region` wrappers inside a section.
+  `data-region` wrappers inside a section. `DocumentView` takes
+  `RenderedBlock`s (with `children()` and `inner()`) from a render with
+  `lines: true` and the model's `headingIds`; the review render is
+  `review: true` with `regions`. Make the review mode return the same
+  blocks, and decide where a region's wrapper goes when a drawer places
+  a block's children one by one (a task's `li`, a question's option).
+- [ ] The components place the pipeline's nodes and never copy text
+  (`keeps-nodes.test.tsx`), so an anchor's quote still resolves. Hold
+  that for the review render too: the same test over `review: true`.
+- [ ] A resolved question and a scenario are closed, and closed content
+  is not in the DOM; the task filter removes rows. Open the disclosure
+  and clear the filter when an annotation, a finding, or a jump targets
+  something inside, and on the review page start with every disclosure
+  open if that is simpler.
+- [ ] A task's box is the design system's read-only `Checkbox`, not the
+  markdown's `input`. Check that selecting a task's text and the
+  highlight's painting are unchanged by it.
 - [ ] Without `layout` (an older docz), the page draws its flat render
   as today, and says nothing.
 - [ ] The frame: the outline in a left column, the document, and the
@@ -405,7 +500,8 @@ outline.
   §7), and DESIGN-0028 (the non-goal) in place, each with a dated note
   pointing at DESIGN-0032.
 - [ ] Comment on PR #258 and act on question 4's answer.
-- [ ] Close issue #212 against Phase 5.
+- [ ] Close issue #212 against Phase 5. It was pointed at this plan,
+  and IMPL-0031 withdrawn, in IMPL-0036 Phase 7.
 - [ ] `docs/development/` and the site's guide pages that show an
   exported page or name a theme.
 - [ ] Remove `ui/design/0032/`'s dev entry if it no longer builds, and
@@ -511,7 +607,10 @@ outline.
   with its components. When this plan starts is question 6.
 - IMPL-0036's questions 2 and 3 decide how much of Phases 1 and 2 here
   is new work.
-- The design system package at the version IMPL-0036 settles on.
+- The design system package at the version IMPL-0036 settles on. That
+  is still 0.6.0: the bump to 0.7.0 (IMPL-0036 Phase 5's first task) was
+  left for a pull request of its own and comes before Phase 2 here,
+  since it moves `charcoal.css`, `docz.css`, and every page hash.
 - The claude-skills marketplace, for the plugins' resync.
 
 <!--docz:dependencies:end-->
@@ -537,6 +636,11 @@ makes the two agree unless a test does.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.** The reader's parts take their
+> look from utilities and one unlayered block, so computed styles are
+> the only place both surfaces can be read alike. Select by the shared
+> data attributes (Phase 3), not by either side's classes.
 
 ### 2. The review suite's themes
 
@@ -552,6 +656,9 @@ modes. After Phase 1 every name is one look.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.** The site already runs under
+> `docz` alone and nothing was lost by it.
 
 ### 3. A beta before the release?
 
@@ -564,6 +671,8 @@ modes. After Phase 1 every name is one look.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.**
 
 ### 4. PR #258, the pull request artifact page
 
@@ -579,6 +688,9 @@ frame may not run script. The new page needs no script to read.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.** Nothing in IMPL-0036 touched
+> PR #258.
 
 ### 5. `DOCZ_THEME` and the chart's `site.config.theme`
 
@@ -595,6 +707,9 @@ select nothing.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.** The site half is done: the
+> variable is read, checked at startup, and logged once as unused.
 
 ### 6. When does this plan start?
 
@@ -607,6 +722,12 @@ select nothing.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands, and its condition is not met.**
+> IMPL-0036 is built through Phase 7 and is not released or walked.
+> Nothing in the build argues for starting earlier: three of the bugs
+> the parity test found were in the exporter, and Phase 2 here copies a
+> look that the walk may still change.
 
 ### 7. Pull requests
 
@@ -620,6 +741,10 @@ select nothing.
 
 > **Resolved 2026-12-29: (a).** Provisional: every answer in this plan is
 > looked at again when IMPL-0036 is complete, before work starts.
+>
+> **Read again 2026-12-29: (a) stands.** The first pull request also
+> carries the data attributes and the parity test's rewrite, which
+> belong with the golden churn.
 
 <!--docz:open-questions:end-->
 

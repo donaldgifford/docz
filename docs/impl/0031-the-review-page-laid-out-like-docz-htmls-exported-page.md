@@ -1,7 +1,7 @@
 ---
 id: IMPL-0031
 title: "The review page laid out like docz-html's exported page"
-status: Draft
+status: Cancelled
 author: Donald Gifford
 created: 2026-11-01
 ---
@@ -9,6 +9,12 @@ created: 2026-11-01
 <!-- markdownlint-disable-file MD024 MD025 MD041 -->
 
 # IMPL-0031: The review page laid out like docz-html's exported page
+
+> **Cancelled 2026-12-29.** Withdrawn before any phase started. DESIGN-0032
+> replaced its premise: the review page is no longer laid out like the
+> exported page's tabs, and both surfaces take one layout model instead.
+> IMPL-0036 built that model and docz-site's document view from it, and
+> IMPL-0037 carries the review page (issue #212).
 
 <!--toc:start-->
 <!-- markdownlint-capture -->

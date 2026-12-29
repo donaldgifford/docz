@@ -16,3 +16,11 @@ import _ "embed"
 //
 //go:embed openapi.yaml
 var Spec []byte
+
+// LayoutSchema is the embedded JSON Schema of a document's layout
+// (layout.schema.json, draft 2020-12), the model pkg/layout computes and
+// docz-api and `docz inspect` hand out (DESIGN-0032 §2). Every object in it
+// is closed, which is the producer's view. Treat as read-only.
+//
+//go:embed layout.schema.json
+var LayoutSchema []byte

@@ -6,25 +6,32 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // resolutionLine opens a blockquote that records a question's resolution
 // or a revision of it.
 var resolutionLine = regexp.MustCompile(`^\s*>\s*\*{0,2}(Resolved|Revised)\b`)
 
-// questions writes one expandable per open question kinds.OpenQuestions
-// finds, carrying its heading's anchor: the options as a list with the
-// recommended one marked, and each resolution or revision paragraph as a
-// p.resolution. A resolved question is closed, an open one open. Prose
+// questions writes one expandable per open question the model lists for
+// the section, carrying its heading's anchor: the options as a list with
+// the recommended one marked, and each resolution or revision paragraph as
+// a p.resolution. A resolved question is closed, an open one open. Prose
 // above the first question stays text.
 func (d *doc) questions(w *bytes.Buffer, s section) (bool, error) {
-	r, ok := d.region(s)
-	if !ok {
+	facts := factsOf(s).Questions
+	if _, ok := d.region(s); !ok || facts == nil {
 		return false, nil
 	}
 
-	qs := kinds.ShiftQuestions(kinds.OpenQuestions(kinds.RegionBytes(d.body, r)), r)
+	var qs []*layout.Question
+
+	for i := range facts.Questions {
+		if q := &facts.Questions[i]; q.Line >= s.Body && q.Line <= s.Through {
+			qs = append(qs, q)
+		}
+	}
+
 	if len(qs) == 0 {
 		return false, nil
 	}
@@ -33,13 +40,8 @@ func (d *doc) questions(w *bytes.Buffer, s section) (bool, error) {
 		return false, err
 	}
 
-	for i := range qs {
-		end := s.Through
-		if i+1 < len(qs) {
-			end = qs[i+1].Line - 1
-		}
-
-		if err := d.question(w, &qs[i], end); err != nil {
+	for _, q := range qs {
+		if err := d.question(w, q); err != nil {
 			return false, err
 		}
 	}
@@ -47,8 +49,10 @@ func (d *doc) questions(w *bytes.Buffer, s section) (bool, error) {
 	return true, nil
 }
 
-// question writes one question, from its heading through end.
-func (d *doc) question(w *bytes.Buffer, q *kinds.Question, end int) error {
+// question writes one question, from its heading through its last line.
+func (d *doc) question(w *bytes.Buffer, q *layout.Question) error {
+	end := q.Lines.End
+
 	h := d.headingAt(q.Line)
 	if h == nil {
 		return d.text(w, q.Line, end)

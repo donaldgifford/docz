@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "A flow widget",
+    "id": "DESIGN-0001",
+    "status": "Draft",
+    "author": "",
+    "created": ""
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 7,
+        "end": 26
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 7,
+            "end": 26
+          },
+          "body": 7
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 7
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

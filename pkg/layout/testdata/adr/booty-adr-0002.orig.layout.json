@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Use OPA (embedded) for scope policy evaluation",
+    "id": "ADR-0002",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 47,
+      "end": 49
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 30
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 1,
+            "end": 30
+          },
+          "body": 28
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 32,
+        "end": 43
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 32,
+            "end": 43
+          },
+          "body": 32
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 32
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 34
+        }
+      }
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 45,
+        "end": 74
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 45,
+            "end": 74
+          },
+          "body": 45
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "decision-rationale",
+      "title": "Decision rationale",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 76,
+        "end": 102
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 76,
+            "end": 102
+          },
+          "body": 76
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision rationale",
+          "id": "decision-rationale",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 104,
+        "end": 140
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 104,
+            "end": 140
+          },
+          "body": 104
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 104
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 106
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 119
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 134
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 106,
+                "end": 117
+              },
+              "heading": 106
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 119,
+                "end": 132
+              },
+              "heading": 119
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 134,
+                "end": 140
+              },
+              "heading": 134
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 142,
+        "end": 165
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 142,
+            "end": 165
+          },
+          "body": 142
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "id": "implementation-notes",
+      "title": "Implementation notes",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 167,
+        "end": 186
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 167,
+            "end": 186
+          },
+          "body": 167
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation notes",
+          "id": "implementation-notes",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 188,
+        "end": 200
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 188,
+            "end": 200
+          },
+          "body": 188
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 188
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

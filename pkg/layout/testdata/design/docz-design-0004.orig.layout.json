@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Design",
+    "title": "Runner Pattern and DocType Registry",
+    "id": "DESIGN-0004",
+    "status": "Approved",
+    "author": "Donald Gifford",
+    "created": "2026-05-27",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 51
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 1,
+            "end": 51
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "goals-and-non-goals",
+      "title": "Goals and Non-Goals",
+      "kind": "",
+      "component": "cards",
+      "lines": {
+        "start": 53,
+        "end": 81
+      },
+      "regions": [
+        {
+          "kind": "goals",
+          "lines": {
+            "start": 53,
+            "end": 70
+          },
+          "body": 55
+        },
+        {
+          "kind": "non-goals",
+          "lines": {
+            "start": 72,
+            "end": 81
+          },
+          "body": 72
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Goals and Non-Goals",
+          "id": "goals-and-non-goals",
+          "line": 53
+        },
+        {
+          "depth": 3,
+          "text": "Goals",
+          "id": "goals",
+          "line": 55
+        },
+        {
+          "depth": 3,
+          "text": "Non-Goals",
+          "id": "non-goals",
+          "line": 72
+        }
+      ],
+      "facts": {
+        "cards": {
+          "cards": [
+            {
+              "kind": "goals",
+              "variant": "ok",
+              "label": "Goals",
+              "lines": {
+                "start": 55,
+                "end": 70
+              },
+              "heading": 55
+            },
+            {
+              "kind": "non-goals",
+              "variant": "neutral",
+              "label": "Non-goals",
+              "lines": {
+                "start": 72,
+                "end": 81
+              },
+              "heading": 72
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "kind": "background",
+      "component": "text",
+      "lines": {
+        "start": 83,
+        "end": 106
+      },
+      "regions": [
+        {
+          "kind": "background",
+          "lines": {
+            "start": 83,
+            "end": 106
+          },
+          "body": 83
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Background",
+          "id": "background",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "detailed-design",
+      "title": "Detailed Design",
+      "kind": "detailed-design",
+      "component": "text",
+      "lines": {
+        "start": 108,
+        "end": 479
+      },
+      "regions": [
+        {
+          "kind": "detailed-design",
+          "lines": {
+            "start": 108,
+            "end": 479
+          },
+          "body": 108
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Detailed Design",
+          "id": "detailed-design",
+          "line": 108
+        },
+        {
+          "depth": 3,
+          "text": "A. Runner struct shape and lifecycle",
+          "id": "a-runner-struct-shape-and-lifecycle",
+          "line": 110
+        },
+        {
+          "depth": 3,
+          "text": "B. Flags binding model",
+          "id": "b-flags-binding-model",
+          "line": 191
+        },
+        {
+          "depth": 3,
+          "text": "C. Output writers and --quiet",
+          "id": "c-output-writers-and---quiet",
+          "line": 230
+        },
+        {
+          "depth": 3,
+          "text": "D. Logger handler choice",
+          "id": "d-logger-handler-choice",
+          "line": 251
+        },
+        {
+          "depth": 3,
+          "text": "E. DocType registry API",
+          "id": "e-doctype-registry-api",
+          "line": 283
+        },
+        {
+          "depth": 3,
+          "text": "F. Typed DocType and Status strings",
+          "id": "f-typed-doctype-and-status-strings",
+          "line": 363
+        },
+        {
+          "depth": 3,
+          "text": "G. Library/pattern evaluation (Cobra-only)",
+          "id": "g-librarypattern-evaluation-cobra-only",
+          "line": 395
+        },
+        {
+          "depth": 3,
+          "text": "H. Test strategy",
+          "id": "h-test-strategy",
+          "line": 421
+        }
+      ]
+    },
+    {
+      "id": "api--interface-changes",
+      "title": "API / Interface Changes",
+      "kind": "api-changes",
+      "component": "text",
+      "lines": {
+        "start": 481,
+        "end": 498
+      },
+      "regions": [
+        {
+          "kind": "api-changes",
+          "lines": {
+            "start": 481,
+            "end": 498
+          },
+          "body": 481
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "API / Interface Changes",
+          "id": "api--interface-changes",
+          "line": 481
+        }
+      ]
+    },
+    {
+      "id": "data-model",
+      "title": "Data Model",
+      "kind": "data-model",
+      "component": "text",
+      "lines": {
+        "start": 500,
+        "end": 508
+      },
+      "regions": [
+        {
+          "kind": "data-model",
+          "lines": {
+            "start": 500,
+            "end": 508
+          },
+          "body": 500
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Data Model",
+          "id": "data-model",
+          "line": 500
+        }
+      ]
+    },
+    {
+      "id": "testing-strategy",
+      "title": "Testing Strategy",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 510,
+        "end": 525
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 510,
+            "end": 525
+          },
+          "body": 510
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Strategy",
+          "id": "testing-strategy",
+          "line": 510
+        }
+      ]
+    },
+    {
+      "id": "migration--rollout-plan",
+      "title": "Migration / Rollout Plan",
+      "kind": "rollout",
+      "component": "text",
+      "lines": {
+        "start": 527,
+        "end": 572
+      },
+      "regions": [
+        {
+          "kind": "rollout",
+          "lines": {
+            "start": 527,
+            "end": 572
+          },
+          "body": 527
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Migration / Rollout Plan",
+          "id": "migration--rollout-plan",
+          "line": 527
+        },
+        {
+          "depth": 3,
+          "text": "Per-commit sequence",
+          "id": "per-commit-sequence",
+          "line": 539
+        }
+      ]
+    },
+    {
+      "id": "decisions-locked-or-revised",
+      "title": "Decisions Locked or Revised",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 574,
+        "end": 601
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 574,
+            "end": 601
+          },
+          "body": 574
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions Locked or Revised",
+          "id": "decisions-locked-or-revised",
+          "line": 574
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "text",
+      "lines": {
+        "start": 603,
+        "end": 619
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 603,
+            "end": 619
+          },
+          "body": 603
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 603
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 621,
+        "end": 635
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 621,
+            "end": 635
+          },
+          "body": 621
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 621
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

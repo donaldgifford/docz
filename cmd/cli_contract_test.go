@@ -186,6 +186,9 @@ func TestCLIJSONContract(t *testing.T) {
 			{"custom", "FW-0001", "inspect-custom"},
 		} {
 			r, out, _ := fixtureRunner(t, tc.fixture)
+			// The layout's eyebrow names the repository, by its remote.
+			r.Git = staticGit{Remote: "https://github.com/acme/fixture"}
+
 			if err := r.inspect(t.Context(), formatJSON, tc.arg); err != nil {
 				t.Fatalf("inspect(%s) = %v", tc.arg, err)
 			}

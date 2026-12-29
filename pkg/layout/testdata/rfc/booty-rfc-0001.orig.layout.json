@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · RFC",
+    "title": "Agent Dev Kit on the Agentic Go Framework",
+    "id": "RFC-0001",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 68
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 1,
+            "end": 68
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "Problem Statement",
+      "kind": "problem",
+      "component": "text",
+      "lines": {
+        "start": 70,
+        "end": 96
+      },
+      "regions": [
+        {
+          "kind": "problem",
+          "lines": {
+            "start": 70,
+            "end": 96
+          },
+          "body": 70
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Problem Statement",
+          "id": "problem-statement",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "id": "proposed-solution",
+      "title": "Proposed Solution",
+      "kind": "proposal",
+      "component": "text",
+      "lines": {
+        "start": 98,
+        "end": 134
+      },
+      "regions": [
+        {
+          "kind": "proposal",
+          "lines": {
+            "start": 98,
+            "end": 134
+          },
+          "body": 98
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Proposed Solution",
+          "id": "proposed-solution",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 136,
+        "end": 358
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 136,
+            "end": 358
+          },
+          "body": 136
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Design",
+          "id": "design",
+          "line": 136
+        },
+        {
+          "depth": 3,
+          "text": "Layered architecture",
+          "id": "layered-architecture",
+          "line": 138
+        },
+        {
+          "depth": 3,
+          "text": "Component design",
+          "id": "component-design",
+          "line": 195
+        },
+        {
+          "depth": 4,
+          "text": "adk-server",
+          "id": "adk-server",
+          "line": 197
+        },
+        {
+          "depth": 4,
+          "text": "adk CLI",
+          "id": "adk-cli",
+          "line": 217
+        },
+        {
+          "depth": 4,
+          "text": "adk-controller",
+          "id": "adk-controller",
+          "line": 233
+        },
+        {
+          "depth": 4,
+          "text": "Sandbox runners",
+          "id": "sandbox-runners",
+          "line": 254
+        },
+        {
+          "depth": 4,
+          "text": "Reference agents",
+          "id": "reference-agents",
+          "line": 280
+        },
+        {
+          "depth": 4,
+          "text": "Skill registry",
+          "id": "skill-registry",
+          "line": 301
+        },
+        {
+          "depth": 3,
+          "text": "Comparison to shelley",
+          "id": "comparison-to-shelley",
+          "line": 317
+        },
+        {
+          "depth": 3,
+          "text": "Multi-tenant data model",
+          "id": "multi-tenant-data-model",
+          "line": 339
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 360,
+        "end": 399
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 360,
+            "end": 399
+          },
+          "body": 360
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 360
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 401,
+        "end": 468
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 401,
+            "end": 468
+          },
+          "body": 401
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 401
+        },
+        {
+          "depth": 3,
+          "text": "Phase 0 — Prerequisites",
+          "id": "phase-0--prerequisites",
+          "line": 403
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1 — adk-server + CLI + reference agent (single-tenant, no controller)",
+          "id": "phase-1--adk-server--cli--reference-agent-single-tenant-no-controller",
+          "line": 412
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2 — multi-tenant + adk-controller",
+          "id": "phase-2--multi-tenant--adk-controller",
+          "line": 429
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3 — sandbox runners",
+          "id": "phase-3--sandbox-runners",
+          "line": 444
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4 — skill registry v2 + ecosystem",
+          "id": "phase-4--skill-registry-v2--ecosystem",
+          "line": 458
+        }
+      ]
+    },
+    {
+      "id": "risks-and-mitigations",
+      "title": "Risks and Mitigations",
+      "kind": "risks",
+      "component": "risks",
+      "lines": {
+        "start": 470,
+        "end": 482
+      },
+      "regions": [
+        {
+          "kind": "risks",
+          "lines": {
+            "start": 470,
+            "end": 482
+          },
+          "body": 470
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Risks and Mitigations",
+          "id": "risks-and-mitigations",
+          "line": 470
+        }
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 472,
+              "rows": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "success-criteria",
+      "title": "Success Criteria",
+      "kind": "criteria",
+      "component": "criteria",
+      "lines": {
+        "start": 484,
+        "end": 520
+      },
+      "regions": [
+        {
+          "kind": "criteria",
+          "lines": {
+            "start": 484,
+            "end": 520
+          },
+          "body": 484
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 484
+        }
+      ],
+      "facts": {
+        "criteria": {
+          "criteria": [
+            {
+              "line": 488,
+              "executable": false
+            },
+            {
+              "line": 490,
+              "executable": false
+            },
+            {
+              "line": 495,
+              "executable": false
+            },
+            {
+              "line": 497,
+              "executable": false
+            },
+            {
+              "line": 502,
+              "executable": false
+            },
+            {
+              "line": 508,
+              "executable": false
+            },
+            {
+              "line": 509,
+              "executable": false
+            },
+            {
+              "line": 511,
+              "executable": false
+            },
+            {
+              "line": 516,
+              "executable": false
+            },
+            {
+              "line": 518,
+              "executable": false
+            },
+            {
+              "line": 519,
+              "executable": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 522,
+        "end": 540
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 522,
+            "end": 540
+          },
+          "body": 522
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 522
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

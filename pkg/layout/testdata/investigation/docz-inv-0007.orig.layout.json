@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "docz internals required for the api additional_docs block",
+    "id": "INV-0007",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-08-10"
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 47
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 47
+          },
+          "body": 39
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 49,
+        "end": 59
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 49,
+            "end": 59
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 61,
+        "end": 70
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 61,
+            "end": 70
+          },
+          "body": 61
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 72,
+        "end": 83
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 72,
+            "end": 83
+          },
+          "body": 72
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 85,
+        "end": 92
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 85,
+            "end": 92
+          },
+          "body": 85
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 94,
+        "end": 260
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 94,
+            "end": 260
+          },
+          "body": 94
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 94
+        },
+        {
+          "depth": 3,
+          "text": "F1. The config block itself is genuinely small",
+          "id": "f1-the-config-block-itself-is-genuinely-small",
+          "line": 96
+        },
+        {
+          "depth": 3,
+          "text": "F2. There is no public way to get a title out of a frontmatter-less markdown file",
+          "id": "f2-there-is-no-public-way-to-get-a-title-out-of-a-frontmatter-less-markdown-file",
+          "line": 114
+        },
+        {
+          "depth": 3,
+          "text": "F3. The path-validation rules exist but are not reusable",
+          "id": "f3-the-path-validation-rules-exist-but-are-not-reusable",
+          "line": 162
+        },
+        {
+          "depth": 3,
+          "text": "F4. Additional docs have no id, and the whole downstream contract is keyed on id",
+          "id": "f4-additional-docs-have-no-id-and-the-whole-downstream-contract-is-keyed-on-id",
+          "line": 186
+        },
+        {
+          "depth": 3,
+          "text": "F5. The ingestion fetcher filters the tree by type dir, so additional docs are invisible to it",
+          "id": "f5-the-ingestion-fetcher-filters-the-tree-by-type-dir-so-additional-docs-are-invisible-to-it",
+          "line": 220
+        },
+        {
+          "depth": 3,
+          "text": "F6. Globs cannot be expanded by docz in the consumer's model",
+          "id": "f6-globs-cannot-be-expanded-by-docz-in-the-consumers-model",
+          "line": 240
+        },
+        {
+          "depth": 3,
+          "text": "F7. wiki exclude and api additional_docs disagree about examples",
+          "id": "f7-wiki-exclude-and-api-additional_docs-disagree-about-examples",
+          "line": 253
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "F1. The config block itself is genuinely small",
+              "line": 96,
+              "lines": {
+                "start": 96,
+                "end": 113
+              }
+            },
+            {
+              "title": "F2. There is no public way to get a title out of a frontmatter-less markdown file",
+              "line": 114,
+              "lines": {
+                "start": 114,
+                "end": 161
+              }
+            },
+            {
+              "title": "F3. The path-validation rules exist but are not reusable",
+              "line": 162,
+              "lines": {
+                "start": 162,
+                "end": 185
+              }
+            },
+            {
+              "title": "F4. Additional docs have no id, and the whole downstream contract is keyed on id",
+              "line": 186,
+              "lines": {
+                "start": 186,
+                "end": 219
+              }
+            },
+            {
+              "title": "F5. The ingestion fetcher filters the tree by type dir, so additional docs are invisible to it",
+              "line": 220,
+              "lines": {
+                "start": 220,
+                "end": 239
+              }
+            },
+            {
+              "title": "F6. Globs cannot be expanded by docz in the consumer's model",
+              "line": 240,
+              "lines": {
+                "start": 240,
+                "end": 252
+              }
+            },
+            {
+              "title": "F7. wiki exclude and api additional_docs disagree about examples",
+              "line": 253,
+              "lines": {
+                "start": 253,
+                "end": 260
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "text",
+      "lines": {
+        "start": 262,
+        "end": 278
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 262,
+            "end": 278
+          },
+          "body": 262
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 280,
+        "end": 294
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 280,
+            "end": 294
+          },
+          "body": 280
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 280
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 296,
+        "end": 363
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 296,
+            "end": 363
+          },
+          "body": 296
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 296
+        },
+        {
+          "depth": 3,
+          "text": "1. Where should the H1/title extractor live?",
+          "id": "1-where-should-the-h1title-extractor-live",
+          "line": 298
+        },
+        {
+          "depth": 3,
+          "text": "2. Should the path-validation rules be shared between changelog.file and additional_docs?",
+          "id": "2-should-the-path-validation-rules-be-shared-between-changelogfile-and-additional_docs",
+          "line": 327
+        },
+        {
+          "depth": 3,
+          "text": "3. Does docz need to expose the URL/route mapping?",
+          "id": "3-does-docz-need-to-expose-the-urlroute-mapping",
+          "line": 346
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 3
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where should the H1/title extractor live?",
+              "line": 298,
+              "lines": {
+                "start": 298,
+                "end": 326
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 304,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 311,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 315,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 320,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "Should the path-validation rules be shared between changelog.file and additional_docs?",
+              "line": 327,
+              "lines": {
+                "start": 327,
+                "end": 345
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 332,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 336,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 338,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Does docz need to expose the URL/route mapping?",
+              "line": 346,
+              "lines": {
+                "start": 346,
+                "end": 363
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 351,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 356,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 360,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 365,
+        "end": 413
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 365,
+            "end": 413
+          },
+          "body": 365
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 365
+        },
+        {
+          "depth": 3,
+          "text": "Amendment to Decision 1: the empty-string contract",
+          "id": "amendment-to-decision-1-the-empty-string-contract",
+          "line": 375
+        },
+        {
+          "depth": 3,
+          "text": "How the design resolved F5, F6, and F7",
+          "id": "how-the-design-resolved-f5-f6-and-f7",
+          "line": 393
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 415,
+        "end": 425
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 415,
+            "end": 425
+          },
+          "body": 415
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 415
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

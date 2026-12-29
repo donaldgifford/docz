@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "docz is an API package whose first consumer is the CLI",
+    "id": "ADR-0002",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-09-14",
+    "summary": {
+      "start": 37,
+      "end": 47
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 35,
+        "end": 47
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 35,
+            "end": 47
+          },
+          "body": 35
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 51,
+        "end": 78
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 51,
+            "end": 78
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 82,
+        "end": 310
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 82,
+            "end": 310
+          },
+          "body": 82
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 82
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 271
+        },
+        {
+          "depth": 3,
+          "text": "What this supersedes in ADR-0001",
+          "id": "what-this-supersedes-in-adr-0001",
+          "line": 285
+        },
+        {
+          "depth": 3,
+          "text": "The compatibility contract, before and after the swap",
+          "id": "the-compatibility-contract-before-and-after-the-swap",
+          "line": 299
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 84
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 314,
+        "end": 371
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 314,
+            "end": 371
+          },
+          "body": 314
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 314
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 317
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 336
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 356
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 317,
+                "end": 332
+              },
+              "heading": 317
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 336,
+                "end": 352
+              },
+              "heading": 336
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 356,
+                "end": 370
+              },
+              "heading": 356
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 375,
+        "end": 397
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 375,
+            "end": 397
+          },
+          "body": 375
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 375
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 377,
+              "lines": {
+                "start": 377,
+                "end": 377
+              },
+              "chosen": false
+            },
+            {
+              "line": 382,
+              "lines": {
+                "start": 382,
+                "end": 382
+              },
+              "chosen": false
+            },
+            {
+              "line": 386,
+              "lines": {
+                "start": 386,
+                "end": 386
+              },
+              "chosen": false
+            },
+            {
+              "line": 390,
+              "lines": {
+                "start": 390,
+                "end": 390
+              },
+              "chosen": false
+            },
+            {
+              "line": 394,
+              "lines": {
+                "start": 394,
+                "end": 394
+              },
+              "chosen": false
+            },
+            {
+              "line": 396,
+              "lines": {
+                "start": 396,
+                "end": 396
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 401,
+        "end": 542
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 401,
+            "end": 542
+          },
+          "body": 401
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 401
+        },
+        {
+          "depth": 3,
+          "text": "1. How is \"not yet frozen\" signalled on the new packages?",
+          "id": "1-how-is-not-yet-frozen-signalled-on-the-new-packages",
+          "line": 406
+        },
+        {
+          "depth": 3,
+          "text": "2. How is ADR-0001's record amended?",
+          "id": "2-how-is-adr-0001s-record-amended",
+          "line": 422
+        },
+        {
+          "depth": 3,
+          "text": "3. How are pre-releases cut before v2.0.0?",
+          "id": "3-how-are-pre-releases-cut-before-v200",
+          "line": 434
+        },
+        {
+          "depth": 3,
+          "text": "4. Does the swap ship a first-party consumer of the type layer?",
+          "id": "4-does-the-swap-ship-a-first-party-consumer-of-the-type-layer",
+          "line": 461
+        },
+        {
+          "depth": 3,
+          "text": "5. Are document types built on generics?",
+          "id": "5-are-document-types-built-on-generics",
+          "line": 489
+        }
+      ],
+      "count": {
+        "done": 5,
+        "total": 5
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "How is \"not yet frozen\" signalled on the new packages?",
+              "line": 406,
+              "lines": {
+                "start": 406,
+                "end": 421
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 413,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 417,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 420,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 408
+              },
+              "resolutions": [
+                {
+                  "start": 408,
+                  "end": 411
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "How is ADR-0001's record amended?",
+              "line": 422,
+              "lines": {
+                "start": 422,
+                "end": 433
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 426,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 430,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 432,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 424
+              },
+              "resolutions": [
+                {
+                  "start": 424,
+                  "end": 424
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "How are pre-releases cut before v2.0.0?",
+              "line": 434,
+              "lines": {
+                "start": 434,
+                "end": 460
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 449,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 454,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 457,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 459,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-09-19",
+                "line": 436
+              },
+              "resolutions": [
+                {
+                  "start": 436,
+                  "end": 447
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Does the swap ship a first-party consumer of the type layer?",
+              "line": 461,
+              "lines": {
+                "start": 461,
+                "end": 488
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 476,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 481,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 484,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 485,
+                  "recommended": false
+                },
+                {
+                  "letter": "e",
+                  "line": 487,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "e",
+                "date": "2026-09-19",
+                "line": 466
+              },
+              "resolutions": [
+                {
+                  "start": 466,
+                  "end": 474
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Are document types built on generics?",
+              "line": 489,
+              "lines": {
+                "start": 489,
+                "end": 542
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 509,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 529,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 535,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 539,
+                  "recommended": false
+                },
+                {
+                  "letter": "e",
+                  "line": 542,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 504
+              },
+              "resolutions": [
+                {
+                  "start": 504,
+                  "end": 507
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 546,
+        "end": 564
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 546,
+            "end": 564
+          },
+          "body": 546
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 546
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

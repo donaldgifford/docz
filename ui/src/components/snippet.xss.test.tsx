@@ -6,8 +6,8 @@
  * the design system's Marked, in the palette and on the directory, and
  * this is docz's own check on that part: the two markers become <mark>
  * and every other character stays text, whatever the string holds. The
- * payloads are the ones the document pane's gate runs
- * (doc-pane.xss.test.tsx). If a change to the part breaks this suite,
+ * payloads are the ones the document view's gate runs
+ * (layout/document-view.xss.test.tsx). If a change to the part breaks this suite,
  * the change is wrong, not the test.
  */
 import { Marked } from "@donaldgifford/design-system/blocks/marked";

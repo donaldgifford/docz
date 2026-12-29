@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Loop control belongs to the workflow, not the prompt",
+    "id": "ADR-0002",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-09-12",
+    "summary": {
+      "start": 31,
+      "end": 32
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 1,
+            "end": 27
+          },
+          "body": 25
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 29,
+        "end": 52
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 29,
+            "end": 52
+          },
+          "body": 29
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 54,
+        "end": 80
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 54,
+            "end": 80
+          },
+          "body": 54
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 54
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 56
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 82,
+        "end": 115
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 82,
+            "end": 115
+          },
+          "body": 82
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 82
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 84
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 96
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 109
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 84,
+                "end": 94
+              },
+              "heading": 84
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 96,
+                "end": 107
+              },
+              "heading": 96
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 109,
+                "end": 115
+              },
+              "heading": 109
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 117,
+        "end": 128
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 117,
+            "end": 128
+          },
+          "body": 117
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 117
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 119,
+              "lines": {
+                "start": 119,
+                "end": 119
+              },
+              "chosen": false
+            },
+            {
+              "line": 122,
+              "lines": {
+                "start": 122,
+                "end": 122
+              },
+              "chosen": false
+            },
+            {
+              "line": 125,
+              "lines": {
+                "start": 125,
+                "end": 125
+              },
+              "chosen": false
+            },
+            {
+              "line": 126,
+              "lines": {
+                "start": 126,
+                "end": 126
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 130,
+        "end": 134
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 130,
+            "end": 134
+          },
+          "body": 130
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 130
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

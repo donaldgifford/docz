@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "A plan with abandoned work",
+    "id": "IMPL-9001",
+    "status": "In Progress",
+    "author": "Fixture",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 16,
+      "end": 17
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 14,
+        "end": 17
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 14,
+            "end": 17
+          },
+          "body": 14
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 20,
+        "end": 63
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 20,
+            "end": 44
+          },
+          "body": 23
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 48,
+            "end": 63
+          },
+          "body": 48
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 20
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Abandon some work",
+          "id": "phase-1-abandon-some-work",
+          "line": 23
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 29
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 40
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Defer the rest",
+          "id": "phase-2-defer-the-rest",
+          "line": 48
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 51
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 60
+        }
+      ],
+      "count": {
+        "done": 2,
+        "total": 6
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Abandon some work",
+              "line": 23,
+              "lines": {
+                "start": 20,
+                "end": 44
+              },
+              "done": 2,
+              "total": 3,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 31,
+                    "end": 31
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "skipped",
+                  "note": "the first one covers both cases",
+                  "lines": {
+                    "start": 32,
+                    "end": 32
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 33,
+                    "end": 33
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "skipped",
+                  "lines": {
+                    "start": 34,
+                    "end": 34
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 35,
+                    "end": 36
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 29,
+                  "end": 36
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 40,
+                  "end": 43
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Defer the rest",
+              "line": 48,
+              "lines": {
+                "start": 48,
+                "end": 63
+              },
+              "done": 0,
+              "total": 3,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "deferred",
+                  "note": "needs a release owner",
+                  "lines": {
+                    "start": 53,
+                    "end": 53
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "deferred",
+                  "note": "waiting on the upstream fix",
+                  "lines": {
+                    "start": 54,
+                    "end": 54
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 55,
+                    "end": 55
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "skipped",
+                  "note": "v1 is frozen",
+                  "lines": {
+                    "start": 56,
+                    "end": 56
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 51,
+                  "end": 56
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 60,
+                  "end": 62
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 67,
+        "end": 69
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 67,
+            "end": 69
+          },
+          "body": 67
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 73,
+        "end": 75
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 73,
+            "end": 75
+          },
+          "body": 73
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 79,
+        "end": 81
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 79,
+            "end": 81
+          },
+          "body": 79
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 79
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

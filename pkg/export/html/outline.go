@@ -6,11 +6,13 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // section is one span of the document that a tab shows: a depth-0 region,
-// or an H2 section outside every region. Lines are 1-based and inclusive;
-// a region's span is the lines strictly between its markers.
+// or an H2 section outside every region, as pkg/layout cut it (a region
+// of one of the model's sections). Lines are 1-based and inclusive; a
+// region's span is the lines strictly between its markers.
 type section struct {
 	// Kind is the region kind, or "" for text outside every region.
 	Kind string
@@ -21,6 +23,9 @@ type section struct {
 	Body int
 	// Heading is the span's first H2 to H6, nil when it has none.
 	Heading *docparse.Heading
+	// Model is the model's section the span is a region of, whose facts
+	// lay it out.
+	Model *layout.Section
 }
 
 // tab is one tab and its panel.
@@ -31,145 +36,6 @@ type tab struct {
 	Label string
 	// Sections are the spans the panel shows, in document order.
 	Sections []section
-}
-
-// outline cuts a document into tabs: one per depth-0 region in document
-// order, the ToC dropped, and every H2 section outside a region a tab of
-// its own, so a document with no regions at all gets one tab per H2. Text
-// outside a region with no H2 above it joins the next tab, or the last
-// when none follows; text that is only blank lines, an H1, comments, or a
-// thematic break is dropped.
-func outline(lines []string, regions []docparse.Region, headings []docparse.Heading) []tab {
-	var spans []section
-
-	// gap splits the text before a region, or after the last; next is the
-	// region that follows, nil after the last.
-	gap := func(from, through int, next *docparse.Region) {
-		introduces := false
-
-		if next != nil {
-			h := firstHeading(headings, next.Start+1, next.End-1)
-			introduces = h != nil && h.Level > 2
-		}
-
-		spans = append(spans, gapSections(lines, headings, from, through, introduces)...)
-	}
-
-	next := 1
-
-	for i := range regions {
-		r := regions[i]
-		if r.Depth != 0 {
-			continue
-		}
-
-		gap(next, r.Start-1, &regions[i])
-
-		next = r.End + 1
-		if r.Kind == docparse.TocKind {
-			continue
-		}
-
-		s := section{Kind: r.Kind, From: r.Start + 1, Through: r.End - 1, Body: r.Start + 1}
-		s.Heading = firstHeading(headings, s.From, s.Through)
-		spans = append(spans, s)
-	}
-
-	gap(next, len(lines), nil)
-
-	return tabsOf(attachIntros(spans))
-}
-
-// gapSections splits text outside every region at its H2s. A piece that
-// opens with an H2 and has content under it is a section labelled by it; a
-// piece before the first H2, an H2 with nothing under it, and, when
-// introduces is set, the last H2 piece, are intro sections (Heading nil),
-// kept only when they have content. introduces says the region after the
-// gap opens with a heading deeper than H2, so the gap's last H2 is the
-// heading over it ("## Implementation Phases" over "### Phase 1") and its
-// paragraph opens that region's tab.
-func gapSections(lines []string, headings []docparse.Heading, from, through int, introduces bool) []section {
-	if from > through {
-		return nil
-	}
-
-	var out []section
-
-	start := from
-
-	flush := func(end int, h *docparse.Heading, last bool) {
-		if start > end {
-			return
-		}
-
-		switch {
-		case h != nil && (!hasContent(lines, start+1, end) || last && introduces):
-			// A heading that only introduces the regions under it is not a
-			// tab: it joins the next one, which shows it.
-			out = append(out, section{From: start, Through: end, Body: start})
-		case h != nil || hasContent(lines, start, end):
-			out = append(out, section{From: start, Through: end, Body: start, Heading: h})
-		}
-	}
-
-	var open *docparse.Heading
-
-	for i := range headings {
-		h := &headings[i]
-		if h.Level != 2 || h.Line < from || h.Line > through {
-			continue
-		}
-
-		flush(h.Line-1, open, false)
-		start, open = h.Line, h
-	}
-
-	flush(through, open, true)
-
-	return out
-}
-
-// attachIntros folds each intro section (outside every region, with no
-// heading) into the section after it, or the one before when it is last.
-func attachIntros(spans []section) []section {
-	var out []section
-
-	var pending *section
-
-	for i := range spans {
-		s := spans[i]
-
-		if s.Kind == "" && s.Heading == nil {
-			if pending == nil {
-				pending = &spans[i]
-			} else {
-				pending.Through = s.Through
-			}
-
-			continue
-		}
-
-		if pending != nil {
-			s.From = pending.From
-			if s.Heading == nil {
-				s.Heading = pending.Heading
-			}
-
-			pending = nil
-		}
-
-		out = append(out, s)
-	}
-
-	if pending != nil {
-		if len(out) == 0 {
-			return []section{*pending}
-		}
-
-		out[len(out)-1].Through = pending.Through
-	}
-
-	return out
 }
 
 // tabsOf places each section in a tab: the tab its kind's row names, which
@@ -183,8 +49,7 @@ func tabsOf(spans []section) []tab {
 	var out []tab
 
 	for _, s := range spans {
-		r, shared := rowFor(s.Kind)
-		label := r.Tab
+		label, shared := tabFor(s.Kind)
 
 		if !shared {
 			label = sectionLabel(s)
@@ -206,8 +71,8 @@ func tabsOf(spans []section) []tab {
 
 // sectionLabel is the section's heading text, else its kind as words.
 func sectionLabel(s section) string {
-	if s.Heading != nil && strings.TrimSpace(stripComments(s.Heading.Text)) != "" {
-		return strings.TrimSpace(stripComments(s.Heading.Text))
+	if s.Heading != nil && strings.TrimSpace(layout.StripComments(s.Heading.Text)) != "" {
+		return strings.TrimSpace(layout.StripComments(s.Heading.Text))
 	}
 
 	if s.Kind == "" {
@@ -273,51 +138,4 @@ func firstHeading(headings []docparse.Heading, from, through int) *docparse.Head
 	}
 
 	return &headings[i]
-}
-
-// hasContent reports whether lines from through through hold anything a
-// reader would see: not blank, not an H1, not only a comment, not a
-// thematic break.
-func hasContent(lines []string, from, through int) bool {
-	for n := from; n <= through && n <= len(lines); n++ {
-		t := strings.TrimSpace(lines[n-1])
-
-		switch {
-		case t == "", strings.HasPrefix(t, "# "), t == "#":
-		case strings.HasPrefix(t, "<!--") && strings.HasSuffix(t, "-->"):
-		case isThematicBreak(t):
-		default:
-			return true
-		}
-	}
-
-	return false
-}
-
-// isThematicBreak reports a line of three or more -, *, or _ alone.
-func isThematicBreak(t string) bool {
-	t = strings.ReplaceAll(t, " ", "")
-	if len(t) < 3 {
-		return false
-	}
-
-	return strings.Trim(t, "-") == "" || strings.Trim(t, "*") == "" || strings.Trim(t, "_") == ""
-}
-
-// stripComments removes HTML comments from heading text, which keeps them:
-// a template's placeholder heading "Phase 1: <!-- Name -->" reads "Phase 1:".
-func stripComments(s string) string {
-	for {
-		i := strings.Index(s, "<!--")
-		if i < 0 {
-			return s
-		}
-
-		j := strings.Index(s[i:], "-->")
-		if j < 0 {
-			return s[:i]
-		}
-
-		s = s[:i] + s[i+j+3:]
-	}
 }

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -55,6 +56,7 @@ func TestReviewFixtureMatchesDocz(t *testing.T) {
 			}
 
 			inspect["docz_version"] = want.Inspect["docz_version"]
+			stampEyebrow(inspect)
 			if !reflect.DeepEqual(inspect, want.Inspect) {
 				t.Errorf("inspect(%q) differs from the capture; regenerate it with gen-review-fixture", path)
 			}
@@ -85,5 +87,22 @@ func TestReviewFixtureMatchesDocz(t *testing.T) {
 				t.Errorf("validate(%q) findings differ from the capture; regenerate it with gen-review-fixture", path)
 			}
 		})
+	}
+}
+
+// stampEyebrow names the repository "fixture" in a layout's eyebrow, as
+// the capture does: docz names it by its git remote, else by its root,
+// and neither is the same in this test's copy as where the capture ran.
+func stampEyebrow(inspect map[string]any) {
+	l, _ := inspect["layout"].(map[string]any)
+	header, _ := l["header"].(map[string]any)
+
+	eyebrow, ok := header["eyebrow"].(string)
+	if !ok {
+		return
+	}
+
+	if _, label, found := strings.Cut(eyebrow, " · "); found {
+		header["eyebrow"] = "fixture · " + label
 	}
 }

@@ -45,12 +45,21 @@ bare-semver test says so.
   release, before the tag, and its `appVersion` is bare semver.
 - **CI stays path-filtered** (ADR-0004 OQ 4, revisited as DESIGN-0017 OQ 7).
   The `ui` job runs on `ui/**`, `ui.just`, `Dockerfile.ui`,
-  `api/openapi.yaml`, `api/cli/**`, and `pkg/theme/**`, so a spec or CLI-schema change runs
+  `api/openapi.yaml`, `api/cli/**`, `pkg/theme/**`, `pkg/layout/testdata/**`
+  (the layout model's goldens, which `ui/src/layout/rail.types.test.ts`
+  reads), and `pkg/export/html/layout.go` (the tab table
+  `old-tabs.test.ts` holds its copy to), and the corpus
+  `ui/src/layout/parity.test.tsx` draws and compares with the exporter's
+  golden pages (`pkg/*/testdata/**`, `pkg/export/html/testdata/**`,
+  `test/parity/fixtures/**`), so a spec or CLI-schema change runs
   both halves; `ui-e2e` also runs on the `go` filter, since its docz-review
   spec drives a docz it builds. The `go` filter includes
-  `ui/e2e/fixtures/review-**`, which `cmd/review_fixture_test.go` reads, and
-  `ui/bun.lock`, which `pkg/theme` and `pkg/export/html` hold `charcoal.css`
-  and the vendored mermaid to (so a lockfile bump runs the Go tests), and
+  `ui/e2e/fixtures/review-**`, which `cmd/review_fixture_test.go` reads,
+  the two JSON files under `ui/src/mocks/__generated__/` that
+  `internal/httpapi` writes (`layouts.json` and `hostile-layouts.json`,
+  IMPL-0036), and
+  `ui/bun.lock`, which `pkg/theme` and `pkg/export/html` hold `charcoal.css`,
+  `docz.css`, and the vendored mermaid to (so a lockfile bump runs the Go tests), and
   the `plugin` job runs on `plugins/**`, `.claude-plugin/**`, and
   `ui/review/**`. **Revisit the filter
   the moment a Go change can break the UI other than through the spec** — an

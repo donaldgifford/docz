@@ -143,8 +143,8 @@ where a verifier might still trust the old key. SPIFFE has analogous
 trust-bundle caching.</li>
 </ul>
 </div>
-</div>
-<h4 id="neutral">Neutral</h4>
+<div class="card neutral" id="neutral">
+<p class="card-label">Neutral</p>
 <ul>
 <li><strong>Both options end up with claim-bearing tokens.</strong> The capability RFC's claim
 structure works in either JWT or JWT-SVID form. The migration cost is mostly
@@ -152,6 +152,8 @@ issuer / verifier infrastructure, not the claim schema.</li>
 <li><strong>Performance is comparable.</strong> Both verify in microseconds. The difference is
 operational complexity, not runtime cost.</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-alternatives">

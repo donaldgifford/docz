@@ -33,13 +33,16 @@
 @import "@donaldgifford/design-system/parts/blocks/option-rows.css";
 @import "@donaldgifford/design-system/parts/blocks/outline.css";
 @import "@donaldgifford/design-system/parts/blocks/page-header.css";
+@import "@donaldgifford/design-system/parts/blocks/progress-bar.css";
 @import "@donaldgifford/design-system/parts/blocks/segmented-control.css";
 @import "@donaldgifford/design-system/parts/blocks/stepper.css";
 @import "@donaldgifford/design-system/parts/blocks/time.css";
+@import "@donaldgifford/design-system/parts/components/alert.css";
 @import "@donaldgifford/design-system/parts/components/badge.css";
 @import "@donaldgifford/design-system/parts/components/breadcrumb.css";
 @import "@donaldgifford/design-system/parts/components/button.css";
 @import "@donaldgifford/design-system/parts/components/card.css";
+@import "@donaldgifford/design-system/parts/components/checkbox.css";
 @import "@donaldgifford/design-system/parts/components/command.css";
 @import "@donaldgifford/design-system/parts/components/dialog.css";
 @import "@donaldgifford/design-system/parts/components/dropdown-menu.css";
@@ -62,7 +65,7 @@
  *
  * Neither page sets data-theme on <html>: a document's theme (pkg/theme,
  * DESIGN-0025 §3) arrives scoped to its .docz-page through
- * __generated__/page.css, which DocSurface and DocPane import, and sets
+ * __generated__/page.css, which DocSurface imports, and sets
  * every one of pkg/theme's names there. */
 @import "./docz-tokens.css";
 
@@ -82,7 +85,7 @@
 /* The document-scoped utility names: pkg/theme's public token names
  * (bg-bg-raised, text-fg-prose, text-t-rfc), for markup that sits
  * inside a .docz-page, where page.css gives each name the document
- * theme's value. They are written in src/markdown, doc-pane.tsx,
+ * theme's value. They are written in src/markdown,
  * doc-surface.tsx, and the review page's document view, and nowhere
  * else: vocabulary.test.ts fails on one in chrome, which is written in
  * the package's names (bg-card, text-muted-foreground, border).
@@ -699,4 +702,89 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
+}
+
+/* The document view's components (src/layout/components, IMPL-0036
+ * Phase 6). A component is the design system's parts around nodes the
+ * markdown pipeline rendered, so it is set in the chrome's face and
+ * size, not the article's, and the nodes inside it give up the
+ * article's margins and sizes.
+ *
+ * These rules are in NO layer, on purpose. The document sits in a
+ * .docz-page, whose page.css is pkg/theme's stylesheet and unlayered,
+ * so it outranks every layer here, utilities included: a `.docz-page li`
+ * margin beats a utility on a list item. Only an unlayered rule of
+ * higher specificity takes an element back, which is why a list a
+ * component draws itself has a class here (.doc-part-list) and not
+ * utilities. page.css also re-points --font-sans and --font-mono at an
+ * exported page's system stacks; a part takes the shell's back. */
+.docz-page .doc-parts {
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0 0 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--foreground);
+}
+/* Two parts in a row (the filter and a card, a card and a card) are one
+ * group. */
+.docz-page .doc-parts + .doc-parts {
+  margin-top: -0.9rem;
+}
+.docz-page .doc-parts :is(p, ul, ol, li, dl, h3, h4, h5, h6, blockquote) {
+  max-width: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+.docz-page .doc-parts h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.docz-page .doc-parts :is(h4, h5, h6) {
+  font-weight: 600;
+  text-transform: none;
+  color: var(--foreground);
+}
+.docz-page .doc-parts code {
+  font-size: 0.8125rem;
+}
+.docz-page .doc-parts pre code {
+  font-size: inherit;
+}
+/* A list a component draws itself: its items are rows, not bullets. */
+.docz-page .doc-parts .doc-part-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+/* Nodes placed in a part keep what makes them read as prose: space
+ * between blocks and a list's markers. */
+.docz-page .doc-part-prose > * + * {
+  margin-top: 0.5rem;
+}
+.docz-page .doc-part-prose li + li,
+.docz-page .doc-part-prose li > :is(ul, ol) {
+  margin-top: 0.3rem;
+}
+.docz-page .doc-part-prose blockquote {
+  padding: 0.5rem 0.75rem;
+  font-style: normal;
+}
+.docz-page .doc-part-prose :is(.codeblock, .table-wrap, .mermaid-figure) {
+  margin: 0.5rem 0 0;
+}
+/* A table in a card is framed by the card. */
+.docz-page [data-slot="card"] .doc-part-prose > .table-wrap {
+  border: 0;
+  background: transparent;
 }

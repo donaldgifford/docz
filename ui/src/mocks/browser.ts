@@ -3,7 +3,13 @@ import { setupWorker } from "msw/browser";
 
 import { getDoczApiMock } from "@/api/__generated__/docz-api.msw";
 import { adminHandlers } from "@/mocks/admin";
-import { demoOrgHandlers } from "@/mocks/fixtures";
+import {
+  DEMO_LAYOUTS,
+  demoOrgHandlers,
+  RENDERING_DOC_KEY,
+} from "@/mocks/fixtures";
+
+import renderingDocMd from "./content/docz-site-design-0777.md?raw";
 
 // e2e hook: MSW intercepts in-page before Playwright ever sees the
 // request, so the 401 journey is driven by a sessionStorage flag the
@@ -40,41 +46,27 @@ const refuseReader = http.all("*/api/v1/admin/*", () =>
     : HttpResponse.json({ error: "forbidden" }, { status: 403 }),
 );
 
+// e2e hook: every document's layout model fails under this flag, so a
+// spec reaches the reader's flat render, the fallback for a docz-api
+// that does not serve the model (IMPL-0036 Phase 5).
+const FAIL_LAYOUT_FLAG = "docz:e2e:fail-layout";
+const failLayout = http.get(
+  "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout",
+  () =>
+    sessionStorage.getItem(FAIL_LAYOUT_FLAG) === "1"
+      ? HttpResponse.json({ error: "boom" }, { status: 500 })
+      : undefined,
+);
+
 // e2e hook: a rendering-pipeline fixture (alert + code chrome + two
-// mermaid diagrams with hostile labels) served only under its flag,
-// so the demo-org doc counts every other suite asserts stay stable.
+// mermaid diagrams with hostile labels, one of them inside a component)
+// served only under its flag, so the demo-org doc counts every other
+// suite asserts stay stable. The second diagram first tries to lift the
+// protection that neutralizes it: `secure` (mermaid-block.tsx) is what
+// makes that config block inert; without it both flags flip and the
+// label materializes as a real <img> inside a foreignObject. Its layout
+// model is docz-api's own builder's, like the demo documents'.
 const RENDERING_DOC_FLAG = "docz:e2e:rendering-doc";
-const RENDERING_DOC_MD = [
-  "# Rendering pipeline e2e fixture",
-  "",
-  "> [!WARNING]",
-  "> Alert callouts render as admonitions.",
-  "",
-  "```go internal/ingest/parse.go",
-  "func main() {}",
-  "```",
-  "",
-  "```mermaid fig 1 - order flow",
-  "flowchart TD",
-  '  A["<img src=x onerror=alert(1)>"] --> B[Consumer]',
-  "```",
-  "",
-  // The same payload, but the diagram first tries to lift the
-  // protection that neutralizes it. `secure` (mermaid-block.tsx) is
-  // what makes this config block inert; without it both flags flip and
-  // the label materializes as a real <img> inside a foreignObject.
-  "```mermaid fig 2 - hostile front matter",
-  "---",
-  "config:",
-  "  htmlLabels: true",
-  "  securityLevel: loose",
-  "  flowchart:",
-  "    htmlLabels: true",
-  "---",
-  "flowchart TD",
-  '  C["<img src=x onerror=alert(2)>"] --> D[Sink]',
-  "```",
-].join("\n");
 const renderingDoc = http.get(
   "*/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0777",
   () => {
@@ -94,8 +86,22 @@ const renderingDoc = http.get(
       content_hash: "fixture-hash-design-0777",
       updated_at: "2026-07-12T00:00:00Z",
       confluence_url: "",
-      raw_md: RENDERING_DOC_MD,
+      raw_md: renderingDocMd,
     });
+  },
+);
+
+const renderingLayout = http.get(
+  "*/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0777/layout",
+  () => {
+    const layout = DEMO_LAYOUTS[RENDERING_DOC_KEY];
+    if (
+      sessionStorage.getItem(RENDERING_DOC_FLAG) !== "1" ||
+      layout === undefined
+    ) {
+      return undefined;
+    }
+    return HttpResponse.json(layout);
   },
 );
 
@@ -106,6 +112,8 @@ const renderingDoc = http.get(
 // this reaches the production bundle.
 export const worker = setupWorker(
   force401,
+  failLayout,
+  renderingLayout,
   renderingDoc,
   adminSession,
   refuseReader,

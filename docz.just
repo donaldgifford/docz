@@ -327,7 +327,7 @@ vendor-mermaid:
     gzip -9 -n -c "$src" > pkg/export/html/assets/mermaid.min.js.gz
     echo "✓ mermaid $(sed -n 's/.*"version": "\(.*\)".*/\1/p' ui/node_modules/mermaid/package.json | head -1) vendored"
 
-# Generate pkg/theme's charcoal theme from the design system in
+# Generate pkg/theme's charcoal and docz themes from the design system in
 # ui/node_modules, at the version ui/bun.lock pins (DESIGN-0028 §11).
 # Run `just ui install` first. A bump of the package is the lockfile,
 # this recipe, and the export's goldens (go test ./... -update) in one

@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Init and Update Should Respect Config-Listed Types Only",
+    "id": "INV-0003",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-05-20",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 52
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 52
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 56,
+        "end": 65
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 56,
+            "end": 65
+          },
+          "body": 56
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 69,
+        "end": 80
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 69,
+            "end": 80
+          },
+          "body": 69
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 84,
+        "end": 94
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 84,
+            "end": 94
+          },
+          "body": 84
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 98,
+        "end": 105
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 98,
+            "end": 105
+          },
+          "body": 98
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 109,
+        "end": 178
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 109,
+            "end": 178
+          },
+          "body": 109
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 109
+        },
+        {
+          "depth": 3,
+          "text": "Reproduction",
+          "id": "reproduction",
+          "line": 111
+        },
+        {
+          "depth": 3,
+          "text": "Root cause",
+          "id": "root-cause",
+          "line": 142
+        },
+        {
+          "depth": 3,
+          "text": "Why IMPL-0006 alone does not fix this",
+          "id": "why-impl-0006-alone-does-not-fix-this",
+          "line": 163
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Reproduction",
+              "line": 111,
+              "lines": {
+                "start": 111,
+                "end": 141
+              }
+            },
+            {
+              "title": "Root cause",
+              "line": 142,
+              "lines": {
+                "start": 142,
+                "end": 162
+              }
+            },
+            {
+              "title": "Why IMPL-0006 alone does not fix this",
+              "line": 163,
+              "lines": {
+                "start": 163,
+                "end": 178
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 182,
+        "end": 190
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 182,
+            "end": 190
+          },
+          "body": 182
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 182
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 184,
+          "verdict": "yes"
+        }
+      }
+    },
+    {
+      "id": "options",
+      "title": "Options",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 193,
+        "end": 232
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 193,
+            "end": 232
+          },
+          "body": 193
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Options",
+          "id": "options",
+          "line": 193
+        },
+        {
+          "depth": 3,
+          "text": "A. Replace-on-presence",
+          "id": "a-replace-on-presence",
+          "line": 195
+        },
+        {
+          "depth": 3,
+          "text": "B. Disabled-by-default seeds",
+          "id": "b-disabled-by-default-seeds",
+          "line": 211
+        },
+        {
+          "depth": 3,
+          "text": "C. Per-type opt-in flag",
+          "id": "c-per-type-opt-in-flag",
+          "line": 222
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 234,
+        "end": 271
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 234,
+            "end": 271
+          },
+          "body": 234
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 234
+        },
+        {
+          "depth": 3,
+          "text": "Tests to add (drives the e2e portion of the user's request)",
+          "id": "tests-to-add-drives-the-e2e-portion-of-the-users-request",
+          "line": 255
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 275,
+        "end": 283
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 275,
+            "end": 283
+          },
+          "body": 275
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 275
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

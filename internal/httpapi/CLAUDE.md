@@ -174,3 +174,42 @@ index/changelog precedents:
   search with `source: page` → disable-at-HEAD → empty list, 404s, index
   purged. This repo **dogfoods** the block (`.docz.yaml`: `api.enabled` +
   `additional_docs: [DEVELOPMENT.md]`).
+
+## The layout endpoint (IMPL-0036 Phase 4, DESIGN-0032 §2)
+
+`GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/layout`
+(`getDocLayout`, `layout.go`, spec 1.10.0) answers `pkg/layout`'s model of
+one document as JSON: its header, and its sections with their component,
+lines, headings, and facts. It carries no markup and no content, so the
+site renders the lines itself.
+
+- **`resolveDoc(w, r)`** is the lookup `getDocHTML` and `getDocLayout`
+  share: the repository, the type by name, prefix, or alias, and the
+  document, with `getDoc`'s 404 for anything hidden, unknown, or another
+  type's. It writes the error itself and returns `ok`.
+- **`buildLayout(repo, doc)`** calls `layout.Build` with the type's heading
+  spec from its embedded template (`headingSpec`, as the fragment does),
+  the type's name, and the repository's name as `Site`, which is what
+  `docz inspect` prints for the same file. A document `Build` refuses (no
+  frontmatter, a lone CR) is a 500 `{"error":"internal error"}`: ingest
+  stores only documents with frontmatter, so it is a server fault and not
+  a client's.
+- **Tests:** `layout_test.go` validates the answer for one document of
+  every built-in type and one holding a region of every component against
+  `api.LayoutSchema`, and covers the 404s and the refusal;
+  `openapi_contract_test.go` holds `getDocLayout` to the spec. The MCP
+  server gains nothing from the model: `get_doc` is unchanged.
+- **The site's fixture:** `TestUILayoutFixtures` (`ui_fixtures_test.go`)
+  writes `ui/src/mocks/__generated__/layouts.json` for docz-site's demo
+  documents (and the rendering e2e fixture, `docz-site-design-0777.md`)
+  with `buildLayout`, so the site's unit, dev, and e2e runs draw from the
+  model docz-api would send. `TestUIHostileLayouts` writes
+  `hostile-layouts.json` beside it: each of the site's XSS payloads
+  (`ui/src/mocks/content/xss-payloads.json`) as an IMPL document, by
+  `hostileDoc`, with the payload in the lead paragraph, a scope card, a
+  phase's tasks and criteria, and a question's options, and the model
+  `buildLayout` gives it, which the site's `document-view.xss.test.tsx`
+  draws. Both regenerate with `-update` and are in the `go` path filter.
+  The fragment fixtures (`TestUIFragmentFixtures`,
+  `TestUIHostileFragments`) went with the site's pane in IMPL-0036 Phase
+  7; the endpoint itself is still served and still held by its own tests.

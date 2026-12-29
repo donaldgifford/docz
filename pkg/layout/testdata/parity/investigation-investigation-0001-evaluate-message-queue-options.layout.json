@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Evaluate message queue options",
+    "id": "INV-0001",
+    "status": "Concluded",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 28,
+        "end": 32
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 28,
+            "end": 32
+          },
+          "body": 28
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 36,
+        "end": 39
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 36,
+            "end": 39
+          },
+          "body": 36
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 43,
+        "end": 48
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 43,
+            "end": 48
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 52,
+        "end": 60
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 52,
+            "end": 60
+          },
+          "body": 52
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 64,
+        "end": 71
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 64,
+            "end": 71
+          },
+          "body": 64
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 75,
+        "end": 82
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 75,
+            "end": 82
+          },
+          "body": 75
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 75
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1",
+          "id": "observation-1",
+          "line": 80
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2",
+          "id": "observation-2",
+          "line": 82
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1",
+              "line": 80,
+              "lines": {
+                "start": 80,
+                "end": 81
+              }
+            },
+            {
+              "title": "Observation 2",
+              "line": 82,
+              "lines": {
+                "start": 82,
+                "end": 82
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "text",
+      "lines": {
+        "start": 86,
+        "end": 91
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 86,
+            "end": 91
+          },
+          "body": 86
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 95,
+        "end": 98
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 95,
+            "end": 98
+          },
+          "body": 95
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 102,
+        "end": 104
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 102,
+            "end": 104
+          },
+          "body": 102
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 102
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

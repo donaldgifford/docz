@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Messy Plan",
+    "id": "IMPL-8002",
+    "status": "Draft",
+    "author": "Fixture",
+    "created": "2026-07-05",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 11,
+        "end": 13
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 11,
+            "end": 13
+          },
+          "body": 11
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "phase-a-untidy",
+      "title": "Phase A: Untidy",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 15,
+        "end": 26
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 15,
+            "end": 26
+          },
+          "body": 15
+        }
+      ],
+      "headings": [
+        {
+          "depth": 3,
+          "text": "Phase A: Untidy",
+          "id": "phase-a-untidy",
+          "line": 15
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 0
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "A",
+              "title": "Untidy",
+              "line": 15,
+              "lines": {
+                "start": 15,
+                "end": 26
+              },
+              "done": 0,
+              "total": 0,
+              "tasks": [],
+              "task_lists": [],
+              "criteria": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "v1 Release Plan: TUI, Markdown Preview, and CLI Parity",
+    "id": "INV-0004",
+    "status": "Open",
+    "author": "Donald Gifford",
+    "created": "2026-05-22",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 53
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 53
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 55,
+        "end": 72
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 55,
+            "end": 72
+          },
+          "body": 55
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 74,
+        "end": 90
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 74,
+            "end": 90
+          },
+          "body": 74
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 92,
+        "end": 105
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 92,
+            "end": 105
+          },
+          "body": 92
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 107,
+        "end": 117
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 107,
+            "end": 117
+          },
+          "body": 107
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 119,
+        "end": 275
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 119,
+            "end": 275
+          },
+          "body": 119
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 119
+        },
+        {
+          "depth": 3,
+          "text": "Bubble Tea v2 — what changed and what we need",
+          "id": "bubble-tea-v2--what-changed-and-what-we-need",
+          "line": 121
+        },
+        {
+          "depth": 3,
+          "text": "Bubbles v2 components catalog vs docz workflows",
+          "id": "bubbles-v2-components-catalog-vs-docz-workflows",
+          "line": 139
+        },
+        {
+          "depth": 3,
+          "text": "Glow / Glamour for in-TUI markdown rendering",
+          "id": "glow--glamour-for-in-tui-markdown-rendering",
+          "line": 158
+        },
+        {
+          "depth": 3,
+          "text": "mdp integration approach",
+          "id": "mdp-integration-approach",
+          "line": 172
+        },
+        {
+          "depth": 3,
+          "text": "lstk reference architecture",
+          "id": "lstk-reference-architecture",
+          "line": 198
+        },
+        {
+          "depth": 3,
+          "text": "Mapping docz workflows to TUI screens",
+          "id": "mapping-docz-workflows-to-tui-screens",
+          "line": 225
+        },
+        {
+          "depth": 3,
+          "text": "Proposed package layout",
+          "id": "proposed-package-layout",
+          "line": 240
+        },
+        {
+          "depth": 3,
+          "text": "TUI vs CLI mode selection",
+          "id": "tui-vs-cli-mode-selection",
+          "line": 263
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Bubble Tea v2 — what changed and what we need",
+              "line": 121,
+              "lines": {
+                "start": 121,
+                "end": 138
+              }
+            },
+            {
+              "title": "Bubbles v2 components catalog vs docz workflows",
+              "line": 139,
+              "lines": {
+                "start": 139,
+                "end": 157
+              }
+            },
+            {
+              "title": "Glow / Glamour for in-TUI markdown rendering",
+              "line": 158,
+              "lines": {
+                "start": 158,
+                "end": 171
+              }
+            },
+            {
+              "title": "mdp integration approach",
+              "line": 172,
+              "lines": {
+                "start": 172,
+                "end": 197
+              }
+            },
+            {
+              "title": "lstk reference architecture",
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 224
+              }
+            },
+            {
+              "title": "Mapping docz workflows to TUI screens",
+              "line": 225,
+              "lines": {
+                "start": 225,
+                "end": 239
+              }
+            },
+            {
+              "title": "Proposed package layout",
+              "line": 240,
+              "lines": {
+                "start": 240,
+                "end": 262
+              }
+            },
+            {
+              "title": "TUI vs CLI mode selection",
+              "line": 263,
+              "lines": {
+                "start": 263,
+                "end": 275
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 277,
+        "end": 301
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 277,
+            "end": 301
+          },
+          "body": 277
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 277
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 279,
+          "verdict": "yes"
+        }
+      }
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 303,
+        "end": 402
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 303,
+            "end": 402
+          },
+          "body": 303
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 303
+        },
+        {
+          "depth": 3,
+          "text": "Prerequisites (hard gate)",
+          "id": "prerequisites-hard-gate",
+          "line": 305
+        },
+        {
+          "depth": 3,
+          "text": "Phasing into IMPL docs",
+          "id": "phasing-into-impl-docs",
+          "line": 338
+        },
+        {
+          "depth": 3,
+          "text": "Out of scope for v1",
+          "id": "out-of-scope-for-v1",
+          "line": 363
+        },
+        {
+          "depth": 3,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 376
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 404,
+        "end": 416
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 404,
+            "end": 416
+          },
+          "body": 404
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 404
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

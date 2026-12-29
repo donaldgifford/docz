@@ -3,18 +3,13 @@ package html
 import (
 	"strings"
 	"testing"
-
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 )
 
 // labels outlines src and returns "key=label" per tab.
 func labels(t *testing.T, src string) []string {
 	t.Helper()
 
-	body := blankFrontmatter([]byte("---\nid: X-0001\ntitle: T\n---\n" + src))
-	regions, _ := kinds.ResolveRegions(body, nil)
-	tabs := outline(strings.Split(string(body), "\n"), regions, docparse.Headings(body))
+	tabs := mustPrepare(t, []byte("---\nid: X-0001\ntitle: T\n---\n"+src), &RenderOptions{}).tabs
 
 	out := make([]string, 0, len(tabs))
 	for _, tb := range tabs {

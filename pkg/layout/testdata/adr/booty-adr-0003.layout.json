@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Develop SDK, harness, and ADK layers in one repo; defer repo split",
+    "id": "ADR-0003",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-07-02",
+    "summary": {
+      "start": 35,
+      "end": 41
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 28,
+        "end": 31
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 28,
+            "end": 31
+          },
+          "body": 28
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 33,
+        "end": 59
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 33,
+            "end": 59
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 63,
+        "end": 108
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 63,
+            "end": 108
+          },
+          "body": 63
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 63
+        },
+        {
+          "depth": 3,
+          "text": "Layering rules (the split insurance)",
+          "id": "layering-rules-the-split-insurance",
+          "line": 77
+        },
+        {
+          "depth": 3,
+          "text": "Split triggers (when to revisit this ADR)",
+          "id": "split-triggers-when-to-revisit-this-adr",
+          "line": 96
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 65
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 112,
+        "end": 147
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 112,
+            "end": 147
+          },
+          "body": 112
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 112
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 115
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 129
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 142
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 115,
+                "end": 125
+              },
+              "heading": 115
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 129,
+                "end": 138
+              },
+              "heading": 129
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 142,
+                "end": 146
+              },
+              "heading": 142
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 151,
+        "end": 163
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 151,
+            "end": 163
+          },
+          "body": 151
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 151
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 153,
+              "lines": {
+                "start": 153,
+                "end": 153
+              },
+              "chosen": false
+            },
+            {
+              "line": 157,
+              "lines": {
+                "start": 157,
+                "end": 157
+              },
+              "chosen": false
+            },
+            {
+              "line": 161,
+              "lines": {
+                "start": 161,
+                "end": 161
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 167,
+        "end": 182
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 167,
+            "end": 182
+          },
+          "body": 167
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 167
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

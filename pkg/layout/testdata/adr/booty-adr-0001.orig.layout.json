@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Use JWT for v1 agent capability tokens; defer SPIFFE to v2",
+    "id": "ADR-0001",
+    "status": "Proposed",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 32,
+      "end": 34
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 28
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 1,
+            "end": 28
+          },
+          "body": 26
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 30,
+        "end": 57
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 30,
+            "end": 57
+          },
+          "body": 30
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 59,
+        "end": 81
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 59,
+            "end": 81
+          },
+          "body": 59
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 59
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 61
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 83,
+        "end": 123
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 83,
+            "end": 123
+          },
+          "body": 83
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 83
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 85
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 100
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 117
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 85,
+                "end": 98
+              },
+              "heading": 85
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 100,
+                "end": 115
+              },
+              "heading": 100
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 117,
+                "end": 123
+              },
+              "heading": 117
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 125,
+        "end": 147
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 125,
+            "end": 147
+          },
+          "body": 125
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 149,
+        "end": 165
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 149,
+            "end": 165
+          },
+          "body": 149
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 149
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

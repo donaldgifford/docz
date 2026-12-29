@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Grammar fixture",
+    "id": "INV-0001",
+    "status": "Concluded",
+    "author": "Test Author",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 19,
+      "end": 20
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 17,
+        "end": 20
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 17,
+            "end": 20
+          },
+          "body": 17
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 24,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 24,
+            "end": 27
+          },
+          "body": 24
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 31,
+        "end": 36
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 31,
+            "end": 36
+          },
+          "body": 31
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 40,
+        "end": 44
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 40,
+            "end": 44
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 48,
+        "end": 55
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 48,
+            "end": 55
+          },
+          "body": 48
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 59,
+        "end": 71
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 59,
+            "end": 71
+          },
+          "body": 59
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 59
+        },
+        {
+          "depth": 3,
+          "text": "The offset belongs to the caller",
+          "id": "the-offset-belongs-to-the-caller",
+          "line": 61
+        },
+        {
+          "depth": 3,
+          "text": "Adding it in the reader double-counts a nested region",
+          "id": "adding-it-in-the-reader-double-counts-a-nested-region",
+          "line": 67
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "The offset belongs to the caller",
+              "line": 61,
+              "lines": {
+                "start": 61,
+                "end": 66
+              }
+            },
+            {
+              "title": "Adding it in the reader double-counts a nested region",
+              "line": 67,
+              "lines": {
+                "start": 67,
+                "end": 71
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 75,
+        "end": 80
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 75,
+            "end": 80
+          },
+          "body": 75
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 75
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 80,
+          "verdict": "yes"
+        }
+      }
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 84,
+        "end": 87
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 84,
+            "end": 87
+          },
+          "body": 84
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 91,
+        "end": 103
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 91,
+            "end": 103
+          },
+          "body": 91
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 91
+        },
+        {
+          "depth": 3,
+          "text": "1. Should the readers report document lines themselves?",
+          "id": "1-should-the-readers-report-document-lines-themselves",
+          "line": 93
+        },
+        {
+          "depth": 3,
+          "text": "2. Does a third level of nesting need a rule of its own?",
+          "id": "2-does-a-third-level-of-nesting-need-a-rule-of-its-own",
+          "line": 100
+        }
+      ],
+      "count": {
+        "done": 1,
+        "total": 2
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Should the readers report document lines themselves?",
+              "line": 93,
+              "lines": {
+                "start": 93,
+                "end": 99
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 95,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 96,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-20",
+                "line": 98
+              },
+              "resolutions": [
+                {
+                  "start": 98,
+                  "end": 98
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Does a third level of nesting need a rule of its own?",
+              "line": 100,
+              "lines": {
+                "start": 100,
+                "end": 103
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 102,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 103,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 107,
+        "end": 111
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 107,
+            "end": 111
+          },
+          "body": 107
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 115,
+        "end": 117
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 115,
+            "end": 117
+          },
+          "body": 115
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 115
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

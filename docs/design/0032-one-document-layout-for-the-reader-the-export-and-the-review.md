@@ -233,13 +233,23 @@ Each section:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | the slug the section is linked by |
+| `id` | the anchor the section is linked by: its H2's id when it has one |
 | `title` | the rail and heading text |
-| `kind` | the region kind, or empty for a loose H2 |
+| `kind` | the region kind its regions share, or empty |
 | `component` | one name from the closed list below |
 | `lines` | `{start, end}` in the source, 1-based, frontmatter counted |
+| `regions[]` | `{kind, lines, body}` for each span the section is made of |
 | `headings[]` | `{depth, text, id, line}` for every heading inside it |
 | `facts` | the component's typed data, absent for `text` |
+
+A section is an H2 and everything under it (IMPL-0036 question 1). The
+exporter cuts a document into spans, a depth-0 region or an H2 outside
+every region, and a phase is a region of its own, so "Implementation
+Phases" is one H2 over ten spans. A span with an H2 opens a section; a
+span without one joins the section before it when one component draws
+both, and opens its own when not, so a section has one component.
+`regions[]` lists the spans, which is what lets the Go writer keep
+cutting today's tabs from the model.
 
 `component` is one of `text`, `cards`, `scope`, `decision`,
 `consequences`, `alternatives`, `risks`, `criteria`, `checklist`,
@@ -372,12 +382,18 @@ and where they come from do.
 | Navigation | sticky tab bar | outline rail |
 | Width | 1080px, 760px text | the site's reading column plus the rail |
 
-**One stylesheet.** `pkg/theme/components.css` stays the single source
-for how a document's components look, and `ui/` keeps consuming it
-through `gen-themes` and the scoped `page.css`. The Go writer and the
-React components emit the same class names, so one rule styles a phase
-card on all three surfaces. The reading column's prose rules move the
-other way: they live in `ui/src/theme/tokens.css` today and the export
+**One set of tokens, two stylesheets, and a test between them**
+(amended 2026-12-29 by IMPL-0036 questions 2 and 3). As first written,
+this section had the Go writer and the React components emit the same
+class names and share `pkg/theme/components.css`. The approved mockup
+draws a document with the design system's own parts (`Card`,
+`ProgressBar`, `Checkbox`, `Disclosure`), which are styled by Tailwind
+and ship no stylesheet Go could embed. So the reader and the review page
+are built from the package's parts, `pkg/theme/components.css` is
+written to match them for the export, and a browser test compares the
+two (IMPL-0037 Phase 4). What they share is the tokens: the `docz` theme
+is generated from the package's, and both surfaces read it. The reading
+column's prose rules move the other way: they live in `ui/src/theme/tokens.css` today and the export
 needs them, so the generator that writes the tokens also writes the prose
 rules into `pkg/theme` (question 5).
 
@@ -468,8 +484,8 @@ the fragment in the new frame's markup, for a host that is not the site.
   rail; `runtime.js` without tabs (`docz.showTab` stays as a function
   that scrolls to the section, since the global is public).
 - **CLI**: `docz inspect --format json` gains `layout`
-  (`inspect.schema.json` `$version` 1.2, optional, so older output still
-  validates). `docz export html` writes the new page; `--fragment` and
+  (`inspect.schema.json` `$version` 1.3, since 1.2 was already taken;
+  optional, so older output still validates). `docz export html` writes the new page; `--fragment` and
   `--theme` stay.
 - **docz-api** (spec 1.10.0, additive): the `layout` endpoint and its
   `DocumentLayout` schema; `getDocHtml` marked `deprecated: true`.
@@ -538,7 +554,10 @@ parsing; it is not part of this design.
    `docz inspect`'s `layout`.
 3. **The reader**: `ui/src/layout/`, the rail, one header; `DocPane` and
    the fragment fixtures removed. This fixes the missing sidebar and can
-   release alone, with the components still in today's look.
+   release alone. It ships in the `docz` look: the theme's tokens are
+   generated in this step, because the design system's parts cannot sit
+   on a `paper` surface (IMPL-0036 question 3). The export keeps `paper`
+   as its default until step 4.
 4. **The look**: the generated theme and prose rules, the export's new
    frame, the goldens regenerated once.
 5. **The review page** on `DocumentView` in its new frame.

@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · RFC",
+    "title": "Agent Capability Tokens",
+    "id": "RFC-0003",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-05-10",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 52
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 1,
+            "end": 52
+          },
+          "body": 40
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "Problem Statement",
+      "kind": "problem",
+      "component": "text",
+      "lines": {
+        "start": 54,
+        "end": 96
+      },
+      "regions": [
+        {
+          "kind": "problem",
+          "lines": {
+            "start": 54,
+            "end": 96
+          },
+          "body": 54
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Problem Statement",
+          "id": "problem-statement",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "proposed-solution",
+      "title": "Proposed Solution",
+      "kind": "proposal",
+      "component": "text",
+      "lines": {
+        "start": 98,
+        "end": 122
+      },
+      "regions": [
+        {
+          "kind": "proposal",
+          "lines": {
+            "start": 98,
+            "end": 122
+          },
+          "body": 98
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Proposed Solution",
+          "id": "proposed-solution",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 124,
+        "end": 455
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 124,
+            "end": 455
+          },
+          "body": 124
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Design",
+          "id": "design",
+          "line": 124
+        },
+        {
+          "depth": 3,
+          "text": "Token lifecycle",
+          "id": "token-lifecycle",
+          "line": 126
+        },
+        {
+          "depth": 3,
+          "text": "JWT claim structure",
+          "id": "jwt-claim-structure",
+          "line": 175
+        },
+        {
+          "depth": 3,
+          "text": "Enforcement points",
+          "id": "enforcement-points",
+          "line": 255
+        },
+        {
+          "depth": 3,
+          "text": "Policy engine (OPA, embedded)",
+          "id": "policy-engine-opa-embedded",
+          "line": 349
+        },
+        {
+          "depth": 3,
+          "text": "Scope vocabulary registry",
+          "id": "scope-vocabulary-registry",
+          "line": 394
+        },
+        {
+          "depth": 3,
+          "text": "Key management",
+          "id": "key-management",
+          "line": 418
+        },
+        {
+          "depth": 3,
+          "text": "Failure modes",
+          "id": "failure-modes",
+          "line": 443
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 457,
+        "end": 497
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 457,
+            "end": 497
+          },
+          "body": 457
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 457
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 499,
+        "end": 584
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 499,
+            "end": 584
+          },
+          "body": 499
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 499
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1 — Framework verify primitive + dispatcher hook",
+          "id": "phase-1--framework-verify-primitive--dispatcher-hook",
+          "line": 504
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2 — ADK controller as token issuer",
+          "id": "phase-2--adk-controller-as-token-issuer",
+          "line": 524
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3 — Egress proxy + FS mount enforcement",
+          "id": "phase-3--egress-proxy--fs-mount-enforcement",
+          "line": 540
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4 — Vault JIT integration",
+          "id": "phase-4--vault-jit-integration",
+          "line": 557
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5 — Scope vocabulary registry + tooling",
+          "id": "phase-5--scope-vocabulary-registry--tooling",
+          "line": 571
+        }
+      ]
+    },
+    {
+      "id": "risks-and-mitigations",
+      "title": "Risks and Mitigations",
+      "kind": "risks",
+      "component": "risks",
+      "lines": {
+        "start": 586,
+        "end": 599
+      },
+      "regions": [
+        {
+          "kind": "risks",
+          "lines": {
+            "start": 586,
+            "end": 599
+          },
+          "body": 586
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Risks and Mitigations",
+          "id": "risks-and-mitigations",
+          "line": 586
+        }
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 588,
+              "rows": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "success-criteria",
+      "title": "Success Criteria",
+      "kind": "criteria",
+      "component": "criteria",
+      "lines": {
+        "start": 601,
+        "end": 645
+      },
+      "regions": [
+        {
+          "kind": "criteria",
+          "lines": {
+            "start": 601,
+            "end": 645
+          },
+          "body": 601
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 601
+        }
+      ],
+      "facts": {
+        "criteria": {
+          "criteria": [
+            {
+              "line": 605,
+              "executable": false
+            },
+            {
+              "line": 607,
+              "executable": false
+            },
+            {
+              "line": 609,
+              "executable": false
+            },
+            {
+              "line": 613,
+              "executable": false
+            },
+            {
+              "line": 615,
+              "executable": false
+            },
+            {
+              "line": 616,
+              "executable": false
+            },
+            {
+              "line": 620,
+              "executable": false
+            },
+            {
+              "line": 622,
+              "executable": false
+            },
+            {
+              "line": 623,
+              "executable": false
+            },
+            {
+              "line": 627,
+              "executable": false
+            },
+            {
+              "line": 628,
+              "executable": false
+            },
+            {
+              "line": 629,
+              "executable": false
+            },
+            {
+              "line": 633,
+              "executable": false
+            },
+            {
+              "line": 634,
+              "executable": false
+            },
+            {
+              "line": 635,
+              "executable": false
+            },
+            {
+              "line": 636,
+              "executable": false
+            },
+            {
+              "line": 640,
+              "executable": false
+            },
+            {
+              "line": 642,
+              "executable": false
+            },
+            {
+              "line": 644,
+              "executable": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 647,
+        "end": 673
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 647,
+            "end": 673
+          },
+          "body": 647
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 647
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}
