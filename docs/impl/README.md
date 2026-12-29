@@ -68,5 +68,7 @@ docz create impl "Your Implementation Title"
 | IMPL-0033 | docz-site and docz-review's page onto the design-system package, in nine phases | Draft | 2026-11-23 | Donald Gifford | [0033-docz-site-and-docz-reviews-page-onto-the-design-system-package.md](0033-docz-site-and-docz-reviews-page-onto-the-design-system-package.md) |
 | IMPL-0034 | Windows support for the docz CLI and library | Completed | 2026-12-04 | Donald Gifford | [0034-windows-support-for-the-docz-cli-and-library.md](0034-windows-support-for-the-docz-cli-and-library.md) |
 | IMPL-0035 | Missed repositories: the push fix, batched reads, and the ingest page | Completed | 2026-12-24 | Donald Gifford | [0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md](0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md) |
+| IMPL-0036 | The layout model and the reader's document view | Draft | 2026-12-28 | Donald Gifford | [0036-the-layout-model-and-the-readers-document-view.md](0036-the-layout-model-and-the-readers-document-view.md) |
+| IMPL-0037 | The docz look, the exported page's new frame, and the review page on the document view | Draft | 2026-12-28 | Donald Gifford | [0037-the-docz-look-the-exported-pages-new-frame-and-the-review-page.md](0037-the-docz-look-the-exported-pages-new-frame-and-the-review-page.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
