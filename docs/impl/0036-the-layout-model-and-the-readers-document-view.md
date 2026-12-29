@@ -401,7 +401,7 @@ for now. This phase alone fixes the missing rail.
 - [x] `routes/doc.tsx`: fetch the document and its layout together, and
   hand `RepoFrame` a `TocList` built from the model: sections, and under
   each its headings one level down.
-- [ ] One header from the model's `header`: the id line, title, summary
+- [x] One header from the model's `header`: the id line, title, summary
   from the lead paragraph's lines, and the status, author, and created
   row. The body no longer repeats the lead paragraph.
 - [ ] Replace the open metadata table with a closed `Details` disclosure

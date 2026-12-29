@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation, useParams } from "react-router";
 
 import {
@@ -22,12 +22,16 @@ import { RepoFrame } from "@/components/repo-frame";
 import { DocSurface } from "@/components/doc-surface";
 import { useRepoDocIndex } from "@/hooks/useRepoDocIndex";
 import { DocumentView } from "@/layout/document-view";
-import { headingIds, railEntries } from "@/layout/place";
+import { headingIds, railEntries, splitSummary } from "@/layout/place";
 import { typeColor } from "@/lib/colors";
 import { recordRecentDoc } from "@/lib/recentDocs";
 import { useRenderedMarkdown } from "@/markdown/useRenderedMarkdown";
 
-import type { Document } from "@/api/__generated__/docz-api.schemas";
+import type {
+  Document,
+  LayoutHeader,
+} from "@/api/__generated__/docz-api.schemas";
+import type { RenderedBlock } from "@/markdown/processor";
 
 function ArticleSkeleton() {
   return (
@@ -116,31 +120,65 @@ function docIdParts(docId: string): [string, string] | null {
   return [docId.slice(0, idx).toUpperCase(), docId.slice(idx + 1)];
 }
 
-function DocHeader({ doc }: { doc: Document }) {
-  const parts = docIdParts(doc.doc_id);
-  const updated = doc.updated_at === "" ? "—" : doc.updated_at.slice(0, 10);
+/**
+ * The document's one header (DESIGN-0032 §4): the id line, the title,
+ * the summary, and the status, author, and created row. With a layout
+ * model every value is the model's, and the summary is the document's
+ * lead paragraph, lifted out of the body by its lines. Without one the
+ * values are the document's own and there is no summary: the lead
+ * paragraph stays where it was written.
+ */
+function DocHeader({
+  doc,
+  header,
+  summary = [],
+}: {
+  doc: Document;
+  header?: LayoutHeader;
+  summary?: readonly RenderedBlock[];
+}) {
+  const id = header?.id ?? doc.doc_id;
+  const status = header?.status ?? doc.status;
+  const author = header?.author ?? doc.author;
+  const created = header?.created ?? doc.created;
+  const parts = docIdParts(id);
 
   return (
-    <header className="mb-9 border-b border-border pb-8">
+    <header className="mb-6">
       {/* Id line: DESIGN / 0009, with the fading rule from the mockup */}
       <div className="mb-4 flex items-center gap-3 font-mono text-[14px] tracking-[0.04em] text-primary after:h-px after:flex-1 after:bg-gradient-to-r after:from-primary/40 after:to-transparent after:content-['']">
-        <span>{parts ? `${parts[0]} / ${parts[1]}` : doc.doc_id}</span>
+        <span>{parts ? `${parts[0]} / ${parts[1]}` : id}</span>
       </div>
 
       <h1 className="font-serif text-[clamp(1.9rem,4.5vw,2.6rem)] leading-[1.14] font-bold text-foreground">
-        {doc.title}
+        {header?.title ?? doc.title}
       </h1>
 
+      {summary.length > 0 && (
+        <div
+          data-testid="doc-summary"
+          className="mt-4 max-w-[66ch] font-serif text-[19px] leading-[1.6] text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-3 [&_code]:font-mono [&_code]:text-[0.88em]"
+        >
+          {summary.map((block) => (
+            <Fragment key={block.line}>{block.node}</Fragment>
+          ))}
+        </div>
+      )}
+
       <div className="mt-4 flex flex-wrap items-center gap-[14px] font-mono text-[13px] text-muted-foreground">
-        {doc.status !== "" && (
+        {status !== "" && (
           <>
-            <StatusPill status={doc.status} />
+            <StatusPill status={status} />
             <span className="text-muted-foreground">·</span>
           </>
         )}
-        <span>{doc.author === "" ? "unassigned" : doc.author}</span>
-        <span className="text-muted-foreground">·</span>
-        <span>updated {updated}</span>
+        <span>{author === "" ? "unassigned" : author}</span>
+        {created !== "" && (
+          <>
+            <span className="text-muted-foreground">·</span>
+            <span>created {created}</span>
+          </>
+        )}
         {doc.confluence_url !== "" && (
           <>
             <span className="text-muted-foreground">·</span>
@@ -272,6 +310,11 @@ export function Component() {
 
   const fileName = doc.path.split("/").at(-1) ?? doc.path;
   const blocks = rendered.data.blocks;
+  // With a model the lead paragraph is the header's, not the body's.
+  const split =
+    layout === undefined || blocks === undefined
+      ? undefined
+      : splitSummary(layout, blocks);
   // The model's sections when there is one, the render's headings when
   // there is not.
   const toc = rail ?? rendered.data.toc;
@@ -285,7 +328,11 @@ export function Component() {
       ]}
       rail={<TocList toc={toc} />}
     >
-      <DocHeader doc={doc} />
+      <DocHeader
+        doc={doc}
+        header={split === undefined ? undefined : layout?.header}
+        summary={split?.summary}
+      />
 
       <DocMetaTable doc={doc} format={format} onFormatChange={setFormat} />
 
@@ -317,8 +364,8 @@ export function Component() {
 
       {format === "html" ? (
         <DocSurface accent={typeColor(doc.type)}>
-          {layout !== undefined && blocks !== undefined ? (
-            <DocumentView layout={layout} blocks={blocks} />
+          {layout !== undefined && split !== undefined ? (
+            <DocumentView layout={layout} blocks={split.body} />
           ) : (
             <article className="doc-prose">{rendered.data.content}</article>
           )}

@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { routes } from "@/app/router";
 import { DEMO_DOCS } from "@/mocks/fixtures";
-import { server } from "@/test/server";
+import { failDocLayouts, server } from "@/test/server";
 
 const DOC_URL = "/donaldgifford/docz-site/design/DESIGN-0001";
 const DOC_ENDPOINT = "*/api/v1/repos/:owner/:name/types/:type/docs/:docId";
@@ -127,8 +127,55 @@ describe("reader four-state matrix", () => {
   });
 });
 
+describe("the document's header", () => {
+  it("shows the model's title, summary, and status once", async () => {
+    mountAt(DOC_URL);
+    const title = await findRenderedDesign0001();
+    const header = title.closest("header");
+    if (header === null) {
+      throw new Error("the title is not in a header");
+    }
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(within(header).getByText("DESIGN / 0001")).toBeInTheDocument();
+    expect(within(header).getByText("Implemented")).toBeInTheDocument();
+    expect(within(header).getByText("Donald Gifford")).toBeInTheDocument();
+    expect(within(header).getByText("created 2026-07-09")).toBeInTheDocument();
+
+    // The lead paragraph is the header's summary and leaves the body.
+    const summary = within(header).getByTestId("doc-summary");
+    const lead = summary.querySelector("p");
+    expect(lead).toHaveAttribute("data-line", "12");
+    const view = screen.getByTestId("document-view");
+    expect(view.querySelector('[data-line="12"]')).toBeNull();
+    expect(view).not.toHaveTextContent(lead?.textContent ?? "missing");
+  });
+
+  it("has no summary for a document whose model names none", async () => {
+    mountAt("/donaldgifford/docz-site/runbook/RUNBOOK-0001");
+    await screen.findByTestId("document-view", undefined, { timeout: 10_000 });
+    expect(screen.queryByTestId("doc-summary")).not.toBeInTheDocument();
+  });
+
+  it("is the document's own, with no summary, without a model", async () => {
+    failDocLayouts();
+    mountAt(DOC_URL);
+    const title = await findRenderedDesign0001();
+    const header = title.closest("header");
+    if (header === null) {
+      throw new Error("the title is not in a header");
+    }
+    expect(within(header).getByText("Implemented")).toBeInTheDocument();
+    expect(within(header).getByText("created 2026-07-09")).toBeInTheDocument();
+    expect(screen.queryByTestId("doc-summary")).not.toBeInTheDocument();
+    // The lead paragraph stays in the body.
+    expect(document.querySelector("article.doc-prose > p")).not.toBeNull();
+  });
+});
+
 describe("metadata table omission", () => {
   it("omits empty-string fields and falls back in the header", async () => {
+    // Without a model the header's values are the document's own.
+    failDocLayouts();
     const base = DEMO_DOCS.find((doc) => doc.doc_id === "DESIGN-0001");
     server.use(
       http.get(DOC_ENDPOINT, () =>

@@ -54,6 +54,29 @@ export function placeBlocks(
 }
 
 /**
+ * splitSummary takes the lead paragraph out of the body: the blocks on
+ * the lines the model's header names as its summary, which the header
+ * draws under the title so the body does not repeat them. With no
+ * summary in the model everything is body.
+ */
+export function splitSummary(
+  layout: DocumentLayout,
+  blocks: readonly RenderedBlock[],
+): { summary: RenderedBlock[]; body: RenderedBlock[] } {
+  const lines = layout.header.summary;
+  if (lines === undefined) {
+    return { summary: [], body: [...blocks] };
+  }
+  const summary: RenderedBlock[] = [];
+  const body: RenderedBlock[] = [];
+  for (const block of blocks) {
+    const lifted = block.line >= lines.start && block.line <= lines.end;
+    (lifted ? summary : body).push(block);
+  }
+  return { summary, body };
+}
+
+/**
  * headingIds maps each heading's line to the model's id for it, which
  * the markdown pipeline sets in place of its own slug.
  */

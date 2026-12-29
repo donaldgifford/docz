@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { placeBlocks, railEntries } from "@/layout/place";
+import {
+  headingIds,
+  placeBlocks,
+  railEntries,
+  splitSummary,
+} from "@/layout/place";
 import { DEMO_LAYOUTS } from "@/mocks/fixtures";
 
 import type {
@@ -138,4 +143,44 @@ describe("railEntries", () => {
       expect(new Set(ids).size).toBe(ids.length);
     },
   );
+});
+
+describe("splitSummary", () => {
+  const blocks = [5, 7, 8, 12, 20].map(block);
+
+  it("lifts the blocks on the summary's lines out of the body", () => {
+    const layout = layoutOf([section("a", 1, 30)]);
+    layout.header.summary = { start: 7, end: 9 };
+    const { summary, body } = splitSummary(layout, blocks);
+    expect(summary.map((b) => b.line)).toEqual([7, 8]);
+    expect(body.map((b) => b.line)).toEqual([5, 12, 20]);
+  });
+
+  it("leaves everything in the body when the model names no summary", () => {
+    const { summary, body } = splitSummary(
+      layoutOf([section("a", 1, 30)]),
+      blocks,
+    );
+    expect(summary).toEqual([]);
+    expect(body).toEqual(blocks);
+  });
+});
+
+describe("headingIds", () => {
+  it("maps every heading's line to its id, across sections", () => {
+    const ids = headingIds(
+      layoutOf([
+        section("a", 1, 9, [
+          { depth: 2, text: "A", id: "a", line: 1 },
+          { depth: 3, text: "Sub", id: "sub", line: 4 },
+        ]),
+        section("b", 10, 19),
+      ]),
+    );
+    expect([...ids]).toEqual([
+      [1, "a"],
+      [4, "sub"],
+      [10, "b"],
+    ]);
+  });
 });
