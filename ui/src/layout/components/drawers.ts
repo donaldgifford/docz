@@ -6,6 +6,7 @@ import {
 } from "@/layout/components/cards";
 import { drawDecision } from "@/layout/components/decision";
 import type { SectionDrawer } from "@/layout/components/parts";
+import { drawFindings, drawVerdict } from "@/layout/components/investigation";
 import { drawPhases } from "@/layout/components/phases";
 import { drawQuestions } from "@/layout/components/questions";
 import { drawCriteria, drawRisks } from "@/layout/components/rfc";
@@ -21,8 +22,10 @@ export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
     consequences: drawConsequences,
     criteria: drawCriteria,
     decision: drawDecision,
+    findings: drawFindings,
     phases: drawPhases,
     questions: drawQuestions,
     risks: drawRisks,
     scope: drawScope,
+    verdict: drawVerdict,
   };
