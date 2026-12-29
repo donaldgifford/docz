@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // panel is one tab's rendered content.
@@ -48,9 +49,9 @@ func (d *doc) panels() ([]panel, error) {
 			}
 
 			comp := componentOf(s)
-			if comp == compGoals {
+			if comp == layout.Cards {
 				j := i
-				for j < len(tb.Sections) && componentOf(tb.Sections[j]) == compGoals {
+				for j < len(tb.Sections) && componentOf(tb.Sections[j]) == layout.Cards {
 					j++
 				}
 

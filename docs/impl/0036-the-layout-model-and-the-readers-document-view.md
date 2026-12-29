@@ -276,7 +276,7 @@ page it writes does not change by one byte.
 - [x] `render.go` calls `layout.Build` once per document and builds its
   tabs from the model's sections and their regions, with the tab labels
   it keeps.
-- [ ] `components.go`, `facts.go`, and `questions.go` take structure
+- [x] `components.go`, `facts.go`, and `questions.go` take structure
   from the model's facts and keep writing content from the nodes at
   those lines. Their own calls into the type packages go.
 - [ ] Delete what moved: the cutting code in `outline.go`, the component

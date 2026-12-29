@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // section is one span of the document that a tab shows: a depth-0 region,
@@ -22,6 +23,9 @@ type section struct {
 	Body int
 	// Heading is the span's first H2 to H6, nil when it has none.
 	Heading *docparse.Heading
+	// Model is the model's section the span is a region of, whose facts
+	// lay it out.
+	Model *layout.Section
 }
 
 // tab is one tab and its panel.
@@ -45,8 +49,7 @@ func tabsOf(spans []section) []tab {
 	var out []tab
 
 	for _, s := range spans {
-		r, shared := rowFor(s.Kind)
-		label := r.Tab
+		label, shared := tabFor(s.Kind)
 
 		if !shared {
 			label = sectionLabel(s)

@@ -105,13 +105,13 @@ func TestLayoutCoversEveryKind(t *testing.T) {
 	}
 
 	for _, k := range kinds {
-		if _, ok := rows[k]; !ok && !placedByParent[k] {
+		if _, ok := tabLabels[k]; !ok && !placedByParent[k] {
 			t.Errorf("kind %q has no layout row and is not placed by a parent", k)
 		}
 	}
 
 	for k := range placedByParent {
-		if _, ok := rows[k]; ok {
+		if _, ok := tabLabels[k]; ok {
 			t.Errorf("kind %q has a row and is also listed as placed by a parent", k)
 		}
 	}

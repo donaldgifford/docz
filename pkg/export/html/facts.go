@@ -7,106 +7,39 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"github.com/donaldgifford/docz/v2/pkg/adr"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
-// facts are the type packages' readings of the document. Each is parsed
-// the first time a region it reads is laid out, never because of the
-// document's type name, so a custom type carrying IMPL regions gets phases
-// (ADR-0002 R7). A failed parse leaves its field nil, is recorded once in
-// Page.Problems, and the regions it would have read are written as text.
-type facts struct {
-	parsed  map[string]bool
-	impl    *impl.Doc
-	runbook *runbook.Doc
-	adr     *adr.Doc
-	inv     *investigation.Doc
-}
+// The typed facts a section is laid out from are the layout model's
+// (pkg/layout): it reads each type package the first time a region kind it
+// reads is laid out, never because of the document's type name, so a
+// custom type carrying IMPL regions gets phases (ADR-0002 R7). A failed
+// read leaves the section's facts nil, is one entry in Page.Problems, and
+// the regions it would have read are written as text. Structure, state,
+// and lines come from the facts; content comes from the nodes at those
+// lines.
 
-// once runs parse the first time name is asked for.
-func (d *doc) once(name string, parse func() error) {
-	if d.facts.parsed == nil {
-		d.facts.parsed = make(map[string]bool)
+// factsOf is the facts of the model's section s is a region of, and an
+// empty set when it has none.
+func factsOf(s section) *layout.Facts {
+	if s.Model == nil || s.Model.Facts == nil {
+		return &layout.Facts{}
 	}
 
-	if d.facts.parsed[name] {
-		return
-	}
-
-	d.facts.parsed[name] = true
-
-	if err := parse(); err != nil {
-		d.problem("%s layout: %w", name, err)
-	}
-}
-
-func (d *doc) implDoc() *impl.Doc {
-	d.once("impl", func() error {
-		v, err := impl.Parse(d.src)
-		if err == nil {
-			d.facts.impl = &v
-		}
-
-		return err
-	})
-
-	return d.facts.impl
-}
-
-func (d *doc) runbookDoc() *runbook.Doc {
-	d.once("runbook", func() error {
-		v, err := runbook.Parse(d.src)
-		if err == nil {
-			d.facts.runbook = &v
-		}
-
-		return err
-	})
-
-	return d.facts.runbook
-}
-
-func (d *doc) adrDoc() *adr.Doc {
-	d.once("adr", func() error {
-		v, err := adr.Parse(d.src)
-		if err == nil {
-			d.facts.adr = &v
-		}
-
-		return err
-	})
-
-	return d.facts.adr
-}
-
-func (d *doc) invDoc() *investigation.Doc {
-	d.once("investigation", func() error {
-		v, err := investigation.Parse(d.src)
-		if err == nil {
-			d.facts.inv = &v
-		}
-
-		return err
-	})
-
-	return d.facts.inv
+	return s.Model.Facts
 }
 
 // verdictClass is the verdict's modifier class: yes, no, or partial for an
 // inconclusive answer, none for one that opens with none of them.
-func verdictClass(v investigation.Verdict) string {
+func verdictClass(v string) string {
 	switch v {
-	case investigation.VerdictYes:
+	case layout.VerdictYes:
 		return " yes"
-	case investigation.VerdictNo:
+	case layout.VerdictNo:
 		return " no"
-	case investigation.VerdictInconclusive:
+	case layout.VerdictInconclusive:
 		return " partial"
-	case investigation.VerdictUnknown:
 	}
 
 	return ""
@@ -124,24 +57,28 @@ const filterBar = `<div class="filters" role="group" aria-label="Show tasks">` +
 // every task but the skipped.
 func (d *doc) phase(w *bytes.Buffer, s section) (bool, error) {
 	r, ok := d.region(s)
-	doc := d.implDoc()
+	facts := factsOf(s).Phases
 
-	if !ok || doc == nil {
+	if !ok || facts == nil {
 		return false, nil
 	}
 
-	var ph *impl.Phase
+	var ph *layout.Phase
 
-	for i := range doc.Phases {
-		if doc.Phases[i].Line >= s.Body && doc.Phases[i].Line <= s.Through {
-			ph = &doc.Phases[i]
+	for i := range facts.Phases {
+		if facts.Phases[i].Line >= s.Body && facts.Phases[i].Line <= s.Through {
+			ph = &facts.Phases[i]
 
 			break
 		}
 	}
 
-	h := d.headingAt(lineOr(ph))
-	if ph == nil || h == nil {
+	if ph == nil {
+		return false, nil
+	}
+
+	h := d.headingAt(ph.Line)
+	if h == nil {
 		return false, nil
 	}
 
@@ -150,8 +87,6 @@ func (d *doc) phase(w *bytes.Buffer, s section) (bool, error) {
 
 		d.filtered = true
 	}
-
-	done, total := phaseProgress(ph)
 
 	title, err := d.headingText(h)
 	if err != nil {
@@ -162,7 +97,7 @@ func (d *doc) phase(w *bytes.Buffer, s section) (bool, error) {
 	put(w, `<div class="phase-head"><h3>`)
 	w.Write(title)
 	put(w, "</h3>")
-	progressBar(w, done, total)
+	progressBar(w, ph.Done, ph.Total)
 
 	tasks := d.childrenOf(r, "tasks")
 	criteria := d.childrenOf(r, "criteria")
@@ -206,15 +141,6 @@ func (d *doc) phase(w *bytes.Buffer, s section) (bool, error) {
 	return true, nil
 }
 
-// lineOr is a phase's heading line, 0 for none.
-func lineOr(ph *impl.Phase) int {
-	if ph == nil {
-		return 0
-	}
-
-	return ph.Line
-}
-
 // skipHeading leaves a child region's heading out of the text: the element
 // that stands for the region carries its anchor instead.
 func (d *doc) skipHeading(r docparse.Region) {
@@ -245,33 +171,28 @@ func (d *doc) replaceLists(replace map[int]replacer, r docparse.Region, write fu
 }
 
 // phaseTasks writes the tasks of one tasks region in a phase.
-func (d *doc) phaseTasks(w *bytes.Buffer, ph *impl.Phase, r docparse.Region, id string) error {
+func (d *doc) phaseTasks(w *bytes.Buffer, ph *layout.Phase, r docparse.Region, id string) error {
 	put(w, `<ul class="tasks"`+id+">\n")
 
-	for _, t := range ph.Tasks {
-		if t.Line <= r.Start || t.Line >= r.End {
+	for i := range ph.Tasks {
+		t := &ph.Tasks[i]
+		if t.Lines.Start <= r.Start || t.Lines.Start >= r.End {
 			continue
 		}
 
-		state, checked := "open", ""
-
-		switch {
-		case t.Skipped != nil:
-			state = "skipped"
-		case t.Deferred != nil:
-			state = "deferred"
-		case t.Checked:
-			state, checked = "done", " checked"
+		checked := ""
+		if t.State == layout.TaskDone {
+			checked = " checked"
 		}
 
-		text, err := d.md.inline(t.Text, t.Line)
+		text, err := d.md.inline(t.Text, t.Lines.Start)
 		if err != nil {
 			return err
 		}
 
-		put(w, `<li data-state="`+state+`"><input type="checkbox"`+checked+` disabled><span class="text">`)
+		put(w, `<li data-state="`+t.State+`"><input type="checkbox"`+checked+` disabled><span class="text">`)
 
-		if t.Skipped != nil {
+		if t.State == layout.TaskSkipped {
 			put(w, "<del>")
 			w.Write(text)
 			put(w, "</del>")
@@ -279,11 +200,11 @@ func (d *doc) phaseTasks(w *bytes.Buffer, ph *impl.Phase, r docparse.Region, id 
 			w.Write(text)
 		}
 
-		if m := marker(&t); m != nil {
-			put(w, ` <span class="pill warn">`+state+`</span>`)
+		if t.State == layout.TaskSkipped || t.State == layout.TaskDeferred {
+			put(w, ` <span class="pill warn">`+t.State+`</span>`)
 
-			if m.Note != "" {
-				note, err := d.md.inline(m.Note, m.Line)
+			if t.Note != "" {
+				note, err := d.md.inline(t.Note, t.NoteLine)
 				if err != nil {
 					return err
 				}
@@ -302,49 +223,22 @@ func (d *doc) phaseTasks(w *bytes.Buffer, ph *impl.Phase, r docparse.Region, id 
 	return nil
 }
 
-// phaseProgress counts a phase as impl.Doc.Progress does: checked tasks
-// over every task but the skipped.
-func phaseProgress(ph *impl.Phase) (done, total int) {
-	for i := range ph.Tasks {
-		if ph.Tasks[i].Skipped != nil {
-			continue
-		}
-
-		total++
-
-		if ph.Tasks[i].Checked {
-			done++
-		}
-	}
-
-	return done, total
-}
-
-// marker is a task's skipped or deferred marker, nil for neither.
-func marker(t *impl.Task) *impl.Marker {
-	if t.Skipped != nil {
-		return t.Skipped
-	}
-
-	return t.Deferred
-}
-
 // procedure writes one runbook procedure: its heading and prose as text,
 // then its steps numbered, its verification as open tasks, and its
 // rollback numbered in a bad callout, each under its own heading.
 func (d *doc) procedure(w *bytes.Buffer, s section) (bool, error) {
 	r, ok := d.region(s)
-	doc := d.runbookDoc()
+	facts := factsOf(s).Procedures
 
-	if !ok || doc == nil {
+	if !ok || facts == nil {
 		return false, nil
 	}
 
-	var pr *runbook.Procedure
+	var pr *layout.Procedure
 
-	for i := range doc.Procedures {
-		if doc.Procedures[i].Line > r.Start && doc.Procedures[i].Line < r.End {
-			pr = &doc.Procedures[i]
+	for i := range facts.Procedures {
+		if facts.Procedures[i].Line > r.Start && facts.Procedures[i].Line < r.End {
+			pr = &facts.Procedures[i]
 
 			break
 		}
@@ -386,12 +280,12 @@ func (d *doc) procedure(w *bytes.Buffer, s section) (bool, error) {
 }
 
 // steps writes the steps of one region as ol.steps, children nested.
-func (d *doc) steps(w *bytes.Buffer, steps []runbook.Step, r docparse.Region) error {
+func (d *doc) steps(w *bytes.Buffer, steps []layout.Step, r docparse.Region) error {
 	put(w, `<ol class="steps">`+"\n")
 
 	for i := range steps {
 		st := &steps[i]
-		if st.Line <= r.Start || st.Line >= r.End {
+		if st.Lines.Start <= r.Start || st.Lines.Start >= r.End {
 			continue
 		}
 
@@ -407,10 +301,10 @@ func (d *doc) steps(w *bytes.Buffer, steps []runbook.Step, r docparse.Region) er
 
 // step writes one step: its id, text, commands, expected outcome, and
 // children.
-func (d *doc) step(w *bytes.Buffer, st *runbook.Step) error {
+func (d *doc) step(w *bytes.Buffer, st *layout.Step) error {
 	id := "step-" + strings.ToLower(strings.ReplaceAll(st.ID, ".", "-"))
 
-	text, err := d.md.inline(st.Text, st.Line)
+	text, err := d.md.inline(st.Text, st.Lines.Start)
 	if err != nil {
 		return err
 	}
@@ -424,7 +318,7 @@ func (d *doc) step(w *bytes.Buffer, st *runbook.Step) error {
 	}
 
 	if st.Expected != "" {
-		exp, err := d.md.inline(st.Expected, st.Line)
+		exp, err := d.md.inline(st.Expected, st.Lines.Start)
 		if err != nil {
 			return err
 		}
@@ -456,28 +350,32 @@ func (d *doc) step(w *bytes.Buffer, st *runbook.Step) error {
 // definition list, then its steps.
 func (d *doc) scenario(w *bytes.Buffer, s section) (bool, error) {
 	r, ok := d.region(s)
-	doc := d.runbookDoc()
+	facts := factsOf(s).Scenarios
 
-	if !ok || doc == nil {
+	if !ok || facts == nil {
 		return false, nil
 	}
 
-	var sc *runbook.Scenario
+	var sc *layout.Scenario
 
-	for i := range doc.Scenarios {
-		if doc.Scenarios[i].Line > r.Start && doc.Scenarios[i].Line < r.End {
-			sc = &doc.Scenarios[i]
+	for i := range facts.Scenarios {
+		if facts.Scenarios[i].Line > r.Start && facts.Scenarios[i].Line < r.End {
+			sc = &facts.Scenarios[i]
 
 			break
 		}
 	}
 
-	h := d.headingAt(scenarioLine(sc))
-	if sc == nil || h == nil {
+	if sc == nil {
 		return false, nil
 	}
 
-	put(w, `<details class="expand"`+idAttr(h)+"><summary>"+html.EscapeString(scenarioName(sc, h))+"</summary>\n")
+	h := d.headingAt(sc.Line)
+	if h == nil {
+		return false, nil
+	}
+
+	put(w, `<details class="expand"`+idAttr(h)+"><summary>"+html.EscapeString(sc.Name)+"</summary>\n")
 	put(w, `<div class="body">`+"\n<dl>\n")
 
 	for _, f := range [][2]string{{"Symptom", sc.Symptom}, {"Alert", sc.Alert}, {"Likely cause", sc.LikelyCause}} {
@@ -522,27 +420,4 @@ func (d *doc) scenario(w *bytes.Buffer, s section) (bool, error) {
 	put(w, "</div>\n</details>\n")
 
 	return true, nil
-}
-
-// scenarioLine is a scenario's heading line, 0 for none.
-func scenarioLine(sc *runbook.Scenario) int {
-	if sc == nil {
-		return 0
-	}
-
-	return sc.Line
-}
-
-// scenarioName is the scenario's name without its "Scenario:" prefix.
-func scenarioName(sc *runbook.Scenario, h *docparse.Heading) string {
-	if sc.Symptom != "" {
-		return sc.Symptom
-	}
-
-	t := strings.TrimSpace(stripComments(h.Text))
-	if i := strings.Index(t, ":"); i >= 0 {
-		return strings.TrimSpace(t[i+1:])
-	}
-
-	return t
 }

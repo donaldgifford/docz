@@ -291,41 +291,47 @@ func (b *builder) consequences(sec *Section) bool {
 // in its title, or a text that opens by saying so.
 var chosen = regexp.MustCompile(`(?i)\((chosen|selected)\b|^\W*(chosen|selected)\b`)
 
-// alternatives reads the alternatives kinds finds: level-3 sections, or
-// bold-led bullets.
+// alternatives reads the alternatives kinds finds in each region:
+// level-3 sections, or bold-led bullets. The form is the first's.
 func (b *builder) alternatives(sec *Section) bool {
-	lr := sec.Regions[0]
+	facts := &AlternativesFacts{Form: FormItems}
 
-	r, ok := b.region(lr)
-	if !ok {
-		return false
-	}
-
-	alts := kinds.ShiftAlternatives(kinds.Alternatives(kinds.RegionBytes(b.body, r)), r)
-	if len(alts) == 0 {
-		return false
-	}
-
-	facts := &AlternativesFacts{Form: FormItems, Alternatives: make([]Alternative, 0, len(alts))}
-	if b.headingAt(alts[0].Line) != nil {
-		facts.Form = FormSections
-	}
-
-	for i, a := range alts {
-		end := a.Line
-
-		if facts.Form == FormSections {
-			end = lr.Lines.End
-			if i+1 < len(alts) {
-				end = alts[i+1].Line - 1
-			}
+	for _, lr := range sec.Regions {
+		r, ok := b.region(lr)
+		if !ok {
+			continue
 		}
 
-		facts.Alternatives = append(facts.Alternatives, Alternative{
-			Line: a.Line, Lines: Lines{Start: a.Line, End: end},
-			Chosen: chosen.MatchString(a.Title) || chosen.MatchString(a.Text),
-			Label:  a.Label, Title: a.Title, Text: a.Text,
-		})
+		alts := kinds.ShiftAlternatives(kinds.Alternatives(kinds.RegionBytes(b.body, r)), r)
+		if len(alts) == 0 {
+			continue
+		}
+
+		sections := b.headingAt(alts[0].Line) != nil
+		if sections && len(facts.Alternatives) == 0 {
+			facts.Form = FormSections
+		}
+
+		for i, a := range alts {
+			end := a.Line
+
+			if sections {
+				end = lr.Lines.End
+				if i+1 < len(alts) {
+					end = alts[i+1].Line - 1
+				}
+			}
+
+			facts.Alternatives = append(facts.Alternatives, Alternative{
+				Line: a.Line, Lines: Lines{Start: a.Line, End: end},
+				Chosen: chosen.MatchString(a.Title) || chosen.MatchString(a.Text),
+				Label:  a.Label, Title: a.Title, Text: a.Text,
+			})
+		}
+	}
+
+	if len(facts.Alternatives) == 0 {
+		return false
 	}
 
 	sec.Facts = &Facts{Alternatives: facts}
