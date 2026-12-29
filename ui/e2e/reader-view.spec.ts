@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 import { SHELL_MODES, useShellMode } from "./appearances";
+import { expectNoBlockingViolations, watchFragmentRequests } from "./checks";
 
 /*
  * The reader's document view in a browser (DESIGN-0032 §4, IMPL-0036
  * Phase 5): each document is the site's own markdown render, cut into
  * the sections of docz-api's layout model (layouts.json, written by
- * docz-api's own builder), with the rail built from the same model.
- * Runs once per shell mode.
+ * docz-api's own builder), with the rail built from the same model and
+ * each typed section drawn by its component (Phase 6). No test may see a
+ * request for a document's fragment (Phase 7). Runs once per shell mode.
  */
 
 const SITE = "/donaldgifford/docz-site";
@@ -15,8 +17,15 @@ const API = "/donaldgifford/docz-api";
 
 for (const shell of SHELL_MODES) {
   test.describe(shell.label, () => {
+    let fragments: string[] = [];
+
     test.beforeEach(async ({ page }) => {
       await useShellMode(page, shell);
+      fragments = watchFragmentRequests(page);
+    });
+
+    test.afterEach(() => {
+      expect(fragments).toEqual([]);
     });
 
     test("a document is its model's sections, with a rail that follows", async ({
@@ -174,6 +183,72 @@ for (const shell of SHELL_MODES) {
         timeout: 15_000,
       });
       expect(await view.locator("foreignObject").count()).toBe(0);
+    });
+
+    test("the task filter shows the open or the done tasks", async ({
+      page,
+    }) => {
+      await page.goto(`${SITE}/impl/IMPL-0001`);
+      const phases = page
+        .getByTestId("document-view")
+        .locator('section[data-component="phases"]');
+      const tasks = phases.locator("li[data-task]");
+      await expect(tasks.first()).toBeVisible();
+      const all = await tasks.count();
+      expect(all).toBeGreaterThan(20);
+      const done = await phases
+        .locator('li[data-task][data-state="done"]')
+        .count();
+
+      const filter = phases.getByRole("tablist", { name: "Tasks shown" });
+      await filter.getByRole("tab", { name: "Done" }).click();
+      await expect(tasks).toHaveCount(done);
+      await filter.getByRole("tab", { name: "Open" }).click();
+      await expect(tasks).toHaveCount(all - done);
+      await expectNoBlockingViolations(page);
+      await filter.getByRole("tab", { name: "All" }).click();
+      await expect(tasks).toHaveCount(all);
+      await expectNoBlockingViolations(page);
+    });
+
+    test("a resolved question opens to its options and its resolution", async ({
+      page,
+    }) => {
+      await page.goto(`${API}/design/DESIGN-0001`);
+      const questions = page
+        .getByTestId("document-view")
+        .locator('section[data-component="questions"]');
+      await expect(questions.locator("[data-question]").first()).toBeVisible();
+      await expect(questions.getByTestId("questions-count")).toBeVisible();
+
+      // An open question shows its options; a resolved one is closed.
+      const open = questions.locator("[data-question]:not([data-resolved])");
+      await expect(
+        open.first().locator("li[data-option]").first(),
+      ).toBeVisible();
+      const resolved = questions
+        .locator("[data-question][data-resolved]")
+        .first();
+      await expect(resolved.locator("[data-resolution]")).toHaveCount(0);
+      await resolved.getByRole("button").first().click();
+      await expect(resolved.locator("[data-resolution]").first()).toBeVisible();
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+      await expectNoBlockingViolations(page);
+    });
+
+    test("a runbook's procedure and its record pass full-rule axe", async ({
+      page,
+    }) => {
+      await page.goto(`${SITE}/runbook/RUNBOOK-0001`);
+      const view = page.getByTestId("document-view");
+      await expect(view.locator("li[data-step]").first()).toBeVisible();
+      await expect(view.locator("[data-last-verified]")).toBeVisible();
+      await expect(view.locator("figure.mermaid-figure svg")).toHaveCount(1, {
+        timeout: 15_000,
+      });
+      await expectNoBlockingViolations(page);
     });
 
     test("a link to a sibling document routes in-app", async ({ page }) => {

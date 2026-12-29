@@ -514,7 +514,7 @@ old path moves to the new one.
   `MermaidBlock`, and add a test that fails on another use.
 - [x] Add the reader's document view, in each component's state, to
   `src/a11y/axe.test.tsx`.
-- [ ] Rewrite `e2e/reader-pane.spec.ts`: the rail lists the sections,
+- [x] Rewrite `e2e/reader-pane.spec.ts`: the rail lists the sections,
   marks the current one on scroll, and reaches a heading from a link;
   the task filter, a question, a widget, and a diagram work; full-rule
   axe passes in both shell modes.
