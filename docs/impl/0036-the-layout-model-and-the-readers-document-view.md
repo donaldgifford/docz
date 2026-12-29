@@ -459,7 +459,7 @@ the design system's parts, as the mockup is (question 2).
 - [x] `decision`, `consequences`, `alternatives`.
 - [x] `risks` and `criteria`.
 - [x] `findings` and `verdict`.
-- [ ] `procedures` (numbered steps with verification and rollback) and
+- [x] `procedures` (numbered steps with verification and rollback) and
   `scenarios`.
 - [ ] `checklist` and `last-verified`.
 - [ ] Every component keeps the nodes it places, with their `data-line`,
