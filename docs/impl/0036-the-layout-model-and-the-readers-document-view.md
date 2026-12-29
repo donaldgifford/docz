@@ -617,21 +617,22 @@ old path moves to the new one.
 <!--docz:testing:start-->
 ## Testing Plan
 
-- [ ] Goldens for every corpus document in `pkg/layout`, validated
+- [x] Goldens for every corpus document in `pkg/layout`, validated
   against the closed schema.
-- [ ] `FuzzBuild` for panics and line-range rules.
-- [ ] `pkg/export/html`'s goldens and page hashes unchanged after the
+- [x] `FuzzBuild` for panics and line-range rules.
+- [x] `pkg/export/html`'s goldens and page hashes unchanged after the
   refactor.
-- [ ] Handler tests and the OpenAPI contract test for the endpoint.
-- [ ] The CLI's contract fixtures and the review page's captured
+- [x] Handler tests and the OpenAPI contract test for the endpoint.
+- [x] The CLI's contract fixtures and the review page's captured
   session, with and without `layout`.
-- [ ] Unit tests per React component, and the parity test between the
+- [x] Unit tests per React component, and the parity test between the
   view and the Go writer over the whole corpus.
-- [ ] The XSS suite through `DocumentView`, and a test that no other
+- [x] The XSS suite through `DocumentView`, and a test that no other
   file sets HTML.
-- [ ] axe in jsdom and full-rule axe in the browser, both shell modes.
-- [ ] The rewritten reader e2e spec.
+- [x] axe in jsdom and full-rule axe in the browser, both shell modes.
+- [x] The rewritten reader e2e spec.
 - [ ] The homelab walk of Phase 8.
+  deferred - human required: with Phase 8's walk.
 
 <!--docz:testing:end-->
 
