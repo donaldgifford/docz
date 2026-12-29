@@ -176,7 +176,7 @@ func paragraphEnd(lines []string, n, through int) int {
 // bullet with text, or an ordered item numbered 1 with text.
 func interruptingItem(line string) bool {
 	m := listItem.FindStringSubmatch(line)
-	if m == nil || strings.TrimSpace(line[len(m[0]):]) == "" {
+	if len(m) < 2 || strings.TrimSpace(line[len(m[0]):]) == "" {
 		return false
 	}
 

@@ -40,8 +40,6 @@ var ErrLineEndings = fmt.Errorf("layout: %w", document.ErrUnsupportedLineEndings
 // and a document with no frontmatter ([ErrNoFrontmatter]), and for
 // frontmatter that does not parse. Anything else it cannot lay out as its
 // component becomes a text section and an entry in [Layout.Problems].
-//
-//nolint:gocritic // Options by value is the API, as html.RenderOptions is.
 func Build(src []byte, opts Options) (Layout, error) {
 	src = document.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
