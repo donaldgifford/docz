@@ -10,7 +10,7 @@ import { NotFoundError, SessionRequiredError } from "@/api/fetcher";
 import { StatusPill } from "@/components/badges";
 import { Disclosure } from "@donaldgifford/design-system/blocks/disclosure";
 
-import { DocMetaTable } from "@/components/doc-meta-table";
+import { DocDetails } from "@/components/doc-meta-table";
 import { LifecycleRail, TocList, type DocFormat } from "@/components/doc-rail";
 import {
   ErrorPanel,
@@ -334,14 +334,16 @@ export function Component() {
         summary={split?.summary}
       />
 
-      <DocMetaTable doc={doc} format={format} onFormatChange={setFormat} />
-
-      <LifecycleRail
-        owner={owner}
-        name={repo}
-        typeName={doc.type}
-        currentStatus={doc.status}
-      />
+      {/* Two closed disclosures under the header (DESIGN-0032 question 7). */}
+      <div className="mb-8 grid items-start gap-2 border-b border-border pb-8 sm:grid-cols-2 [&>*]:mb-0">
+        <LifecycleRail
+          owner={owner}
+          name={repo}
+          typeName={doc.type}
+          currentStatus={layout?.header.status ?? doc.status}
+        />
+        <DocDetails doc={doc} format={format} onFormatChange={setFormat} />
+      </div>
 
       {layout === undefined && (
         <p

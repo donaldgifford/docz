@@ -172,8 +172,17 @@ describe("the document's header", () => {
   });
 });
 
-describe("metadata table omission", () => {
-  it("omits empty-string fields and falls back in the header", async () => {
+async function openDetails() {
+  const trigger = await screen.findByRole("button", {
+    name: /^Details\s*donaldgifford\/docz-site$/,
+  });
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await userEvent.click(trigger);
+  return trigger;
+}
+
+describe("the details disclosure", () => {
+  it("falls back in the header when the document's fields are empty", async () => {
     // Without a model the header's values are the document's own.
     failDocLayouts();
     const base = DEMO_DOCS.find((doc) => doc.doc_id === "DESIGN-0001");
@@ -188,45 +197,57 @@ describe("metadata table omission", () => {
       ),
     );
     mountAt(DOC_URL);
-    await findRenderedDesign0001();
+    const title = await findRenderedDesign0001();
 
-    // header meta: no pill, author falls back
+    // header meta: no pill, author falls back, no created date
     expect(screen.getByText("unassigned")).toBeInTheDocument();
-    // details for ""-valued fields are gone entirely
-    expect(screen.queryByText("Created")).not.toBeInTheDocument();
-    // fields the DTO always carries stay
-    const details = within(screen.getByRole("region", { name: "Metadata" }));
-    expect(details.getByText("Source")).toBeInTheDocument();
-    expect(
-      details.getByRole("link", { name: "donaldgifford/docz-site" }),
-    ).toHaveAttribute("href", "/donaldgifford/docz-site");
-    expect(screen.getByRole("link", { name: "json" })).toHaveAttribute(
-      "href",
-      "/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0001",
-    );
+    expect(title.closest("header")).not.toHaveTextContent("created");
   });
 
-  it("renders the populated details with the format switch", async () => {
+  it("is closed, and holds the repository, the source, and the views", async () => {
     mountAt(DOC_URL);
     await findRenderedDesign0001();
 
-    const details = within(screen.getByRole("region", { name: "Metadata" }));
+    // Closed: nothing of it is on the page but the repository's name.
     expect(
-      details.getAllByRole("term").map((term) => term.textContent),
-    ).toEqual(["Type", "Repo", "Source", "Created"]);
-    expect(details.getByText("design · DESIGN-0001")).toBeInTheDocument();
+      screen.queryByRole("tablist", { name: "Document format" }),
+    ).toBeNull();
+    expect(screen.queryByRole("link", { name: "json" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Metadata" })).toBeNull();
+
+    await openDetails();
+    expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual(
+      ["Type", "Repo", "Source", "View"],
+    );
+    expect(screen.getByText("design · DESIGN-0001")).toBeInTheDocument();
+    const repoRow = screen.getByText("Repo", { selector: "dt" }).parentElement;
     expect(
-      details.getByText(
+      within(repoRow ?? document.body).getByRole("link", {
+        name: "donaldgifford/docz-site",
+      }),
+    ).toHaveAttribute("href", "/donaldgifford/docz-site");
+    expect(
+      screen.getByText(
         "docs/design/0001-docz-site-cross-repo-docz-reader-and-search-ui.md",
         { selector: "dd *" },
       ),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "json" })).toHaveAttribute(
+      "href",
+      "/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0001",
+    );
     // git_sha is the blob SHA, a cache key rather than a commit, so the
     // reader shows no detail for it (#169).
-    expect(details.queryByText("Commit")).not.toBeInTheDocument();
+    expect(screen.queryByText("Commit")).not.toBeInTheDocument();
     expect(
       screen.queryByText("fixture-sha-design-0001".slice(0, 7)),
     ).not.toBeInTheDocument();
+  });
+
+  it("switches between the document and its markdown", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    await openDetails();
 
     const formats = screen.getByRole("tablist", { name: "Document format" });
     expect(within(formats).getByRole("tab", { name: "html" })).toHaveAttribute(
@@ -237,6 +258,19 @@ describe("metadata table omission", () => {
     expect(
       screen.getByRole("region", { name: "raw markdown" }),
     ).toBeInTheDocument();
+    expect(screen.queryByTestId("document-view")).not.toBeInTheDocument();
+  });
+
+  it("sits beside Lifecycle, both closed", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    const lifecycle = await screen.findByRole("button", {
+      name: /^Lifecycle\s*Implemented$/,
+    });
+    const details = screen.getByRole("button", { name: /^Details/ });
+    expect(lifecycle).toHaveAttribute("aria-expanded", "false");
+    expect(details).toHaveAttribute("aria-expanded", "false");
+    expect(lifecycle.closest(".grid")).toBe(details.closest(".grid"));
   });
 });
 

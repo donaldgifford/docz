@@ -404,7 +404,7 @@ for now. This phase alone fixes the missing rail.
 - [x] One header from the model's `header`: the id line, title, summary
   from the lead paragraph's lines, and the status, author, and created
   row. The body no longer repeats the lead paragraph.
-- [ ] Replace the open metadata table with a closed `Details` disclosure
+- [x] Replace the open metadata table with a closed `Details` disclosure
   beside `Lifecycle`: repository, source path, and the html/md switch
   with the json link.
 - [ ] Below 1181px the rail is the "On this page" disclosure above the
