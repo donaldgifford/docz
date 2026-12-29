@@ -169,7 +169,7 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
   content. Keep the behaviour, including for a document with no regions.
 - [ ] Group the spans into sections by question 1's answer, and record
   each section's regions.
-- [ ] Move `layout.go`'s kind-to-component table. The tab labels stay in
+- [x] Move `layout.go`'s kind-to-component table. The tab labels stay in
   `pkg/export/html`, which still needs them until IMPL-0037.
 - [ ] Section ids: slug the title with `docparse`'s slugger, unique in
   the document. Heading ids from `docparse.Headings`.
