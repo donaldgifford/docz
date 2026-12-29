@@ -1,5 +1,6 @@
 import type { SectionDrawer } from "@/layout/components/parts";
 import { drawPhases } from "@/layout/components/phases";
+import { drawQuestions } from "@/layout/components/questions";
 
 /**
  * The components the document view knows, by the model's component
@@ -8,4 +9,5 @@ import { drawPhases } from "@/layout/components/phases";
 export const SECTION_DRAWERS: Readonly<Partial<Record<string, SectionDrawer>>> =
   {
     phases: drawPhases,
+    questions: drawQuestions,
   };

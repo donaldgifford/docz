@@ -452,7 +452,7 @@ the design system's parts, as the mockup is (question 2).
   as read-only checkboxes with skipped and deferred notes, its success
   criteria, and the All / Open / Done filter with "N of M phases
   complete".
-- [ ] `questions`: one disclosure per question, the recommended option
+- [x] `questions`: one disclosure per question, the recommended option
   marked, a resolved one closed with its choice, and the open and
   resolved counts.
 - [ ] `scope` and `cards`: the paired cards.
