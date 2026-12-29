@@ -199,4 +199,8 @@ site renders the lines itself.
   `api.LayoutSchema`, and covers the 404s and the refusal;
   `openapi_contract_test.go` holds `getDocLayout` to the spec. The MCP
   server gains nothing from the model: `get_doc` is unchanged.
-
+- **The site's fixture:** `TestUILayoutFixtures` (`ui_fixtures_test.go`)
+  writes `ui/src/mocks/__generated__/layouts.json` for docz-site's demo
+  documents with `buildLayout`, beside the fragment fixtures and under the
+  same `-update`, so the site's unit, dev, and e2e runs draw from the model
+  docz-api would send. The file is in the `go` path filter.

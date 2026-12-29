@@ -59,6 +59,43 @@ for (const shell of SHELL_MODES) {
       await expect(target).toHaveAttribute("aria-current", "location");
     });
 
+    test("every demo document has a rail that follows the scroll position", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1400, height: 800 });
+      for (const path of [
+        `${SITE}/design/DESIGN-0001`,
+        `${SITE}/impl/IMPL-0001`,
+        `${SITE}/runbook/RUNBOOK-0001`,
+        `${API}/design/DESIGN-0001`,
+        `${API}/design/DESIGN-0002`,
+        `${API}/rfc/RFC-0001`,
+      ]) {
+        await page.goto(path);
+        const view = page.getByTestId("document-view");
+        await expect(view).toBeVisible();
+        const rail = page
+          .getByRole("navigation", { name: "On this page" })
+          .first();
+        await expect(rail).toBeVisible();
+
+        // Put the second section's heading at the top of the page, as a
+        // reader scrolling to it would.
+        const id = await view
+          .locator("section[data-section]")
+          .nth(1)
+          .getAttribute("data-section");
+        expect(id, path).not.toBeNull();
+        await page.locator(`[id="${id ?? ""}"]`).evaluate((el) => {
+          el.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+        await expect(
+          rail.locator(`a[href="#${id ?? ""}"]`),
+          path,
+        ).toHaveAttribute("aria-current", "location");
+      }
+    });
+
     test("below 1181px the rail is a disclosure above the article", async ({
       page,
     }) => {

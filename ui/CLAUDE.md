@@ -303,8 +303,59 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   document theme's own `--color-t-*`. The site's e2e specs loop over
   `SHELL_MODES`; the review spec crosses them with every theme
   (`e2e/appearances.ts`).
+- **The document view** (`src/layout/`, DESIGN-0032 §4, IMPL-0036 Phase
+  5) is how the reader shows a document: the site's own markdown render,
+  cut into the sections of docz-api's layout model. `routes/doc.tsx`
+  fetches `getDocLayout` beside `getDoc` (no retry) and renders the
+  markdown ONCE, after the layout settles, with `lines: true` and
+  `headingIds` when there is a model.
+  - `renderMarkdown`'s `lines` stamps `data-line` outside the review mode
+    and returns `blocks`, the top-level nodes with their start lines.
+    Shiki leaves each block it highlights inside a ROOT of its own, so
+    `topLevelBlocks` reads through a nested root, and a wrapper the
+    pipeline added (a code block's chrome, a table's scroller) takes its
+    first stamped child's line. `headingIds` (line → id) sets a heading's
+    id from the model in place of rehype-slug's; a heading the model does
+    not list keeps its slug, moved aside when the model uses it.
+  - `layout/place.ts` is the join, with no React in it: `placeBlocks`
+    gives a block to the last section starting at or before its line (so
+    nothing is ever dropped), `splitSummary` lifts the header's summary
+    lines out of the body, `headingIds`, and `railEntries` (each section,
+    then its H3s). A section named by an H3 has that heading as its own
+    entry, and the heading, not the `<section>`, carries the id:
+    `titled` is "one of its headings carries the section's id".
+  - `DocumentView` draws one `<section data-section data-component>` per
+    section. A `SectionDrawer` returns `undefined` when its facts do not
+    match its nodes and the view draws the section as text; a component
+    with no drawer is text too. `SECTION_DRAWERS` is empty until Phase 6.
+  - The header is the model's (`DocHeader`): id line, title, the lifted
+    summary, and the status, author, and created row. Under it sit two
+    closed disclosures, `Lifecycle` and `Details` (`DocDetails` in
+    `doc-meta-table.tsx`: type, repo, source, and the html/md switch with
+    the json link). A closed disclosure's content is not in the DOM, so a
+    test opens `Details` before it looks for the format switch.
+  - Without a model (the request fails, answers 404, or does not arrive)
+    the reader draws the flat render with the rail of its own headings
+    and says nothing. `failDocLayouts()` (`src/test/server.ts`) reaches
+    it in a unit test and `sessionStorage` `docz:e2e:fail-layout` in e2e.
+  - `?tab=<name>` from an old link is replaced by the hash of the first
+    section that tab held: `layout/old-tabs.ts` carries
+    `pkg/export/html`'s kind-to-tab table, held to the Go source by its
+    test. `useScrollToHash` lands a hash once per document when it is
+    drawn, with an INSTANT scroll made again while the page's height
+    changes (fonts, diagrams) for three seconds or until the reader
+    scrolls, types, or clicks. An e2e that follows a rail link waits for
+    the disclosure's animation first, and reads a document with no
+    diagram, or the target moves after the browser scrolled to it.
+  - Fixtures: `mocks/__generated__/layouts.json` is docz-api's own
+    builder's output for the demo documents (`TestUILayoutFixtures`,
+    `go test ./internal/httpapi -update`), and `rail.types.test.ts` reads
+    `pkg/layout/testdata` for a document of each type. Both paths are in
+    the `ui` path filter.
+  `DocPane` below is no longer mounted by the reader and goes in
+  IMPL-0036 Phase 7.
 - **The document pane** (`src/components/doc-pane.tsx`, DESIGN-0026 §7).
-  The reader's html view is `useGetDocHtml`'s fragment, injected with
+  The reader's html view WAS `useGetDocHtml`'s fragment, injected with
   `dangerouslySetInnerHTML` — the one place outside MermaidBlock that
   sets HTML, and only docz-api's renderer's output, which escapes raw
   HTML and drops unsafe URLs. Its gate is `doc-pane.xss.test.tsx`, which
@@ -749,9 +800,10 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
 - Reader lives in `src/routes/doc.tsx` + `src/components/doc-rail.tsx`
   + `src/components/query-states.tsx` (shared 401/404/error panels).
   Since IMPL-0002 Phase 5 the right rail is ToC-ONLY: metadata sits
-  under the doc header (`doc-meta-table.tsx`: the design system's
-  `DetailsGrid` in its `list` layout, fields ""-omitting, a
-  `SegmentedControl` for html/md with the json link beside it) and the
+  under the doc header (`doc-meta-table.tsx`: since IMPL-0036 a closed
+  `Details` disclosure over the design system's `DetailsGrid` in its
+  `list` layout, with a `SegmentedControl` for html/md and the json link
+  beside it) and the
   lifecycle is a closed-by-default `Disclosure` holding a vertical
   `Stepper`, owned by `LifecycleRail` (renders nothing — box included —
   for unknown types; closed, it shows the status in force, and its
@@ -768,9 +820,8 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   section fills the band, so the rail never flickers to nothing. The
   Outline draws its own "On this page" heading, so a route hands the
   rail `<TocList toc={…} />` and nothing else, and it draws nothing for
-  a page with no headings. Only a page docz renders itself has an
-  outline: a fragment in the document pane has its own tabs and takes
-  no rail. A trigger's accessible name joins its label and value with
+  a page with no headings. A document's rail is built from its layout
+  model (`railEntries`), a markdown page's from its rendered headings. A trigger's accessible name joins its label and value with
   no space in jsdom (`/^Lifecycle\s*Approved$/`).
 - Type index (`src/routes/repo-type.tsx`): the docz-create hint is a
   document, in a `DocSurface`; the type's documents are the package's
