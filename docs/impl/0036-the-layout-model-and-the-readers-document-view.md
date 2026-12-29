@@ -235,7 +235,7 @@ kind. Facts carry structure, state, and lines, and never content.
   `verdict` from `pkg/investigation`.
 - [x] The remaining components' facts are line ranges of the parts they
   lay out (the two cards of `scope`, each criterion, each risk row).
-- [ ] Read each type package lazily and once, by region kind and never
+- [x] Read each type package lazily and once, by region kind and never
   by type name, as `facts.go`'s `once` does.
 - [ ] Facts that do not parse leave the section as `text` with a
   `problems` entry naming the line.

@@ -41,18 +41,25 @@ var ErrLineEndings = fmt.Errorf("layout: %w", document.ErrUnsupportedLineEndings
 // frontmatter that does not parse. Anything else it cannot lay out as its
 // component becomes a text section and an entry in [Layout.Problems].
 func Build(src []byte, opts Options) (Layout, error) {
+	l, _, err := build(src, opts)
+
+	return l, err
+}
+
+// build is Build, with the builder it read the facts through.
+func build(src []byte, opts Options) (Layout, *builder, error) {
 	src = document.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
-		return Layout{}, ErrLineEndings
+		return Layout{}, nil, ErrLineEndings
 	}
 
 	fm, err := document.ParseFrontmatter(src)
 	if errors.Is(err, document.ErrNoFrontmatter) {
-		return Layout{}, ErrNoFrontmatter
+		return Layout{}, nil, ErrNoFrontmatter
 	}
 
 	if err != nil {
-		return Layout{}, fmt.Errorf("layout: %w", err)
+		return Layout{}, nil, fmt.Errorf("layout: %w", err)
 	}
 
 	body := blankFrontmatter(src)
@@ -77,5 +84,5 @@ func Build(src []byte, opts Options) (Layout, error) {
 		Sections: secs,
 		Inferred: inferred,
 		Problems: b.problems,
-	}, nil
+	}, b, nil
 }
