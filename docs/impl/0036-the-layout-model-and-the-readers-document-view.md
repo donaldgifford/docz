@@ -155,10 +155,10 @@ the rule is `pkg/export/html`'s `outline.go` and `layout.go`.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Write `api/layout.schema.json` (JSON Schema 2020-12, every object
+- [x] Write `api/layout.schema.json` (JSON Schema 2020-12, every object
   closed): `schema_version`, `header`, `sections[]`, `inferred`,
   `problems[]`, with `facts` left as an open object until Phase 2.
-- [ ] Embed it from the `api` package beside the CLI's schemas, and add
+- [x] Embed it from the `api` package beside the CLI's schemas, and add
   it to the test that holds every schema closed.
 - [ ] Create `pkg/layout` with `doc.go` (marked experimental), `Build`,
   `Options` (the type's heading spec, as `html.RenderOptions` takes it),
