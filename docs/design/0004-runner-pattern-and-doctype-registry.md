@@ -37,6 +37,9 @@ created: 2026-05-27
   - [Per-commit sequence](#per-commit-sequence)
 - [Decisions Locked or Revised](#decisions-locked-or-revised)
 - [Open Questions](#open-questions)
+  - [1. --log-format=json test coverage scope](#1---log-formatjson-test-coverage-scope)
+  - [2. ensureDoczInit calling (Runner).Init with a nil cobra.Command](#2-ensuredoczinit-calling-runnerinit-with-a-nil-cobracommand)
+  - [3. Integration tests that call rootCmd.Execute()](#3-integration-tests-that-call-rootcmdexecute)
 - [References](#references)
 <!-- markdownlint-restore -->
 <!--toc:end-->
@@ -624,21 +627,45 @@ From IMPL-0009 §Decisions:
 <!--docz:open-questions:start-->
 ## Open Questions
 
-1. **`--log-format=json` test coverage scope.** Do we add a single
-   smoke test or a full parameterized matrix? Recommendation: single
-   smoke test asserting valid JSON output, leave the matrix for if/when
-   a real consumer surfaces.
-2. **`ensureDoczInit` calling `(*Runner).Init` with a nil `*cobra.Command`.**
-   The current `cmd/wiki.go:ensureDoczInit` calls `runInit(nil, nil)`.
-   After conversion, the Runner method must guard against a nil cmd
-   when writing output — handled naturally because all output migrates
-   to `r.Out`/`r.Err` instead of `cmd.Println`. Confirm during Phase 6
-   conversion.
-3. **Integration tests that call `rootCmd.Execute()`.** If any are added
-   later, they must build a fresh command tree per test
-   (`newCreateCmd(r)` etc.) because `rootCmd` flags do not reset between
-   `Execute()` calls. Document this constraint in CONTRIBUTING.md when
-   the runner pattern lands.
+### 1. `--log-format=json` test coverage scope
+
+Do we add a single smoke test or a full parameterized matrix?
+
+- **a. A single smoke test asserting valid JSON output.**
+  *(recommendation)* Leave the matrix for if and when a real consumer
+  surfaces.
+- b. A full parameterized matrix.
+
+> **Resolved 2026-12-30: (a).** Recorded from the code when
+> `open-questions.unread` arrived (INV-0042): `cmd/runner_test.go` has the
+> one smoke test, `TestBuildLogger_JSONFormat`.
+
+### 2. `ensureDoczInit` calling `(*Runner).Init` with a nil `*cobra.Command`
+
+The current `cmd/wiki.go:ensureDoczInit` calls `runInit(nil, nil)`. After
+conversion, the Runner method must guard against a nil cmd when writing
+output.
+
+- **a. No guard of its own: all output migrates to `r.Out`/`r.Err`
+  instead of `cmd.Println`.** *(recommendation)* Confirm during Phase 6
+  conversion.
+- b. An explicit nil check in the method.
+
+> **Resolved 2026-12-30: (a).** Recorded from the code: `ensureDoczInit`
+> is a `Runner` method that takes a context and no command.
+
+### 3. Integration tests that call `rootCmd.Execute()`
+
+If any are added later, they must build a fresh command tree per test
+(`newCreateCmd(r)` etc.) because `rootCmd` flags do not reset between
+`Execute()` calls.
+
+- **a. Document the constraint in CONTRIBUTING.md when the runner pattern
+  lands.** *(recommendation)*
+- b. Leave it to whoever adds the first such test.
+
+> **Resolved 2026-12-30: (b).** Recorded from the tree: CONTRIBUTING.md
+> does not carry it, and `cmd/` tests build a `Runner` directly.
 <!--docz:open-questions:end-->
 
 <!--docz:references:start-->

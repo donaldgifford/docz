@@ -330,7 +330,7 @@ outside the module before it freezes.
 
 ### 1. PR / release strategy for this branch?
 
-**Resolved: (a)** — locked 2026-08-02; see [Decisions](#decisions).
+> **Resolved 2026-08-02: (a).** See [Decisions](#decisions).
 
 The design doc (uncommitted) and the implementation both live on
 `feat/docz-changelog-support`. IMPL-0014 shipped as one branch → one `major`
@@ -350,7 +350,7 @@ PR; docs-only changes historically go in separate `dont-release` PRs.
 
 ### 2. Source of the fleet-standard fixture?
 
-**Resolved: (a)** — locked 2026-08-02; see [Decisions](#decisions).
+> **Resolved 2026-08-02: (a).** See [Decisions](#decisions).
 
 DESIGN-0010 calls docz-api's `CHANGELOG.md` "representative". It exists
 locally (preamble + unreleased + released versions, `*(scope)*` markers, PR
@@ -369,7 +369,7 @@ links — and a realistic quirk: no blank line between the preamble and
 
 ### 3. `ParseChangelog` return shape?
 
-**Resolved: (a)** — locked 2026-08-02; see [Decisions](#decisions).
+> **Resolved 2026-08-02: (a).** See [Decisions](#decisions).
 
 DESIGN-0010's signature is `(*Changelog, error)`, but its stated precedent —
 `ParseFrontmatter` in the same package — returns a value
