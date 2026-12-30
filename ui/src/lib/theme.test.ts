@@ -22,21 +22,15 @@ describe("parseTheme", () => {
 });
 
 describe("defaultTheme", () => {
-  it("is paper with nothing configured", () => {
-    expect(defaultTheme()).toBe("paper");
+  it("is docz with nothing configured", () => {
+    expect(defaultTheme()).toBe("docz");
   });
 
-  it("takes the injected theme, then VITE_THEME", () => {
+  it("is docz whatever the deployment or the build set", () => {
     vi.stubEnv("VITE_THEME", "paper");
     window.__DOCZ_CONFIG__ = { theme: "classic" };
-    expect(defaultTheme()).toBe("classic");
-    window.__DOCZ_CONFIG__ = {};
-    vi.stubEnv("VITE_THEME", "classic");
-    expect(defaultTheme()).toBe("classic");
-  });
-
-  it("lets an invalid injected value fall through", () => {
+    expect(defaultTheme()).toBe("docz");
     window.__DOCZ_CONFIG__ = { theme: "neon" };
-    expect(defaultTheme()).toBe("paper");
+    expect(defaultTheme()).toBe("docz");
   });
 });

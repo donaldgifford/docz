@@ -162,8 +162,8 @@ hardcoded slice (F15)</li>
 for compile-time signal (F16)</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>Adding new user-facing commands or flags</li>
 <li>Changing the YAML config schema (typed strings should not break
@@ -171,6 +171,8 @@ user-written <code>.docz.yaml</code> files)</li>
 <li>Migrating from Cobra to a different CLI framework</li>
 <li>Internationalization / structured logging consumers</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-phases">
@@ -187,7 +189,7 @@ document. This is the prerequisite gate.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">DESIGN doc must cover:</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">DESIGN doc reviewed and accepted (status: Approved) — flipped from <code>In Review</code> after the full Phases 2–11 implementation shipped lint-clean and race-clean, validating the design's load-bearing claims (Runner construction, DocType registry, <code>repoRoot</code> parameter, stacked-PR split). Frontmatter and narrative status updated together.</span></li>
 </ul>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li>DESIGN doc status is <code>Approved</code></li>
 <li>Any new open questions raised by the DESIGN doc are resolved or
@@ -195,6 +197,7 @@ explicitly deferred (IMPL-0009's own decisions are already fixed in
 the Decisions section below)</li>
 <li>Approved by repository owner</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-2-introduce-runner-struct-no-behavior-change">
 <div class="phase-head"><h3>Phase 2: Introduce <code>Runner</code> struct (no behavior change)</h3><span class="progress">5 / 5</span></div>
@@ -207,12 +210,13 @@ the Decisions section below)</li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Add a single root-level <code>runner *Runner</code> global initialized in <code>PersistentPreRunE</code> — this is a temporary scaffolding step; later phases convert handlers one at a time.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Confirm all existing tests pass with no changes. New tests added: <code>cmd/runner_test.go</code> (<code>TestNewRunner_Defaults</code>, <code>TestRunner_DirectConstruction</code>, <code>TestPackageRunner_AssignedFromNewRunner</code>) and <code>cmd/git_test.go</code> (<code>TestStaticGit_UserName</code>, <code>TestRealGit_UserName_Smoke</code>).</span></li>
 </ul>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>Runner</code> defined and importable</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text">No handler converted yet — pure plumbing</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>make ci</code> green</div></li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-3-migrate-handlers-to-runner-methods--output-writers">
 <div class="phase-head"><h3>Phase 3: Migrate handlers to Runner methods + output writers</h3><span class="progress">5 / 5</span></div>
@@ -228,7 +232,7 @@ superseded).</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Replace <code>fmt.Fprintf(os.Stderr, ...)</code> sites with <code>r.Err</code> writes or <code>r.Logger.Debug</code> (Phase 4 work folded in)</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Update tests to construct a Runner with <code>bytes.Buffer</code> writers instead of <code>os.Pipe</code> tricks — finished in the cleanup commit: <code>installListRunner</code>, <code>setupWikiTestDir</code>, <code>newTemplateTestRunner</code>, <code>BenchmarkCmdUpdate</code>, and <code>config_test.go</code> all assemble a Runner with <code>Out</code> pointed at a <code>bytes.Buffer</code> or <code>io.Discard</code></span></li>
 </ul>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>grep -rn 'fmt\.Printf\|fmt\.Println\|os\.Stdout' cmd/*.go | grep -v _test.go</code>
 returns only <code>cmd/root.go:79</code> (bootstrap path)</div></li>
@@ -247,6 +251,7 @@ and therefore touch the shared globals, so they stay serial
 until per-command opts structs land in a follow-up RFC.</div></li>
 </ul>
 </div>
+</div>
 <div class="card phase" id="phase-4-introduce-logslog-logger-eliminate-if-verbose">
 <div class="phase-head"><h3>Phase 4: Introduce <code>log/slog</code> logger; eliminate <code>if verbose</code></h3><span class="progress">5 / 5</span></div>
 <div class="bar"><i style="width: 100%"></i></div>
@@ -260,7 +265,7 @@ the <code>--log-level</code> / <code>--log-format</code> flag wiring remains.)</
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Decision §1 locked: <code>slog.TextHandler</code> default</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Add <code>--log-level</code> flag (debug/info/warn/error) and <code>--log-format</code> flag (text/json) with the JSON handler swap. Resolution order: explicit <code>--log-level</code> wins, else <code>--verbose</code>→debug, else info. Invalid values surface a startup error rather than silently defaulting.</span></li>
 </ul>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>grep -rn 'if verbose' cmd/*.go | grep -v _test.go</code> returns no
 matches</div></li>
@@ -271,6 +276,7 @@ site that consumes it</div></li>
 handler — <code>TestBuildLogger_*</code> cases use a <code>bytes.Buffer</code> as the
 slog Writer and assert on emitted records (text and JSON)</div></li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-5-inject-time-into-documentcreateoptions">
 <div class="phase-head"><h3>Phase 5: Inject time into <code>document.CreateOptions</code></h3><span class="progress">5 / 5</span></div>
@@ -283,11 +289,12 @@ slog Writer and assert on emitted records (text and JSON)</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">In <code>cmd/create.go</code>, populate <code>opts.CreatedAt = r.Now()</code> inside <code>(*Runner).Create</code></span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Update <code>internal/document/create_test.go</code> to pass <code>CreatedAt</code> directly; remove <code>t.Cleanup</code> time-restore patterns; add <code>TestCreate_ZeroCreatedAtFallsBackToNow</code> to cover the zero-value path</span></li>
 </ul>
-<h5 id="success-criteria-4">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-4"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>grep -rn 'timeNow' internal/</code> returns no matches</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text">Tests no longer mutate package globals to control time</div></li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-6-inject-git-resolution-propagate-cmdcontext">
 <div class="phase-head"><h3>Phase 6: Inject git resolution; propagate <code>cmd.Context()</code></h3><span class="progress">7 / 7</span></div>
@@ -301,7 +308,7 @@ slog Writer and assert on emitted records (text and JSON)</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Delete <code>cmd/create.go:gitUserName</code> (Phase 3e)</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Author-resolution unit test that passes <code>staticGit{Name: &quot;Test User&quot;}</code>. <code>TestRunner_resolveAuthor</code> (cmd/runner_test.go) is a five-row table covering: flag wins over everything; config default wins over git; git wins when both are empty; <code>from_git=false</code> skips git; git returning empty falls through to &quot;Unknown&quot;.</span></li>
 </ul>
-<h5 id="success-criteria-5">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-5"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>gitUserName</code> is gone</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text">Author resolution is fully unit-testable (Runner.resolveAuthor
@@ -312,6 +319,7 @@ already-cancelled context and asserts the call returns &quot;&quot; within
 2s — a future regression that drops the ctx would time out
 instead of hanging the suite.</div></li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-7-add-reporoot-to-configload">
 <div class="phase-head"><h3>Phase 7: Add <code>repoRoot</code> to <code>config.Load</code></h3><span class="progress">6 / 6</span></div>
@@ -325,12 +333,13 @@ instead of hanging the suite.</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Remove <code>os.Chdir</code> from <code>cmd/init_test.go</code>, <code>cmd/wiki_test.go</code>, and <code>cmd/template_test.go</code> — done by adding <code>Runner.RepoRoot</code> and an <code>inRepo(name)</code> helper for cwd-relative path resolution, plus a <code>--repo-root</code> Cobra flag with precedence <code>--repo-root &gt; dir(--config) &gt; os.Getwd()</code> so <code>root_test.go</code> and <code>inv0003_test.go</code> can drive <code>rootCmd.Execute()</code> without <code>os.Chdir</code></span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Verify tests can run <code>t.Parallel()</code> now — <code>internal/*</code> already do (134 sites); the side-effect-free cmd tests (<code>git_test.go</code>, the <code>outputTable/JSON/CSV</code> table tests, <code>TestFilterByStatus</code>, the <code>TestBuildLogger_*</code> family, <code>TestRunner_resolveAuthor</code>, <code>TestRunner_Create_Parallel</code>) now do as well. The remaining cmd tests that exercise package-level <code>runner</code>/<code>appCfg</code>/flag globals stay serial pending the per-command opts struct refactor.</span></li>
 </ul>
-<h5 id="success-criteria-6">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-6"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>grep -rn 'os\.Chdir' .</code> returns no matches in test code</li>
 <li>Tests run with <code>t.Parallel()</code> and pass</li>
 <li><code>make test</code> wall-clock time decreases noticeably</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-8-introduce-doctype-registry">
 <div class="phase-head"><h3>Phase 8: Introduce <code>DocType</code> registry</h3><span class="progress">11 / 11</span></div>
@@ -349,13 +358,14 @@ instead of hanging the suite.</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Add a test: every registered <code>DocTypeDef</code> has a corresponding <code>internal/template/templates/index_&lt;TemplateName&gt;.md</code> (<code>TestDocTypeRegistry_AllHaveEmbeddedIndexHeader</code>)</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Add the rest of the DESIGN-0004 §E consistency invariant tests: no duplicate canonical names, no alias collides with a canonical name, <code>DefaultConfig()</code> validates, every entry's <code>DefaultConfig()</code> ships non-empty <code>Statuses</code>, <code>DefaultConfig()</code> hands back a fresh <code>Statuses</code> backing array per call, <code>LookupDocType</code> resolves canonical/aliases case-insensitively, and the derived <code>DefaultConfig()</code> matches the registry literal field-for-field</span></li>
 </ul>
-<h5 id="success-criteria-7">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-7"><p class="callout-title">Success criteria</p>
 <ul>
 <li>Adding a new doc type requires editing exactly one location:
 <code>allDocTypes</code>, plus creating the two template files</li>
 <li>A test catches a registered type missing its embedded templates</li>
 <li>All existing behavior unchanged (golden files green)</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-9-drive-iteration-from-enabledtypes">
 <div class="phase-head"><h3>Phase 9: Drive iteration from <code>EnabledTypes()</code></h3><span class="progress">4 / 4</span></div>
@@ -368,12 +378,13 @@ registry rather than the hardcoded <code>ValidTypes()</code> slice.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Delete <code>ValidTypes()</code> — no callers remain</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Update <code>TestValidTypes</code> → <code>TestDocTypeNames</code>; update <code>TestEnabledTypes</code> and <code>TestDefaultConfig</code> to assert registry order</span></li>
 </ul>
-<h5 id="success-criteria-8">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-8"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>grep -rn 'ValidTypes' .</code> returns only one match: a historical comment
 in <code>doctype.go</code> documenting the consolidation</li>
 <li>All iteration goes through the registry</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-10-introduce-typed-doctype-and-status-strings">
 <div class="phase-head"><h3>Phase 10: Introduce typed <code>DocType</code> and <code>Status</code> strings</h3><span class="progress">8 / 8</span></div>
@@ -389,7 +400,7 @@ in <code>doctype.go</code> documenting the consolidation</li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Update <code>document.Frontmatter.Status</code> to <code>config.Status</code>. No custom YAML marshaler needed — <code>go.yaml.in/yaml/v3</code> round-trips typed strings whose underlying kind is <code>string</code> transparently. DESIGN-0004 §F revises Decision §3.</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Verify YAML round-trip back-compat with two tests in <code>document_test.go</code>: <code>TestFrontmatter_TypedStatus_YAMLRoundTrip</code> pins the bare-scalar emit and field-level round trip; <code>TestFrontmatter_TypedStatus_LegacyYAMLParses</code> pins parsing of a pre-typed-string YAML fixture</span></li>
 </ul>
-<h5 id="success-criteria-9">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-9"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>DocType</code> and <code>Status</code> typed wrappers exist</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text">Function signatures across <code>internal/</code> use the typed forms</div></li>
@@ -397,6 +408,7 @@ in <code>doctype.go</code> documenting the consolidation</li>
 (no top-level field changed type — only Frontmatter.Status and
 template.Data fields, neither of which appear in <code>.docz.yaml</code>)</div></li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-11-verify-and-ship">
 <div class="phase-head"><h3>Phase 11: Verify and ship</h3><span class="progress">7 / 7</span></div>
@@ -410,7 +422,7 @@ template.Data fields, neither of which appear in <code>.docz.yaml</code>)</div><
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Document the DocType registration pattern in CONTRIBUTING.md and DEVELOPMENT.md (single-file edit + two templates, pointers to the Phase 8 consistency tests)</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Open final PR(s) with <code>dont-release</code> label. PR #48 (this PR) stacks on PR #47 (DESIGN-0004) per Decisions §6. The <code>--log-level</code> and <code>--log-format</code> flags are new user-visible surface but ship behind their existing defaults (text + info), so the runtime behavior matches the prior release and the PR keeps the <code>dont-release</code> label. When PR #47 merges, GitHub will auto-rebase PR #48's base onto main.</span></li>
 </ul>
-<h5 id="success-criteria-10">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-10"><p class="callout-title">Success criteria</p>
 <ul class="tasks">
 <li data-state="done"><input type="checkbox" checked disabled><div class="text"><code>make ci</code> green</div></li>
 <li data-state="done"><input type="checkbox" checked disabled><div class="text">A new contributor can add a doc type by editing one file plus two
@@ -425,6 +437,7 @@ until the package-level globals are removed (out of scope here)</div></li>
 per-command flag vars like <code>createStatus</code>); the bound globals
 are CLI-flag plumbing rather than runtime state</div></li>
 </ul>
+</div>
 </div>
 
 </section>

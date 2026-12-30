@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Runbook",
+    "title": "docz-api webhook deliveries fail",
+    "id": "RUNBOOK-0002",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-10-01",
+    "summary": {
+      "start": 53,
+      "end": 58
+    }
+  },
+  "sections": [
+    {
+      "id": "last-verified",
+      "title": "Last Verified",
+      "kind": "last-verified",
+      "component": "last-verified",
+      "lines": {
+        "start": 39,
+        "end": 46
+      },
+      "regions": [
+        {
+          "kind": "last-verified",
+          "lines": {
+            "start": 39,
+            "end": 46
+          },
+          "body": 39
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Last Verified",
+          "id": "last-verified",
+          "line": 39
+        }
+      ],
+      "facts": {
+        "last_verified": {
+          "line": 41
+        }
+      }
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 51,
+        "end": 62
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 51,
+            "end": 62
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use",
+      "kind": "when",
+      "component": "text",
+      "lines": {
+        "start": 67,
+        "end": 71
+      },
+      "regions": [
+        {
+          "kind": "when",
+          "lines": {
+            "start": 67,
+            "end": 71
+          },
+          "body": 67
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "When to Use",
+          "id": "when-to-use",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "kind": "prerequisites",
+      "component": "checklist",
+      "lines": {
+        "start": 76,
+        "end": 84
+      },
+      "regions": [
+        {
+          "kind": "prerequisites",
+          "lines": {
+            "start": 76,
+            "end": 84
+          },
+          "body": 76
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites",
+          "line": 76
+        }
+      ],
+      "facts": {
+        "checklist": {
+          "items": [
+            78,
+            80,
+            81,
+            83
+          ]
+        }
+      }
+    },
+    {
+      "id": "procedures",
+      "title": "Procedures",
+      "kind": "procedure",
+      "component": "procedures",
+      "lines": {
+        "start": 88,
+        "end": 135
+      },
+      "regions": [
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 88,
+            "end": 135
+          },
+          "body": 91
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Procedures",
+          "id": "procedures",
+          "line": 88
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 1: Redeliver and confirm",
+          "id": "procedure-1-redeliver-and-confirm",
+          "line": 91
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps",
+          "line": 96
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification",
+          "line": 123
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback",
+          "line": 131
+        }
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Redeliver and confirm",
+              "line": 91,
+              "lines": {
+                "start": 88,
+                "end": 135
+              },
+              "steps": [
+                {
+                  "id": "1.1",
+                  "lines": {
+                    "start": 98,
+                    "end": 100
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.2",
+                  "lines": {
+                    "start": 101,
+                    "end": 109
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.3",
+                  "lines": {
+                    "start": 111,
+                    "end": 118
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 133,
+                    "end": 134
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 96,
+                  "end": 118
+                }
+              ],
+              "verification": [
+                {
+                  "start": 123,
+                  "end": 126
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 131,
+                  "end": 134
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "kind": "scenario",
+      "component": "scenarios",
+      "lines": {
+        "start": 139,
+        "end": 309
+      },
+      "regions": [
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 139,
+            "end": 183
+          },
+          "body": 142
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 188,
+            "end": 217
+          },
+          "body": 188
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 222,
+            "end": 250
+          },
+          "body": 222
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 255,
+            "end": 282
+          },
+          "body": 255
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 287,
+            "end": 309
+          },
+          "body": 287
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Troubleshooting",
+          "id": "troubleshooting",
+          "line": 139
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: GitHub reports a TLS EOF on every delivery",
+          "id": "scenario-github-reports-a-tls-eof-on-every-delivery",
+          "line": 142
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-1",
+          "line": 151
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: The Ingress has no hostname",
+          "id": "scenario-the-ingress-has-no-hostname",
+          "line": 188
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-2",
+          "line": 196
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: Deliveries are answered 401",
+          "id": "scenario-deliveries-are-answered-401",
+          "line": 222
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-3",
+          "line": 230
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: Deliveries succeed but the change never appears",
+          "id": "scenario-deliveries-succeed-but-the-change-never-appears",
+          "line": 255
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-4",
+          "line": 264
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: A repository stopped re-ingesting after repeated failures",
+          "id": "scenario-a-repository-stopped-re-ingesting-after-repeated-failures",
+          "line": 287
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-5",
+          "line": 296
+        }
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "GitHub reports a TLS EOF on every delivery",
+              "line": 142,
+              "lines": {
+                "start": 139,
+                "end": 183
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 153,
+                    "end": 160
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 162,
+                    "end": 169
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.3",
+                  "lines": {
+                    "start": 171,
+                    "end": 178
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.4",
+                  "lines": {
+                    "start": 180,
+                    "end": 181
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.5",
+                  "lines": {
+                    "start": 182,
+                    "end": 182
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 151,
+                  "end": 182
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "name": "The Ingress has no hostname",
+              "line": 188,
+              "lines": {
+                "start": 188,
+                "end": 217
+              },
+              "steps": [
+                {
+                  "id": "S2.1",
+                  "lines": {
+                    "start": 198,
+                    "end": 204
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.2",
+                  "lines": {
+                    "start": 206,
+                    "end": 210
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.3",
+                  "lines": {
+                    "start": 212,
+                    "end": 213
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.4",
+                  "lines": {
+                    "start": 214,
+                    "end": 216
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 196,
+                  "end": 216
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "name": "Deliveries are answered 401",
+              "line": 222,
+              "lines": {
+                "start": 222,
+                "end": 250
+              },
+              "steps": [
+                {
+                  "id": "S3.1",
+                  "lines": {
+                    "start": 232,
+                    "end": 239
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.2",
+                  "lines": {
+                    "start": 241,
+                    "end": 243
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S3.3",
+                  "lines": {
+                    "start": 244,
+                    "end": 249
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 230,
+                  "end": 249
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "name": "Deliveries succeed but the change never appears",
+              "line": 255,
+              "lines": {
+                "start": 255,
+                "end": 282
+              },
+              "steps": [
+                {
+                  "id": "S4.1",
+                  "lines": {
+                    "start": 266,
+                    "end": 269
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.2",
+                  "lines": {
+                    "start": 270,
+                    "end": 277
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S4.3",
+                  "lines": {
+                    "start": 279,
+                    "end": 281
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 264,
+                  "end": 281
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "name": "A repository stopped re-ingesting after repeated failures",
+              "line": 287,
+              "lines": {
+                "start": 287,
+                "end": 309
+              },
+              "steps": [
+                {
+                  "id": "S5.1",
+                  "lines": {
+                    "start": 298,
+                    "end": 303
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.2",
+                  "lines": {
+                    "start": 305,
+                    "end": 305
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S5.3",
+                  "lines": {
+                    "start": 306,
+                    "end": 308
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 296,
+                  "end": 308
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "kind": "escalation",
+      "component": "text",
+      "lines": {
+        "start": 314,
+        "end": 318
+      },
+      "regions": [
+        {
+          "kind": "escalation",
+          "lines": {
+            "start": 314,
+            "end": 318
+          },
+          "body": 314
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Escalation",
+          "id": "escalation",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 323,
+        "end": 329
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 323,
+            "end": 329
+          },
+          "body": 323
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 323
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

@@ -31,15 +31,15 @@ import doczSiteGuideLocalDev from "./content/docz-site-guides-local-dev.md?raw";
 
 import { resolveDocType } from "@/lib/docTypes";
 
-// Each demo document rendered by docz-api's own fragment renderer
-// (internal/httpapi TestUIFragmentFixtures, regenerated with -update), so
-// the reader embeds exactly what the server would send (IMPL-0032).
-import fragments from "./__generated__/fragments.json";
+// Each demo document's layout model, by docz-api's own builder
+// (TestUILayoutFixtures, the same -update), which is what the reader
+// draws a document from (IMPL-0036 Phase 5).
+import layouts from "./__generated__/layouts.json";
 
 import type {
   DocType,
   Document,
-  DocumentHtml,
+  DocumentLayout,
   Page,
   RepoDetail,
   RepoSummary,
@@ -164,10 +164,21 @@ const DEMO_TYPES: Record<string, DocType[]> = {
   ],
 };
 
-/** The demo documents' fragments, keyed `owner/name/DOC-ID`. */
-export const DEMO_FRAGMENTS: Readonly<
-  Record<string, DocumentHtml | undefined>
-> = fragments;
+/**
+ * The demo documents' layout models, keyed `owner/name/DOC-ID`. The JSON
+ * is docz-api's own output; the cast is because a JSON import widens the
+ * model's string unions and its `schema_version` to their base types.
+ */
+export const DEMO_LAYOUTS = layouts as unknown as Readonly<
+  Record<string, DocumentLayout | undefined>
+>;
+
+/**
+ * The rendering fixture's key in DEMO_LAYOUTS: a document that is not in
+ * the demo org, served to e2e/rendering.spec.ts behind a flag
+ * (browser.ts), with a model built like the others'.
+ */
+export const RENDERING_DOC_KEY = "donaldgifford/docz-site/DESIGN-0777";
 
 export const DEMO_DOCS: Document[] = [
   makeDoc({
@@ -543,7 +554,7 @@ export const demoOrgHandlers = [
   }),
 
   http.get(
-    "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/html",
+    "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout",
     ({ params }) => {
       const key = repoKey(str(params.owner), str(params.name));
       const types = DEMO_TYPES[key];
@@ -557,12 +568,12 @@ export const demoOrgHandlers = [
           candidate.type === docType?.name &&
           candidate.doc_id.toLowerCase() === str(params.docId).toLowerCase(),
       );
-      const fragment =
-        doc === undefined ? undefined : DEMO_FRAGMENTS[`${key}/${doc.doc_id}`];
-      if (fragment === undefined) {
+      const layout =
+        doc === undefined ? undefined : DEMO_LAYOUTS[`${key}/${doc.doc_id}`];
+      if (layout === undefined) {
         return HttpResponse.json({ error: "doc not found" }, { status: 404 });
       }
-      return HttpResponse.json(fragment);
+      return HttpResponse.json(layout);
     },
   ),
   http.get(

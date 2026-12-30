@@ -111,8 +111,8 @@ DESIGN-0001.</p>
 <li>Unit tests, integration tests, golden file tests</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>Claude Code plugin / skills (deferred to later phase)</li>
 <li>Custom user-defined document types</li>
@@ -121,6 +121,8 @@ DESIGN-0001.</p>
 <li>Git hooks integration</li>
 <li>Template partials and includes</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-phases">
@@ -150,7 +152,7 @@ purely the internal libraries that all commands depend on.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write unit tests for <code>internal/config/</code>: default values, loading from file, deep merge behavior (repo config key overrides global, unset keys inherit from global, both missing returns defaults)</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write unit tests for <code>internal/document/</code>: frontmatter parsing with valid YAML, missing fields, no frontmatter, malformed delimiters</span></li>
 </ul>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>go build ./...</code> succeeds with no errors</li>
 <li><code>go test ./internal/...</code> passes with all tests green</li>
@@ -160,6 +162,7 @@ exists</li>
 <li>Frontmatter parsing correctly extracts all five fields (id, title, status,
 author, created) from a well-formed document</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-2-core-commands----init-create-version">
 <div class="phase-head"><h3>Phase 2: Core Commands -- <code>init</code>, <code>create</code>, <code>version</code></h3><span class="progress">10 / 10</span></div>
@@ -178,7 +181,7 @@ phase a user can initialize a repo and create documents.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write integration tests for <code>docz create</code>: test file creation with correct filename, frontmatter content, auto-increment IDs, duplicate filename rejection, invalid type rejection</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write golden file tests: render each of the four templates with sample data and compare against checked-in expected output files</span></li>
 </ul>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>docz init</code> in an empty directory creates <code>.docz.yaml</code> and all four type
 directories with README.md files</li>
@@ -191,6 +194,7 @@ correct frontmatter and template content</li>
 <li><code>docz create badtype &quot;Title&quot;</code> exits with a clear error</li>
 <li><code>docz version</code> prints version and commit hash</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-3-index-generation----update">
 <div class="phase-head"><h3>Phase 3: Index Generation -- <code>update</code></h3><span class="progress">6 / 6</span></div>
@@ -205,7 +209,7 @@ all documents in a type directory and produces an auto-generated table.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write integration tests for <code>docz update</code>: create several documents, run update, verify README contents; test <code>--dry-run</code> produces no file changes; test empty directory produces empty table</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write golden file tests for index generation: compare generated README output against checked-in expected files for various scenarios</span></li>
 </ul>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>docz update rfc</code> generates a correct <code>docs/rfc/README.md</code> with a table of
 all RFC documents found in the directory</li>
@@ -217,6 +221,7 @@ preserved across updates</li>
 <li><code>docz create rfc &quot;Title&quot; --no-update</code> skips the index update</li>
 <li><code>docz update --dry-run</code> outputs what would change but writes nothing</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-4-listing-and-template-management----list-template">
 <div class="phase-head"><h3>Phase 4: Listing and Template Management -- <code>list</code>, <code>template</code></h3><span class="progress">10 / 10</span></div>
@@ -235,7 +240,7 @@ templates.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write integration tests for <code>docz template show/export/override</code>: verify correct template is printed/written, override creates file in correct location, override fails if file exists</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Write integration test for <code>docz config</code>: verify merged output matches expected resolved config</span></li>
 </ul>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>docz list</code> prints a formatted table of all documents across all types</li>
 <li><code>docz list rfc</code> prints only RFC documents</li>
@@ -247,6 +252,7 @@ templates.</p>
 <li><code>docz template override adr</code> creates <code>docs/templates/adr.md</code></li>
 <li><code>docz config</code> prints the fully resolved YAML configuration</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-5-polish-error-handling-and-ci-readiness">
 <div class="phase-head"><h3>Phase 5: Polish, Error Handling, and CI Readiness</h3><span class="progress">11 / 11</span></div>
@@ -266,7 +272,7 @@ the Makefile build pipeline works end-to-end, and prepare for release.</p>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Review and clean up any TODO/FIXME comments left during implementation</span></li>
 <li data-state="done"><input type="checkbox" checked disabled><span class="text">Verify <code>go vet ./...</code> and <code>golangci-lint run ./...</code> produce no warnings</span></li>
 </ul>
-<h5 id="success-criteria-4">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-4"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>make ci</code> passes with zero errors</li>
 <li><code>golangci-lint run ./...</code> produces no warnings</li>
@@ -276,6 +282,7 @@ the Makefile build pipeline works end-to-end, and prepare for release.</p>
 <li><code>--verbose</code> flag produces useful debugging output for each command</li>
 <li>The built binary at <code>build/bin/docz</code> runs correctly for all commands</li>
 </ul>
+</div>
 </div>
 
 </section>

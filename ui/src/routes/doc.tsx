@@ -1,17 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
-import { Navigate, useLocation, useParams } from "react-router";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import {
+  Navigate,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router";
 
 import {
   useGetDoc,
-  useGetDocHtml,
+  useGetDocLayout,
   useGetRepo,
 } from "@/api/__generated__/docz-api";
 import { NotFoundError, SessionRequiredError } from "@/api/fetcher";
 import { StatusPill } from "@/components/badges";
 import { Disclosure } from "@donaldgifford/design-system/blocks/disclosure";
 
-import { DocMetaTable } from "@/components/doc-meta-table";
-import { DocPane } from "@/components/doc-pane";
+import { DocDetails } from "@/components/doc-meta-table";
 import { LifecycleRail, TocList, type DocFormat } from "@/components/doc-rail";
 import {
   ErrorPanel,
@@ -22,11 +26,19 @@ import {
 import { RepoFrame } from "@/components/repo-frame";
 import { DocSurface } from "@/components/doc-surface";
 import { useRepoDocIndex } from "@/hooks/useRepoDocIndex";
+import { DocumentView } from "@/layout/document-view";
+import { sectionForTab } from "@/layout/old-tabs";
+import { headingIds, railEntries, splitSummary } from "@/layout/place";
+import { useScrollToHash } from "@/layout/use-scroll-to-hash";
 import { typeColor } from "@/lib/colors";
 import { recordRecentDoc } from "@/lib/recentDocs";
 import { useRenderedMarkdown } from "@/markdown/useRenderedMarkdown";
 
-import type { Document } from "@/api/__generated__/docz-api.schemas";
+import type {
+  Document,
+  LayoutHeader,
+} from "@/api/__generated__/docz-api.schemas";
+import type { RenderedBlock } from "@/markdown/processor";
 
 function ArticleSkeleton() {
   return (
@@ -115,31 +127,65 @@ function docIdParts(docId: string): [string, string] | null {
   return [docId.slice(0, idx).toUpperCase(), docId.slice(idx + 1)];
 }
 
-function DocHeader({ doc }: { doc: Document }) {
-  const parts = docIdParts(doc.doc_id);
-  const updated = doc.updated_at === "" ? "—" : doc.updated_at.slice(0, 10);
+/**
+ * The document's one header (DESIGN-0032 §4): the id line, the title,
+ * the summary, and the status, author, and created row. With a layout
+ * model every value is the model's, and the summary is the document's
+ * lead paragraph, lifted out of the body by its lines. Without one the
+ * values are the document's own and there is no summary: the lead
+ * paragraph stays where it was written.
+ */
+function DocHeader({
+  doc,
+  header,
+  summary = [],
+}: {
+  doc: Document;
+  header?: LayoutHeader;
+  summary?: readonly RenderedBlock[];
+}) {
+  const id = header?.id ?? doc.doc_id;
+  const status = header?.status ?? doc.status;
+  const author = header?.author ?? doc.author;
+  const created = header?.created ?? doc.created;
+  const parts = docIdParts(id);
 
   return (
-    <header className="mb-9 border-b border-border pb-8">
+    <header className="mb-6">
       {/* Id line: DESIGN / 0009, with the fading rule from the mockup */}
       <div className="mb-4 flex items-center gap-3 font-mono text-[14px] tracking-[0.04em] text-primary after:h-px after:flex-1 after:bg-gradient-to-r after:from-primary/40 after:to-transparent after:content-['']">
-        <span>{parts ? `${parts[0]} / ${parts[1]}` : doc.doc_id}</span>
+        <span>{parts ? `${parts[0]} / ${parts[1]}` : id}</span>
       </div>
 
       <h1 className="font-serif text-[clamp(1.9rem,4.5vw,2.6rem)] leading-[1.14] font-bold text-foreground">
-        {doc.title}
+        {header?.title ?? doc.title}
       </h1>
 
+      {summary.length > 0 && (
+        <div
+          data-testid="doc-summary"
+          className="mt-4 max-w-[66ch] font-serif text-[19px] leading-[1.6] text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-3 [&_code]:font-mono [&_code]:text-[0.88em]"
+        >
+          {summary.map((block) => (
+            <Fragment key={block.line}>{block.node}</Fragment>
+          ))}
+        </div>
+      )}
+
       <div className="mt-4 flex flex-wrap items-center gap-[14px] font-mono text-[13px] text-muted-foreground">
-        {doc.status !== "" && (
+        {status !== "" && (
           <>
-            <StatusPill status={doc.status} />
+            <StatusPill status={status} />
             <span className="text-muted-foreground">·</span>
           </>
         )}
-        <span>{doc.author === "" ? "unassigned" : doc.author}</span>
-        <span className="text-muted-foreground">·</span>
-        <span>updated {updated}</span>
+        <span>{author === "" ? "unassigned" : author}</span>
+        {created !== "" && (
+          <>
+            <span className="text-muted-foreground">·</span>
+            <span>created {created}</span>
+          </>
+        )}
         {doc.confluence_url !== "" && (
           <>
             <span className="text-muted-foreground">·</span>
@@ -173,29 +219,53 @@ export function Component() {
   const docQuery = useGetDoc(owner, repo, type, docId);
   const doc = docQuery.data?.status === 200 ? docQuery.data.data : undefined;
 
+  // The document's layout model (DESIGN-0032 §4), fetched beside the
+  // document: which lines each section holds and which component draws
+  // it. A failure of any kind, an older API without the route included,
+  // leaves the flat render below: the document as one piece of markdown
+  // with the rail of its own headings, and nothing said about it, since
+  // the reader has the whole document either way.
+  const layoutQuery = useGetDocLayout(owner, repo, type, docId, {
+    query: { retry: false },
+  });
+  const layout =
+    layoutQuery.data?.status === 200 ? layoutQuery.data.data : undefined;
+  const layoutSettled = layoutQuery.isSuccess || layoutQuery.isError;
+
   // Sibling doc ids resolve to router links inside the body; the doc's
   // own id is excluded (a self-link reads oddly). Until the index
   // loads, the body renders unlinked and is linkified once, cached.
+  // With a model the render also returns its top-level nodes by line,
+  // and every heading takes the model's id.
   const docIndex = useRepoDocIndex(owner, repo);
-  const links = useMemo(() => {
+  const renderOptions = useMemo(() => {
+    const model =
+      layout === undefined
+        ? {}
+        : { lines: true, headingIds: headingIds(layout) };
     if (docIndex === undefined || doc === undefined) {
-      return undefined;
+      return model;
     }
     const withoutSelf = new Map(docIndex.byId);
     withoutSelf.delete(doc.doc_id.toUpperCase());
-    return { xrefs: withoutSelf, paths: docIndex.byPath };
-  }, [docIndex, doc]);
+    return { ...model, xrefs: withoutSelf, paths: docIndex.byPath };
+  }, [docIndex, doc, layout]);
 
-  // The document as docz-api renders it (DESIGN-0026 §7). A failure of
-  // any kind, an older API without the route included, falls back to the
-  // site's own render below, so only then is that pipeline run.
-  const fragmentQuery = useGetDocHtml(owner, repo, type, docId, {
-    query: { retry: false },
-  });
-  const fragment =
-    fragmentQuery.data?.status === 200 ? fragmentQuery.data.data : undefined;
-  const fallback = fragmentQuery.isError;
-  const rendered = useRenderedMarkdown(fallback ? doc : undefined, links);
+  // One render, once it is known whether there is a model to render for.
+  const rendered = useRenderedMarkdown(
+    layoutSettled ? doc : undefined,
+    renderOptions,
+  );
+  const rail = useMemo(
+    () => (layout === undefined ? undefined : railEntries(layout)),
+    [layout],
+  );
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const oldTab = searchParams.get("tab");
+  // A link to a heading lands on it once the document is drawn, which
+  // for an old ?tab= link is after its redirect has named the heading.
+  useScrollToHash(rendered.data !== undefined && oldTab === null);
   const [format, setFormat] = useState<DocFormat>("html");
 
   // Successful loads feed the palette's empty-query "recent" group.
@@ -222,7 +292,7 @@ export function Component() {
     }
     return <NotFoundPanel />;
   }
-  if (docQuery.isError || (fallback && rendered.isError)) {
+  if (docQuery.isError || rendered.isError) {
     const error = docQuery.error ?? rendered.error;
     return (
       <ErrorPanel
@@ -235,14 +305,31 @@ export function Component() {
   }
   const repoId = `${owner}/${repo}`;
 
+  // An old link to one of the tabbed page's tabs: the tab's first
+  // section, by hash, once the model says which that is. With no model,
+  // or a name no section answers to, the parameter is dropped.
+  if (oldTab !== null && layoutSettled) {
+    const rest = new URLSearchParams(searchParams);
+    rest.delete("tab");
+    const target =
+      layout === undefined ? undefined : sectionForTab(layout, oldTab);
+    return (
+      <Navigate
+        replace
+        to={{
+          pathname: location.pathname,
+          search: rest.toString(),
+          hash: target === undefined ? location.hash : `#${target.id}`,
+        }}
+      />
+    );
+  }
+
   // Reader inside the repository's frame: the article, with its outline
   // to the right; the repository's navigation is the shell's sidebar.
   // While the doc loads, crumbs fall back to the (possibly aliased)
   // route params.
-  if (
-    doc === undefined ||
-    (fragment === undefined && rendered.data === undefined)
-  ) {
+  if (doc === undefined || rendered.data === undefined) {
     return (
       <RepoFrame
         crumbs={[
@@ -257,6 +344,15 @@ export function Component() {
   }
 
   const fileName = doc.path.split("/").at(-1) ?? doc.path;
+  const blocks = rendered.data.blocks;
+  // With a model the lead paragraph is the header's, not the body's.
+  const split =
+    layout === undefined || blocks === undefined
+      ? undefined
+      : splitSummary(layout, blocks);
+  // The model's sections when there is one, the render's headings when
+  // there is not.
+  const toc = rail ?? rendered.data.toc;
 
   return (
     <RepoFrame
@@ -265,67 +361,43 @@ export function Component() {
         { label: doc.type, to: `/${repoId}/${doc.type}` },
         { label: fileName },
       ]}
-      rail={
-        // ToC-first rail (IMPL-0002 Phase 5) for the site's own render.
-        // A fragment has its own tabs, so it takes no rail.
-        rendered.data === undefined ? undefined : (
-          <TocList toc={rendered.data.toc} />
-        )
-      }
+      rail={<TocList toc={toc} />}
     >
-      {/* The fragment carries its own title; the site's render needs one. */}
-      {fragment === undefined && <DocHeader doc={doc} />}
-      {fragment !== undefined && doc.confluence_url !== "" && (
-        <p className="mb-4 text-[13px]">
-          <a
-            href={doc.confluence_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            View in Confluence
-          </a>
-        </p>
-      )}
-
-      <DocMetaTable doc={doc} format={format} onFormatChange={setFormat} />
-
-      <LifecycleRail
-        owner={owner}
-        name={repo}
-        typeName={doc.type}
-        currentStatus={doc.status}
+      <DocHeader
+        doc={doc}
+        header={split === undefined ? undefined : layout?.header}
+        summary={split?.summary}
       />
 
-      {rendered.data !== undefined && (
-        <>
-          <p
-            data-testid="doc-fallback-note"
-            className="mb-4 text-[12px] text-muted-foreground"
-          >
-            Shown in the site&apos;s own rendering: the document&apos;s page did
-            not load.
-          </p>
-          {/* Narrow viewports: ToC as a disclosure above the article
-              (the right rail hides below the frame's 1181px breakpoint). */}
-          <Disclosure
-            className="mb-6 min-[1181px]:hidden"
-            label="On this page"
-            value={`${String(rendered.data.toc.length)} sections`}
-          >
-            <TocList toc={rendered.data.toc} label="Sections" />
-          </Disclosure>
-        </>
-      )}
+      {/* Two closed disclosures under the header (DESIGN-0032 question 7). */}
+      <div className="mb-8 grid items-start gap-2 border-b border-border pb-8 sm:grid-cols-2 [&>*]:mb-0">
+        <LifecycleRail
+          owner={owner}
+          name={repo}
+          typeName={doc.type}
+          currentStatus={layout?.header.status ?? doc.status}
+        />
+        <DocDetails doc={doc} format={format} onFormatChange={setFormat} />
+      </div>
+
+      {/* Narrow viewports: ToC as a disclosure above the article
+          (the right rail hides below the frame's 1181px breakpoint). */}
+      <Disclosure
+        className="mb-6 min-[1181px]:hidden"
+        label="On this page"
+        value={`${String(toc.filter((entry) => entry.depth === 2).length)} sections`}
+      >
+        <TocList toc={toc} label="Sections" />
+      </Disclosure>
 
       {format === "html" ? (
-        fragment !== undefined ? (
-          <DocPane html={fragment.html} accent={typeColor(doc.type)} />
-        ) : (
-          <DocSurface accent={typeColor(doc.type)}>
-            <article className="doc-prose">{rendered.data?.content}</article>
-          </DocSurface>
-        )
+        <DocSurface accent={typeColor(doc.type)}>
+          {layout !== undefined && split !== undefined ? (
+            <DocumentView layout={layout} blocks={split.body} />
+          ) : (
+            <article className="doc-prose">{rendered.data.content}</article>
+          )}
+        </DocSurface>
       ) : (
         /* eslint-disable jsx-a11y/no-noninteractive-tabindex --
            scrollable region must be keyboard-reachable (see MarkdownPre) */

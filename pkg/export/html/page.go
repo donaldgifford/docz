@@ -78,13 +78,6 @@ func trusted(b []byte) template.HTML {
 	return template.HTML(b) //nolint:gosec // G203: the node renderer's escaped output, see above.
 }
 
-// typeLabels are the built-in types' singular labels for the eyebrow; a
-// custom type shows its name.
-var typeLabels = map[string]string{
-	"rfc": "RFC", "adr": "ADR", "design": "Design", "impl": "Implementation plan",
-	"investigation": "Investigation", "runbook": "Runbook",
-}
-
 // Pill classes for statuses that share a colour.
 const (
 	pillClass  = "pill"
@@ -123,7 +116,7 @@ func writePage(src []byte, fm *document.Frontmatter, d *doc, opts RenderOptions)
 
 	data := pageData{
 		Theme: name, ID: fm.ID, Title: fm.Title, FullTitle: fullTitle(fm),
-		Eyebrow:  eyebrow(opts.Site, opts.Type),
+		Eyebrow:  d.model.Header.Eyebrow,
 		Fragment: opts.Fragment,
 		Summary:  trusted(d.summary),
 		Pills:    pills(fm),
@@ -174,23 +167,6 @@ func fullTitle(fm *document.Frontmatter) string {
 		return fm.Title
 	default:
 		return fm.ID
-	}
-}
-
-// eyebrow is "site · Label", or the label alone.
-func eyebrow(site, typeName string) string {
-	label := typeLabels[typeName]
-	if label == "" {
-		label = typeName
-	}
-
-	switch {
-	case site != "" && label != "":
-		return site + " · " + label
-	case site != "":
-		return site
-	default:
-		return label
 	}
 }
 

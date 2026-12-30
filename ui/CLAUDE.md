@@ -57,7 +57,14 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   matrix) and the document stylesheet through these files alone
 - `just gen-charcoal` (at the ROOT, not `just ui`) — writes
   `../pkg/theme/tokens/charcoal.css` from the installed design system's
-  `tokens.json` dark set (`scripts/gen-charcoal.ts`, IMPL-0033 Phase 3).
+  `tokens.json` dark set (`scripts/gen-charcoal.ts`, IMPL-0033 Phase 3),
+  and `docz.css` beside it from both sets (IMPL-0036 Phase 5):
+  `doczThemeTokens` reads the same table against the light set and
+  `docz-tokens.css`'s `:root` block, and `scripts/docz.template.css`
+  holds its header; light is the theme block and dark is written under
+  `data-mode="dark"` and under `prefers-color-scheme`, as paper's is. Its
+  dark mode is charcoal's values, and `code-fg` is the dark foreground in
+  both modes because `code-bg` is dark in both.
   The table of where each of the 58 names comes from is
   `src/theme/charcoal.ts` (pure, unit-tested; the script is the file
   I/O), the header prose and font block are
@@ -163,8 +170,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   shell's chrome and **JetBrains Mono Variable** (`--font-mono`) every
   mono surface (DESIGN-0026 §2; the mono's true italic is what Shiki's
   italic scopes use); **Source Serif 4 Variable** (`--font-serif`) sets
-  markdown the site renders itself. A document's fragment brings
-  pkg/theme's own stacks. Every variable family needs the wght AND
+  markdown the site renders itself. Every variable family needs the wght AND
   wght-italic imports.
   Prose sizing is dialed in on the specimen page, not in the abstract:
   body 19px/1.78 on a 66ch measure, headings in em so the hierarchy
@@ -207,7 +213,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   a rule reads; it is a cycle, which CSS treats as no value. So a
   document-scoped utility written in chrome paints nothing, and
   `vocabulary.test.ts` fails on one outside `src/markdown`,
-  `doc-pane.tsx`, `doc-surface.tsx`, and `review/regions.tsx`. There is
+  `doc-surface.tsx`, and `review/regions.tsx`. There is
   NO alias from a docz name to a package token anywhere in a
   stylesheet: `shell.css` is gone, and the only table mapping the two is
   `src/theme/charcoal.ts`'s. Four of `pkg/theme`'s names are not
@@ -269,18 +275,21 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   theme does) converts it with `oklchToHex` first, and a spec that
   compares a token to a painted colour paints it onto a canvas and reads
   the pixel. Code the site renders follows the page (see the markdown
-  pipeline); code inside a document fragment is `pkg/theme`'s and stays
-  dark.
+  pipeline); an exported page's code is `pkg/theme`'s and stays dark.
   There is no theme selector and no `docz:theme`: the top bar's
   `ModeToggle` (the package's `shell/mode-toggle`) is the light/dark
   toggle alone (`useAppearance(refreshMermaidTheme)`, the mode and
   nothing else; the review page wears the same toggle). A document's theme is on
-  its own `.docz-page` (`DocSurface`, `DocPane`), never on `<html>`.
-  `src/lib/theme.ts`'s `defaultTheme()` is the theme documents render in:
-  runtime `__DOCZ_CONFIG__.theme` (from `DOCZ_THEME`) → build-time
-  `VITE_THEME` → `paper`, each validated against the generated `THEMES`.
-  `server/serve.ts`'s `resolveTheme` checks `DOCZ_THEME` at startup and an
-  unknown value is a config error that fails `/readyz`. `refreshMermaidTheme`'s
+  its own `.docz-page` (`DocSurface`), never on `<html>`.
+  `src/lib/theme.ts`'s `defaultTheme()` is the theme documents render in,
+  and since IMPL-0036 Phase 5 it is always `docz` (`SITE_THEME`):
+  `pkg/theme`'s generated theme that is the shell's look under
+  `pkg/theme`'s names, light and dark, so a document and the frame are
+  one set of colours. The deployment no longer picks: `DOCZ_THEME` is
+  still read, `server/serve.ts`'s `resolveTheme` still checks it at
+  startup (an unknown value is a config error that fails `/readyz`), the
+  value is still injected and ignored, and `themeNotice` logs
+  `config.theme_unused` once when it is set. There is no `VITE_THEME`. `refreshMermaidTheme`'s
   signal lives in `src/lib/diagram-theme.ts` so the eager bundle never
   imports `mermaid-block`. The file is NOT named for mermaid: the
   bundler can emit it as a preloaded chunk named for the module, and
@@ -292,30 +301,121 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   document theme's own `--color-t-*`. The site's e2e specs loop over
   `SHELL_MODES`; the review spec crosses them with every theme
   (`e2e/appearances.ts`).
-- **The document pane** (`src/components/doc-pane.tsx`, DESIGN-0026 §7).
-  The reader's html view is `useGetDocHtml`'s fragment, injected with
-  `dangerouslySetInnerHTML` — the one place outside MermaidBlock that
-  sets HTML, and only docz-api's renderer's output, which escapes raw
-  HTML and drops unsafe URLs. Its gate is `doc-pane.xss.test.tsx`, which
-  mounts every payload in `mocks/content/xss-payloads.json` as docz-api
-  really renders it (`mocks/__generated__/hostile-fragments.json`, from
-  `TestUIHostileFragments`; `fragments.json` is the demo documents', from
-  `TestUIFragmentFixtures`, both `go test ./internal/httpapi -update`).
-  Three React 19 traps: the `{__html}` object must be memoised (React
-  compares it by identity and rewrites innerHTML on a new one, wiping
-  what the runtime and mermaid did); `setSearchParams` changes identity
-  on every navigation, so the pane reads it through `useEffectEvent` and
-  remounts only on `[html, accent]`; and the runtime announces the tab
-  it opens while mounting, which the pane ignores so a plain URL stays
-  plain. The runtime is `pkg/theme/runtime.js`'s `docz.mount` with
-  `hash: false` (the tab lives in `?tab=`); each `pre.mermaid` becomes a
-  `MermaidBlock` root; a click on a `/`-path with no `target` routes
-  in-app. A fragment that fails renders the site's own markdown in a
-  `DocSurface` with `doc-fallback-note`; tests that exercise that render
-  call `failDocFragments()` (`src/test/server.ts`). Pages, the repo home,
-  the changelog, and a type's index render in a `DocSurface` too.
-  Tailwind's preflight strips link underlines, so pkg/theme underlines
-  links itself (axe link-in-text-block).
+- **The document view** (`src/layout/`, DESIGN-0032 §4, IMPL-0036 Phase
+  5) is how the reader shows a document: the site's own markdown render,
+  cut into the sections of docz-api's layout model. `routes/doc.tsx`
+  fetches `getDocLayout` beside `getDoc` (no retry) and renders the
+  markdown ONCE, after the layout settles, with `lines: true` and
+  `headingIds` when there is a model.
+  - `renderMarkdown`'s `lines` stamps `data-line` outside the review mode
+    and returns `blocks`, the top-level nodes with their start lines.
+    Shiki leaves each block it highlights inside a ROOT of its own, so
+    `elementsOf` reads through a nested root, and a wrapper the
+    pipeline added (a code block's chrome, a table's scroller) takes its
+    first stamped child's line. `headingIds` (line → id) sets a heading's
+    id from the model in place of rehype-slug's; a heading the model does
+    not list keeps its slug, moved aside when the model uses it.
+  - `layout/place.ts` is the join, with no React in it: `placeBlocks`
+    gives a block to the last section starting at or before its line (so
+    nothing is ever dropped), `splitSummary` lifts the header's summary
+    lines out of the body, `headingIds`, and `railEntries` (each section,
+    then its H3s). A section named by an H3 has that heading as its own
+    entry, and the heading, not the `<section>`, carries the id:
+    `titled` is "one of its headings carries the section's id".
+  - `DocumentView` draws one `<section data-section data-component>` per
+    section. A `SectionDrawer` returns `undefined` when its facts do not
+    match its nodes and the view draws the section as text; a component
+    with no drawer is text too.
+  - **The components** (`layout/components/`, Phase 6) are the drawers,
+    listed in `drawers.ts`'s `SECTION_DRAWERS` by the model's component
+    name. A drawer PLACES the pipeline's nodes inside the design system's
+    parts (Card, Alert, Badge, Checkbox, Disclosure, ProgressBar,
+    SegmentedControl) and never renders markdown, copies text, or sets
+    HTML: a `RenderedBlock` carries its `tag`, `checked` for a task item,
+    `children()` (its element children as blocks, so a list's items can
+    be placed one by one), and `inner()` (its content without the element
+    and without a task item's checkbox). `parts.tsx` has the shared
+    helpers (`inLines`, `runs`, `split`, `groupBy`, `headingId`). What a
+    drawer marks is data attributes (`data-phase`, `data-task` with
+    `data-state`, `data-question`, `data-card` with `data-variant`,
+    `data-decision`, `data-finding`, `data-verdict`, `data-step`,
+    `data-check`, `data-scenario`, `data-last-verified`), which tests and
+    the parity reduction read. `keeps-nodes.test.tsx` holds, over the
+    whole corpus, that every stamped node of the text view is in the
+    component view, that every drawer draws for some corpus document, and
+    that no component file renders markdown or carries a colour or a
+    `style`.
+  - **The parts' CSS is unlayered.** `page.css` (pkg/theme under
+    `.docz-page`) is not in a cascade layer, so it outranks every
+    Tailwind utility on an element inside a document and re-points
+    `--font-sans` and `--font-mono`. A margin or font utility on a `p`,
+    `ul`, `li`, or `h3` inside a part does nothing. The rules that undo
+    the document's styling inside a part are at the END of `tokens.css`,
+    unlayered, under `.docz-page .doc-parts` (`doc-part-prose`,
+    `doc-part-list`); add to them, not to a utility.
+  - **Two writers, one model.** `layout/parity.test.tsx` draws every
+    corpus document with the view, reads the Go exporter's golden page
+    for the same document, and reduces both to the outline the model
+    decides (heading ids, section ids, what each component drew, phase
+    counts, task states). A rule one writer has and the other lacks
+    fails there; it found four such bugs when written, three in Go. Its
+    header comment lists what the Go page has no mark for.
+    `src/test/layout-corpus.tsx` is the corpus reader (`corpus()`,
+    `renderCorpus`, `mountCorpus`, `mountSection`), over
+    `pkg/<type>/testdata`, the parity fixtures, and
+    `pkg/export/html/testdata/pages`, with goldens from `pkg/layout` and
+    `pkg/export/html`. Those directories are in CI's `ui` path filter;
+    a new corpus directory needs the filter widened.
+  - The header is the model's (`DocHeader`): id line, title, the lifted
+    summary, and the status, author, and created row. Under it sit two
+    closed disclosures, `Lifecycle` and `Details` (`DocDetails` in
+    `doc-meta-table.tsx`: type, repo, source, and the html/md switch with
+    the json link). A closed disclosure's content is not in the DOM, so a
+    test opens `Details` before it looks for the format switch.
+  - Without a model (the request fails, answers 404, or does not arrive)
+    the reader draws the flat render with the rail of its own headings
+    and says nothing. `failDocLayouts()` (`src/test/server.ts`) reaches
+    it in a unit test and `sessionStorage` `docz:e2e:fail-layout` in e2e.
+  - `?tab=<name>` from an old link is replaced by the hash of the first
+    section that tab held: `layout/old-tabs.ts` carries
+    `pkg/export/html`'s kind-to-tab table, held to the Go source by its
+    test. `useScrollToHash` lands a hash once per document when it is
+    drawn, with an INSTANT scroll made again while the page's height
+    changes (fonts, diagrams) for three seconds or until the reader
+    scrolls, types, or clicks. An e2e that follows a rail link waits for
+    the disclosure's animation first, and reads a document with no
+    diagram, or the target moves after the browser scrolled to it.
+  - Fixtures: `mocks/__generated__/layouts.json` is docz-api's own
+    builder's output for the demo documents (`TestUILayoutFixtures`,
+    `go test ./internal/httpapi -update`), and `rail.types.test.ts` reads
+    `pkg/layout/testdata` for a document of each type. Both paths are in
+    the `ui` path filter.
+  - **The reader sets no HTML** (Phase 7). The document pane, which
+    injected docz-api's fragment, is deleted with its fixtures, and the
+    site no longer imports `pkg/theme/runtime.js` or asks for
+    `…/docs/{id}/html` (docz-api still serves it; e2e's
+    `watchFragmentRequests` in `e2e/checks.ts` fails a spec that sees a
+    request). `markdown/html-sinks.test.ts` reads the shipped source and
+    allows one HTML sink, MermaidBlock's `innerHTML` for mermaid's SVG; a
+    second is a decision made by changing that list and the XSS suites.
+    The view's XSS gate is `layout/document-view.xss.test.tsx`: every
+    payload in `mocks/content/xss-payloads.json` as a document, written
+    into each place a component draws from, with the model docz-api's
+    builder gives it (`mocks/__generated__/hostile-layouts.json`, from
+    `TestUIHostileLayouts`, `go test ./internal/httpapi -update`). Its
+    allowances are the parts' own marks (a `tabler-icon` svg, a style on
+    a progress bar, a collapsible panel, or Base UI's hidden checkbox
+    input), none of which a document can write past the sanitizer. With
+    the sanitizer removed by hand 22 of the 28 payloads fail it.
+    `src/a11y/axe.test.tsx` sweeps each component in each of its states
+    over the smallest corpus document that has it.
+  - Pages, the repo home, the changelog, and a type's index render in a
+    `DocSurface`. Tailwind's preflight strips link underlines, so
+    pkg/theme underlines links itself (axe link-in-text-block).
+  - `e2e/rendering.spec.ts`'s fixture is `mocks/content/docz-site-design-0777.md`,
+    a real document with a model in `layouts.json`, served only under its
+    flag (`browser.ts`); it is not a demo document, so `DEMO_LAYOUTS` has
+    one key (`RENDERING_DOC_KEY`) that `DEMO_DOCS` lacks.
 - **The design system's parts** (DESIGN-0028 §7, IMPL-0033 Phase 4 on).
   Import a part by its subpath (`…/components/button`,
   `…/blocks/empty-state`, `…/shell/…`), never a barrel, and add its
@@ -387,7 +487,8 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   `aliases: null` deliberately so the suites exercise the real shape.
   Upstream ask: marshal `[]` or mark the fields nullable in the spec.
 - Markdown rendering lives in `src/markdown/` and ONLY there:
-  `preprocess.ts` (strip frontmatter + docz toc block) →
+  `preprocess.ts` (strip frontmatter + docz toc block, cut only between
+  markers on lines of their own, since a document may quote one) →
   `processor.ts` `renderMarkdown()` (remark-parse → remark-gfm →
   github-alerts (`> [!KIND]` blockquotes → div.admonition.kind, five
   kinds) → capture-code-meta (fence meta → `metastring` property) →
@@ -474,8 +575,7 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   h2–h4 map to `markdown-heading.tsx`, which appends the
   hover/focus-revealed copy-link button (a labeled BUTTON, not a
   link — the underline rule for prose links stays untouched).
-  No `dangerouslySetInnerHTML` in the markdown pipeline (the document
-  pane's fragment is the one use, below). Never widen
+  No `dangerouslySetInnerHTML` anywhere (`html-sinks.test.ts`). Never widen
   `schema.ts` without extending the XSS suite — its only non-default
   allowances are `language-*` classes + the charset-validated
   `metastring` on `code`, and value-RESTRICTED admonition classNames
@@ -738,9 +838,10 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
 - Reader lives in `src/routes/doc.tsx` + `src/components/doc-rail.tsx`
   + `src/components/query-states.tsx` (shared 401/404/error panels).
   Since IMPL-0002 Phase 5 the right rail is ToC-ONLY: metadata sits
-  under the doc header (`doc-meta-table.tsx`: the design system's
-  `DetailsGrid` in its `list` layout, fields ""-omitting, a
-  `SegmentedControl` for html/md with the json link beside it) and the
+  under the doc header (`doc-meta-table.tsx`: since IMPL-0036 a closed
+  `Details` disclosure over the design system's `DetailsGrid` in its
+  `list` layout, with a `SegmentedControl` for html/md and the json link
+  beside it) and the
   lifecycle is a closed-by-default `Disclosure` holding a vertical
   `Stepper`, owned by `LifecycleRail` (renders nothing — box included —
   for unknown types; closed, it shows the status in force, and its
@@ -757,9 +858,8 @@ Bun is the package manager and script runner (pinned in `mise.toml`).
   section fills the band, so the rail never flickers to nothing. The
   Outline draws its own "On this page" heading, so a route hands the
   rail `<TocList toc={…} />` and nothing else, and it draws nothing for
-  a page with no headings. Only a page docz renders itself has an
-  outline: a fragment in the document pane has its own tabs and takes
-  no rail. A trigger's accessible name joins its label and value with
+  a page with no headings. A document's rail is built from its layout
+  model (`railEntries`), a markdown page's from its rendered headings. A trigger's accessible name joins its label and value with
   no space in jsdom (`/^Lifecycle\s*Approved$/`).
 - Type index (`src/routes/repo-type.tsx`): the docz-create hint is a
   document, in a `DocSurface`; the type's documents are the package's
@@ -1220,8 +1320,7 @@ DESIGN-0017, ADR-0004). Publishing and CI's path filters are in
   for `gen-cli`, since `tsc -b` checks the review page too. `pkg/theme` arrives
   as a second named context, `theme`, copied to `/pkg/theme`, where
   `gen-themes` reads the token files and writes `page.css` (pkg/theme
-  scoped to `.docz-page`) and the pane imports `runtime.js`
-  (IMPL-0028, IMPL-0032); `just ui docker-build` passes the same
+  scoped to `.docz-page`; IMPL-0028, IMPL-0032); `just ui docker-build` passes the same
   `--build-context`, and `vite.config.ts` lists `../pkg/theme` in
   `server.fs.allow` beside the workspace root. **Both pages wear the
   shell** (DESIGN-0026, DESIGN-0028): the design system's tokens through
@@ -1236,24 +1335,18 @@ DESIGN-0017, ADR-0004). Publishing and CI's path filters are in
   mode to 4.5:1, reading `pkg/theme`. Only the spec, the CLI schemas, and
   the themes cross the boundary; `.dockerignore` excludes `ui` from the
   api image's root context.
-- **The reader shows a document as its docz-html fragment** (DESIGN-0026,
-  IMPL-0032). `pkg/export/html`'s `RenderOptions.Fragment` writes the
-  page's `div.wrap` inside one `div.docz-page` with no stylesheet, runtime,
-  mermaid loader, or mode toggle (`docz export html --fragment`; the page
-  and the fragment share one template, so the page goldens pin both).
-  docz-api serves it at `GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/html`
-  (`internal/httpapi/fragment.go`, spec 1.8.0): the type's heading spec
-  from its embedded template, `html.theme` from the config snapshot,
-  relative links mapped to docz-site's routes, and the same 404 as
-  `getDoc` for a hidden document. `pkg/theme/runtime.js`'s
-  `docz.mount(scope, opts)` runs the runtime inside one element (`hash`,
-  `tab`, `onTab`; returns `showTab`, `unmount`) and starts itself only when
-  `<html>` has `data-doc`, so exported pages are unchanged. `ui`'s
-  `DocPane` injects the fragment, mounts the runtime with the tab in
-  `?tab=`, draws `pre.mermaid` with the site's mermaid, routes `/`-paths
-  in-app, and falls back to the site's own render with a note when the
-  fragment fails. `TestUIFragmentFixtures` and `TestUIHostileFragments`
-  (`internal/httpapi/ui_fixtures_test.go`, `-update`) render the MSW demo
-  documents and the XSS payloads through the handler's `renderFragment`
-  into `ui/src/mocks/__generated__/`, so the site's tests embed what
-  docz-api sends; both files are in the `go` path filter.
+- **docz-api still serves a document's docz-html fragment, and the site
+  no longer reads it** (DESIGN-0026, IMPL-0032; IMPL-0036 Phase 7).
+  `pkg/export/html`'s `RenderOptions.Fragment` writes the page's
+  `div.wrap` inside one `div.docz-page` with no stylesheet, runtime,
+  mermaid loader, or mode toggle (`docz export html --fragment`), and
+  docz-api serves it at
+  `GET /api/v1/repos/{owner}/{name}/types/{type}/docs/{doc_id}/html`
+  (`internal/httpapi/fragment.go`, spec 1.8.0). `pkg/theme/runtime.js`'s
+  `docz.mount(scope, opts)` runs the runtime inside one element, which
+  `ui/src/theme/runtime.test.ts` still holds over the exporter's fragment
+  golden. The reader draws a document from `getDocLayout`'s model and its
+  own markdown render (the document view, above); what crosses from Go to
+  the site's tests is `layouts.json` and `hostile-layouts.json`
+  (`internal/httpapi/ui_fixtures_test.go`, `-update`), both in the `go`
+  path filter.

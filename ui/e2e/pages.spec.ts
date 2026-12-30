@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+import { forbidFragmentRequests } from "./checks";
+
+// The reader draws documents itself (IMPL-0036 Phase 7).
+forbidFragmentRequests();
+
 /*
  * Published-pages journey (IMPL-0005 Phase 3, DESIGN-0004): the
  * sidebar's Pages tree opens a nested file page, the body renders

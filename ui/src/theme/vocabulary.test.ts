@@ -21,7 +21,6 @@ import { sourceFiles } from "@/test/source-tree";
 /** Where a document-scoped name may be written. */
 const DOCUMENT_SCOPE = [
   /^markdown\//,
-  /^components\/doc-pane\.tsx$/,
   /^components\/doc-surface\.tsx$/,
   // The review page's document view: the regions wrapped around the
   // rendered document. The rest of src/review is chrome.

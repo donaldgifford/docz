@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "A task inserted mid-run",
+    "id": "IMPL-9002",
+    "status": "In Progress",
+    "author": "Fixture",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 16,
+      "end": 18
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 14,
+        "end": 18
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 14,
+            "end": 18
+          },
+          "body": 14
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 21,
+        "end": 64
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 21,
+            "end": 47
+          },
+          "body": 24
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 51,
+            "end": 64
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 21
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Already underway",
+          "id": "phase-1-already-underway",
+          "line": 24
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 33
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 44
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Not started",
+          "id": "phase-2-not-started",
+          "line": 51
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 54
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 61
+        }
+      ],
+      "count": {
+        "done": 2,
+        "total": 7
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Already underway",
+              "line": 24,
+              "lines": {
+                "start": 21,
+                "end": 47
+              },
+              "done": 2,
+              "total": 5,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 35,
+                    "end": 35
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 36,
+                    "end": 36
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 37,
+                    "end": 37
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 38,
+                    "end": 39
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 40,
+                    "end": 40
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 33,
+                  "end": 40
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 44,
+                  "end": 46
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Not started",
+              "line": 51,
+              "lines": {
+                "start": 51,
+                "end": 64
+              },
+              "done": 0,
+              "total": 2,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 56,
+                    "end": 56
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 57,
+                    "end": 57
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 54,
+                  "end": 57
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 61,
+                  "end": 63
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 68,
+        "end": 73
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 68,
+            "end": 73
+          },
+          "body": 68
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 77,
+        "end": 79
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 77,
+            "end": 79
+          },
+          "body": 77
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 83,
+        "end": 85
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 83,
+            "end": 85
+          },
+          "body": 83
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 83
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

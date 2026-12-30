@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "v1.3.0 — updated frontmatter field and the docz update stamp pass",
+    "id": "IMPL-0017",
+    "status": "Draft",
+    "author": "Donald Gifford",
+    "created": "2026-09-12",
+    "summary": {
+      "start": 53,
+      "end": 58
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 51,
+        "end": 61
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 51,
+            "end": 61
+          },
+          "body": 51
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 65,
+        "end": 99
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 65,
+            "end": 99
+          },
+          "body": 65
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 65
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 68
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 87
+        }
+      ],
+      "facts": {
+        "scope": {
+          "cards": [
+            {
+              "kind": "in-scope",
+              "variant": "ok",
+              "label": "In scope",
+              "lines": {
+                "start": 68,
+                "end": 83
+              },
+              "heading": 68
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 87,
+                "end": 98
+              },
+              "heading": 87
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 102,
+        "end": 498
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 102,
+            "end": 192
+          },
+          "body": 113
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 198,
+            "end": 253
+          },
+          "body": 198
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 259,
+            "end": 346
+          },
+          "body": 259
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 352,
+            "end": 430
+          },
+          "body": 352
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 436,
+            "end": 498
+          },
+          "body": 436
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 102
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: docwrite.SetUpdated",
+          "id": "phase-1-docwritesetupdated",
+          "line": 113
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 120
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 181
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: read side and the updated: config block",
+          "id": "phase-2-read-side-and-the-updated-config-block",
+          "line": 198
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 205
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 243
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: git resolver and the stream parser",
+          "id": "phase-3-git-resolver-and-the-stream-parser",
+          "line": 259
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 267
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 336
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: CLI integration",
+          "id": "phase-4-cli-integration",
+          "line": 352
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 358
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 420
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: living docs, consumer contract, release, dogfood",
+          "id": "phase-5-living-docs-consumer-contract-release-dogfood",
+          "line": 436
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 441
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 489
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 47
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "docwrite.SetUpdated",
+              "line": 113,
+              "lines": {
+                "start": 102,
+                "end": 192
+              },
+              "done": 0,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 122,
+                    "end": 125
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 126,
+                    "end": 133
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 134,
+                    "end": 136
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 137,
+                    "end": 143
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 144,
+                    "end": 152
+                  }
+                },
+                {
+                  "id": "1.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 153,
+                    "end": 160
+                  }
+                },
+                {
+                  "id": "1.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 161,
+                    "end": 166
+                  }
+                },
+                {
+                  "id": "1.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 167,
+                    "end": 173
+                  }
+                },
+                {
+                  "id": "1.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 174,
+                    "end": 176
+                  }
+                },
+                {
+                  "id": "1.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 177,
+                    "end": 177
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 120,
+                  "end": 177
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 181,
+                  "end": 191
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "read side and the updated: config block",
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 253
+              },
+              "done": 0,
+              "total": 7,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 207,
+                    "end": 211
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 212,
+                    "end": 216
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 217,
+                    "end": 222
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 223,
+                    "end": 225
+                  }
+                },
+                {
+                  "id": "2.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 226,
+                    "end": 233
+                  }
+                },
+                {
+                  "id": "2.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 234,
+                    "end": 237
+                  }
+                },
+                {
+                  "id": "2.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 238,
+                    "end": 239
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 205,
+                  "end": 239
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 243,
+                  "end": 252
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "git resolver and the stream parser",
+              "line": 259,
+              "lines": {
+                "start": 259,
+                "end": 346
+              },
+              "done": 0,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 269,
+                    "end": 271
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 272,
+                    "end": 281
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 282,
+                    "end": 289
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 290,
+                    "end": 294
+                  }
+                },
+                {
+                  "id": "3.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 295,
+                    "end": 305
+                  }
+                },
+                {
+                  "id": "3.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 306,
+                    "end": 310
+                  }
+                },
+                {
+                  "id": "3.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 311,
+                    "end": 317
+                  }
+                },
+                {
+                  "id": "3.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 318,
+                    "end": 329
+                  }
+                },
+                {
+                  "id": "3.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 330,
+                    "end": 331
+                  }
+                },
+                {
+                  "id": "3.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 332,
+                    "end": 332
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 267,
+                  "end": 332
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 336,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "CLI integration",
+              "line": 352,
+              "lines": {
+                "start": 352,
+                "end": 430
+              },
+              "done": 0,
+              "total": 11,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 360,
+                    "end": 365
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 366,
+                    "end": 377
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 378,
+                    "end": 383
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 384,
+                    "end": 387
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 388,
+                    "end": 392
+                  }
+                },
+                {
+                  "id": "4.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 393,
+                    "end": 395
+                  }
+                },
+                {
+                  "id": "4.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 396,
+                    "end": 401
+                  }
+                },
+                {
+                  "id": "4.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 402,
+                    "end": 405
+                  }
+                },
+                {
+                  "id": "4.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 406,
+                    "end": 410
+                  }
+                },
+                {
+                  "id": "4.10",
+                  "state": "open",
+                  "lines": {
+                    "start": 411,
+                    "end": 414
+                  }
+                },
+                {
+                  "id": "4.11",
+                  "state": "open",
+                  "lines": {
+                    "start": 415,
+                    "end": 416
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 358,
+                  "end": 416
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 420,
+                  "end": 429
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "living docs, consumer contract, release, dogfood",
+              "line": 436,
+              "lines": {
+                "start": 436,
+                "end": 498
+              },
+              "done": 0,
+              "total": 9,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 443,
+                    "end": 450
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "open",
+                  "lines": {
+                    "start": 451,
+                    "end": 454
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "open",
+                  "lines": {
+                    "start": 455,
+                    "end": 456
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "open",
+                  "lines": {
+                    "start": 457,
+                    "end": 464
+                  }
+                },
+                {
+                  "id": "5.5",
+                  "state": "open",
+                  "lines": {
+                    "start": 465,
+                    "end": 469
+                  }
+                },
+                {
+                  "id": "5.6",
+                  "state": "open",
+                  "lines": {
+                    "start": 470,
+                    "end": 473
+                  }
+                },
+                {
+                  "id": "5.7",
+                  "state": "open",
+                  "lines": {
+                    "start": 474,
+                    "end": 481
+                  }
+                },
+                {
+                  "id": "5.8",
+                  "state": "open",
+                  "lines": {
+                    "start": 482,
+                    "end": 484
+                  }
+                },
+                {
+                  "id": "5.9",
+                  "state": "open",
+                  "lines": {
+                    "start": 485,
+                    "end": 485
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 441,
+                  "end": 485
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 489,
+                  "end": 497
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 502,
+        "end": 527
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 502,
+            "end": 527
+          },
+          "body": 502
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 502
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 531,
+        "end": 546
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 531,
+            "end": 546
+          },
+          "body": 531
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 531
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 550,
+        "end": 558
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 550,
+            "end": 558
+          },
+          "body": 550
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 550
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 562,
+        "end": 685
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 562,
+            "end": 685
+          },
+          "body": 562
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 562
+        },
+        {
+          "depth": 3,
+          "text": "1. Where does the git log -p stream parser live?",
+          "id": "1-where-does-the-git-log--p-stream-parser-live",
+          "line": 568
+        },
+        {
+          "depth": 3,
+          "text": "2. PR and release strategy?",
+          "id": "2-pr-and-release-strategy",
+          "line": 585
+        },
+        {
+          "depth": 3,
+          "text": "3. Does the real-git integration test cover the shallow-clone path?",
+          "id": "3-does-the-real-git-integration-test-cover-the-shallow-clone-path",
+          "line": 602
+        },
+        {
+          "depth": 3,
+          "text": "4. Should docz update get a flag to skip the stamp pass?",
+          "id": "4-should-docz-update-get-a-flag-to-skip-the-stamp-pass",
+          "line": 615
+        },
+        {
+          "depth": 3,
+          "text": "5. Does the Updated column also appear in docz list --format=csv?",
+          "id": "5-does-the-updated-column-also-appear-in-docz-list---formatcsv",
+          "line": 628
+        },
+        {
+          "depth": 3,
+          "text": "6. Where does the dogfood backfill in this repo land?",
+          "id": "6-where-does-the-dogfood-backfill-in-this-repo-land",
+          "line": 641
+        },
+        {
+          "depth": 3,
+          "text": "7. Does the resolver stop reading git log -p early?",
+          "id": "7-does-the-resolver-stop-reading-git-log--p-early",
+          "line": 656
+        },
+        {
+          "depth": 3,
+          "text": "8. What clock does \"today\" use for an edit-time stamp?",
+          "id": "8-what-clock-does-today-use-for-an-edit-time-stamp",
+          "line": 674
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 8
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Where does the git log -p stream parser live?",
+              "line": 568,
+              "lines": {
+                "start": 568,
+                "end": 584
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 575,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 579,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 581,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 583,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "PR and release strategy?",
+              "line": 585,
+              "lines": {
+                "start": 585,
+                "end": 601
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 589,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 593,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 596,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 600,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Does the real-git integration test cover the shallow-clone path?",
+              "line": 602,
+              "lines": {
+                "start": 602,
+                "end": 614
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 606,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 611,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 613,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "Should docz update get a flag to skip the stamp pass?",
+              "line": 615,
+              "lines": {
+                "start": 615,
+                "end": 627
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 619,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 622,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 624,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 626,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Does the Updated column also appear in docz list --format=csv?",
+              "line": 628,
+              "lines": {
+                "start": 628,
+                "end": 640
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 635,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 637,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 639,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "Where does the dogfood backfill in this repo land?",
+              "line": 641,
+              "lines": {
+                "start": 641,
+                "end": 655
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 648,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 652,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 654,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "Does the resolver stop reading git log -p early?",
+              "line": 656,
+              "lines": {
+                "start": 656,
+                "end": 673
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 663,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 666,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 669,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 672,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "What clock does \"today\" use for an edit-time stamp?",
+              "line": 674,
+              "lines": {
+                "start": 674,
+                "end": 685
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 678,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 682,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 685,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 689,
+        "end": 702
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 689,
+            "end": 702
+          },
+          "body": 689
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 689
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 706,
+        "end": 721
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 706,
+            "end": 721
+          },
+          "body": 706
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 706
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

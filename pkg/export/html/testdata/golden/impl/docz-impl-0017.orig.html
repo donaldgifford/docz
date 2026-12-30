@@ -123,8 +123,8 @@ proof, the <code>v1.3.0</code> release, the post-tag flips <strong>and</strong> 
 block in this repo.</li>
 </ul>
 </div>
-</div>
-<h4 id="out-of-scope">Out of Scope</h4>
+<div class="card bad" id="out-of-scope">
+<p class="card-label">Out of Scope</p>
 <ul>
 <li>The commit sha (<code>updated_sha:</code>) — deferred by INV-0008; DESIGN-0012
 Non-Goals. <code>Change.SHA</code> is populated by the resolver but nothing reads it.</li>
@@ -137,6 +137,8 @@ path routing needs, or changes to <code>created</code>.</li>
 config block is the switch and a shallow clone already skips with a
 warning.</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-phases">
@@ -166,7 +168,7 @@ status locator refactor changed nothing.</p>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Package doc (<code>doc.go</code>): &quot;three operations&quot; becomes four; describe the upsert and why it is not a general editor. Godoc on every new exported symbol.</span></li>
 <li data-state="open"><input type="checkbox" disabled><span class="text"><code>make fmt</code>, <code>make lint</code>, <code>make ci</code> green; go-review pass on the diff.</span></li>
 </ul>
-<h5 id="success-criteria">Success Criteria</h5>
+<div class="callout ok" id="success-criteria"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>git diff --stat pkg/doczcore/docwrite/testdata/golden/status/</code> is empty
 after the refactor — the locator generalization is provably
@@ -178,6 +180,7 @@ green.</li>
 <code>document.ParseFrontmatter</code> with <code>Updated</code> set and no other field changed.</li>
 <li><code>make ci</code> green.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-2-read-side-and-the-updated-config-block">
 <div class="phase-head"><h3>Phase 2: read side and the <code>updated:</code> config block</h3><span class="progress">0 / 7</span></div>
@@ -194,7 +197,7 @@ here changes runtime behavior; it is the schema Phases 4 and 5 build on.</p>
 <li data-state="open"><input type="checkbox" disabled><span class="text"><code>docz list</code>: <code>listEntry.Updated string \</code>json:&quot;updated,omitempty&quot;`<code>populated from</code>doc.Updated`; JSON output only in this phase (the text and CSV columns are layout and land in Phase 4). Test: a doc with the field emits it; one without omits the key.</span></li>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Godoc on every new exported symbol; <code>make fmt</code>, <code>make lint</code>, <code>make ci</code> green; go-review pass.</span></li>
 </ul>
-<h5 id="success-criteria-1">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-1"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>docz config</code> prints the resolved <code>updated:</code> block with no <code>cmd/</code> change.</li>
 <li><code>docz init</code> output contains the disabled block with its comment, and
@@ -205,6 +208,7 @@ round-trips to <code>DefaultConfig()</code>.</li>
 one without, omits it.</li>
 <li><code>make ci</code> green.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-3-git-resolver-and-the-stream-parser">
 <div class="phase-head"><h3>Phase 3: git resolver and the stream parser</h3><span class="progress">0 / 10</span></div>
@@ -225,7 +229,7 @@ stub.</p>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Context-cancellation tests for the three new <code>realGit</code> methods, matching <code>TestRealGit_UserName_CtxCancel</code>.</span></li>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Godoc; <code>make fmt</code>, <code>make lint</code>, <code>make ci</code> green; go-review pass.</span></li>
 </ul>
-<h5 id="success-criteria-2">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-2"><p class="callout-title">Success criteria</p>
 <ul>
 <li>Parser table + fuzz green in parallel; the captured real-history fixture
 returns <code>004491f…</code> / <code>2026-08-30</code> for DESIGN-0011 (its latest commit is a
@@ -236,6 +240,7 @@ git ≥ 2.21 for <code>%cs</code>).</li>
 interface and stub.</li>
 <li><code>make ci</code> green.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-4-cli-integration">
 <div class="phase-head"><h3>Phase 4: CLI integration</h3><span class="progress">0 / 11</span></div>
@@ -255,7 +260,7 @@ This is where DESIGN-0012's convergence table becomes a test table.</p>
 <li data-state="open"><input type="checkbox" disabled><span class="text"><code>create</code> / <code>status set</code> tests: enabled → <code>updated:</code> equals the pinned <code>Now</code> date; disabled → absent; <code>create --no-update</code> still stamps; <code>status set --dry-run</code> and same-value no-op stamp nothing; JSON shape with and without <code>updated</code>.</span></li>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Godoc; <code>make fmt</code>, <code>make lint</code>, <code>make ci</code> green; go-review pass over the whole phase (the largest diff in the plan).</span></li>
 </ul>
-<h5 id="success-criteria-3">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-3"><p class="callout-title">Success criteria</p>
 <ul>
 <li>All convergence-table subtests green, each proving a zero-write second
 run.</li>
@@ -266,6 +271,7 @@ nothing else; a real run prints only the README lines.</li>
 <li><code>cmd/</code> tests remain serial; <code>internal/*</code> and <code>pkg/*</code> tests remain parallel.</li>
 <li><code>make ci</code> green.</li>
 </ul>
+</div>
 </div>
 <div class="card phase" id="phase-5-living-docs-consumer-contract-release-dogfood">
 <div class="phase-head"><h3>Phase 5: living docs, consumer contract, release, dogfood</h3><span class="progress">0 / 9</span></div>
@@ -282,7 +288,7 @@ nothing else; a real run prints only the README lines.</li>
 <li data-state="open"><input type="checkbox" disabled><span class="text">Comment on docz-api #36 with the tag, the R12 text, and the <code>config_snapshot</code> key; note on claude-skills #95 that the config and workflow references need the block (templates unchanged).</span></li>
 <li data-state="open"><input type="checkbox" disabled><span class="text"><code>make ci</code> green at the end; go-review pass on the docs diff.</span></li>
 </ul>
-<h5 id="success-criteria-4">Success Criteria</h5>
+<div class="callout ok" id="success-criteria-4"><p class="callout-title">Success criteria</p>
 <ul>
 <li><code>v1.3.0</code> tagged, published with the real release notes, and resolvable
 from <code>proxy.golang.org</code>.</li>
@@ -292,6 +298,7 @@ on a rename.</li>
 converged (<code>docz update --dry-run</code> silent on <code>main</code>).</li>
 <li>docz-api #36 unblocked with everything it needs to start.</li>
 </ul>
+</div>
 </div>
 
 </section>

@@ -11,6 +11,7 @@ import (
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // MermaidMode chooses how a mermaid fence renders.
@@ -126,8 +127,11 @@ func Render(src []byte, opts RenderOptions) (Page, error) {
 		return Page{}, fmt.Errorf("html: %w", err)
 	}
 
-	d := prepare(blankFrontmatter(src), &opts)
-	d.src = src
+	d, err := prepare(src, &opts)
+	if err != nil {
+		return Page{}, fmt.Errorf("html: %w", err)
+	}
+
 	nr := d.md.nodes
 
 	panels, err := d.panels()
@@ -148,18 +152,31 @@ func Render(src []byte, opts RenderOptions) (Page, error) {
 	}, nil
 }
 
-// prepare resolves body's regions, cuts it into tabs, and parses it.
-func prepare(body []byte, opts *RenderOptions) *doc {
-	regions, inferred := kinds.ResolveRegions(body, opts.Spec)
+// prepare asks pkg/layout for the document's layout, builds the tabs from
+// its sections' regions, and parses the markdown. src has its frontmatter
+// and LF line endings.
+func prepare(src []byte, opts *RenderOptions) (*doc, error) {
+	model, err := layout.Build(src, layout.Options{Spec: opts.Spec, Type: opts.Type, Site: opts.Site})
+	if err != nil {
+		return nil, errors.Unwrap(err)
+	}
+
+	body := blankFrontmatter(src)
 	d := &doc{
 		body:     body,
 		lines:    strings.Split(string(body), "\n"),
-		headings: docparse.Headings(body),
-		regions:  regions,
-		inferred: inferred,
+		model:    &model,
+		headings: model.Headings,
+		regions:  model.Regions,
+		inferred: model.Inferred,
 		skip:     make(map[int]bool),
 	}
-	d.tabs = outline(d.lines, regions, d.headings)
+
+	for _, p := range model.Problems {
+		d.problems = append(d.problems, problemOf(p))
+	}
+
+	d.tabs = tabsOf(spansOf(&model))
 	nr := newNodeRenderer(opts, d.headings)
 	nr.tabs = make(map[string]string, len(d.tabs))
 
@@ -169,13 +186,40 @@ func prepare(body []byte, opts *RenderOptions) *doc {
 
 	d.md = parseMarkdown(body, nr)
 
-	return d
+	return d, nil
+}
+
+// problemOf is a layout problem as a page's: "html: impl layout: ...",
+// wrapping the type package's error.
+func problemOf(p layout.Problem) error {
+	if p.Err == nil {
+		return fmt.Errorf("html: %s", p.Message)
+	}
+
+	return fmt.Errorf("html: %s%w", strings.TrimSuffix(p.Message, p.Err.Error()), p.Err)
+}
+
+// spansOf are the model's regions in document order, each the span of the
+// document a tab shows.
+func spansOf(model *layout.Layout) []section {
+	var out []section
+
+	for i := range model.Sections {
+		for _, r := range model.Sections[i].Regions {
+			out = append(out, section{
+				Kind: r.Kind, From: r.Lines.Start, Through: r.Lines.End, Body: r.Body, Heading: r.Heading,
+				Model: &model.Sections[i],
+			})
+		}
+	}
+
+	return out
 }
 
 // doc is one document on its way to a page.
 type doc struct {
-	src      []byte // the source as given, for the type packages' Parse
 	body     []byte // the source, frontmatter lines blanked
+	model    *layout.Layout
 	lines    []string
 	headings []docparse.Heading
 	regions  []docparse.Region
@@ -184,13 +228,15 @@ type doc struct {
 	md       *markdown
 	rendered []panel
 	summary  []byte
+	// summaryLine is the line of the paragraph the header lifted, 0 for
+	// none.
+	summaryLine int
 
 	// skip holds the lines a panel leaves out: the header summary's
 	// paragraph, and each heading an element stands for.
 	skip map[int]bool
 	// filtered says the Phases panel has its filter bar.
 	filtered bool
-	facts    facts
 	problems []error
 }
 

@@ -183,6 +183,18 @@ func siteName(remote, root string) string {
 	return filepath.Base(root)
 }
 
+// siteName is the name docz shows for this repository: the remote's, else
+// the root's base name. A Runner built without a git resolver has no
+// remote.
+func (r *Runner) siteName(ctx context.Context) string {
+	remote := ""
+	if r.Git != nil {
+		remote = r.Git.RemoteURL(ctx)
+	}
+
+	return siteName(remote, r.RepoRoot)
+}
+
 // printOnePage writes the run's one page to stdout.
 func (r *Runner) printOnePage(report *html.Report) error {
 	if len(report.Pages) != 1 {

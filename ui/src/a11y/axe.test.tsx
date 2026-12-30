@@ -1,19 +1,32 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+/// <reference types="node" />
+import { readFileSync, statSync } from "node:fs";
+
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router";
+import { SECTION_DRAWERS } from "@/layout/components/drawers";
 import { DEMO_ADMIN_REPOS, DEMO_CHECKS } from "@/mocks/admin";
 import { createReviewClient } from "@/review/api";
 import { ReviewApp } from "@/review/app";
 import { FakeReviewServer } from "@/review/fake-server";
 import { reviewDocument, TOKEN } from "@/review/testing";
 import { expectNoAxeViolations } from "@/test/axe";
+import { corpus, mountCorpus } from "@/test/layout-corpus";
 import { server } from "@/test/server";
 import { BOOM_PATH, routesWithThrow } from "@/test/throwing-routes";
+
+import type { DocumentLayout } from "@/api/__generated__/docz-api.schemas";
 
 // mermaid can't render in jsdom (no SVG measurement); the rejecting
 // mock pins the specimen page's diagrams to MermaidBlock's source
@@ -310,5 +323,82 @@ describe("axe: core views", () => {
     );
     await screen.findByText("Postgres");
     await expectNoAxeViolations();
+  });
+});
+
+/*
+ * The document view's components (IMPL-0036 Phase 7). For each component
+ * the smallest corpus document that has it is drawn as the reader draws
+ * it and swept in each state it has: as it opens (resolved questions and
+ * scenarios closed), with every disclosure open, and with each task
+ * filter on.
+ */
+
+/** The smallest corpus document per component, each document once. */
+function documentsByComponent(): [components: string, name: string][] {
+  const docs = corpus()
+    .map((doc) => ({
+      name: doc.name,
+      size: statSync(doc.markdown).size,
+      components: new Set<string>(
+        (
+          JSON.parse(readFileSync(doc.layout, "utf8")) as DocumentLayout
+        ).sections.map((section) => section.component),
+      ),
+    }))
+    .sort((a, b) => a.size - b.size);
+  const picked = new Map<string, string[]>();
+  for (const component of Object.keys(SECTION_DRAWERS).sort()) {
+    const doc = docs.find((candidate) => candidate.components.has(component));
+    if (doc === undefined) {
+      throw new Error(`no corpus document has a ${component} section`);
+    }
+    picked.set(doc.name, [...(picked.get(doc.name) ?? []), component]);
+  }
+  return [...picked].map(([name, components]) => [components.join(", "), name]);
+}
+
+describe("axe: the document view's components", () => {
+  const cases = documentsByComponent();
+
+  it("covers every component", () => {
+    expect(
+      cases.flatMap(([components]) => components.split(", ")).sort(),
+    ).toEqual(Object.keys(SECTION_DRAWERS).sort());
+  });
+
+  it.each(cases)("%s (%s)", { timeout: 3 * AXE_TIMEOUT }, async (drawn) => {
+    const name = cases.find(([components]) => components === drawn)?.[1] ?? "";
+    const { container } = await mountCorpus(name);
+    for (const component of drawn.split(", ")) {
+      expect(
+        container.querySelector(`section[data-component="${component}"]`),
+        component,
+      ).not.toBeNull();
+    }
+    await expectNoAxeViolations(container);
+
+    const closed = container.querySelectorAll(
+      '[data-slot="disclosure"] button[aria-expanded="false"]',
+    );
+    for (const trigger of closed) {
+      fireEvent.click(trigger);
+    }
+    if (closed.length > 0) {
+      await expectNoAxeViolations(container);
+    }
+
+    const filterBars = screen.queryAllByRole("tablist", {
+      name: "Tasks shown",
+    });
+    if (drawn.split(", ").includes("phases")) {
+      expect(filterBars.length).toBeGreaterThan(0);
+    }
+    for (const filters of filterBars) {
+      for (const label of ["Open", "Done"]) {
+        fireEvent.click(within(filters).getByRole("tab", { name: label }));
+        await expectNoAxeViolations(container);
+      }
+    }
   });
 });

@@ -173,6 +173,10 @@ export function resolveMermaidLayout(raw: string | undefined): string {
 // <script>; the SPA re-validates on read (src/lib/theme.ts).
 const KNOWN_THEMES: ReadonlySet<string> = new Set(THEMES);
 
+// Since IMPL-0036 the value changes nothing: the site draws every
+// document in the docz theme (src/lib/theme.ts). It is still read and
+// checked, so a deployment that sets it keeps starting and a typo still
+// fails /readyz, and themeNotice says once at startup that it is unused.
 /** Whitelist-validate DOCZ_THEME; empty/garbage → "paper". */
 export function resolveTheme(raw: string | undefined): string {
   const theme = (raw ?? "").trim().toLowerCase();
@@ -728,6 +732,26 @@ async function readyz(): Promise<Response> {
   );
 }
 
+/**
+ * themeNotice is the line the server logs once at startup when
+ * DOCZ_THEME is set: the value is read and checked and no longer picks
+ * the look. Undefined when the variable is unset or empty. The theme it
+ * reports is the resolved one, a name from the closed set, never the
+ * variable's text.
+ */
+export function themeNotice(
+  raw: string | undefined,
+): { message: string; theme: string } | undefined {
+  if (raw === undefined || raw.trim() === "") {
+    return undefined;
+  }
+  return {
+    message:
+      "DOCZ_THEME is set and has no effect: documents are drawn in the docz theme",
+    theme: resolveTheme(raw),
+  };
+}
+
 // Guard startup so tests can import the pure helpers above without
 // binding a port (import.meta.main is true only for the entrypoint).
 if (import.meta.main) {
@@ -745,4 +769,8 @@ if (import.meta.main) {
     metrics_enabled: METRICS_ENABLED,
     tracing: tracing.enabled ? (OTEL_ENDPOINT ?? "on") : "off",
   });
+  const notice = themeNotice(process.env.DOCZ_THEME);
+  if (notice !== undefined) {
+    log.info("config.theme_unused", notice);
+  }
 }

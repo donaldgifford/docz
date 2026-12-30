@@ -56,7 +56,8 @@ Design docs, plans, and implementation docs can reference investigations by ID
 | INV-0039 | Windows support for the client side | Concluded | 2026-12-03 | Donald Gifford | [0039-windows-support-for-the-client-side.md](0039-windows-support-for-the-client-side.md) |
 | INV-0040 | Manual testing of the Windows builds on a Windows 11 Arm VM | Open | 2026-12-15 | Donald Gifford | [0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md](0040-manual-testing-of-the-windows-builds-on-a-windows-11-arm-vm.md) |
 | INV-0041 | A repository docz-api first sees without a manifest is never ingested | Concluded | 2026-12-24 | Donald Gifford | [0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md](0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md) |
-| INV-0042 | What docz does with an archived or removed repository | Concluded | 2026-12-28 | Donald Gifford | [0042-what-docz-does-with-an-archived-or-removed-repository.md](0042-what-docz-does-with-an-archived-or-removed-repository.md) |
+| INV-0042 | docz validate as a lint: what it checks, what it misses, and the config | Concluded | 2026-12-30 | Donald Gifford | [0042-docz-validate-as-a-lint-what-it-checks-what-it-misses-and-the.md](0042-docz-validate-as-a-lint-what-it-checks-what-it-misses-and-the.md) |
+| INV-0043 | What docz does with an archived or removed repository | Concluded | 2026-12-28 | Donald Gifford | [0043-what-docz-does-with-an-archived-or-removed-repository.md](0043-what-docz-does-with-an-archived-or-removed-repository.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
 <!-- BEGIN DOCZ AUTO-GENERATED -->

@@ -7,7 +7,7 @@
 // A check runs only when an admin asks. It opens no document and deletes no
 // content, and it ingests nothing it finds. The one ingest it asks for is of a
 // repository docz-api serves already and that was made private or public since,
-// because who may read it has to be judged again (INV-0042).
+// because who may read it has to be judged again (INV-0043).
 package repocheck
 
 import (

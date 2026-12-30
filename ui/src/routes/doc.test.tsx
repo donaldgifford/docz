@@ -3,11 +3,12 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { routes } from "@/app/router";
-import { DEMO_DOCS } from "@/mocks/fixtures";
-import { failDocFragments, server } from "@/test/server";
+import { railEntries } from "@/layout/place";
+import { DEMO_DOCS, DEMO_LAYOUTS } from "@/mocks/fixtures";
+import { failDocLayouts, server } from "@/test/server";
 
 const DOC_URL = "/donaldgifford/docz-site/design/DESIGN-0001";
 const DOC_ENDPOINT = "*/api/v1/repos/:owner/:name/types/:type/docs/:docId";
@@ -23,13 +24,6 @@ function mountAt(path: string) {
     </QueryClientProvider>,
   );
 }
-
-// These suites cover the reader's own markdown render, the fallback for a
-// fragment that does not load; the fragment path has its own suite in
-// doc-pane.test.tsx.
-beforeEach(() => {
-  failDocFragments();
-});
 
 async function findRenderedDesign0001() {
   return await screen.findByRole(
@@ -134,8 +128,64 @@ describe("reader four-state matrix", () => {
   });
 });
 
-describe("metadata table omission", () => {
-  it("omits empty-string fields and falls back in the header", async () => {
+describe("the document's header", () => {
+  it("shows the model's title, summary, and status once", async () => {
+    mountAt(DOC_URL);
+    const title = await findRenderedDesign0001();
+    const header = title.closest("header");
+    if (header === null) {
+      throw new Error("the title is not in a header");
+    }
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(within(header).getByText("DESIGN / 0001")).toBeInTheDocument();
+    expect(within(header).getByText("Implemented")).toBeInTheDocument();
+    expect(within(header).getByText("Donald Gifford")).toBeInTheDocument();
+    expect(within(header).getByText("created 2026-07-09")).toBeInTheDocument();
+
+    // The lead paragraph is the header's summary and leaves the body.
+    const summary = within(header).getByTestId("doc-summary");
+    const lead = summary.querySelector("p");
+    expect(lead).toHaveAttribute("data-line", "12");
+    const view = screen.getByTestId("document-view");
+    expect(view.querySelector('[data-line="12"]')).toBeNull();
+    expect(view).not.toHaveTextContent(lead?.textContent ?? "missing");
+  });
+
+  it("has no summary for a document whose model names none", async () => {
+    mountAt("/donaldgifford/docz-site/runbook/RUNBOOK-0001");
+    await screen.findByTestId("document-view", undefined, { timeout: 10_000 });
+    expect(screen.queryByTestId("doc-summary")).not.toBeInTheDocument();
+  });
+
+  it("is the document's own, with no summary, without a model", async () => {
+    failDocLayouts();
+    mountAt(DOC_URL);
+    const title = await findRenderedDesign0001();
+    const header = title.closest("header");
+    if (header === null) {
+      throw new Error("the title is not in a header");
+    }
+    expect(within(header).getByText("Implemented")).toBeInTheDocument();
+    expect(within(header).getByText("created 2026-07-09")).toBeInTheDocument();
+    expect(screen.queryByTestId("doc-summary")).not.toBeInTheDocument();
+    // The lead paragraph stays in the body.
+    expect(document.querySelector("article.doc-prose > p")).not.toBeNull();
+  });
+});
+
+async function openDetails() {
+  const trigger = await screen.findByRole("button", {
+    name: /^Details\s*donaldgifford\/docz-site$/,
+  });
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await userEvent.click(trigger);
+  return trigger;
+}
+
+describe("the details disclosure", () => {
+  it("falls back in the header when the document's fields are empty", async () => {
+    // Without a model the header's values are the document's own.
+    failDocLayouts();
     const base = DEMO_DOCS.find((doc) => doc.doc_id === "DESIGN-0001");
     server.use(
       http.get(DOC_ENDPOINT, () =>
@@ -148,45 +198,57 @@ describe("metadata table omission", () => {
       ),
     );
     mountAt(DOC_URL);
-    await findRenderedDesign0001();
+    const title = await findRenderedDesign0001();
 
-    // header meta: no pill, author falls back
+    // header meta: no pill, author falls back, no created date
     expect(screen.getByText("unassigned")).toBeInTheDocument();
-    // details for ""-valued fields are gone entirely
-    expect(screen.queryByText("Created")).not.toBeInTheDocument();
-    // fields the DTO always carries stay
-    const details = within(screen.getByRole("region", { name: "Metadata" }));
-    expect(details.getByText("Source")).toBeInTheDocument();
-    expect(
-      details.getByRole("link", { name: "donaldgifford/docz-site" }),
-    ).toHaveAttribute("href", "/donaldgifford/docz-site");
-    expect(screen.getByRole("link", { name: "json" })).toHaveAttribute(
-      "href",
-      "/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0001",
-    );
+    expect(title.closest("header")).not.toHaveTextContent("created");
   });
 
-  it("renders the populated details with the format switch", async () => {
+  it("is closed, and holds the repository, the source, and the views", async () => {
     mountAt(DOC_URL);
     await findRenderedDesign0001();
 
-    const details = within(screen.getByRole("region", { name: "Metadata" }));
+    // Closed: nothing of it is on the page but the repository's name.
     expect(
-      details.getAllByRole("term").map((term) => term.textContent),
-    ).toEqual(["Type", "Repo", "Source", "Created"]);
-    expect(details.getByText("design · DESIGN-0001")).toBeInTheDocument();
+      screen.queryByRole("tablist", { name: "Document format" }),
+    ).toBeNull();
+    expect(screen.queryByRole("link", { name: "json" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Metadata" })).toBeNull();
+
+    await openDetails();
+    expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual(
+      ["Type", "Repo", "Source", "View"],
+    );
+    expect(screen.getByText("design · DESIGN-0001")).toBeInTheDocument();
+    const repoRow = screen.getByText("Repo", { selector: "dt" }).parentElement;
     expect(
-      details.getByText(
+      within(repoRow ?? document.body).getByRole("link", {
+        name: "donaldgifford/docz-site",
+      }),
+    ).toHaveAttribute("href", "/donaldgifford/docz-site");
+    expect(
+      screen.getByText(
         "docs/design/0001-docz-site-cross-repo-docz-reader-and-search-ui.md",
         { selector: "dd *" },
       ),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "json" })).toHaveAttribute(
+      "href",
+      "/api/v1/repos/donaldgifford/docz-site/types/design/docs/DESIGN-0001",
+    );
     // git_sha is the blob SHA, a cache key rather than a commit, so the
     // reader shows no detail for it (#169).
-    expect(details.queryByText("Commit")).not.toBeInTheDocument();
+    expect(screen.queryByText("Commit")).not.toBeInTheDocument();
     expect(
       screen.queryByText("fixture-sha-design-0001".slice(0, 7)),
     ).not.toBeInTheDocument();
+  });
+
+  it("switches between the document and its markdown", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    await openDetails();
 
     const formats = screen.getByRole("tablist", { name: "Document format" });
     expect(within(formats).getByRole("tab", { name: "html" })).toHaveAttribute(
@@ -197,6 +259,19 @@ describe("metadata table omission", () => {
     expect(
       screen.getByRole("region", { name: "raw markdown" }),
     ).toBeInTheDocument();
+    expect(screen.queryByTestId("document-view")).not.toBeInTheDocument();
+  });
+
+  it("sits beside Lifecycle, both closed", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    const lifecycle = await screen.findByRole("button", {
+      name: /^Lifecycle\s*Implemented$/,
+    });
+    const details = screen.getByRole("button", { name: /^Details/ });
+    expect(lifecycle).toHaveAttribute("aria-expanded", "false");
+    expect(details).toHaveAttribute("aria-expanded", "false");
+    expect(lifecycle.closest(".grid")).toBe(details.closest(".grid"));
   });
 });
 
@@ -417,6 +492,215 @@ describe("filename URL fallback", () => {
     expect(
       await screen.findByText("Not found — or not visible to you"),
     ).toBeInTheDocument();
+  });
+});
+
+describe("without a layout model", () => {
+  const LAYOUT_ENDPOINT =
+    "*/api/v1/repos/:owner/:name/types/:type/docs/:docId/layout";
+
+  async function expectFlat() {
+    await findRenderedDesign0001();
+    // The whole document as one piece of markdown, no sections.
+    expect(screen.queryByTestId("document-view")).not.toBeInTheDocument();
+    expect(document.querySelector("section[data-section]")).toBeNull();
+    const article = document.querySelector("article.doc-prose");
+    expect(article?.querySelector("h2")).toHaveTextContent("Overview");
+
+    // Its rail is the render's own headings, each with a target.
+    const rail = screen.getAllByRole("navigation", { name: "On this page" })[0];
+    if (rail === undefined) {
+      throw new Error("no rail");
+    }
+    const links = within(rail).getAllByRole("link");
+    expect(links.length).toBeGreaterThan(5);
+    for (const link of links) {
+      const id = link.getAttribute("href")?.slice(1) ?? "";
+      expect(document.getElementById(id), `#${id}`).not.toBeNull();
+    }
+
+    // Nothing tells the reader: no error panel.
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /retry/i })).toBeNull();
+  }
+
+  it("draws the flat render with its rail when the layout fails", async () => {
+    failDocLayouts();
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("draws it when the layout answers 404 for a document that exists", async () => {
+    // A docz-api older than the route.
+    server.use(
+      http.get(LAYOUT_ENDPOINT, () =>
+        HttpResponse.json({ error: "not found" }, { status: 404 }),
+      ),
+    );
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("draws it when the layout answers something that is not a model", async () => {
+    server.use(http.get(LAYOUT_ENDPOINT, () => HttpResponse.error()));
+    mountAt(DOC_URL);
+    await expectFlat();
+  });
+
+  it("asks for the layout once and does not retry it", async () => {
+    let asked = 0;
+    server.use(
+      http.get(LAYOUT_ENDPOINT, () => {
+        asked += 1;
+        return HttpResponse.json({ error: "boom" }, { status: 500 });
+      }),
+    );
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    expect(asked).toBe(1);
+  });
+});
+
+describe("an old ?tab= link", () => {
+  function mountRouter(path: string) {
+    const router = createMemoryRouter(routes, { initialEntries: [path] });
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+    return router;
+  }
+
+  it("redirects, with replace, to the hash of the tab's section", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    const router = mountRouter(
+      "/donaldgifford/docz-site/impl/IMPL-0001?tab=phases",
+    );
+    await screen.findByTestId("document-view", undefined, { timeout: 10_000 });
+
+    expect(router.state.location.search).toBe("");
+    expect(router.state.location.hash).toBe("#implementation-phases");
+    // Replaced: the old link is not left in the history to bounce off.
+    expect(router.state.historyAction).toBe("REPLACE");
+    // And the reader is taken there.
+    const target = document.getElementById("implementation-phases");
+    expect(target?.tagName).toBe("H2");
+    expect(scrolled.mock.instances).toContain(target);
+    scrolled.mockRestore();
+  });
+
+  it("keeps the rest of the query and drops a tab no section has", async () => {
+    const router = mountRouter(`${DOC_URL}?tab=no-such-tab&x=1#overview`);
+    await findRenderedDesign0001();
+    expect(router.state.location.search).toBe("?x=1");
+    expect(router.state.location.hash).toBe("#overview");
+  });
+
+  it("drops the tab when there is no model to place it in", async () => {
+    failDocLayouts();
+    const router = mountRouter(`${DOC_URL}?tab=testing`);
+    await findRenderedDesign0001();
+    expect(router.state.location.search).toBe("");
+    expect(router.state.location.hash).toBe("");
+  });
+});
+
+describe("a link to a heading", () => {
+  it("lands on it once the document is drawn", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    mountAt(`${DOC_URL}#testing-strategy`);
+    await findRenderedDesign0001();
+    await waitFor(() => {
+      expect(scrolled.mock.instances).toContain(
+        document.getElementById("testing-strategy"),
+      );
+    });
+    scrolled.mockRestore();
+  });
+
+  it("does nothing for a hash the document has no element for", async () => {
+    const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
+    mountAt(`${DOC_URL}#%E0%A4%A`);
+    await findRenderedDesign0001();
+    expect(scrolled).not.toHaveBeenCalled();
+    scrolled.mockRestore();
+  });
+});
+
+describe("the rail", () => {
+  it.each([
+    ["design", "donaldgifford/docz-site", "DESIGN-0001"],
+    ["impl", "donaldgifford/docz-site", "IMPL-0001"],
+    ["runbook", "donaldgifford/docz-site", "RUNBOOK-0001"],
+    ["rfc", "donaldgifford/docz-api", "RFC-0001"],
+  ])(
+    "lists a %s's sections and their headings, each with its target",
+    { timeout: 20_000 },
+    async (type, repo, docId) => {
+      const layout = DEMO_LAYOUTS[`${repo}/${docId}`];
+      if (layout === undefined) {
+        throw new Error("no demo layout");
+      }
+      mountAt(`/${repo}/${type}/${docId}`);
+      await screen.findByTestId("document-view", undefined, {
+        timeout: 10_000,
+      });
+
+      const rail = screen.getAllByRole("navigation", {
+        name: "On this page",
+      })[0];
+      if (rail === undefined) {
+        throw new Error("no rail");
+      }
+      const want = railEntries(layout);
+      const links = within(rail).getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual(
+        want.map((entry) => `#${entry.id}`),
+      );
+      expect(links.map((link) => link.textContent)).toEqual(
+        want.map((entry) => entry.text),
+      );
+      for (const entry of want) {
+        expect(
+          document.querySelectorAll(`[id="${entry.id}"]`),
+          `#${entry.id}`,
+        ).toHaveLength(1);
+      }
+    },
+  );
+});
+
+describe("the narrow rail", () => {
+  it("is a closed disclosure above the article, built from the model", async () => {
+    mountAt(DOC_URL);
+    await findRenderedDesign0001();
+    const sections = [
+      ...document.querySelectorAll("section[data-section]"),
+    ].map((el) => el.getAttribute("data-section"));
+
+    const trigger = screen.getByRole("button", {
+      name: new RegExp(`^On this page\\s*${String(sections.length)} sections$`),
+    });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    // Shown only below the frame's 1181px breakpoint, where the rail hides.
+    expect(trigger.closest('[class*="min-[1181px]:hidden"]')).not.toBeNull();
+    expect(
+      trigger.compareDocumentPosition(screen.getByTestId("document-view")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await userEvent.click(trigger);
+    const list = screen.getByRole("navigation", { name: "Sections" });
+    const hrefs = within(list)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    for (const id of sections) {
+      expect(hrefs).toContain(`#${id ?? ""}`);
+    }
   });
 });
 

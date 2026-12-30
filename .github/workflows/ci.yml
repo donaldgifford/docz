@@ -48,12 +48,12 @@ jobs:
               - 'test/**'
               # cmd/review_fixture_test.go reads the review page's capture
               - 'ui/e2e/fixtures/review-**'
-              # internal/httpapi renders the MSW demo documents and the XSS
+              # internal/httpapi lays out the MSW demo documents and the XSS
               # payloads into these JSON files and fails when either is
-              # stale (IMPL-0032).
+              # stale (IMPL-0036).
               - 'ui/src/mocks/content/**'
-              - 'ui/src/mocks/__generated__/fragments.json'
-              - 'ui/src/mocks/__generated__/hostile-fragments.json'
+              - 'ui/src/mocks/__generated__/layouts.json'
+              - 'ui/src/mocks/__generated__/hostile-layouts.json'
               # pkg/theme and pkg/export/html hold charcoal.css and the
               # vendored mermaid to the versions this lockfile pins, so a
               # pull request that only bumps one has to run them.
@@ -89,6 +89,15 @@ jobs:
               - 'pkg/theme/**'
               # runtime.test.ts mounts the runtime on this fragment golden.
               - 'pkg/export/html/testdata/golden/fragment.html'
+              # rail.types.test.ts reads the layout model's goldens, and
+              # old-tabs.test.ts the exporter's tab table (IMPL-0036).
+              - 'pkg/layout/testdata/**'
+              - 'pkg/export/html/layout.go'
+              # parity.test.tsx and keeps-nodes.test.tsx draw the corpus
+              # and read the exporter's golden pages (IMPL-0036 Phase 6).
+              - 'pkg/*/testdata/**'
+              - 'pkg/export/html/testdata/**'
+              - 'test/parity/fixtures/**'
               - 'ui.just'
               - 'Dockerfile.ui'
             # The plugin's tests run its hooks against ui/review/ from source,

@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Runbook",
+    "title": "Cut a v2 beta release",
+    "id": "RUNBOOK-0001",
+    "status": "Active",
+    "author": "Donald Gifford",
+    "created": "2026-10-01",
+    "summary": {
+      "start": 56,
+      "end": 59
+    }
+  },
+  "sections": [
+    {
+      "id": "last-verified",
+      "title": "Last Verified",
+      "kind": "last-verified",
+      "component": "last-verified",
+      "lines": {
+        "start": 41,
+        "end": 49
+      },
+      "regions": [
+        {
+          "kind": "last-verified",
+          "lines": {
+            "start": 41,
+            "end": 49
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Last Verified",
+          "id": "last-verified",
+          "line": 41
+        }
+      ],
+      "facts": {
+        "last_verified": {
+          "line": 43
+        }
+      }
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "overview",
+      "component": "text",
+      "lines": {
+        "start": 54,
+        "end": 63
+      },
+      "regions": [
+        {
+          "kind": "overview",
+          "lines": {
+            "start": 54,
+            "end": 63
+          },
+          "body": 54
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to Use",
+      "kind": "when",
+      "component": "text",
+      "lines": {
+        "start": 68,
+        "end": 73
+      },
+      "regions": [
+        {
+          "kind": "when",
+          "lines": {
+            "start": 68,
+            "end": 73
+          },
+          "body": 68
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "When to Use",
+          "id": "when-to-use",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites",
+      "kind": "prerequisites",
+      "component": "checklist",
+      "lines": {
+        "start": 78,
+        "end": 85
+      },
+      "regions": [
+        {
+          "kind": "prerequisites",
+          "lines": {
+            "start": 78,
+            "end": 85
+          },
+          "body": 78
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Prerequisites",
+          "id": "prerequisites",
+          "line": 78
+        }
+      ],
+      "facts": {
+        "checklist": {
+          "items": [
+            80,
+            81,
+            83,
+            84,
+            85
+          ]
+        }
+      }
+    },
+    {
+      "id": "procedures",
+      "title": "Procedures",
+      "kind": "procedure",
+      "component": "procedures",
+      "lines": {
+        "start": 89,
+        "end": 333
+      },
+      "regions": [
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 89,
+            "end": 156
+          },
+          "body": 92
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 161,
+            "end": 250
+          },
+          "body": 161
+        },
+        {
+          "kind": "procedure",
+          "lines": {
+            "start": 255,
+            "end": 333
+          },
+          "body": 255
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Procedures",
+          "id": "procedures",
+          "line": 89
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 1: Prepare",
+          "id": "procedure-1-prepare",
+          "line": 92
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps",
+          "line": 98
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification",
+          "line": 143
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback",
+          "line": 152
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 2: Tag and verify",
+          "id": "procedure-2-tag-and-verify",
+          "line": 161
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-1",
+          "line": 167
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification-1",
+          "line": 231
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback-1",
+          "line": 240
+        },
+        {
+          "depth": 3,
+          "text": "Procedure 3: Install and smoke-test",
+          "id": "procedure-3-install-and-smoke-test",
+          "line": 255
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-2",
+          "line": 263
+        },
+        {
+          "depth": 4,
+          "text": "Verification",
+          "id": "verification-2",
+          "line": 323
+        },
+        {
+          "depth": 4,
+          "text": "Rollback",
+          "id": "rollback-2",
+          "line": 330
+        }
+      ],
+      "facts": {
+        "procedures": {
+          "procedures": [
+            {
+              "token": "1",
+              "title": "Prepare",
+              "line": 92,
+              "lines": {
+                "start": 89,
+                "end": 156
+              },
+              "steps": [
+                {
+                  "id": "1.1",
+                  "lines": {
+                    "start": 100,
+                    "end": 109
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.2",
+                  "lines": {
+                    "start": 111,
+                    "end": 119
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.3",
+                  "lines": {
+                    "start": 121,
+                    "end": 129
+                  },
+                  "children": []
+                },
+                {
+                  "id": "1.4",
+                  "lines": {
+                    "start": 131,
+                    "end": 138
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "1.R1",
+                  "lines": {
+                    "start": 154,
+                    "end": 155
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 98,
+                  "end": 138
+                }
+              ],
+              "verification": [
+                {
+                  "start": 143,
+                  "end": 147
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 152,
+                  "end": 155
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Tag and verify",
+              "line": 161,
+              "lines": {
+                "start": 161,
+                "end": 250
+              },
+              "steps": [
+                {
+                  "id": "2.1",
+                  "lines": {
+                    "start": 169,
+                    "end": 175
+                  },
+                  "children": []
+                },
+                {
+                  "id": "2.2",
+                  "lines": {
+                    "start": 177,
+                    "end": 186
+                  },
+                  "children": []
+                },
+                {
+                  "id": "2.3",
+                  "lines": {
+                    "start": 188,
+                    "end": 195
+                  },
+                  "children": []
+                },
+                {
+                  "id": "2.4",
+                  "lines": {
+                    "start": 197,
+                    "end": 211
+                  },
+                  "children": [
+                    {
+                      "id": "2.4.1",
+                      "lines": {
+                        "start": 199,
+                        "end": 206
+                      },
+                      "children": []
+                    },
+                    {
+                      "id": "2.4.2",
+                      "lines": {
+                        "start": 208,
+                        "end": 209
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "2.5",
+                  "lines": {
+                    "start": 213,
+                    "end": 226
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "2.R1",
+                  "lines": {
+                    "start": 242,
+                    "end": 242
+                  },
+                  "children": []
+                },
+                {
+                  "id": "2.R2",
+                  "lines": {
+                    "start": 243,
+                    "end": 247
+                  },
+                  "children": []
+                },
+                {
+                  "id": "2.R3",
+                  "lines": {
+                    "start": 249,
+                    "end": 249
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 167,
+                  "end": 226
+                }
+              ],
+              "verification": [
+                {
+                  "start": 231,
+                  "end": 235
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 240,
+                  "end": 249
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "Install and smoke-test",
+              "line": 255,
+              "lines": {
+                "start": 255,
+                "end": 333
+              },
+              "steps": [
+                {
+                  "id": "3.1",
+                  "lines": {
+                    "start": 265,
+                    "end": 288
+                  },
+                  "children": []
+                },
+                {
+                  "id": "3.2",
+                  "lines": {
+                    "start": 290,
+                    "end": 300
+                  },
+                  "children": []
+                },
+                {
+                  "id": "3.3",
+                  "lines": {
+                    "start": 302,
+                    "end": 312
+                  },
+                  "children": []
+                },
+                {
+                  "id": "3.4",
+                  "lines": {
+                    "start": 314,
+                    "end": 318
+                  },
+                  "children": []
+                }
+              ],
+              "rollback": [
+                {
+                  "id": "3.R1",
+                  "lines": {
+                    "start": 332,
+                    "end": 332
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 263,
+                  "end": 318
+                }
+              ],
+              "verification": [
+                {
+                  "start": 323,
+                  "end": 325
+                }
+              ],
+              "rollback_lists": [
+                {
+                  "start": 330,
+                  "end": 332
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "kind": "scenario",
+      "component": "scenarios",
+      "lines": {
+        "start": 337,
+        "end": 393
+      },
+      "regions": [
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 337,
+            "end": 367
+          },
+          "body": 340
+        },
+        {
+          "kind": "scenario",
+          "lines": {
+            "start": 372,
+            "end": 393
+          },
+          "body": 372
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Troubleshooting",
+          "id": "troubleshooting",
+          "line": 337
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: A chart push fails with 403 write_package",
+          "id": "scenario-a-chart-push-fails-with-403-write_package",
+          "line": 340
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-3",
+          "line": 348
+        },
+        {
+          "depth": 3,
+          "text": "Scenario: Pods fail to pull the image after install",
+          "id": "scenario-pods-fail-to-pull-the-image-after-install",
+          "line": 372
+        },
+        {
+          "depth": 4,
+          "text": "Steps",
+          "id": "steps-4",
+          "line": 381
+        }
+      ],
+      "facts": {
+        "scenarios": {
+          "scenarios": [
+            {
+              "index": 1,
+              "name": "A chart push fails with 403 write_package",
+              "line": 340,
+              "lines": {
+                "start": 337,
+                "end": 367
+              },
+              "steps": [
+                {
+                  "id": "S1.1",
+                  "lines": {
+                    "start": 350,
+                    "end": 356
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.2",
+                  "lines": {
+                    "start": 358,
+                    "end": 360
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S1.3",
+                  "lines": {
+                    "start": 361,
+                    "end": 366
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 348,
+                  "end": 366
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "name": "Pods fail to pull the image after install",
+              "line": 372,
+              "lines": {
+                "start": 372,
+                "end": 393
+              },
+              "steps": [
+                {
+                  "id": "S2.1",
+                  "lines": {
+                    "start": 383,
+                    "end": 389
+                  },
+                  "children": []
+                },
+                {
+                  "id": "S2.2",
+                  "lines": {
+                    "start": 391,
+                    "end": 392
+                  },
+                  "children": []
+                }
+              ],
+              "step_lists": [
+                {
+                  "start": 381,
+                  "end": 392
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "kind": "escalation",
+      "component": "text",
+      "lines": {
+        "start": 398,
+        "end": 402
+      },
+      "regions": [
+        {
+          "kind": "escalation",
+          "lines": {
+            "start": 398,
+            "end": 402
+          },
+          "body": 398
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Escalation",
+          "id": "escalation",
+          "line": 398
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 407,
+        "end": 414
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 407,
+            "end": 414
+          },
+          "body": 407
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 407
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

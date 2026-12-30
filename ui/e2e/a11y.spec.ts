@@ -1,7 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import { arrived, SHELL_MODES, useShellMode } from "./appearances";
+import { expectNoBlockingViolations, watchFragmentRequests } from "./checks";
 
 /*
  * Full-rule axe in a real browser — including color-contrast, which
@@ -9,21 +9,6 @@ import { arrived, SHELL_MODES, useShellMode } from "./appearances";
  * zero serious/critical violations. Every view runs under every theme
  * and, on a theme with modes, both of them (IMPL-0030 Phase 3).
  */
-
-async function expectNoBlockingViolations(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  const blocking = results.violations.filter(
-    (violation) =>
-      violation.impact === "serious" || violation.impact === "critical",
-  );
-  expect(
-    blocking.map((violation) => ({
-      id: violation.id,
-      impact: violation.impact,
-      nodes: violation.nodes.map((node) => node.html),
-    })),
-  ).toEqual([]);
-}
 
 for (const appearance of SHELL_MODES) {
   test.describe(appearance.label, () => {
@@ -46,6 +31,29 @@ for (const appearance of SHELL_MODES) {
         }),
       ).toBeVisible();
       await expectNoBlockingViolations(page);
+    });
+
+    test("each demo document's view passes full-rule axe", async ({ page }) => {
+      await useShellMode(page, appearance);
+      const fragments = watchFragmentRequests(page);
+      for (const [path, component] of [
+        ["/donaldgifford/docz-site/impl/IMPL-0001", "phases"],
+        ["/donaldgifford/docz-site/runbook/RUNBOOK-0001", "procedures"],
+        ["/donaldgifford/docz-api/design/DESIGN-0001", "questions"],
+        ["/donaldgifford/docz-api/design/DESIGN-0002", "cards"],
+        ["/donaldgifford/docz-api/rfc/RFC-0001", "text"],
+      ] as const) {
+        await page.goto(path);
+        await expect(
+          page
+            .getByTestId("document-view")
+            .locator(`section[data-component="${component}"]`)
+            .first(),
+          path,
+        ).toBeVisible();
+        await expectNoBlockingViolations(page);
+      }
+      expect(fragments).toEqual([]);
     });
 
     test("markdown specimen page passes full-rule axe", async ({ page }) => {
