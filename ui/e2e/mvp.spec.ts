@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+import { forbidFragmentRequests } from "./checks";
+
+// The reader draws documents itself (IMPL-0036 Phase 7).
+forbidFragmentRequests();
+
 /*
  * MVP journeys (IMPL-0001 Phase 4) against the MSW-enabled preview
  * build — the same curated demo-org fixtures the unit tests use.

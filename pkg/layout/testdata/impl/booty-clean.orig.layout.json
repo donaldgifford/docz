@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "Clean Plan",
+    "id": "IMPL-8001",
+    "status": "Draft",
+    "author": "Fixture",
+    "created": "2026-07-05",
+    "summary": {
+      "start": 13,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 11,
+        "end": 13
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 11,
+            "end": 13
+          },
+          "body": 11
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "title": "Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 15,
+        "end": 25
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 15,
+            "end": 25
+          },
+          "body": 17
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Phases",
+          "id": "phases",
+          "line": 15
+        },
+        {
+          "depth": 3,
+          "text": "Phase A: One",
+          "id": "phase-a-one",
+          "line": 17
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 19
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 23
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 1
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "A",
+              "title": "One",
+              "line": 17,
+              "lines": {
+                "start": 15,
+                "end": 25
+              },
+              "done": 0,
+              "total": 1,
+              "tasks": [
+                {
+                  "id": "A.1",
+                  "state": "open",
+                  "lines": {
+                    "start": 21,
+                    "end": 21
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 19,
+                  "end": 21
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 23,
+                  "end": 25
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

@@ -1,5 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { forbidFragmentRequests } from "./checks";
+
+// The reader draws documents itself (IMPL-0036 Phase 7).
+forbidFragmentRequests();
+
 /*
  * docz-flow, docz-stepper, and docz-scorecard in the reader and on the
  * review page (IMPL-0030 Phase 5). The reader's blocks are the markdown
@@ -76,7 +81,7 @@ test("the reader draws each widget and shows an invalid block's errors", async (
   // A document with no widget never loads the chunk.
   await page.goto("/donaldgifford/docz-site/design/DESIGN-0001");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator(".docz-page.js")).toBeVisible();
+  await expect(page.getByTestId("document-view")).toBeVisible();
   expect(chunks).toEqual([]);
 
   await page.goto("/donaldgifford/docz-site/pages/guides/markdown-specimen.md");

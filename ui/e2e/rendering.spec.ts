@@ -6,6 +6,7 @@
 import { expect, test } from "@playwright/test";
 
 import { SHELL_MODES, useShellMode } from "./appearances";
+import { watchFragmentRequests } from "./checks";
 
 /*
  * Rendering-pipeline journeys (IMPL-0002 Phases 2–4) against the MSW
@@ -15,7 +16,10 @@ import { SHELL_MODES, useShellMode } from "./appearances";
  * and two mermaid diagrams whose node labels are hostile <img>
  * payloads, the second of which also tries to disable the protection
  * through its own front matter, so this is also where the REAL mermaid
- * strict-mode render gets its security assertion.
+ * strict-mode render gets its security assertion. It is drawn by the
+ * document view from docz-api's model for it (IMPL-0036 Phase 7), with
+ * the first diagram inside a component's card, and no fragment is asked
+ * for.
  */
 
 /*
@@ -47,6 +51,7 @@ for (const appearance of SHELL_MODES) {
       dialogFired = true;
       void dialog.dismiss();
     });
+    const fragments = watchFragmentRequests(page);
 
     await page.goto("/donaldgifford/docz-site/design/DESIGN-0777");
     await expect(
@@ -55,6 +60,14 @@ for (const appearance of SHELL_MODES) {
         name: "Rendering pipeline e2e fixture",
       }),
     ).toBeVisible();
+
+    // The document view drew it, from the model: three sections, the
+    // middle one a component.
+    const view = page.getByTestId("document-view");
+    await expect(view.locator("section[data-section]")).toHaveCount(3);
+    await expect(
+      view.locator('section[data-component="cards"] [data-card]'),
+    ).toHaveCount(2);
 
     // Admonition with label, no leaked marker.
     await expect(page.locator(".admonition.warning .adm-label")).toHaveText(
@@ -94,6 +107,12 @@ for (const appearance of SHELL_MODES) {
     expect(await page.locator(".doc-prose foreignObject").count()).toBe(0);
     expect(await page.locator(".doc-prose script").count()).toBe(0);
     expect(dialogFired).toBe(false);
+
+    // The first diagram is inside a card, and drew there.
+    await expect(
+      view.locator("[data-card] figure.mermaid-figure svg"),
+    ).toHaveCount(1);
+    expect(fragments).toEqual([]);
   });
 }
 
@@ -107,8 +126,8 @@ test("the diagram chunks stay off diagram-free docs", async ({ page }) => {
 
   await page.goto("/donaldgifford/docz-site/design/DESIGN-0001");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  // The document pane is mounted; mermaid and ELK never loaded.
-  await expect(page.locator(".docz-page.js")).toBeVisible();
+  // The document view is mounted; mermaid and ELK never loaded.
+  await expect(page.getByTestId("document-view")).toBeVisible();
   expect(diagramRequests).toHaveLength(0);
 });
 

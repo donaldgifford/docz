@@ -18,8 +18,8 @@ import (
 
 func TestExternalConsumerReadsTheThemes(t *testing.T) {
 	names := theme.Names()
-	if !slices.Equal(names, []string{"paper", "charcoal", "classic"}) {
-		t.Fatalf("theme.Names() = %v, want [paper charcoal classic]", names)
+	if !slices.Equal(names, []string{"paper", "charcoal", "classic", "docz"}) {
+		t.Fatalf("theme.Names() = %v, want [paper charcoal classic docz]", names)
 	}
 
 	for _, name := range names {

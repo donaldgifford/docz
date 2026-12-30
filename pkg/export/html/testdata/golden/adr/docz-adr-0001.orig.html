@@ -345,8 +345,8 @@ rather than a flat &quot;everything is public.&quot;</li>
 consumer asked for — are resolved by the revised scope rather than accepted:
 those packages stay <code>internal/</code> (INV-0006).</em></p>
 </div>
-</div>
-<h4 id="neutral">Neutral</h4>
+<div class="card neutral" id="neutral">
+<p class="card-label">Neutral</p>
 <ul>
 <li><strong>Dependency graph barely changes.</strong> With viper removed in this release the
 public core depends on <code>yaml.v3</code> + stdlib only; <code>docparse</code>, <code>toc</code>, and the
@@ -357,6 +357,8 @@ machinery.</li>
 existing <code>pr-semver-bump</code> + goreleaser automation, same mechanism as prior tags.</li>
 <li><strong>No CLI behavior change.</strong> This is a relocation + freeze, not a feature change.</li>
 </ul>
+</div>
+</div>
 
 </section>
 <section class="panel" id="p-corner-cases">

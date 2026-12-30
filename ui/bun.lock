@@ -5,7 +5,7 @@
     "": {
       "name": "docz-site",
       "dependencies": {
-        "@donaldgifford/design-system": "0.6.0",
+        "@donaldgifford/design-system": "0.7.0",
         "@fontsource-variable/ibm-plex-sans": "5.3.0",
         "@fontsource-variable/jetbrains-mono": "5.3.0",
         "@fontsource-variable/source-serif-4": "^5.3.0",
@@ -164,7 +164,7 @@
 
     "@csstools/css-tokenizer": ["@csstools/css-tokenizer@4.0.0", "", {}, "sha512-QxULHAm7cNu72w97JUNCBFODFaXpbDg+dP8b/oWFAZ2MTRppA3U00Y2L1HqaS4J6yBqxwa/Y3nMBaxVKbB/NsA=="],
 
-    "@donaldgifford/design-system": ["@donaldgifford/design-system@0.6.0", "https://npm.pkg.github.com/download/@donaldgifford/design-system/0.6.0/165752c251555f012e0b0f7758205c229dbbb5b7", { "dependencies": { "@base-ui/react": "1.9.0", "@fontsource/ibm-plex-sans": "5.3.0", "@fontsource/jetbrains-mono": "5.3.0", "@tabler/icons-react": "3.49.0", "@tanstack/react-table": "9.3.1", "class-variance-authority": "0.7.1", "clsx": "2.1.1", "cmdk": "1.1.1", "recharts": "3.8.0", "sonner": "2.0.8", "tailwind-merge": "3.7.0", "tw-animate-css": "1.4.0", "zod": "4.6.7" }, "peerDependencies": { "react": "^19", "react-dom": "^19", "tailwindcss": "^4" } }, "sha512-VBpvo+l14euzihAn6cLKYktE+fUz9krWQylyJo3iRzF+Vz3wi36pNACSVaS5fSMwqZMJnEMeYA5HEOoewrIEVA=="],
+    "@donaldgifford/design-system": ["@donaldgifford/design-system@0.7.0", "https://npm.pkg.github.com/download/@donaldgifford/design-system/0.7.0/006be759eaa13802c7a18b1a94152b8c5c5e1b0f", { "dependencies": { "@base-ui/react": "1.9.0", "@fontsource/ibm-plex-sans": "5.3.0", "@fontsource/jetbrains-mono": "5.3.0", "@tabler/icons-react": "3.49.0", "@tanstack/react-table": "9.3.1", "class-variance-authority": "0.7.1", "clsx": "2.1.1", "cmdk": "1.1.1", "recharts": "3.8.0", "sonner": "2.0.8", "tailwind-merge": "3.7.0", "tw-animate-css": "1.4.0", "zod": "4.6.7" }, "peerDependencies": { "react": "^19", "react-dom": "^19", "tailwindcss": "^4" } }, "sha512-gQubvlUAyA85dOZNdO28XQAYpOjopXUszorgye2GBI51jF+pfyyDrlHjSxzX0E+if3zj1mJYnDBhAT+0TdKbhA=="],
 
     "@emnapi/core": ["@emnapi/core@1.11.1", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.2", "tslib": "^2.4.0" } }, "sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ=="],
 

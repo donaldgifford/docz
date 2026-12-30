@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "Retire the legacy job runner",
+    "id": "FW-0002",
+    "status": "Deprecated",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 20,
+        "end": 29
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 20,
+            "end": 29
+          },
+          "body": 20
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "title": "Owner",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 30,
+        "end": 42
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 30,
+            "end": 42
+          },
+          "body": 30
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Owner",
+          "id": "owner",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "adoption",
+      "title": "Adoption",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 43,
+        "end": 68
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 43,
+            "end": 68
+          },
+          "body": 43
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Adoption",
+          "id": "adoption",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 70,
+        "end": 74
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 70,
+            "end": 74
+          },
+          "body": 70
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 70
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

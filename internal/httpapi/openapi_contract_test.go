@@ -436,6 +436,12 @@ func contractHandler(authDisabled bool) http.Handler {
 			Status: validText("Draft"), Path: "docs/frameworks/0004-rendered.md",
 			GitSha: "ghi", ContentHash: "hash4", RawMd: fragmentDoc,
 		},
+		// A document with a region of every component, for getDocLayout.
+		store.Document{
+			ID: 103, RepoID: 1, Type: "frameworks", DocID: "FW-0005", Title: "Laid out",
+			Status: validText("Draft"), Path: "docs/frameworks/0005-laid-out.md",
+			GitSha: "jkl", ContentHash: "hash5", RawMd: layoutDoc,
+		},
 	)
 	sessions := fakeSessions{}
 
@@ -622,6 +628,9 @@ func TestOpenAPIContract(t *testing.T) {
 		{name: "getDocNoConfluence", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0002"},
 		{name: "getDocHtml", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0004/html"},
 		{name: "getDocHtmlMissing", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0099/html"},
+		{name: "getDocLayout", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0005/layout"},
+		{name: "getDocLayoutPlain", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0004/layout"},
+		{name: "getDocLayoutMissing", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/types/FW/docs/FW-0099/layout"},
 		{name: "getRepoConfluence", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/platform/confluence"},
 		{name: "getRepoConfluenceNever", method: http.MethodGet, target: "http://localhost/api/v1/repos/acme/bare/confluence"},
 		{name: "searchDocs", method: http.MethodGet, target: "http://localhost/api/v1/search?q=intro"},

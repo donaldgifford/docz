@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "docz-api and docz-site: centralized cross-repo docz registry and viewer",
+    "id": "INV-0005",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-06-23",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 56
+          },
+          "body": 45
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 60,
+        "end": 79
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 60,
+            "end": 79
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 83,
+        "end": 95
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 83,
+            "end": 95
+          },
+          "body": 83
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 99,
+        "end": 116
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 99,
+            "end": 116
+          },
+          "body": 99
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 120,
+        "end": 132
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 120,
+            "end": 132
+          },
+          "body": 120
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 136,
+        "end": 263
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 136,
+            "end": 263
+          },
+          "body": 136
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 136
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1 — docz hands the ingester a manifest, not a haystack",
+          "id": "observation-1--docz-hands-the-ingester-a-manifest-not-a-haystack",
+          "line": 138
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2 — the rfc-api/rfc-site model maps cleanly, minus the hard parsing",
+          "id": "observation-2--the-rfc-apirfc-site-model-maps-cleanly-minus-the-hard-parsing",
+          "line": 156
+        },
+        {
+          "depth": 3,
+          "text": "Observation 3 — proposed architecture",
+          "id": "observation-3--proposed-architecture",
+          "line": 169
+        },
+        {
+          "depth": 3,
+          "text": "Observation 4 — the docz-side enabler: don't re-implement the parser",
+          "id": "observation-4--the-docz-side-enabler-dont-re-implement-the-parser",
+          "line": 208
+        },
+        {
+          "depth": 3,
+          "text": "Observation 5 — the hard part is visibility/auth, and it is not docz-specific",
+          "id": "observation-5--the-hard-part-is-visibilityauth-and-it-is-not-docz-specific",
+          "line": 227
+        },
+        {
+          "depth": 3,
+          "text": "Observation 6 — why docz-site is not \"just MkDocs per repo\"",
+          "id": "observation-6--why-docz-site-is-not-just-mkdocs-per-repo",
+          "line": 257
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1 — docz hands the ingester a manifest, not a haystack",
+              "line": 138,
+              "lines": {
+                "start": 138,
+                "end": 155
+              }
+            },
+            {
+              "title": "Observation 2 — the rfc-api/rfc-site model maps cleanly, minus the hard parsing",
+              "line": 156,
+              "lines": {
+                "start": 156,
+                "end": 168
+              }
+            },
+            {
+              "title": "Observation 3 — proposed architecture",
+              "line": 169,
+              "lines": {
+                "start": 169,
+                "end": 207
+              }
+            },
+            {
+              "title": "Observation 4 — the docz-side enabler: don't re-implement the parser",
+              "line": 208,
+              "lines": {
+                "start": 208,
+                "end": 226
+              }
+            },
+            {
+              "title": "Observation 5 — the hard part is visibility/auth, and it is not docz-specific",
+              "line": 227,
+              "lines": {
+                "start": 227,
+                "end": 256
+              }
+            },
+            {
+              "title": "Observation 6 — why docz-site is not \"just MkDocs per repo\"",
+              "line": 257,
+              "lines": {
+                "start": 257,
+                "end": 263
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "text",
+      "lines": {
+        "start": 267,
+        "end": 279
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 267,
+            "end": 279
+          },
+          "body": 267
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 267
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 283,
+        "end": 300
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 283,
+            "end": 300
+          },
+          "body": 283
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 283
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 304,
+        "end": 376
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 304,
+            "end": 376
+          },
+          "body": 304
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 304
+        },
+        {
+          "depth": 3,
+          "text": "1. How does docz-api fetch repo content?",
+          "id": "1-how-does-docz-api-fetch-repo-content",
+          "line": 312
+        },
+        {
+          "depth": 3,
+          "text": "2. Where is markdown rendered to HTML?",
+          "id": "2-where-is-markdown-rendered-to-html",
+          "line": 320
+        },
+        {
+          "depth": 3,
+          "text": "3. Which renderer?",
+          "id": "3-which-renderer",
+          "line": 328
+        },
+        {
+          "depth": 3,
+          "text": "4. What does \"version\" mean for a doc?",
+          "id": "4-what-does-version-mean-for-a-doc",
+          "line": 336
+        },
+        {
+          "depth": 3,
+          "text": "5. Which branch(es) are ingested?",
+          "id": "5-which-branches-are-ingested",
+          "line": 344
+        },
+        {
+          "depth": 3,
+          "text": "6. What is the visibility / access model?",
+          "id": "6-what-is-the-visibility--access-model",
+          "line": 351
+        },
+        {
+          "depth": 3,
+          "text": "7. How does the API obtain the doc list without re-implementing docz?",
+          "id": "7-how-does-the-api-obtain-the-doc-list-without-re-implementing-docz",
+          "line": 361
+        },
+        {
+          "depth": 3,
+          "text": "8. Scope of the first deliverable?",
+          "id": "8-scope-of-the-first-deliverable",
+          "line": 370
+        }
+      ],
+      "count": {
+        "done": 0,
+        "total": 8
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "How does docz-api fetch repo content?",
+              "line": 312,
+              "lines": {
+                "start": 312,
+                "end": 319
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 314,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 316,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 317,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 318,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 2,
+              "title": "Where is markdown rendered to HTML?",
+              "line": 320,
+              "lines": {
+                "start": 320,
+                "end": 327
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 322,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 324,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 325,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 326,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 3,
+              "title": "Which renderer?",
+              "line": 328,
+              "lines": {
+                "start": 328,
+                "end": 335
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 330,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 332,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 333,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 334,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 4,
+              "title": "What does \"version\" mean for a doc?",
+              "line": 336,
+              "lines": {
+                "start": 336,
+                "end": 343
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 338,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 340,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 341,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 342,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 5,
+              "title": "Which branch(es) are ingested?",
+              "line": 344,
+              "lines": {
+                "start": 344,
+                "end": 350
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 346,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 347,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 348,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 349,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 6,
+              "title": "What is the visibility / access model?",
+              "line": 351,
+              "lines": {
+                "start": 351,
+                "end": 360
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 353,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 356,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 358,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 359,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 7,
+              "title": "How does the API obtain the doc list without re-implementing docz?",
+              "line": 361,
+              "lines": {
+                "start": 361,
+                "end": 369
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 363,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 365,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 367,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 368,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            },
+            {
+              "number": 8,
+              "title": "Scope of the first deliverable?",
+              "line": 370,
+              "lines": {
+                "start": 370,
+                "end": 376
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 372,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 374,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 375,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 376,
+                  "recommended": false
+                }
+              ],
+              "resolutions": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 380,
+        "end": 394
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 380,
+            "end": 394
+          },
+          "body": 380
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 380
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 398,
+        "end": 409
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 398,
+            "end": 409
+          },
+          "body": 398
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 398
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

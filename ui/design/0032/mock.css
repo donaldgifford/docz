@@ -1,0 +1,124 @@
+/*
+ * The mockup's stylesheet: the site's own, plus this directory as a
+ * Tailwind source, plus the few rules a component inside prose needs.
+ * In the real thing those rules belong to pkg/theme/components.css.
+ */
+@import "../../src/theme/tokens.css";
+/* The parts the mockup uses that the site does not import yet. */
+@import "@donaldgifford/design-system/parts/blocks/progress-bar.css";
+@import "@donaldgifford/design-system/parts/components/alert.css";
+@import "@donaldgifford/design-system/parts/components/checkbox.css";
+@source "./";
+
+/* A component is set in the chrome's face, not the article's. */
+.doc-prose .doc-parts {
+  margin: 0 0 1.65rem;
+  font-family: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.doc-prose .doc-parts :is(p, ul, ol, li, h3) {
+  max-width: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.doc-prose .doc-parts h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.doc-prose .doc-parts .phase-md ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.doc-prose .doc-parts .phase-md li + li {
+  margin-top: 0.3rem;
+}
+.doc-prose .doc-parts .phase-md p + p {
+  margin-top: 0.5rem;
+}
+.doc-prose .doc-parts code {
+  font-size: 0.8125rem;
+}
+.doc-prose .doc-parts div {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/*
+ * The `docz` theme of DESIGN-0032 §5, live: every one of pkg/theme's 58
+ * names takes the design system's value by src/theme/charcoal.ts's table
+ * (a name docz owns inherits it from docz-tokens.css at :root), in light
+ * and dark alike. The real theme is generated into pkg/theme; here the
+ * same table is applied over whatever theme the surface carries, so the
+ * document and the shell are one look. The surface loses its side
+ * padding with its panel, so the text lines up with the header.
+ */
+.docz-page.docz-page[data-theme] {
+  --color-bg-base: var(--background);
+  --color-bg-raised: var(--card);
+  --color-bg-elevated: var(--secondary);
+  --color-bg-hover: inherit;
+  --color-bg-active: var(--surface-pressed);
+  --color-border-hairline: inherit;
+  --color-border-default: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg-primary: var(--foreground);
+  --color-fg-secondary: inherit;
+  --color-fg-tertiary: inherit;
+  --color-fg-muted: var(--muted-foreground);
+  --color-fg-prose: inherit;
+  --color-accent: var(--primary);
+  --color-accent-dim: inherit;
+  --color-accent-bg: color-mix(in oklch, var(--color-accent) 10%, transparent);
+  --color-accent-border: color-mix(in oklch, var(--color-accent) 30%, transparent);
+  --color-on-accent: var(--color-bg-base);
+  --color-ok: var(--success);
+  --color-link: var(--color-accent);
+  --color-warn: var(--warning);
+  --color-bad: var(--destructive);
+  --color-st-draft: var(--color-warn);
+  --color-st-proposed: var(--info);
+  --color-st-active: var(--color-ok);
+  --color-st-accepted: var(--color-ok);
+  --color-st-adopted: var(--color-ok);
+  --color-st-rejected: var(--color-bad);
+  --color-st-superseded: inherit;
+  --color-st-deprecated: var(--color-fg-muted);
+  --color-adm-note-bg: inherit;
+  --color-adm-tip-bg: inherit;
+  --color-adm-important-bg: inherit;
+  --color-adm-warning-bg: inherit;
+  --color-adm-caution-bg: inherit;
+  --color-t-rfc: inherit;
+  --color-t-adr: inherit;
+  --color-t-design: inherit;
+  --color-t-impl: inherit;
+  --color-t-investigation: inherit;
+  --color-t-mandate: inherit;
+  --color-t-guide: inherit;
+  --color-t-principle: inherit;
+  --color-t-policy: inherit;
+  --color-t-framework: inherit;
+  --color-t-working: inherit;
+  --color-t-runbook: inherit;
+  --color-t-docs: inherit;
+  --color-hash-0: var(--category-1);
+  --color-hash-1: var(--category-2);
+  --color-hash-2: var(--category-3);
+  --color-hash-3: var(--category-4);
+  --color-hash-4: var(--category-5);
+  --color-hash-5: var(--category-6);
+  --color-hash-6: var(--category-7);
+  --color-hash-7: var(--category-8);
+  --color-code-bg: inherit;
+  --color-code-fg: var(--color-fg-primary);
+  --radius-card: var(--radius);
+  --radius-control: var(--radius);
+  padding-right: 0;
+  padding-left: 0;
+  background: transparent;
+}

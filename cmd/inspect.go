@@ -16,6 +16,7 @@ import (
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v2/pkg/layout"
 )
 
 // openQuestionsKind is the region kind whose body inspect reads questions
@@ -47,6 +48,9 @@ type inspectOutput struct {
 	OpenQuestions []inspectQuestion   `json:"open_questions"`
 	Tasks         []inspectTask       `json:"tasks"`
 	Content       string              `json:"content"`
+	// Layout is the document's layout model (DESIGN-0032 §2), nil for a
+	// document pkg/layout cannot lay out: one with no frontmatter.
+	Layout *layout.Layout `json:"layout,omitempty"`
 }
 
 // inspectFrontmatter is the parsed frontmatter, null when there is none.
@@ -155,7 +159,7 @@ func (r *Runner) inspect(ctx context.Context, format, arg string) error {
 		return err
 	}
 
-	out, err := buildInspect(ctx, rp, &report)
+	out, err := buildInspect(ctx, rp, &report, r.siteName(ctx))
 	if err != nil {
 		return err
 	}
@@ -230,8 +234,9 @@ func documentLookupError(arg string, err error) error {
 }
 
 // buildInspect composes the output from the readers in pkg/doczcore over the
-// report's bytes. Nothing here reads the file again.
-func buildInspect(ctx context.Context, rp *repo.Repo, report *repo.DocumentReport) (*inspectOutput, error) {
+// report's bytes. Nothing here reads the file again. site is the eyebrow's
+// first part in the layout, as `docz export html` names it.
+func buildInspect(ctx context.Context, rp *repo.Repo, report *repo.DocumentReport, site string) (*inspectOutput, error) {
 	content := report.Content
 
 	tmpl, _, err := rp.Template(ctx, report.Type)
@@ -239,7 +244,8 @@ func buildInspect(ctx context.Context, rp *repo.Repo, report *repo.DocumentRepor
 		return nil, fmt.Errorf("resolving the %s template: %w", report.Type, err)
 	}
 
-	regions, inferred := kinds.ResolveRegions(content, kinds.SpecFromTemplate([]byte(tmpl)))
+	spec := kinds.SpecFromTemplate([]byte(tmpl))
+	regions, inferred := kinds.ResolveRegions(content, spec)
 
 	out := &inspectOutput{
 		SchemaVersion: clischema.SchemaVersionInspect,
@@ -264,6 +270,13 @@ func buildInspect(ctx context.Context, rp *repo.Repo, report *repo.DocumentRepor
 			ID: fm.ID, Title: fm.Title, Status: string(fm.Status),
 			Author: fm.Author, Created: fm.Created, Schema: fm.Schema,
 		}
+	}
+
+	// The layout is what docz-api's layout route serves for the document.
+	// inspect reads a document whatever state it is in, so one the layout
+	// refuses goes without.
+	if l, err := layout.Build(content, layout.Options{Spec: spec, Type: report.Type, Site: site}); err == nil {
+		out.Layout = &l
 	}
 
 	for _, rg := range regions {

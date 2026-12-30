@@ -5,9 +5,142 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Documentation
+
+- *(inv)* INV-0042, docz validate as a lint
+
+## [2.10.0] - 2026-12-29
+
+### Features
+
+- *(api)* Add the document layout's schema
+- *(api)* Embed the layout schema and hold it closed
+- *(layout)* Add pkg/layout with Build and the model's types
+- *(layout)* Cut a document into spans as the exporter does
+- *(layout)* Add the kind-to-component table
+- *(layout)* Group spans into sections, one per H2
+- *(layout)* Give sections and headings their ids
+- *(layout)* Add the header, with the lead paragraph's lines
+- *(layout)* Define a facts type per component and close the schema
+- *(layout)* Read an IMPL's phases into the phases facts
+- *(layout)* Read open questions into the questions facts
+- *(layout)* Read the runbook, ADR, and investigation facts
+- *(layout)* Read the line-range facts of the remaining components
+- *(layout)* Leave a section with no facts as text
+- *(layout)* Give a section its count for the rail
+- *(api)* Specify getDocLayout in OpenAPI 1.10.0
+- *(api)* Serve a document's layout model
+- *(cli)* Carry the layout model in docz inspect
+- *(theme)* Generate the docz theme from the design system
+- *(site)* Draw every document surface in the docz theme
+- *(site)* Return a rendered document's top-level blocks with their lines
+- *(site)* Draw a document's sections from its layout model
+- *(site)* Take heading ids from the layout model by line
+- *(site)* Read a document through its layout model
+- *(site)* Draw one header from the layout model
+- *(site)* Move the reader's metadata into a closed Details disclosure
+- *(site)* Keep the model's rail as a disclosure below 1181px
+- *(site)* Fall back to the flat render without a word
+- *(site)* Send an old ?tab= link to its section
+- *(site)* Draw an IMPL's phases as cards
+- *(site)* Draw open questions as disclosures
+- *(site)* Draw scope and goals as paired cards
+- *(site)* Draw an ADR's decision, consequences, and alternatives
+- *(site)* Draw an RFC's risks and success criteria
+- *(site)* Draw an investigation's findings and verdict
+- *(site)* Draw a runbook's procedures and scenarios
+- *(site)* Draw a runbook's prerequisites and last run
+
+### Bug Fixes
+
+- *(layout)* Drop a region that overlaps the one before it
+- *(api)* Give the layout's schema_version a type
+- *(layout)* Keep a section's last inferred child region
+- *(layout)* Read no decision from a region that opens with a heading
+- *(html)* Write a phase's tasks once, in the list that holds them
+- *(site)* Cut the ToC block only between markers on lines of their own
+
+### Refactor
+
+- *(html)* Build the page's tabs from the layout model
+- *(html)* Lay sections out from the layout model's facts
+- *(html)* Delete what moved to the layout model
+- *(site)* Delete the document pane
+
+### Documentation
+
+- Amend DESIGN-0032 for what IMPL-0036's questions decided
+- *(pkg)* Describe pkg/layout, and fix two lint findings
+- *(pkg)* Describe the layout model's facts
+- *(impl)* Check that the exporter's signatures are unchanged
+- *(impl)* Check the exporter's goldens, hashes, fuzz, and safety tests
+- *(impl)* Check that the fragment fixtures the UI embeds do not move
+- *(pkg)* Record that the layout lives in pkg/layout
+- *(impl)* Check the MCP server gains nothing from the layout model
+- Record the layout model's two outlets
+- *(impl)* Close IMPL-0036 phase 4, the compose comparison deferred
+- *(impl)* Defer the design-system bump to its own pull request
+- *(impl)* Check the document view stays behind the route's lazy boundary
+- Record the reader's document view and the docz theme
+- *(impl)* Check the components' parts are in tokens.css
+- Record the components, the parity test, and its path filter
+- Replace the document pane's notes with the document view's
+- *(impl)* Withdraw IMPL-0031
+- *(impl)* Revise IMPL-0037 for what IMPL-0036 taught
+- *(impl)* Defer IMPL-0036's release tasks to the maintainer
+- *(impl)* Check IMPL-0036's testing plan
+
+### Styling
+
+- *(review)* Format the review fixture script
+
+### Testing
+
+- *(layout)* Hold pkg/layout to importing no renderer
+- *(layout)* Add a golden layout for every corpus document
+- *(api)* Validate every golden layout against the schema
+- *(layout)* Add FuzzBuild, and clamp an empty region's span
+- *(consumer)* Build a layout from outside the module
+- *(layout)* Hold the type packages to one lazy read by region kind
+- *(layout)* Hold every line in a section's facts inside the section
+- *(layout)* Hold each component to a small document written for it
+- *(html)* Benchmark Render before and after the move to the model
+- *(api)* Hold getDocLayout to the OpenAPI contract
+- *(api)* Cover the layout handler
+- *(cli)* Regenerate the inspect contract fixtures with the layout
+- *(review)* Accept a docz inspect with and without a layout
+- *(review)* Wait for the document before selecting in it
+- *(site)* Serve the demo documents' layout models from MSW
+- *(site)* Hold the view's fallback to text
+- *(site)* Wait for the rail's disclosure to open before following a link
+- *(site)* Hold the rail for a document of each type
+- *(site)* Hold every component to the nodes the pipeline rendered
+- *(site)* Hold the rail to no count
+- *(site)* Draw a diagram and a widget inside a component
+- *(site)* Draw every component for a corpus document that has it
+- *(site)* Hold the view and the Go page to one outline
+- *(site)* Move the XSS gate to the document view
+- Delete the fragment fixtures and their generators
+- *(site)* Hold HTML sinks to MermaidBlock
+- *(site)* Sweep the document view's components with axe
+- *(site)* Cover the reader's components in a browser
+- *(site)* Run the a11y and rendering specs on the document view
+- *(site)* Hold every reader e2e spec to no fragment request
+
 ### Miscellaneous Tasks
 
-- *(publish)* Fail when a chart push fails
+- *(chart)* Bump charts/docz to 1.8.0 for 2.10.0
+
+## [2.9.2] - 2026-12-29
+
+### Documentation
+
+- Add DESIGN-0032 and its two implementation plans
+- *(ui)* Add the DESIGN-0032 mockup
+
+### Miscellaneous Tasks
+
+- *(ui)* Bump the design system to 0.7.0
 
 ## [2.9.1] - 2026-12-28
 

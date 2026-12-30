@@ -29,11 +29,14 @@ var (
 
 	//go:embed tokens/charcoal.css
 	charcoalTokens string
+
+	//go:embed tokens/docz.css
+	doczTokens string
 )
 
 // names is the one list of themes, in the order Names reports them; the
 // first is the default.
-var names = []string{"paper", "charcoal", "classic"}
+var names = []string{"paper", "charcoal", "classic", "docz"}
 
 // tokens maps each theme to its token file. theme_test.go holds its keys
 // equal to names.
@@ -41,6 +44,7 @@ var tokens = map[string]string{
 	"paper":    paperTokens,
 	"charcoal": charcoalTokens,
 	"classic":  classicTokens,
+	"docz":     doczTokens,
 }
 
 // sheets is each theme's full stylesheet, built once.
@@ -56,7 +60,7 @@ func buildSheets() map[string]string {
 }
 
 // Names lists the themes in a stable order: "paper", the default, first,
-// then the rest by name ("charcoal", "classic"), the order docz-site's
+// then the rest by name ("charcoal", "classic", "docz"), the order docz-site's
 // generated theme list uses. The slice is the caller's to keep.
 func Names() []string {
 	return slices.Clone(names)

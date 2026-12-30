@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "Why the nightly rebuild flakes",
+    "id": "INV-0002",
+    "status": "Concluded",
+    "author": "Parity Fixture",
+    "created": "2026-03-04",
+    "summary": {
+      "start": 31,
+      "end": 35
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 29,
+        "end": 35
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 29,
+            "end": 35
+          },
+          "body": 29
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 39,
+        "end": 45
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 39,
+            "end": 45
+          },
+          "body": 39
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 49,
+        "end": 56
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 49,
+            "end": 56
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 60,
+        "end": 69
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 60,
+            "end": 69
+          },
+          "body": 60
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 73,
+        "end": 80
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 73,
+            "end": 80
+          },
+          "body": 73
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 84,
+        "end": 119
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 84,
+            "end": 119
+          },
+          "body": 84
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 84
+        },
+        {
+          "depth": 3,
+          "text": "Cache directory is shared across jobs",
+          "id": "cache-directory-is-shared-across-jobs",
+          "line": 89
+        },
+        {
+          "depth": 3,
+          "text": "Failure signature matches a truncated manifest read",
+          "id": "failure-signature-matches-a-truncated-manifest-read",
+          "line": 96
+        },
+        {
+          "depth": 3,
+          "text": "Overlap window correlates with failure nights",
+          "id": "overlap-window-correlates-with-failure-nights",
+          "line": 109
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Cache directory is shared across jobs",
+              "line": 89,
+              "lines": {
+                "start": 89,
+                "end": 95
+              }
+            },
+            {
+              "title": "Failure signature matches a truncated manifest read",
+              "line": 96,
+              "lines": {
+                "start": 96,
+                "end": 108
+              }
+            },
+            {
+              "title": "Overlap window correlates with failure nights",
+              "line": 109,
+              "lines": {
+                "start": 109,
+                "end": 119
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 123,
+        "end": 128
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 123,
+            "end": 128
+          },
+          "body": 123
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 123
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 125,
+          "verdict": "unknown"
+        }
+      }
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 132,
+        "end": 138
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 132,
+            "end": 138
+          },
+          "body": 132
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 142,
+        "end": 146
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 142,
+            "end": 146
+          },
+          "body": 142
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 142
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

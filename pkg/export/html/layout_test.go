@@ -105,13 +105,13 @@ func TestLayoutCoversEveryKind(t *testing.T) {
 	}
 
 	for _, k := range kinds {
-		if _, ok := layout[k]; !ok && !placedByParent[k] {
+		if _, ok := tabLabels[k]; !ok && !placedByParent[k] {
 			t.Errorf("kind %q has no layout row and is not placed by a parent", k)
 		}
 	}
 
 	for k := range placedByParent {
-		if _, ok := layout[k]; ok {
+		if _, ok := tabLabels[k]; ok {
 			t.Errorf("kind %q has a row and is also listed as placed by a parent", k)
 		}
 	}
@@ -135,7 +135,7 @@ func TestLayoutTabsPerType(t *testing.T) {
 			t.Parallel()
 
 			spec := specs[typ]()
-			d := prepare(blankFrontmatter(renderedTemplate(t, typ)), &RenderOptions{Spec: spec})
+			d := mustPrepare(t, renderedTemplate(t, typ), &RenderOptions{Spec: spec})
 
 			got := make([]string, 0, len(d.tabs))
 			for _, tb := range d.tabs {

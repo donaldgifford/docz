@@ -1,0 +1,968 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Implementation plan",
+    "title": "docz CLI Implementation",
+    "id": "IMPL-0001",
+    "status": "Completed",
+    "author": "Donald Gifford",
+    "created": "2026-02-22",
+    "summary": {
+      "start": 11,
+      "end": 13
+    }
+  },
+  "sections": [
+    {
+      "id": "objective",
+      "title": "Objective",
+      "kind": "objective",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 54
+      },
+      "regions": [
+        {
+          "kind": "objective",
+          "lines": {
+            "start": 1,
+            "end": 54
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Objective",
+          "id": "objective",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "kind": "scope",
+      "component": "scope",
+      "lines": {
+        "start": 58,
+        "end": 83
+      },
+      "regions": [
+        {
+          "kind": "scope",
+          "lines": {
+            "start": 58,
+            "end": 83
+          },
+          "body": 58
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Scope",
+          "id": "scope",
+          "line": 58
+        },
+        {
+          "depth": 3,
+          "text": "In Scope",
+          "id": "in-scope",
+          "line": 61
+        },
+        {
+          "depth": 3,
+          "text": "Out of Scope",
+          "id": "out-of-scope",
+          "line": 75
+        }
+      ],
+      "facts": {
+        "scope": {
+          "cards": [
+            {
+              "kind": "in-scope",
+              "variant": "ok",
+              "label": "In scope",
+              "lines": {
+                "start": 61,
+                "end": 71
+              },
+              "heading": 61
+            },
+            {
+              "kind": "out-of-scope",
+              "variant": "bad",
+              "label": "Out of scope",
+              "lines": {
+                "start": 75,
+                "end": 82
+              },
+              "heading": 75
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "implementation-phases",
+      "title": "Implementation Phases",
+      "kind": "phase",
+      "component": "phases",
+      "lines": {
+        "start": 86,
+        "end": 387
+      },
+      "regions": [
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 86,
+            "end": 155
+          },
+          "body": 94
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 161,
+            "end": 222
+          },
+          "body": 161
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 228,
+            "end": 279
+          },
+          "body": 228
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 285,
+            "end": 336
+          },
+          "body": 285
+        },
+        {
+          "kind": "phase",
+          "lines": {
+            "start": 342,
+            "end": 387
+          },
+          "body": 342
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Implementation Phases",
+          "id": "implementation-phases",
+          "line": 86
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1: Project Foundation",
+          "id": "phase-1-project-foundation",
+          "line": 94
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks",
+          "line": 101
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 146
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2: Core Commands -- init, create, version",
+          "id": "phase-2-core-commands----init-create-version",
+          "line": 161
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-1",
+          "line": 167
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-1",
+          "line": 210
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3: Index Generation -- update",
+          "id": "phase-3-index-generation----update",
+          "line": 228
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-2",
+          "line": 234
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-2",
+          "line": 268
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4: Listing and Template Management -- list, template",
+          "id": "phase-4-listing-and-template-management----list-template",
+          "line": 285
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-3",
+          "line": 291
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-3",
+          "line": 325
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5: Polish, Error Handling, and CI Readiness",
+          "id": "phase-5-polish-error-handling-and-ci-readiness",
+          "line": 342
+        },
+        {
+          "depth": 4,
+          "text": "Tasks",
+          "id": "tasks-4",
+          "line": 348
+        },
+        {
+          "depth": 4,
+          "text": "Success Criteria",
+          "id": "success-criteria-4",
+          "line": 378
+        }
+      ],
+      "count": {
+        "done": 50,
+        "total": 50
+      },
+      "facts": {
+        "phases": {
+          "phases": [
+            {
+              "token": "1",
+              "title": "Project Foundation",
+              "line": 94,
+              "lines": {
+                "start": 86,
+                "end": 155
+              },
+              "done": 13,
+              "total": 13,
+              "tasks": [
+                {
+                  "id": "1.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 103,
+                    "end": 104
+                  }
+                },
+                {
+                  "id": "1.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 105,
+                    "end": 107
+                  }
+                },
+                {
+                  "id": "1.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 108,
+                    "end": 110
+                  }
+                },
+                {
+                  "id": "1.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 111,
+                    "end": 113
+                  }
+                },
+                {
+                  "id": "1.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 114,
+                    "end": 116
+                  }
+                },
+                {
+                  "id": "1.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 117,
+                    "end": 119
+                  }
+                },
+                {
+                  "id": "1.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 120,
+                    "end": 121
+                  }
+                },
+                {
+                  "id": "1.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 122,
+                    "end": 124
+                  }
+                },
+                {
+                  "id": "1.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 125,
+                    "end": 132
+                  }
+                },
+                {
+                  "id": "1.10",
+                  "state": "done",
+                  "lines": {
+                    "start": 133,
+                    "end": 135
+                  }
+                },
+                {
+                  "id": "1.11",
+                  "state": "done",
+                  "lines": {
+                    "start": 136,
+                    "end": 137
+                  }
+                },
+                {
+                  "id": "1.12",
+                  "state": "done",
+                  "lines": {
+                    "start": 138,
+                    "end": 140
+                  }
+                },
+                {
+                  "id": "1.13",
+                  "state": "done",
+                  "lines": {
+                    "start": 141,
+                    "end": 142
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 101,
+                  "end": 142
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 146,
+                  "end": 154
+                }
+              ]
+            },
+            {
+              "token": "2",
+              "title": "Core Commands -- init, create, version",
+              "line": 161,
+              "lines": {
+                "start": 161,
+                "end": 222
+              },
+              "done": 10,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "2.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 169,
+                    "end": 172
+                  }
+                },
+                {
+                  "id": "2.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 173,
+                    "end": 176
+                  }
+                },
+                {
+                  "id": "2.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 177,
+                    "end": 181
+                  }
+                },
+                {
+                  "id": "2.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 182,
+                    "end": 187
+                  }
+                },
+                {
+                  "id": "2.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 188,
+                    "end": 191
+                  }
+                },
+                {
+                  "id": "2.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 192,
+                    "end": 196
+                  }
+                },
+                {
+                  "id": "2.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 197,
+                    "end": 199
+                  }
+                },
+                {
+                  "id": "2.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 200,
+                    "end": 201
+                  }
+                },
+                {
+                  "id": "2.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 202,
+                    "end": 204
+                  }
+                },
+                {
+                  "id": "2.10",
+                  "state": "done",
+                  "lines": {
+                    "start": 205,
+                    "end": 206
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 167,
+                  "end": 206
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 210,
+                  "end": 221
+                }
+              ]
+            },
+            {
+              "token": "3",
+              "title": "Index Generation -- update",
+              "line": 228,
+              "lines": {
+                "start": 228,
+                "end": 279
+              },
+              "done": 6,
+              "total": 6,
+              "tasks": [
+                {
+                  "id": "3.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 236,
+                    "end": 236
+                  }
+                },
+                {
+                  "id": "3.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 250,
+                    "end": 253
+                  }
+                },
+                {
+                  "id": "3.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 254,
+                    "end": 255
+                  }
+                },
+                {
+                  "id": "3.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 256,
+                    "end": 259
+                  }
+                },
+                {
+                  "id": "3.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 260,
+                    "end": 262
+                  }
+                },
+                {
+                  "id": "3.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 263,
+                    "end": 264
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 234,
+                  "end": 264
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 268,
+                  "end": 278
+                }
+              ]
+            },
+            {
+              "token": "4",
+              "title": "Listing and Template Management -- list, template",
+              "line": 285,
+              "lines": {
+                "start": 285,
+                "end": 336
+              },
+              "done": 10,
+              "total": 10,
+              "tasks": [
+                {
+                  "id": "4.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 293,
+                    "end": 298
+                  }
+                },
+                {
+                  "id": "4.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 299,
+                    "end": 299
+                  }
+                },
+                {
+                  "id": "4.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 300,
+                    "end": 300
+                  }
+                },
+                {
+                  "id": "4.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 301,
+                    "end": 301
+                  }
+                },
+                {
+                  "id": "4.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 302,
+                    "end": 302
+                  }
+                },
+                {
+                  "id": "4.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 310,
+                    "end": 311
+                  }
+                },
+                {
+                  "id": "4.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 312,
+                    "end": 313
+                  }
+                },
+                {
+                  "id": "4.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 314,
+                    "end": 316
+                  }
+                },
+                {
+                  "id": "4.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 317,
+                    "end": 319
+                  }
+                },
+                {
+                  "id": "4.10",
+                  "state": "done",
+                  "lines": {
+                    "start": 320,
+                    "end": 321
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 291,
+                  "end": 321
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 325,
+                  "end": 335
+                }
+              ]
+            },
+            {
+              "token": "5",
+              "title": "Polish, Error Handling, and CI Readiness",
+              "line": 342,
+              "lines": {
+                "start": 342,
+                "end": 387
+              },
+              "done": 11,
+              "total": 11,
+              "tasks": [
+                {
+                  "id": "5.1",
+                  "state": "done",
+                  "lines": {
+                    "start": 350,
+                    "end": 351
+                  }
+                },
+                {
+                  "id": "5.2",
+                  "state": "done",
+                  "lines": {
+                    "start": 352,
+                    "end": 354
+                  }
+                },
+                {
+                  "id": "5.3",
+                  "state": "done",
+                  "lines": {
+                    "start": 355,
+                    "end": 356
+                  }
+                },
+                {
+                  "id": "5.4",
+                  "state": "done",
+                  "lines": {
+                    "start": 357,
+                    "end": 358
+                  }
+                },
+                {
+                  "id": "5.5",
+                  "state": "done",
+                  "lines": {
+                    "start": 359,
+                    "end": 361
+                  }
+                },
+                {
+                  "id": "5.6",
+                  "state": "done",
+                  "lines": {
+                    "start": 362,
+                    "end": 366
+                  }
+                },
+                {
+                  "id": "5.7",
+                  "state": "done",
+                  "lines": {
+                    "start": 367,
+                    "end": 368
+                  }
+                },
+                {
+                  "id": "5.8",
+                  "state": "done",
+                  "lines": {
+                    "start": 369,
+                    "end": 370
+                  }
+                },
+                {
+                  "id": "5.9",
+                  "state": "done",
+                  "lines": {
+                    "start": 371,
+                    "end": 372
+                  }
+                },
+                {
+                  "id": "5.10",
+                  "state": "done",
+                  "lines": {
+                    "start": 373,
+                    "end": 373
+                  }
+                },
+                {
+                  "id": "5.11",
+                  "state": "done",
+                  "lines": {
+                    "start": 374,
+                    "end": 374
+                  }
+                }
+              ],
+              "task_lists": [
+                {
+                  "start": 348,
+                  "end": 374
+                }
+              ],
+              "criteria": [
+                {
+                  "start": 378,
+                  "end": 386
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "file-changes",
+      "title": "File Changes",
+      "kind": "file-changes",
+      "component": "text",
+      "lines": {
+        "start": 393,
+        "end": 454
+      },
+      "regions": [
+        {
+          "kind": "file-changes",
+          "lines": {
+            "start": 393,
+            "end": 454
+          },
+          "body": 393
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "File Changes",
+          "id": "file-changes",
+          "line": 393
+        },
+        {
+          "depth": 3,
+          "text": "Phase 1",
+          "id": "phase-1",
+          "line": 397
+        },
+        {
+          "depth": 3,
+          "text": "Phase 2",
+          "id": "phase-2",
+          "line": 418
+        },
+        {
+          "depth": 3,
+          "text": "Phase 3",
+          "id": "phase-3",
+          "line": 432
+        },
+        {
+          "depth": 3,
+          "text": "Phase 4",
+          "id": "phase-4",
+          "line": 441
+        },
+        {
+          "depth": 3,
+          "text": "Phase 5",
+          "id": "phase-5",
+          "line": 449
+        }
+      ]
+    },
+    {
+      "id": "testing-plan",
+      "title": "Testing Plan",
+      "kind": "testing",
+      "component": "text",
+      "lines": {
+        "start": 458,
+        "end": 472
+      },
+      "regions": [
+        {
+          "kind": "testing",
+          "lines": {
+            "start": 458,
+            "end": 472
+          },
+          "body": 458
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing Plan",
+          "id": "testing-plan",
+          "line": 458
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "kind": "dependencies",
+      "component": "text",
+      "lines": {
+        "start": 476,
+        "end": 481
+      },
+      "regions": [
+        {
+          "kind": "dependencies",
+          "lines": {
+            "start": 476,
+            "end": 481
+          },
+          "body": 476
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Dependencies",
+          "id": "dependencies",
+          "line": 476
+        }
+      ]
+    },
+    {
+      "id": "resolved-decisions",
+      "title": "Resolved Decisions",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 484,
+        "end": 520
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 484,
+            "end": 520
+          },
+          "body": 484
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Resolved Decisions",
+          "id": "resolved-decisions",
+          "line": 484
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 522,
+        "end": 525
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 522,
+            "end": 525
+          },
+          "body": 522
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 522
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

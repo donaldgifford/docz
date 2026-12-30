@@ -24,7 +24,7 @@ version + document consumption). `api/README.md` is the consumer-facing guide.
   receiver. Operational routes (`/openapi.yaml`, `/healthz`, `/readyz`,
   `/metrics`) stay **out** (OQ-6a).
 - **Contract test** `internal/httpapi/openapi_contract_test.go` (`kin-openapi
-  v0.135.0`, a **direct test-path dep**) — the **sole** wire-contract gate (the
+  v0.152.0`, a **direct test-path dep**) — the **sole** wire-contract gate (the
   byte-frozen golden fixtures were retired at parity in Phase 2):
   `loadContractSpec` (`LoadFromData(api.Spec)` → `doc.Validate` →
   `gorillamux.NewRouter`) + `buildContractHandler` (wires the **full** stack
@@ -54,7 +54,8 @@ version + document consumption). `api/README.md` is the consumer-facing guide.
   UI (OQ-3d). `info.version` is **SemVer from `1.0.0`** (OQ-5a), bumped by hand on
   any specced wire change (patch = editorial, minor = additive, major = breaking),
   independent of the binary version — the consumer-pin signal. **Currently
-  `1.9.0`** (IMPL-0035: the `admin` tag, five operations behind `docz:admin`;
+  `1.10.0`** (IMPL-0036: `getDocLayout`, the `…/docs/{doc_id}/layout` route
+  answering `DocumentLayout`; `1.9.0` was IMPL-0035: the `admin` tag, five operations behind `docz:admin`;
   `TestOpenAPIAdminEnums` holds the state and reason enums to the constants
   the store and the queue write; `1.8.0` was IMPL-0032: the `html` route serving a document as a
   docz-html fragment; `1.7.0` was IMPL-0026's bearer scheme and the
@@ -77,3 +78,26 @@ version + document consumption). `api/README.md` is the consumer-facing guide.
   `go.sum` entries (nothing imports them yet). Settle them with targeted `go get
   <subpkg>@v0.135.0` (or a `go mod tidy` once the harness imports them, which also
   promotes `kin-openapi` to a direct require).
+- **The layout model's shapes are copied, not referenced** (IMPL-0036 Phase
+  4). `api/layout.schema.json` (embedded as `api.LayoutSchema`) is the one
+  definition of `pkg/layout`'s JSON. `openapi.yaml` carries the same shapes
+  as `DocumentLayout` and one `Layout<Name>` component per `$def`, and
+  `api/cli/inspect.schema.json` as `$defs.layout` and `layout_<def>`,
+  because each file is consumed alone (orval, the embedded spec, `gen-cli`).
+  `api/layout_test.go`'s `TestOpenAPILayoutSchemasMatch` and
+  `TestInspectLayoutSchemasMatch` hold both copies equal to the schema with
+  the `$ref`s rewritten, so a change to a fact is the schema, both copies,
+  and the goldens in one commit. Three things the tools forced: every
+  `$def` has a `description` (vacuum), `schema_version` has `type: integer`
+  beside its `const` (orval's mock generator writes `{}` for a typeless
+  const and the frontend's typecheck fails), and `header.summary` carries
+  `type: object` beside its `$ref` (vacuum), which is why the closed-object
+  walkers skip an object holding a `$ref`.
+- **`lint-openapi` passes `--ignore-array-circle-ref`**: a runbook step's
+  `children` are steps, which vacuum otherwise reports as an infinite
+  circular reference.
+- **kin-openapi is v0.152.0, and not newer.** v0.151.0 failed, and not on
+  every run, to resolve a component reached only through another
+  component's `$ref` (it ranged over a map while adding to it), which the
+  `Layout*` schemas are; v0.152.0 has the fix. v0.153.0 and later need the
+  `go.yaml.in/yaml/v4` module, so the bump stops there until that is wanted.

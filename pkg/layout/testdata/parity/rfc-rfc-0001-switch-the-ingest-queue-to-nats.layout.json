@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · RFC",
+    "title": "Switch the ingest queue to NATS",
+    "id": "RFC-0001",
+    "status": "Draft",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 25,
+        "end": 27
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 25,
+            "end": 27
+          },
+          "body": 25
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "problem-statement",
+      "title": "Problem Statement",
+      "kind": "problem",
+      "component": "text",
+      "lines": {
+        "start": 31,
+        "end": 37
+      },
+      "regions": [
+        {
+          "kind": "problem",
+          "lines": {
+            "start": 31,
+            "end": 37
+          },
+          "body": 31
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Problem Statement",
+          "id": "problem-statement",
+          "line": 31
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "proposed-solution",
+      "title": "Proposed Solution",
+      "kind": "proposal",
+      "component": "text",
+      "lines": {
+        "start": 41,
+        "end": 43
+      },
+      "regions": [
+        {
+          "kind": "proposal",
+          "lines": {
+            "start": 41,
+            "end": 43
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Proposed Solution",
+          "id": "proposed-solution",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 47,
+        "end": 49
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 47,
+            "end": 49
+          },
+          "body": 47
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "risks-and-mitigations",
+      "title": "Risks and Mitigations",
+      "kind": "risks",
+      "component": "risks",
+      "lines": {
+        "start": 53,
+        "end": 57
+      },
+      "regions": [
+        {
+          "kind": "risks",
+          "lines": {
+            "start": 53,
+            "end": 57
+          },
+          "body": 53
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Risks and Mitigations",
+          "id": "risks-and-mitigations",
+          "line": 53
+        }
+      ],
+      "facts": {
+        "risks": {
+          "tables": [
+            {
+              "line": 55,
+              "rows": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "success-criteria",
+      "title": "Success Criteria",
+      "kind": "criteria",
+      "component": "text",
+      "lines": {
+        "start": 61,
+        "end": 63
+      },
+      "regions": [
+        {
+          "kind": "criteria",
+          "lines": {
+            "start": 61,
+            "end": 63
+          },
+          "body": 61
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Success Criteria",
+          "id": "success-criteria",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 67,
+        "end": 69
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 67,
+            "end": 69
+          },
+          "body": 67
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 67
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

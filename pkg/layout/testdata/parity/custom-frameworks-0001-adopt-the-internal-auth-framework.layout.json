@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "Adopt the internal auth framework",
+    "id": "FW-0001",
+    "status": "Active",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 20,
+        "end": 35
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 20,
+            "end": 35
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 20
+        },
+        {
+          "depth": 2,
+          "text": "Owner",
+          "id": "owner",
+          "line": 24
+        },
+        {
+          "depth": 2,
+          "text": "Adoption",
+          "id": "adoption",
+          "line": 28
+        },
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 33
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

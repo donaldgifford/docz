@@ -1,0 +1,3232 @@
+{
+  "donaldgifford/docz-api/DESIGN-0001": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-api · Design",
+      "title": "docz-api cross-repo docz registry and ingestion service",
+      "id": "DESIGN-0001",
+      "status": "Approved",
+      "author": "Donald Gifford",
+      "created": "2026-06-29",
+      "summary": {
+        "start": 13,
+        "end": 13
+      }
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "kind": "overview",
+        "component": "text",
+        "lines": {
+          "start": 1,
+          "end": 92
+        },
+        "regions": [
+          {
+            "kind": "overview",
+            "lines": {
+              "start": 1,
+              "end": 92
+            },
+            "body": 54
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Overview",
+            "id": "overview",
+            "line": 54
+          }
+        ]
+      },
+      {
+        "id": "goals-and-non-goals",
+        "title": "Goals and Non-Goals",
+        "kind": "",
+        "component": "cards",
+        "lines": {
+          "start": 94,
+          "end": 150
+        },
+        "regions": [
+          {
+            "kind": "goals",
+            "lines": {
+              "start": 94,
+              "end": 123
+            },
+            "body": 96
+          },
+          {
+            "kind": "non-goals",
+            "lines": {
+              "start": 125,
+              "end": 150
+            },
+            "body": 125
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Goals and Non-Goals",
+            "id": "goals-and-non-goals",
+            "line": 94
+          },
+          {
+            "depth": 3,
+            "text": "Goals",
+            "id": "goals",
+            "line": 96
+          },
+          {
+            "depth": 3,
+            "text": "Non-Goals",
+            "id": "non-goals",
+            "line": 125
+          }
+        ],
+        "facts": {
+          "cards": {
+            "cards": [
+              {
+                "kind": "goals",
+                "variant": "ok",
+                "label": "Goals",
+                "lines": {
+                  "start": 96,
+                  "end": 123
+                },
+                "heading": 96
+              },
+              {
+                "kind": "non-goals",
+                "variant": "neutral",
+                "label": "Non-goals",
+                "lines": {
+                  "start": 125,
+                  "end": 150
+                },
+                "heading": 125
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "background",
+        "title": "Background",
+        "kind": "background",
+        "component": "text",
+        "lines": {
+          "start": 152,
+          "end": 193
+        },
+        "regions": [
+          {
+            "kind": "background",
+            "lines": {
+              "start": 152,
+              "end": 193
+            },
+            "body": 152
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Background",
+            "id": "background",
+            "line": 152
+          }
+        ]
+      },
+      {
+        "id": "detailed-design",
+        "title": "Detailed Design",
+        "kind": "detailed-design",
+        "component": "text",
+        "lines": {
+          "start": 195,
+          "end": 552
+        },
+        "regions": [
+          {
+            "kind": "detailed-design",
+            "lines": {
+              "start": 195,
+              "end": 552
+            },
+            "body": 195
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Detailed Design",
+            "id": "detailed-design",
+            "line": 195
+          },
+          {
+            "depth": 3,
+            "text": "Service shape and package layout",
+            "id": "service-shape-and-package-layout",
+            "line": 197
+          },
+          {
+            "depth": 3,
+            "text": "Consuming the docz parsing library (pkg/doczcore)",
+            "id": "consuming-the-docz-parsing-library-pkgdoczcore",
+            "line": 235
+          },
+          {
+            "depth": 3,
+            "text": "GitHub App setup and onboarding",
+            "id": "github-app-setup-and-onboarding",
+            "line": 272
+          },
+          {
+            "depth": 3,
+            "text": "Ingestion pipeline",
+            "id": "ingestion-pipeline",
+            "line": 324
+          },
+          {
+            "depth": 3,
+            "text": "Auth and session model",
+            "id": "auth-and-session-model",
+            "line": 413
+          },
+          {
+            "depth": 3,
+            "text": "Search",
+            "id": "search",
+            "line": 485
+          },
+          {
+            "depth": 3,
+            "text": "Component / sequence overview",
+            "id": "component--sequence-overview",
+            "line": 512
+          }
+        ]
+      },
+      {
+        "id": "api--interface-changes",
+        "title": "API / Interface Changes",
+        "kind": "api-changes",
+        "component": "text",
+        "lines": {
+          "start": 554,
+          "end": 715
+        },
+        "regions": [
+          {
+            "kind": "api-changes",
+            "lines": {
+              "start": 554,
+              "end": 715
+            },
+            "body": 554
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "API / Interface Changes",
+            "id": "api--interface-changes",
+            "line": 554
+          },
+          {
+            "depth": 3,
+            "text": "HTTP / JSON endpoints",
+            "id": "http--json-endpoints",
+            "line": 560
+          },
+          {
+            "depth": 3,
+            "text": "Reconciling the API contract with docz-site",
+            "id": "reconciling-the-api-contract-with-docz-site",
+            "line": 645
+          },
+          {
+            "depth": 3,
+            "text": "Service config surface (environment variables)",
+            "id": "service-config-surface-environment-variables",
+            "line": 663
+          }
+        ]
+      },
+      {
+        "id": "data-model",
+        "title": "Data Model",
+        "kind": "data-model",
+        "component": "text",
+        "lines": {
+          "start": 717,
+          "end": 855
+        },
+        "regions": [
+          {
+            "kind": "data-model",
+            "lines": {
+              "start": 717,
+              "end": 855
+            },
+            "body": 717
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Data Model",
+            "id": "data-model",
+            "line": 717
+          }
+        ]
+      },
+      {
+        "id": "testing-strategy",
+        "title": "Testing Strategy",
+        "kind": "testing",
+        "component": "text",
+        "lines": {
+          "start": 857,
+          "end": 899
+        },
+        "regions": [
+          {
+            "kind": "testing",
+            "lines": {
+              "start": 857,
+              "end": 899
+            },
+            "body": 857
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Testing Strategy",
+            "id": "testing-strategy",
+            "line": 857
+          }
+        ]
+      },
+      {
+        "id": "migration--rollout-plan",
+        "title": "Migration / Rollout Plan",
+        "kind": "rollout",
+        "component": "text",
+        "lines": {
+          "start": 901,
+          "end": 948
+        },
+        "regions": [
+          {
+            "kind": "rollout",
+            "lines": {
+              "start": 901,
+              "end": 948
+            },
+            "body": 901
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Migration / Rollout Plan",
+            "id": "migration--rollout-plan",
+            "line": 901
+          }
+        ]
+      },
+      {
+        "id": "open-questions",
+        "title": "Open Questions",
+        "kind": "open-questions",
+        "component": "questions",
+        "lines": {
+          "start": 950,
+          "end": 1121
+        },
+        "regions": [
+          {
+            "kind": "open-questions",
+            "lines": {
+              "start": 950,
+              "end": 1121
+            },
+            "body": 950
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Open Questions",
+            "id": "open-questions",
+            "line": 950
+          },
+          {
+            "depth": 3,
+            "text": "1. Reconcile the API path shape and versioning with docz-site?",
+            "id": "1-reconcile-the-api-path-shape-and-versioning-with-docz-site",
+            "line": 962
+          },
+          {
+            "depth": 3,
+            "text": "2. How is the docz parsing library pinned while building?",
+            "id": "2-how-is-the-docz-parsing-library-pinned-while-building",
+            "line": 977
+          },
+          {
+            "depth": 3,
+            "text": "3. HTTP router / framework?",
+            "id": "3-http-router--framework",
+            "line": 1000
+          },
+          {
+            "depth": 3,
+            "text": "4. Postgres access layer?",
+            "id": "4-postgres-access-layer",
+            "line": 1010
+          },
+          {
+            "depth": 3,
+            "text": "5. Database migration tool?",
+            "id": "5-database-migration-tool",
+            "line": 1022
+          },
+          {
+            "depth": 3,
+            "text": "6. REST or GraphQL for the JSON API?",
+            "id": "6-rest-or-graphql-for-the-json-api",
+            "line": 1031
+          },
+          {
+            "depth": 3,
+            "text": "7. Synchronous ingest or a background worker?",
+            "id": "7-synchronous-ingest-or-a-background-worker",
+            "line": 1042
+          },
+          {
+            "depth": 3,
+            "text": "8. Where are sessions stored?",
+            "id": "8-where-are-sessions-stored",
+            "line": 1055
+          },
+          {
+            "depth": 3,
+            "text": "9. Webhook retry / idempotency strategy?",
+            "id": "9-webhook-retry--idempotency-strategy",
+            "line": 1066
+          },
+          {
+            "depth": 3,
+            "text": "10. How is Okta/Keycloak group to repo authorization configured?",
+            "id": "10-how-is-oktakeycloak-group-to-repo-authorization-configured",
+            "line": 1078
+          },
+          {
+            "depth": 3,
+            "text": "11. Meilisearch API-key scoping for any direct site access?",
+            "id": "11-meilisearch-api-key-scoping-for-any-direct-site-access",
+            "line": 1089
+          },
+          {
+            "depth": 3,
+            "text": "12. Tag/release version snapshots now, or stay HEAD-only?",
+            "id": "12-tagrelease-version-snapshots-now-or-stay-head-only",
+            "line": 1101
+          },
+          {
+            "depth": 3,
+            "text": "13. Multi-org / multi-tenant model?",
+            "id": "13-multi-org--multi-tenant-model",
+            "line": 1113
+          }
+        ],
+        "count": {
+          "done": 1,
+          "total": 13
+        },
+        "facts": {
+          "questions": {
+            "questions": [
+              {
+                "number": 1,
+                "title": "Reconcile the API path shape and versioning with docz-site?",
+                "line": 962,
+                "lines": {
+                  "start": 962,
+                  "end": 976
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 967,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 971,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 973,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 2,
+                "title": "How is the docz parsing library pinned while building?",
+                "line": 977,
+                "lines": {
+                  "start": 977,
+                  "end": 999
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 989,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "b",
+                    "line": 993,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 996,
+                    "recommended": false
+                  }
+                ],
+                "resolved": {
+                  "choice": "",
+                  "date": "2026-07-01",
+                  "line": 979
+                },
+                "resolutions": [
+                  {
+                    "start": 979,
+                    "end": 984
+                  }
+                ]
+              },
+              {
+                "number": 3,
+                "title": "HTTP router / framework?",
+                "line": 1000,
+                "lines": {
+                  "start": 1000,
+                  "end": 1009
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1002,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1004,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1006,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 4,
+                "title": "Postgres access layer?",
+                "line": 1010,
+                "lines": {
+                  "start": 1010,
+                  "end": 1021
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1012,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1015,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1017,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "d",
+                    "line": 1018,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 5,
+                "title": "Database migration tool?",
+                "line": 1022,
+                "lines": {
+                  "start": 1022,
+                  "end": 1030
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1024,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1026,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1027,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 6,
+                "title": "REST or GraphQL for the JSON API?",
+                "line": 1031,
+                "lines": {
+                  "start": 1031,
+                  "end": 1041
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1033,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1036,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1038,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 7,
+                "title": "Synchronous ingest or a background worker?",
+                "line": 1042,
+                "lines": {
+                  "start": 1042,
+                  "end": 1054
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1044,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1049,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1051,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 8,
+                "title": "Where are sessions stored?",
+                "line": 1055,
+                "lines": {
+                  "start": 1055,
+                  "end": 1065
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1057,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1059,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1062,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 9,
+                "title": "Webhook retry / idempotency strategy?",
+                "line": 1066,
+                "lines": {
+                  "start": 1066,
+                  "end": 1077
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1068,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1072,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1074,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 10,
+                "title": "How is Okta/Keycloak group to repo authorization configured?",
+                "line": 1078,
+                "lines": {
+                  "start": 1078,
+                  "end": 1088
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1080,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1083,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1085,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 11,
+                "title": "Meilisearch API-key scoping for any direct site access?",
+                "line": 1089,
+                "lines": {
+                  "start": 1089,
+                  "end": 1100
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1091,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1094,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1097,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 12,
+                "title": "Tag/release version snapshots now, or stay HEAD-only?",
+                "line": 1101,
+                "lines": {
+                  "start": 1101,
+                  "end": 1112
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1103,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1107,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1109,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              },
+              {
+                "number": 13,
+                "title": "Multi-org / multi-tenant model?",
+                "line": 1113,
+                "lines": {
+                  "start": 1113,
+                  "end": 1121
+                },
+                "options": [
+                  {
+                    "letter": "a",
+                    "line": 1115,
+                    "recommended": true
+                  },
+                  {
+                    "letter": "b",
+                    "line": 1118,
+                    "recommended": false
+                  },
+                  {
+                    "letter": "c",
+                    "line": 1120,
+                    "recommended": false
+                  }
+                ],
+                "resolutions": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "decisions",
+        "title": "Decisions",
+        "kind": "decisions",
+        "component": "text",
+        "lines": {
+          "start": 1123,
+          "end": 1142
+        },
+        "regions": [
+          {
+            "kind": "decisions",
+            "lines": {
+              "start": 1123,
+              "end": 1142
+            },
+            "body": 1123
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Decisions",
+            "id": "decisions",
+            "line": 1123
+          }
+        ]
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 1144,
+          "end": 1172
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 1144,
+              "end": 1172
+            },
+            "body": 1144
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 1144
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-api/DESIGN-0002": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-api · Design",
+      "title": "OpenAPI contract for docz-api and the docz-site",
+      "id": "DESIGN-0002",
+      "status": "Implemented",
+      "author": "Donald Gifford",
+      "created": "2026-07-08",
+      "summary": {
+        "start": 12,
+        "end": 14
+      }
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "kind": "overview",
+        "component": "text",
+        "lines": {
+          "start": 1,
+          "end": 48
+        },
+        "regions": [
+          {
+            "kind": "overview",
+            "lines": {
+              "start": 1,
+              "end": 48
+            },
+            "body": 39
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Overview",
+            "id": "overview",
+            "line": 39
+          }
+        ]
+      },
+      {
+        "id": "goals-and-non-goals",
+        "title": "Goals and Non-Goals",
+        "kind": "",
+        "component": "cards",
+        "lines": {
+          "start": 50,
+          "end": 74
+        },
+        "regions": [
+          {
+            "kind": "goals",
+            "lines": {
+              "start": 50,
+              "end": 61
+            },
+            "body": 52
+          },
+          {
+            "kind": "non-goals",
+            "lines": {
+              "start": 63,
+              "end": 74
+            },
+            "body": 63
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Goals and Non-Goals",
+            "id": "goals-and-non-goals",
+            "line": 50
+          },
+          {
+            "depth": 3,
+            "text": "Goals",
+            "id": "goals",
+            "line": 52
+          },
+          {
+            "depth": 3,
+            "text": "Non-Goals",
+            "id": "non-goals",
+            "line": 63
+          }
+        ],
+        "facts": {
+          "cards": {
+            "cards": [
+              {
+                "kind": "goals",
+                "variant": "ok",
+                "label": "Goals",
+                "lines": {
+                  "start": 52,
+                  "end": 61
+                },
+                "heading": 52
+              },
+              {
+                "kind": "non-goals",
+                "variant": "neutral",
+                "label": "Non-goals",
+                "lines": {
+                  "start": 63,
+                  "end": 74
+                },
+                "heading": 63
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "background",
+        "title": "Background",
+        "kind": "background",
+        "component": "text",
+        "lines": {
+          "start": 76,
+          "end": 102
+        },
+        "regions": [
+          {
+            "kind": "background",
+            "lines": {
+              "start": 76,
+              "end": 102
+            },
+            "body": 76
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Background",
+            "id": "background",
+            "line": 76
+          }
+        ]
+      },
+      {
+        "id": "detailed-design",
+        "title": "Detailed Design",
+        "kind": "detailed-design",
+        "component": "text",
+        "lines": {
+          "start": 104,
+          "end": 286
+        },
+        "regions": [
+          {
+            "kind": "detailed-design",
+            "lines": {
+              "start": 104,
+              "end": 286
+            },
+            "body": 104
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Detailed Design",
+            "id": "detailed-design",
+            "line": 104
+          },
+          {
+            "depth": 3,
+            "text": "The spec artifact: api/openapi.yaml",
+            "id": "the-spec-artifact-apiopenapiyaml",
+            "line": 106
+          },
+          {
+            "depth": 3,
+            "text": "Endpoints in scope",
+            "id": "endpoints-in-scope",
+            "line": 117
+          },
+          {
+            "depth": 3,
+            "text": "Component schemas (from the DTOs)",
+            "id": "component-schemas-from-the-dtos",
+            "line": 140
+          },
+          {
+            "depth": 3,
+            "text": "Security schemes",
+            "id": "security-schemes",
+            "line": 233
+          },
+          {
+            "depth": 3,
+            "text": "The contract test (kin-openapi harness)",
+            "id": "the-contract-test-kin-openapi-harness",
+            "line": 250
+          },
+          {
+            "depth": 3,
+            "text": "Serving and surfacing the spec",
+            "id": "serving-and-surfacing-the-spec",
+            "line": 271
+          },
+          {
+            "depth": 3,
+            "text": "Dependency and CI",
+            "id": "dependency-and-ci",
+            "line": 280
+          }
+        ]
+      },
+      {
+        "id": "api--interface-changes",
+        "title": "API / Interface Changes",
+        "kind": "api-changes",
+        "component": "text",
+        "lines": {
+          "start": 288,
+          "end": 297
+        },
+        "regions": [
+          {
+            "kind": "api-changes",
+            "lines": {
+              "start": 288,
+              "end": 297
+            },
+            "body": 288
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "API / Interface Changes",
+            "id": "api--interface-changes",
+            "line": 288
+          }
+        ]
+      },
+      {
+        "id": "data-model",
+        "title": "Data Model",
+        "kind": "data-model",
+        "component": "text",
+        "lines": {
+          "start": 299,
+          "end": 303
+        },
+        "regions": [
+          {
+            "kind": "data-model",
+            "lines": {
+              "start": 299,
+              "end": 303
+            },
+            "body": 299
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Data Model",
+            "id": "data-model",
+            "line": 299
+          }
+        ]
+      },
+      {
+        "id": "testing-strategy",
+        "title": "Testing Strategy",
+        "kind": "testing",
+        "component": "text",
+        "lines": {
+          "start": 305,
+          "end": 320
+        },
+        "regions": [
+          {
+            "kind": "testing",
+            "lines": {
+              "start": 305,
+              "end": 320
+            },
+            "body": 305
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Testing Strategy",
+            "id": "testing-strategy",
+            "line": 305
+          }
+        ]
+      },
+      {
+        "id": "migration--rollout-plan",
+        "title": "Migration / Rollout Plan",
+        "kind": "rollout",
+        "component": "text",
+        "lines": {
+          "start": 322,
+          "end": 343
+        },
+        "regions": [
+          {
+            "kind": "rollout",
+            "lines": {
+              "start": 322,
+              "end": 343
+            },
+            "body": 322
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Migration / Rollout Plan",
+            "id": "migration--rollout-plan",
+            "line": 322
+          }
+        ]
+      },
+      {
+        "id": "open-questions",
+        "title": "Open Questions",
+        "kind": "open-questions",
+        "component": "text",
+        "lines": {
+          "start": 345,
+          "end": 460
+        },
+        "regions": [
+          {
+            "kind": "open-questions",
+            "lines": {
+              "start": 345,
+              "end": 460
+            },
+            "body": 345
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Open Questions",
+            "id": "open-questions",
+            "line": 345
+          }
+        ]
+      },
+      {
+        "id": "follow-ups",
+        "title": "Follow-ups",
+        "kind": "",
+        "component": "text",
+        "lines": {
+          "start": 462,
+          "end": 484
+        },
+        "regions": [
+          {
+            "kind": "",
+            "lines": {
+              "start": 462,
+              "end": 484
+            },
+            "body": 462
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Follow-ups",
+            "id": "follow-ups",
+            "line": 462
+          }
+        ]
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 486,
+          "end": 501
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 486,
+              "end": 501
+            },
+            "body": 486
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 486
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-api/RFC-0001": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-api · RFC",
+      "title": "Relative doc links resolve in rendered bodies",
+      "id": "RFC-0001",
+      "status": "Accepted",
+      "author": "Donald Gifford",
+      "created": "2026-08-02",
+      "summary": {
+        "start": 11,
+        "end": 11
+      }
+    },
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Summary",
+        "kind": "summary",
+        "component": "text",
+        "lines": {
+          "start": 1,
+          "end": 18
+        },
+        "regions": [
+          {
+            "kind": "summary",
+            "lines": {
+              "start": 1,
+              "end": 18
+            },
+            "body": 13
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Summary",
+            "id": "summary",
+            "line": 13
+          }
+        ]
+      },
+      {
+        "id": "motivation",
+        "title": "Motivation",
+        "kind": "",
+        "component": "text",
+        "lines": {
+          "start": 20,
+          "end": 25
+        },
+        "regions": [
+          {
+            "kind": "",
+            "lines": {
+              "start": 20,
+              "end": 25
+            },
+            "body": 20
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Motivation",
+            "id": "motivation",
+            "line": 20
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "title": "Decision",
+        "kind": "",
+        "component": "text",
+        "lines": {
+          "start": 26,
+          "end": 31
+        },
+        "regions": [
+          {
+            "kind": "",
+            "lines": {
+              "start": 26,
+              "end": 31
+            },
+            "body": 26
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Decision",
+            "id": "decision",
+            "line": 26
+          }
+        ]
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 33,
+          "end": 38
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 33,
+              "end": 38
+            },
+            "body": 33
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 33
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-site/DESIGN-0001": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-site · Design",
+      "title": "docz-site: cross-repo docz reader and search UI",
+      "id": "DESIGN-0001",
+      "status": "Implemented",
+      "author": "Donald Gifford",
+      "created": "2026-07-09",
+      "summary": {
+        "start": 12,
+        "end": 14
+      }
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "kind": "overview",
+        "component": "text",
+        "lines": {
+          "start": 1,
+          "end": 59
+        },
+        "regions": [
+          {
+            "kind": "overview",
+            "lines": {
+              "start": 1,
+              "end": 59
+            },
+            "body": 45
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Overview",
+            "id": "overview",
+            "line": 45
+          }
+        ]
+      },
+      {
+        "id": "goals-and-non-goals",
+        "title": "Goals and Non-Goals",
+        "kind": "",
+        "component": "cards",
+        "lines": {
+          "start": 61,
+          "end": 107
+        },
+        "regions": [
+          {
+            "kind": "goals",
+            "lines": {
+              "start": 61,
+              "end": 84
+            },
+            "body": 63
+          },
+          {
+            "kind": "non-goals",
+            "lines": {
+              "start": 86,
+              "end": 107
+            },
+            "body": 86
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Goals and Non-Goals",
+            "id": "goals-and-non-goals",
+            "line": 61
+          },
+          {
+            "depth": 3,
+            "text": "Goals",
+            "id": "goals",
+            "line": 63
+          },
+          {
+            "depth": 3,
+            "text": "Non-Goals",
+            "id": "non-goals",
+            "line": 86
+          }
+        ],
+        "facts": {
+          "cards": {
+            "cards": [
+              {
+                "kind": "goals",
+                "variant": "ok",
+                "label": "Goals",
+                "lines": {
+                  "start": 63,
+                  "end": 84
+                },
+                "heading": 63
+              },
+              {
+                "kind": "non-goals",
+                "variant": "neutral",
+                "label": "Non-goals",
+                "lines": {
+                  "start": 86,
+                  "end": 107
+                },
+                "heading": 86
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "background",
+        "title": "Background",
+        "kind": "background",
+        "component": "text",
+        "lines": {
+          "start": 109,
+          "end": 169
+        },
+        "regions": [
+          {
+            "kind": "background",
+            "lines": {
+              "start": 109,
+              "end": 169
+            },
+            "body": 109
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Background",
+            "id": "background",
+            "line": 109
+          },
+          {
+            "depth": 3,
+            "text": "What docz-api actually provides",
+            "id": "what-docz-api-actually-provides",
+            "line": 111
+          },
+          {
+            "depth": 3,
+            "text": "Inputs to this design",
+            "id": "inputs-to-this-design",
+            "line": 153
+          }
+        ]
+      },
+      {
+        "id": "detailed-design",
+        "title": "Detailed Design",
+        "kind": "detailed-design",
+        "component": "text",
+        "lines": {
+          "start": 171,
+          "end": 462
+        },
+        "regions": [
+          {
+            "kind": "detailed-design",
+            "lines": {
+              "start": 171,
+              "end": 462
+            },
+            "body": 171
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Detailed Design",
+            "id": "detailed-design",
+            "line": 171
+          },
+          {
+            "depth": 3,
+            "text": "Decisions",
+            "id": "decisions",
+            "line": 173
+          },
+          {
+            "depth": 3,
+            "text": "Tech stack",
+            "id": "tech-stack",
+            "line": 204
+          },
+          {
+            "depth": 3,
+            "text": "Information architecture and routes",
+            "id": "information-architecture-and-routes",
+            "line": 219
+          },
+          {
+            "depth": 3,
+            "text": "Directory view",
+            "id": "directory-view",
+            "line": 246
+          },
+          {
+            "depth": 3,
+            "text": "Repos and repo pages",
+            "id": "repos-and-repo-pages",
+            "line": 270
+          },
+          {
+            "depth": 3,
+            "text": "Command palette",
+            "id": "command-palette",
+            "line": 295
+          },
+          {
+            "depth": 3,
+            "text": "Document reader pipeline",
+            "id": "document-reader-pipeline",
+            "line": 313
+          },
+          {
+            "depth": 3,
+            "text": "Type and status color system",
+            "id": "type-and-status-color-system",
+            "line": 374
+          },
+          {
+            "depth": 3,
+            "text": "Auth and session handling",
+            "id": "auth-and-session-handling",
+            "line": 390
+          },
+          {
+            "depth": 3,
+            "text": "Loading, empty, error, and auth states",
+            "id": "loading-empty-error-and-auth-states",
+            "line": 422
+          },
+          {
+            "depth": 3,
+            "text": "Deployment and dev workflow",
+            "id": "deployment-and-dev-workflow",
+            "line": 433
+          },
+          {
+            "depth": 3,
+            "text": "Mockup coverage map",
+            "id": "mockup-coverage-map",
+            "line": 444
+          }
+        ]
+      },
+      {
+        "id": "api--interface-changes",
+        "title": "API / Interface Changes",
+        "kind": "api-changes",
+        "component": "text",
+        "lines": {
+          "start": 464,
+          "end": 487
+        },
+        "regions": [
+          {
+            "kind": "api-changes",
+            "lines": {
+              "start": 464,
+              "end": 487
+            },
+            "body": 464
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "API / Interface Changes",
+            "id": "api--interface-changes",
+            "line": 464
+          }
+        ]
+      },
+      {
+        "id": "data-model",
+        "title": "Data Model",
+        "kind": "data-model",
+        "component": "text",
+        "lines": {
+          "start": 489,
+          "end": 504
+        },
+        "regions": [
+          {
+            "kind": "data-model",
+            "lines": {
+              "start": 489,
+              "end": 504
+            },
+            "body": 489
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Data Model",
+            "id": "data-model",
+            "line": 489
+          }
+        ]
+      },
+      {
+        "id": "testing-strategy",
+        "title": "Testing Strategy",
+        "kind": "testing",
+        "component": "text",
+        "lines": {
+          "start": 506,
+          "end": 528
+        },
+        "regions": [
+          {
+            "kind": "testing",
+            "lines": {
+              "start": 506,
+              "end": 528
+            },
+            "body": 506
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Testing Strategy",
+            "id": "testing-strategy",
+            "line": 506
+          }
+        ]
+      },
+      {
+        "id": "migration--rollout-plan",
+        "title": "Migration / Rollout Plan",
+        "kind": "rollout",
+        "component": "text",
+        "lines": {
+          "start": 530,
+          "end": 559
+        },
+        "regions": [
+          {
+            "kind": "rollout",
+            "lines": {
+              "start": 530,
+              "end": 559
+            },
+            "body": 530
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Migration / Rollout Plan",
+            "id": "migration--rollout-plan",
+            "line": 530
+          }
+        ]
+      },
+      {
+        "id": "open-questions",
+        "title": "Open Questions",
+        "kind": "open-questions",
+        "component": "text",
+        "lines": {
+          "start": 561,
+          "end": 579
+        },
+        "regions": [
+          {
+            "kind": "open-questions",
+            "lines": {
+              "start": 561,
+              "end": 579
+            },
+            "body": 561
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Open Questions",
+            "id": "open-questions",
+            "line": 561
+          }
+        ]
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 581,
+          "end": 595
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 581,
+              "end": 595
+            },
+            "body": 581
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 581
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-site/DESIGN-0777": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-site · Design",
+      "title": "Rendering pipeline e2e fixture",
+      "id": "DESIGN-0777",
+      "status": "Draft",
+      "author": "Donald Gifford",
+      "created": "2026-07-12"
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "kind": "overview",
+        "component": "text",
+        "lines": {
+          "start": 12,
+          "end": 19
+        },
+        "regions": [
+          {
+            "kind": "overview",
+            "lines": {
+              "start": 12,
+              "end": 19
+            },
+            "body": 12
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Overview",
+            "id": "overview",
+            "line": 12
+          }
+        ]
+      },
+      {
+        "id": "goals-and-non-goals",
+        "title": "Goals and Non-Goals",
+        "kind": "",
+        "component": "cards",
+        "lines": {
+          "start": 21,
+          "end": 34
+        },
+        "regions": [
+          {
+            "kind": "goals",
+            "lines": {
+              "start": 21,
+              "end": 30
+            },
+            "body": 23
+          },
+          {
+            "kind": "non-goals",
+            "lines": {
+              "start": 32,
+              "end": 34
+            },
+            "body": 32
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Goals and Non-Goals",
+            "id": "goals-and-non-goals",
+            "line": 21
+          },
+          {
+            "depth": 3,
+            "text": "Goals",
+            "id": "goals",
+            "line": 23
+          },
+          {
+            "depth": 3,
+            "text": "Non-Goals",
+            "id": "non-goals",
+            "line": 32
+          }
+        ],
+        "facts": {
+          "cards": {
+            "cards": [
+              {
+                "kind": "goals",
+                "variant": "ok",
+                "label": "Goals",
+                "lines": {
+                  "start": 23,
+                  "end": 30
+                },
+                "heading": 23
+              },
+              {
+                "kind": "non-goals",
+                "variant": "neutral",
+                "label": "Non-goals",
+                "lines": {
+                  "start": 32,
+                  "end": 34
+                },
+                "heading": 32
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "detailed-design",
+        "title": "Detailed Design",
+        "kind": "detailed-design",
+        "component": "text",
+        "lines": {
+          "start": 36,
+          "end": 51
+        },
+        "regions": [
+          {
+            "kind": "detailed-design",
+            "lines": {
+              "start": 36,
+              "end": 51
+            },
+            "body": 36
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Detailed Design",
+            "id": "detailed-design",
+            "line": 36
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-site/IMPL-0001": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-site · Implementation plan",
+      "title": "docz-site MVP: phased build of the reader, directory, and repo pages",
+      "id": "IMPL-0001",
+      "status": "Completed",
+      "author": "Donald Gifford",
+      "created": "2026-07-10",
+      "summary": {
+        "start": 12,
+        "end": 14
+      }
+    },
+    "sections": [
+      {
+        "id": "objective",
+        "title": "Objective",
+        "kind": "objective",
+        "component": "text",
+        "lines": {
+          "start": 1,
+          "end": 61
+        },
+        "regions": [
+          {
+            "kind": "objective",
+            "lines": {
+              "start": 1,
+              "end": 61
+            },
+            "body": 47
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Objective",
+            "id": "objective",
+            "line": 47
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "Scope",
+        "kind": "scope",
+        "component": "scope",
+        "lines": {
+          "start": 63,
+          "end": 85
+        },
+        "regions": [
+          {
+            "kind": "scope",
+            "lines": {
+              "start": 63,
+              "end": 85
+            },
+            "body": 63
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Scope",
+            "id": "scope",
+            "line": 63
+          },
+          {
+            "depth": 3,
+            "text": "In Scope",
+            "id": "in-scope",
+            "line": 65
+          },
+          {
+            "depth": 3,
+            "text": "Out of Scope",
+            "id": "out-of-scope",
+            "line": 76
+          }
+        ],
+        "facts": {
+          "scope": {
+            "cards": [
+              {
+                "kind": "in-scope",
+                "variant": "ok",
+                "label": "In scope",
+                "lines": {
+                  "start": 65,
+                  "end": 74
+                },
+                "heading": 65
+              },
+              {
+                "kind": "out-of-scope",
+                "variant": "bad",
+                "label": "Out of scope",
+                "lines": {
+                  "start": 76,
+                  "end": 85
+                },
+                "heading": 76
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "implementation-phases",
+        "title": "Implementation Phases",
+        "kind": "phase",
+        "component": "phases",
+        "lines": {
+          "start": 87,
+          "end": 656
+        },
+        "regions": [
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 87,
+              "end": 185
+            },
+            "body": 95
+          },
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 189,
+              "end": 263
+            },
+            "body": 189
+          },
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 267,
+              "end": 336
+            },
+            "body": 267
+          },
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 340,
+              "end": 411
+            },
+            "body": 340
+          },
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 415,
+              "end": 555
+            },
+            "body": 415
+          },
+          {
+            "kind": "phase",
+            "lines": {
+              "start": 559,
+              "end": 656
+            },
+            "body": 559
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Implementation Phases",
+            "id": "implementation-phases",
+            "line": 87
+          },
+          {
+            "depth": 3,
+            "text": "Phase 0: Sweep and scaffold",
+            "id": "phase-0-sweep-and-scaffold",
+            "line": 95
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks",
+            "line": 102
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria",
+            "line": 170
+          },
+          {
+            "depth": 3,
+            "text": "Phase 1: The reader, end-to-end",
+            "id": "phase-1-the-reader-end-to-end",
+            "line": 189
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks-1",
+            "line": 196
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria-1",
+            "line": 245
+          },
+          {
+            "depth": 3,
+            "text": "Phase 2: Directory + command palette",
+            "id": "phase-2-directory--command-palette",
+            "line": 267
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks-2",
+            "line": 273
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria-2",
+            "line": 317
+          },
+          {
+            "depth": 3,
+            "text": "Phase 3: Repo pages",
+            "id": "phase-3-repo-pages",
+            "line": 340
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks-3",
+            "line": 346
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria-3",
+            "line": 389
+          },
+          {
+            "depth": 3,
+            "text": "Phase 4: Polish — MVP complete",
+            "id": "phase-4-polish--mvp-complete",
+            "line": 415
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks-4",
+            "line": 421
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria-4",
+            "line": 531
+          },
+          {
+            "depth": 3,
+            "text": "Phase 5: Auth UX (post-MVP)",
+            "id": "phase-5-auth-ux-post-mvp",
+            "line": 559
+          },
+          {
+            "depth": 4,
+            "text": "Tasks",
+            "id": "tasks-5",
+            "line": 565
+          },
+          {
+            "depth": 4,
+            "text": "Success Criteria",
+            "id": "success-criteria-5",
+            "line": 635
+          }
+        ],
+        "count": {
+          "done": 63,
+          "total": 63
+        },
+        "facts": {
+          "phases": {
+            "phases": [
+              {
+                "token": "0",
+                "title": "Sweep and scaffold",
+                "line": 95,
+                "lines": {
+                  "start": 87,
+                  "end": 185
+                },
+                "done": 19,
+                "total": 19,
+                "tasks": [
+                  {
+                    "id": "0.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 104,
+                      "end": 110
+                    }
+                  },
+                  {
+                    "id": "0.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 111,
+                      "end": 112
+                    }
+                  },
+                  {
+                    "id": "0.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 113,
+                      "end": 116
+                    }
+                  },
+                  {
+                    "id": "0.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 117,
+                      "end": 120
+                    }
+                  },
+                  {
+                    "id": "0.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 121,
+                      "end": 124
+                    }
+                  },
+                  {
+                    "id": "0.6",
+                    "state": "done",
+                    "lines": {
+                      "start": 125,
+                      "end": 126
+                    }
+                  },
+                  {
+                    "id": "0.7",
+                    "state": "done",
+                    "lines": {
+                      "start": 127,
+                      "end": 130
+                    }
+                  },
+                  {
+                    "id": "0.8",
+                    "state": "done",
+                    "lines": {
+                      "start": 131,
+                      "end": 133
+                    }
+                  },
+                  {
+                    "id": "0.9",
+                    "state": "done",
+                    "lines": {
+                      "start": 134,
+                      "end": 134
+                    }
+                  },
+                  {
+                    "id": "0.10",
+                    "state": "done",
+                    "lines": {
+                      "start": 135,
+                      "end": 137
+                    }
+                  },
+                  {
+                    "id": "0.11",
+                    "state": "done",
+                    "lines": {
+                      "start": 138,
+                      "end": 140
+                    }
+                  },
+                  {
+                    "id": "0.12",
+                    "state": "done",
+                    "lines": {
+                      "start": 141,
+                      "end": 146
+                    }
+                  },
+                  {
+                    "id": "0.13",
+                    "state": "done",
+                    "lines": {
+                      "start": 147,
+                      "end": 149
+                    }
+                  },
+                  {
+                    "id": "0.14",
+                    "state": "done",
+                    "lines": {
+                      "start": 150,
+                      "end": 151
+                    }
+                  },
+                  {
+                    "id": "0.15",
+                    "state": "done",
+                    "lines": {
+                      "start": 152,
+                      "end": 154
+                    }
+                  },
+                  {
+                    "id": "0.16",
+                    "state": "done",
+                    "lines": {
+                      "start": 155,
+                      "end": 156
+                    }
+                  },
+                  {
+                    "id": "0.17",
+                    "state": "done",
+                    "lines": {
+                      "start": 157,
+                      "end": 163
+                    }
+                  },
+                  {
+                    "id": "0.18",
+                    "state": "done",
+                    "lines": {
+                      "start": 164,
+                      "end": 166
+                    }
+                  },
+                  {
+                    "id": "0.19",
+                    "state": "done",
+                    "lines": {
+                      "start": 167,
+                      "end": 168
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 102,
+                    "end": 168
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 170,
+                    "end": 185
+                  }
+                ]
+              },
+              {
+                "token": "1",
+                "title": "The reader, end-to-end",
+                "line": 189,
+                "lines": {
+                  "start": 189,
+                  "end": 263
+                },
+                "done": 13,
+                "total": 13,
+                "tasks": [
+                  {
+                    "id": "1.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 198,
+                      "end": 199
+                    }
+                  },
+                  {
+                    "id": "1.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 200,
+                      "end": 202
+                    }
+                  },
+                  {
+                    "id": "1.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 203,
+                      "end": 209
+                    }
+                  },
+                  {
+                    "id": "1.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 210,
+                      "end": 215
+                    }
+                  },
+                  {
+                    "id": "1.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 216,
+                      "end": 224
+                    }
+                  },
+                  {
+                    "id": "1.6",
+                    "state": "done",
+                    "lines": {
+                      "start": 225,
+                      "end": 225
+                    }
+                  },
+                  {
+                    "id": "1.7",
+                    "state": "done",
+                    "lines": {
+                      "start": 226,
+                      "end": 229
+                    }
+                  },
+                  {
+                    "id": "1.8",
+                    "state": "done",
+                    "lines": {
+                      "start": 230,
+                      "end": 231
+                    }
+                  },
+                  {
+                    "id": "1.9",
+                    "state": "done",
+                    "lines": {
+                      "start": 232,
+                      "end": 235
+                    }
+                  },
+                  {
+                    "id": "1.10",
+                    "state": "done",
+                    "lines": {
+                      "start": 236,
+                      "end": 237
+                    }
+                  },
+                  {
+                    "id": "1.11",
+                    "state": "done",
+                    "lines": {
+                      "start": 238,
+                      "end": 238
+                    }
+                  },
+                  {
+                    "id": "1.12",
+                    "state": "done",
+                    "lines": {
+                      "start": 239,
+                      "end": 241
+                    }
+                  },
+                  {
+                    "id": "1.13",
+                    "state": "done",
+                    "lines": {
+                      "start": 242,
+                      "end": 243
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 196,
+                    "end": 243
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 245,
+                    "end": 263
+                  }
+                ]
+              },
+              {
+                "token": "2",
+                "title": "Directory + command palette",
+                "line": 267,
+                "lines": {
+                  "start": 267,
+                  "end": 336
+                },
+                "done": 9,
+                "total": 9,
+                "tasks": [
+                  {
+                    "id": "2.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 275,
+                      "end": 277
+                    }
+                  },
+                  {
+                    "id": "2.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 278,
+                      "end": 284
+                    }
+                  },
+                  {
+                    "id": "2.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 285,
+                      "end": 290
+                    }
+                  },
+                  {
+                    "id": "2.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 291,
+                      "end": 296
+                    }
+                  },
+                  {
+                    "id": "2.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 297,
+                      "end": 299
+                    }
+                  },
+                  {
+                    "id": "2.6",
+                    "state": "done",
+                    "lines": {
+                      "start": 300,
+                      "end": 301
+                    }
+                  },
+                  {
+                    "id": "2.7",
+                    "state": "done",
+                    "lines": {
+                      "start": 302,
+                      "end": 308
+                    }
+                  },
+                  {
+                    "id": "2.8",
+                    "state": "done",
+                    "lines": {
+                      "start": 309,
+                      "end": 309
+                    }
+                  },
+                  {
+                    "id": "2.9",
+                    "state": "done",
+                    "lines": {
+                      "start": 310,
+                      "end": 315
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 273,
+                    "end": 315
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 317,
+                    "end": 336
+                  }
+                ]
+              },
+              {
+                "token": "3",
+                "title": "Repo pages",
+                "line": 340,
+                "lines": {
+                  "start": 340,
+                  "end": 411
+                },
+                "done": 9,
+                "total": 9,
+                "tasks": [
+                  {
+                    "id": "3.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 348,
+                      "end": 349
+                    }
+                  },
+                  {
+                    "id": "3.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 350,
+                      "end": 355
+                    }
+                  },
+                  {
+                    "id": "3.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 356,
+                      "end": 360
+                    }
+                  },
+                  {
+                    "id": "3.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 361,
+                      "end": 369
+                    }
+                  },
+                  {
+                    "id": "3.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 370,
+                      "end": 376
+                    }
+                  },
+                  {
+                    "id": "3.6",
+                    "state": "done",
+                    "lines": {
+                      "start": 377,
+                      "end": 378
+                    }
+                  },
+                  {
+                    "id": "3.7",
+                    "state": "done",
+                    "lines": {
+                      "start": 379,
+                      "end": 381
+                    }
+                  },
+                  {
+                    "id": "3.8",
+                    "state": "done",
+                    "lines": {
+                      "start": 382,
+                      "end": 385
+                    }
+                  },
+                  {
+                    "id": "3.9",
+                    "state": "done",
+                    "lines": {
+                      "start": 386,
+                      "end": 387
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 346,
+                    "end": 387
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 389,
+                    "end": 411
+                  }
+                ]
+              },
+              {
+                "token": "4",
+                "title": "Polish — MVP complete",
+                "line": 415,
+                "lines": {
+                  "start": 415,
+                  "end": 555
+                },
+                "done": 8,
+                "total": 8,
+                "tasks": [
+                  {
+                    "id": "4.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 423,
+                      "end": 428
+                    }
+                  },
+                  {
+                    "id": "4.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 429,
+                      "end": 441
+                    }
+                  },
+                  {
+                    "id": "4.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 442,
+                      "end": 458
+                    }
+                  },
+                  {
+                    "id": "4.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 459,
+                      "end": 472
+                    }
+                  },
+                  {
+                    "id": "4.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 473,
+                      "end": 492
+                    }
+                  },
+                  {
+                    "id": "4.6",
+                    "state": "done",
+                    "lines": {
+                      "start": 493,
+                      "end": 513
+                    }
+                  },
+                  {
+                    "id": "4.7",
+                    "state": "done",
+                    "lines": {
+                      "start": 514,
+                      "end": 521
+                    }
+                  },
+                  {
+                    "id": "4.8",
+                    "state": "done",
+                    "lines": {
+                      "start": 522,
+                      "end": 529
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 421,
+                    "end": 529
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 531,
+                    "end": 555
+                  }
+                ]
+              },
+              {
+                "token": "5",
+                "title": "Auth UX (post-MVP)",
+                "line": 559,
+                "lines": {
+                  "start": 559,
+                  "end": 656
+                },
+                "done": 5,
+                "total": 5,
+                "tasks": [
+                  {
+                    "id": "5.1",
+                    "state": "done",
+                    "lines": {
+                      "start": 567,
+                      "end": 577
+                    }
+                  },
+                  {
+                    "id": "5.2",
+                    "state": "done",
+                    "lines": {
+                      "start": 578,
+                      "end": 592
+                    }
+                  },
+                  {
+                    "id": "5.3",
+                    "state": "done",
+                    "lines": {
+                      "start": 593,
+                      "end": 608
+                    }
+                  },
+                  {
+                    "id": "5.4",
+                    "state": "done",
+                    "lines": {
+                      "start": 609,
+                      "end": 616
+                    }
+                  },
+                  {
+                    "id": "5.5",
+                    "state": "done",
+                    "lines": {
+                      "start": 617,
+                      "end": 624
+                    }
+                  }
+                ],
+                "task_lists": [
+                  {
+                    "start": 565,
+                    "end": 633
+                  }
+                ],
+                "criteria": [
+                  {
+                    "start": 635,
+                    "end": 656
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "file-changes",
+        "title": "File Changes",
+        "kind": "file-changes",
+        "component": "text",
+        "lines": {
+          "start": 660,
+          "end": 679
+        },
+        "regions": [
+          {
+            "kind": "file-changes",
+            "lines": {
+              "start": 660,
+              "end": 679
+            },
+            "body": 660
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "File Changes",
+            "id": "file-changes",
+            "line": 660
+          }
+        ]
+      },
+      {
+        "id": "testing-plan",
+        "title": "Testing Plan",
+        "kind": "testing",
+        "component": "text",
+        "lines": {
+          "start": 681,
+          "end": 707
+        },
+        "regions": [
+          {
+            "kind": "testing",
+            "lines": {
+              "start": 681,
+              "end": 707
+            },
+            "body": 681
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Testing Plan",
+            "id": "testing-plan",
+            "line": 681
+          }
+        ]
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "kind": "dependencies",
+        "component": "text",
+        "lines": {
+          "start": 709,
+          "end": 722
+        },
+        "regions": [
+          {
+            "kind": "dependencies",
+            "lines": {
+              "start": 709,
+              "end": 722
+            },
+            "body": 709
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Dependencies",
+            "id": "dependencies",
+            "line": 709
+          }
+        ]
+      },
+      {
+        "id": "open-questions",
+        "title": "Open Questions",
+        "kind": "open-questions",
+        "component": "text",
+        "lines": {
+          "start": 724,
+          "end": 751
+        },
+        "regions": [
+          {
+            "kind": "open-questions",
+            "lines": {
+              "start": 724,
+              "end": 751
+            },
+            "body": 724
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Open Questions",
+            "id": "open-questions",
+            "line": 724
+          }
+        ]
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "kind": "references",
+        "component": "text",
+        "lines": {
+          "start": 753,
+          "end": 765
+        },
+        "regions": [
+          {
+            "kind": "references",
+            "lines": {
+              "start": 753,
+              "end": 765
+            },
+            "body": 753
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "References",
+            "id": "references",
+            "line": 753
+          }
+        ]
+      }
+    ],
+    "inferred": true,
+    "problems": []
+  },
+  "donaldgifford/docz-site/RUNBOOK-0001": {
+    "schema_version": 1,
+    "header": {
+      "eyebrow": "docz-site · Runbook",
+      "title": "Rotate the session secret",
+      "id": "RUNBOOK-0001",
+      "status": "Active",
+      "author": "Donald Gifford",
+      "created": "2026-09-25"
+    },
+    "sections": [
+      {
+        "id": "last-verified",
+        "title": "Last Verified",
+        "kind": "last-verified",
+        "component": "last-verified",
+        "lines": {
+          "start": 14,
+          "end": 21
+        },
+        "regions": [
+          {
+            "kind": "last-verified",
+            "lines": {
+              "start": 14,
+              "end": 21
+            },
+            "body": 14
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Last Verified",
+            "id": "last-verified",
+            "line": 14
+          }
+        ],
+        "facts": {
+          "last_verified": {
+            "line": 16
+          }
+        }
+      },
+      {
+        "id": "flow",
+        "title": "Flow",
+        "kind": "procedure",
+        "component": "procedures",
+        "lines": {
+          "start": 24,
+          "end": 58
+        },
+        "regions": [
+          {
+            "kind": "procedure",
+            "lines": {
+              "start": 24,
+              "end": 58
+            },
+            "body": 44
+          }
+        ],
+        "headings": [
+          {
+            "depth": 2,
+            "text": "Flow",
+            "id": "flow",
+            "line": 24
+          },
+          {
+            "depth": 3,
+            "text": "Procedure 1: Rotate",
+            "id": "procedure-1-rotate",
+            "line": 44
+          },
+          {
+            "depth": 4,
+            "text": "Steps",
+            "id": "steps",
+            "line": 47
+          }
+        ],
+        "facts": {
+          "procedures": {
+            "procedures": [
+              {
+                "token": "1",
+                "title": "Rotate",
+                "line": 44,
+                "lines": {
+                  "start": 24,
+                  "end": 58
+                },
+                "steps": [
+                  {
+                    "id": "1.1",
+                    "lines": {
+                      "start": 49,
+                      "end": 55
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "1.2",
+                    "lines": {
+                      "start": 56,
+                      "end": 56
+                    },
+                    "children": []
+                  }
+                ],
+                "rollback": [],
+                "step_lists": [
+                  {
+                    "start": 47,
+                    "end": 57
+                  }
+                ],
+                "verification": [],
+                "rollback_lists": []
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "inferred": false,
+    "problems": []
+  }
+}

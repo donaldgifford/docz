@@ -282,7 +282,468 @@
         }
       ],
       "tasks": [],
-      "content": "---\nid: DESIGN-0001\ntitle: \"Review cache\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n<!-- markdownlint-disable-file MD025 MD041 -->\n\n# DESIGN-0001: Review cache\n\n<!--toc:start-->\n<!-- markdownlint-capture -->\n<!-- markdownlint-disable MD013 -->\n- [Overview](#overview)\n- [Goals and Non-Goals](#goals-and-non-goals)\n  - [Goals](#goals)\n  - [Non-Goals](#non-goals)\n- [Background](#background)\n  - [Notes](#notes)\n- [Detailed Design](#detailed-design)\n  - [Notes](#notes-1)\n- [API / Interface Changes](#api--interface-changes)\n- [Data Model](#data-model)\n- [Testing Strategy](#testing-strategy)\n- [Migration / Rollout Plan](#migration--rollout-plan)\n- [Open Questions](#open-questions)\n  - [1. Which cache?](#1-which-cache)\n  - [2. How long a TTL?](#2-how-long-a-ttl)\n  - [3. Where does the cache live?](#3-where-does-the-cache-live)\n- [References](#references)\n<!-- markdownlint-restore -->\n<!--toc:end-->\n\n<!--docz:overview:start-->\n## Overview\n\nThe reader re-renders every document on every visit. We use\n**Postgres** for the store and keep a cache in front of it, see\n[the reader](https://example.com/reader) and `docz inspect`.\n\nThe cache is warm. The cache is cold. The cache is warm.\n\n<!--docz:overview:end-->\n\n## Goals and Non-Goals\n\n<!--docz:goals:start-->\n### Goals\n\n- Serve a rendered page in under 50 ms.\n- Keep Tom &amp; Jerry's café notes ☕ intact: naïve résumé 🚀 done.\n\n<!--docz:goals:end-->\n\n<!--docz:non-goals:start-->\n### Non-Goals\n\n- Caching search results.\n\n<!--docz:non-goals:end-->\n\n<!--docz:background:start-->\n## Background\n\n### Notes\n\nThe first notes section.\n\n<p data-line=\"1\">A forged paragraph claiming line one.</p>\n\n<!--docz:background:end-->\n\n<!--docz:detailed-design:start-->\n## Detailed Design\n\n### Notes\n\nThe second notes section, under a heading the background also uses.\n\n```go\nfunc Render(doc []byte) []byte { return doc }\n```\n\n<!--docz:detailed-design:end-->\n\n<!--docz:api-changes:start-->\n## API / Interface Changes\n\n<!-- Public API surface changes, CLI changes, config changes -->\n\n<!--docz:api-changes:end-->\n\n<!--docz:data-model:start-->\n## Data Model\n\n<!-- Schema changes, storage considerations -->\n\n<!--docz:data-model:end-->\n\n<!--docz:testing:start-->\n## Testing Strategy\n\n<!-- How will this be tested? Unit, integration, e2e? -->\n\n<!--docz:testing:end-->\n\n<!--docz:rollout:start-->\n## Migration / Rollout Plan\n\n<!-- How do we get from here to there safely? -->\n\n<!--docz:rollout:end-->\n\n<!--docz:open-questions:start-->\n## Open Questions\n\n### 1. Which cache?\n\n- a. **Valkey.** *(recommendation)*\n- b. Memcached.\n- c. An in-process LRU.\n\n### 2. How long a TTL?\n\n- a. **One hour.** *(recommendation)*\n- b. One day.\n\n### 3. Where does the cache live?\n\n- a. Beside the API.\n\n> **Resolved 2026-03-04: (a).**\n\n<!--docz:open-questions:end-->\n\n<!--docz:references:start-->\n## References\n\n- [DESIGN-0002](0002-unmarked-notes.md)\n\n<!--docz:references:end-->\n"
+      "content": "---\nid: DESIGN-0001\ntitle: \"Review cache\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n<!-- markdownlint-disable-file MD025 MD041 -->\n\n# DESIGN-0001: Review cache\n\n<!--toc:start-->\n<!-- markdownlint-capture -->\n<!-- markdownlint-disable MD013 -->\n- [Overview](#overview)\n- [Goals and Non-Goals](#goals-and-non-goals)\n  - [Goals](#goals)\n  - [Non-Goals](#non-goals)\n- [Background](#background)\n  - [Notes](#notes)\n- [Detailed Design](#detailed-design)\n  - [Notes](#notes-1)\n- [API / Interface Changes](#api--interface-changes)\n- [Data Model](#data-model)\n- [Testing Strategy](#testing-strategy)\n- [Migration / Rollout Plan](#migration--rollout-plan)\n- [Open Questions](#open-questions)\n  - [1. Which cache?](#1-which-cache)\n  - [2. How long a TTL?](#2-how-long-a-ttl)\n  - [3. Where does the cache live?](#3-where-does-the-cache-live)\n- [References](#references)\n<!-- markdownlint-restore -->\n<!--toc:end-->\n\n<!--docz:overview:start-->\n## Overview\n\nThe reader re-renders every document on every visit. We use\n**Postgres** for the store and keep a cache in front of it, see\n[the reader](https://example.com/reader) and `docz inspect`.\n\nThe cache is warm. The cache is cold. The cache is warm.\n\n<!--docz:overview:end-->\n\n## Goals and Non-Goals\n\n<!--docz:goals:start-->\n### Goals\n\n- Serve a rendered page in under 50 ms.\n- Keep Tom &amp; Jerry's café notes ☕ intact: naïve résumé 🚀 done.\n\n<!--docz:goals:end-->\n\n<!--docz:non-goals:start-->\n### Non-Goals\n\n- Caching search results.\n\n<!--docz:non-goals:end-->\n\n<!--docz:background:start-->\n## Background\n\n### Notes\n\nThe first notes section.\n\n<p data-line=\"1\">A forged paragraph claiming line one.</p>\n\n<!--docz:background:end-->\n\n<!--docz:detailed-design:start-->\n## Detailed Design\n\n### Notes\n\nThe second notes section, under a heading the background also uses.\n\n```go\nfunc Render(doc []byte) []byte { return doc }\n```\n\n<!--docz:detailed-design:end-->\n\n<!--docz:api-changes:start-->\n## API / Interface Changes\n\n<!-- Public API surface changes, CLI changes, config changes -->\n\n<!--docz:api-changes:end-->\n\n<!--docz:data-model:start-->\n## Data Model\n\n<!-- Schema changes, storage considerations -->\n\n<!--docz:data-model:end-->\n\n<!--docz:testing:start-->\n## Testing Strategy\n\n<!-- How will this be tested? Unit, integration, e2e? -->\n\n<!--docz:testing:end-->\n\n<!--docz:rollout:start-->\n## Migration / Rollout Plan\n\n<!-- How do we get from here to there safely? -->\n\n<!--docz:rollout:end-->\n\n<!--docz:open-questions:start-->\n## Open Questions\n\n### 1. Which cache?\n\n- a. **Valkey.** *(recommendation)*\n- b. Memcached.\n- c. An in-process LRU.\n\n### 2. How long a TTL?\n\n- a. **One hour.** *(recommendation)*\n- b. One day.\n\n### 3. Where does the cache live?\n\n- a. Beside the API.\n\n> **Resolved 2026-03-04: (a).**\n\n<!--docz:open-questions:end-->\n\n<!--docz:references:start-->\n## References\n\n- [DESIGN-0002](0002-unmarked-notes.md)\n\n<!--docz:references:end-->\n",
+      "layout": {
+        "schema_version": 1,
+        "header": {
+          "eyebrow": "fixture · Design",
+          "title": "Review cache",
+          "id": "DESIGN-0001",
+          "status": "Draft",
+          "author": "Fixture Author",
+          "created": "2026-03-04",
+          "summary": {
+            "start": 39,
+            "end": 41
+          }
+        },
+        "sections": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "kind": "overview",
+            "component": "text",
+            "lines": {
+              "start": 37,
+              "end": 44
+            },
+            "regions": [
+              {
+                "kind": "overview",
+                "lines": {
+                  "start": 37,
+                  "end": 44
+                },
+                "body": 37
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Overview",
+                "id": "overview",
+                "line": 37
+              }
+            ]
+          },
+          {
+            "id": "goals-and-non-goals",
+            "title": "Goals and Non-Goals",
+            "kind": "",
+            "component": "cards",
+            "lines": {
+              "start": 47,
+              "end": 61
+            },
+            "regions": [
+              {
+                "kind": "goals",
+                "lines": {
+                  "start": 47,
+                  "end": 54
+                },
+                "body": 50
+              },
+              {
+                "kind": "non-goals",
+                "lines": {
+                  "start": 58,
+                  "end": 61
+                },
+                "body": 58
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Goals and Non-Goals",
+                "id": "goals-and-non-goals",
+                "line": 47
+              },
+              {
+                "depth": 3,
+                "text": "Goals",
+                "id": "goals",
+                "line": 50
+              },
+              {
+                "depth": 3,
+                "text": "Non-Goals",
+                "id": "non-goals",
+                "line": 58
+              }
+            ],
+            "facts": {
+              "cards": {
+                "cards": [
+                  {
+                    "kind": "goals",
+                    "variant": "ok",
+                    "label": "Goals",
+                    "lines": {
+                      "start": 50,
+                      "end": 54
+                    },
+                    "heading": 50
+                  },
+                  {
+                    "kind": "non-goals",
+                    "variant": "neutral",
+                    "label": "Non-goals",
+                    "lines": {
+                      "start": 58,
+                      "end": 61
+                    },
+                    "heading": 58
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "background",
+            "title": "Background",
+            "kind": "background",
+            "component": "text",
+            "lines": {
+              "start": 65,
+              "end": 72
+            },
+            "regions": [
+              {
+                "kind": "background",
+                "lines": {
+                  "start": 65,
+                  "end": 72
+                },
+                "body": 65
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Background",
+                "id": "background",
+                "line": 65
+              },
+              {
+                "depth": 3,
+                "text": "Notes",
+                "id": "notes",
+                "line": 67
+              }
+            ]
+          },
+          {
+            "id": "detailed-design",
+            "title": "Detailed Design",
+            "kind": "detailed-design",
+            "component": "text",
+            "lines": {
+              "start": 76,
+              "end": 85
+            },
+            "regions": [
+              {
+                "kind": "detailed-design",
+                "lines": {
+                  "start": 76,
+                  "end": 85
+                },
+                "body": 76
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Detailed Design",
+                "id": "detailed-design",
+                "line": 76
+              },
+              {
+                "depth": 3,
+                "text": "Notes",
+                "id": "notes-1",
+                "line": 78
+              }
+            ]
+          },
+          {
+            "id": "api--interface-changes",
+            "title": "API / Interface Changes",
+            "kind": "api-changes",
+            "component": "text",
+            "lines": {
+              "start": 89,
+              "end": 92
+            },
+            "regions": [
+              {
+                "kind": "api-changes",
+                "lines": {
+                  "start": 89,
+                  "end": 92
+                },
+                "body": 89
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "API / Interface Changes",
+                "id": "api--interface-changes",
+                "line": 89
+              }
+            ]
+          },
+          {
+            "id": "data-model",
+            "title": "Data Model",
+            "kind": "data-model",
+            "component": "text",
+            "lines": {
+              "start": 96,
+              "end": 99
+            },
+            "regions": [
+              {
+                "kind": "data-model",
+                "lines": {
+                  "start": 96,
+                  "end": 99
+                },
+                "body": 96
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Data Model",
+                "id": "data-model",
+                "line": 96
+              }
+            ]
+          },
+          {
+            "id": "testing-strategy",
+            "title": "Testing Strategy",
+            "kind": "testing",
+            "component": "text",
+            "lines": {
+              "start": 103,
+              "end": 106
+            },
+            "regions": [
+              {
+                "kind": "testing",
+                "lines": {
+                  "start": 103,
+                  "end": 106
+                },
+                "body": 103
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Testing Strategy",
+                "id": "testing-strategy",
+                "line": 103
+              }
+            ]
+          },
+          {
+            "id": "migration--rollout-plan",
+            "title": "Migration / Rollout Plan",
+            "kind": "rollout",
+            "component": "text",
+            "lines": {
+              "start": 110,
+              "end": 113
+            },
+            "regions": [
+              {
+                "kind": "rollout",
+                "lines": {
+                  "start": 110,
+                  "end": 113
+                },
+                "body": 110
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Migration / Rollout Plan",
+                "id": "migration--rollout-plan",
+                "line": 110
+              }
+            ]
+          },
+          {
+            "id": "open-questions",
+            "title": "Open Questions",
+            "kind": "open-questions",
+            "component": "questions",
+            "lines": {
+              "start": 117,
+              "end": 135
+            },
+            "regions": [
+              {
+                "kind": "open-questions",
+                "lines": {
+                  "start": 117,
+                  "end": 135
+                },
+                "body": 117
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Open Questions",
+                "id": "open-questions",
+                "line": 117
+              },
+              {
+                "depth": 3,
+                "text": "1. Which cache?",
+                "id": "1-which-cache",
+                "line": 119
+              },
+              {
+                "depth": 3,
+                "text": "2. How long a TTL?",
+                "id": "2-how-long-a-ttl",
+                "line": 125
+              },
+              {
+                "depth": 3,
+                "text": "3. Where does the cache live?",
+                "id": "3-where-does-the-cache-live",
+                "line": 130
+              }
+            ],
+            "count": {
+              "done": 1,
+              "total": 3
+            },
+            "facts": {
+              "questions": {
+                "questions": [
+                  {
+                    "number": 1,
+                    "title": "Which cache?",
+                    "line": 119,
+                    "lines": {
+                      "start": 119,
+                      "end": 124
+                    },
+                    "options": [
+                      {
+                        "letter": "a",
+                        "line": 121,
+                        "recommended": true
+                      },
+                      {
+                        "letter": "b",
+                        "line": 122,
+                        "recommended": false
+                      },
+                      {
+                        "letter": "c",
+                        "line": 123,
+                        "recommended": false
+                      }
+                    ],
+                    "resolutions": []
+                  },
+                  {
+                    "number": 2,
+                    "title": "How long a TTL?",
+                    "line": 125,
+                    "lines": {
+                      "start": 125,
+                      "end": 129
+                    },
+                    "options": [
+                      {
+                        "letter": "a",
+                        "line": 127,
+                        "recommended": true
+                      },
+                      {
+                        "letter": "b",
+                        "line": 128,
+                        "recommended": false
+                      }
+                    ],
+                    "resolutions": []
+                  },
+                  {
+                    "number": 3,
+                    "title": "Where does the cache live?",
+                    "line": 130,
+                    "lines": {
+                      "start": 130,
+                      "end": 135
+                    },
+                    "options": [
+                      {
+                        "letter": "a",
+                        "line": 132,
+                        "recommended": false
+                      }
+                    ],
+                    "resolved": {
+                      "choice": "a",
+                      "date": "2026-03-04",
+                      "line": 134
+                    },
+                    "resolutions": [
+                      {
+                        "start": 134,
+                        "end": 134
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "references",
+            "title": "References",
+            "kind": "references",
+            "component": "text",
+            "lines": {
+              "start": 139,
+              "end": 142
+            },
+            "regions": [
+              {
+                "kind": "references",
+                "lines": {
+                  "start": 139,
+                  "end": 142
+                },
+                "body": 139
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "References",
+                "id": "references",
+                "line": 139
+              }
+            ]
+          }
+        ],
+        "inferred": false,
+        "problems": []
+      }
     },
     "findings": []
   },
@@ -402,7 +863,194 @@
         }
       ],
       "tasks": [],
-      "content": "---\nid: DESIGN-0002\ntitle: \"Unmarked notes\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n# DESIGN-0002: Unmarked notes\n\n## Overview\n\nA document written by hand, with no region markers, so every region is\ninferred from its headings.\n\n## Goals and Non-Goals\n\n### Goals\n\n- Read an unmarked document.\n\n### Non-Goals\n\n- Rewriting it.\n\n## Open Questions\n\n### 1. Should it be marked?\n\n- a. **Yes, with docz validate --fix.** *(recommendation)*\n- b. No.\n"
+      "content": "---\nid: DESIGN-0002\ntitle: \"Unmarked notes\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n# DESIGN-0002: Unmarked notes\n\n## Overview\n\nA document written by hand, with no region markers, so every region is\ninferred from its headings.\n\n## Goals and Non-Goals\n\n### Goals\n\n- Read an unmarked document.\n\n### Non-Goals\n\n- Rewriting it.\n\n## Open Questions\n\n### 1. Should it be marked?\n\n- a. **Yes, with docz validate --fix.** *(recommendation)*\n- b. No.\n",
+      "layout": {
+        "schema_version": 1,
+        "header": {
+          "eyebrow": "fixture · Design",
+          "title": "Unmarked notes",
+          "id": "DESIGN-0002",
+          "status": "Draft",
+          "author": "Fixture Author",
+          "created": "2026-03-04",
+          "summary": {
+            "start": 13,
+            "end": 14
+          }
+        },
+        "sections": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "kind": "overview",
+            "component": "text",
+            "lines": {
+              "start": 11,
+              "end": 14
+            },
+            "regions": [
+              {
+                "kind": "overview",
+                "lines": {
+                  "start": 11,
+                  "end": 14
+                },
+                "body": 11
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Overview",
+                "id": "overview",
+                "line": 11
+              }
+            ]
+          },
+          {
+            "id": "goals-and-non-goals",
+            "title": "Goals and Non-Goals",
+            "kind": "",
+            "component": "cards",
+            "lines": {
+              "start": 16,
+              "end": 24
+            },
+            "regions": [
+              {
+                "kind": "goals",
+                "lines": {
+                  "start": 16,
+                  "end": 20
+                },
+                "body": 18
+              },
+              {
+                "kind": "non-goals",
+                "lines": {
+                  "start": 22,
+                  "end": 24
+                },
+                "body": 22
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Goals and Non-Goals",
+                "id": "goals-and-non-goals",
+                "line": 16
+              },
+              {
+                "depth": 3,
+                "text": "Goals",
+                "id": "goals",
+                "line": 18
+              },
+              {
+                "depth": 3,
+                "text": "Non-Goals",
+                "id": "non-goals",
+                "line": 22
+              }
+            ],
+            "facts": {
+              "cards": {
+                "cards": [
+                  {
+                    "kind": "goals",
+                    "variant": "ok",
+                    "label": "Goals",
+                    "lines": {
+                      "start": 18,
+                      "end": 20
+                    },
+                    "heading": 18
+                  },
+                  {
+                    "kind": "non-goals",
+                    "variant": "neutral",
+                    "label": "Non-goals",
+                    "lines": {
+                      "start": 22,
+                      "end": 24
+                    },
+                    "heading": 22
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "open-questions",
+            "title": "Open Questions",
+            "kind": "open-questions",
+            "component": "questions",
+            "lines": {
+              "start": 26,
+              "end": 31
+            },
+            "regions": [
+              {
+                "kind": "open-questions",
+                "lines": {
+                  "start": 26,
+                  "end": 31
+                },
+                "body": 26
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Open Questions",
+                "id": "open-questions",
+                "line": 26
+              },
+              {
+                "depth": 3,
+                "text": "1. Should it be marked?",
+                "id": "1-should-it-be-marked",
+                "line": 28
+              }
+            ],
+            "count": {
+              "done": 0,
+              "total": 1
+            },
+            "facts": {
+              "questions": {
+                "questions": [
+                  {
+                    "number": 1,
+                    "title": "Should it be marked?",
+                    "line": 28,
+                    "lines": {
+                      "start": 28,
+                      "end": 31
+                    },
+                    "options": [
+                      {
+                        "letter": "a",
+                        "line": 30,
+                        "recommended": true
+                      },
+                      {
+                        "letter": "b",
+                        "line": 31,
+                        "recommended": false
+                      }
+                    ],
+                    "resolutions": []
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "inferred": true,
+        "problems": []
+      }
     },
     "findings": [
       {
@@ -682,7 +1330,138 @@
       ],
       "open_questions": [],
       "tasks": [],
-      "content": "---\nid: DESIGN-0004\ntitle: \"Widget blocks\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n# DESIGN-0004: Widget blocks\n\n## Overview\n\nEach widget fence a document can carry, and one that is invalid.\n\n```docz-flow\ntitle: Request path\nlabel: Every request, left to right.\ngates: [2]\nstages:\n  - name: Ingress\n    does: Terminates TLS, routes by host\n  - name: Auth\n    does: Verifies the bearer token\n    note: 30 s clock skew\n  - name: Handler\n    does: Reads through the store\nlegend: Every request passes all three.\nalert: A token past its skew is rejected.\n```\n\n## Detailed Design\n\n```docz-stepper\ntitle: A token request\nsteps:\n  - key: parse\n    name: Parse\n    does: Reads the bearer token from the Authorization header.\n  - key: verify\n    name: Verify\n    title: Verify the signature\n    does: Checks the signature against the issuer's JWKS.\n  - key: scope\n    name: Scope\n    does: Resolves the repositories the token's scopes allow.\nscenarios:\n  - name: A valid token\n    notes:\n      scope: Two repositories match public:read.\n  - name: An expired token\n    fails_at: verify\n    fail_label: Rejected\n    notes:\n      verify: exp is 40 s in the past, beyond the 30 s skew.\n```\n\n## Testing Strategy\n\n```docz-scorecard\ntitle: Release readiness\nnote: Measured from the release checklist.\nchecks:\n  - id: C1\n    name: Signed artifacts\n    target: Every archive and image signed\n    weight: 2\n  - id: C2\n    name: SBOM attached\n    target: An SBOM per archive\nexample:\n  generated_at: \"2026-03-04\"\n  subject: docz v2.3.0\n  results:\n    - id: C1\n      score: 1\n      observed: cosign signatures on all images\n    - id: C2\n      score: null\n```\n\n## Open Questions\n\n```docz-flow\ngates: [4]\nstages:\n  - name: Ingress\n    does: Terminates TLS\n    colour: blue\n  - name: Auth\n```\n"
+      "content": "---\nid: DESIGN-0004\ntitle: \"Widget blocks\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n# DESIGN-0004: Widget blocks\n\n## Overview\n\nEach widget fence a document can carry, and one that is invalid.\n\n```docz-flow\ntitle: Request path\nlabel: Every request, left to right.\ngates: [2]\nstages:\n  - name: Ingress\n    does: Terminates TLS, routes by host\n  - name: Auth\n    does: Verifies the bearer token\n    note: 30 s clock skew\n  - name: Handler\n    does: Reads through the store\nlegend: Every request passes all three.\nalert: A token past its skew is rejected.\n```\n\n## Detailed Design\n\n```docz-stepper\ntitle: A token request\nsteps:\n  - key: parse\n    name: Parse\n    does: Reads the bearer token from the Authorization header.\n  - key: verify\n    name: Verify\n    title: Verify the signature\n    does: Checks the signature against the issuer's JWKS.\n  - key: scope\n    name: Scope\n    does: Resolves the repositories the token's scopes allow.\nscenarios:\n  - name: A valid token\n    notes:\n      scope: Two repositories match public:read.\n  - name: An expired token\n    fails_at: verify\n    fail_label: Rejected\n    notes:\n      verify: exp is 40 s in the past, beyond the 30 s skew.\n```\n\n## Testing Strategy\n\n```docz-scorecard\ntitle: Release readiness\nnote: Measured from the release checklist.\nchecks:\n  - id: C1\n    name: Signed artifacts\n    target: Every archive and image signed\n    weight: 2\n  - id: C2\n    name: SBOM attached\n    target: An SBOM per archive\nexample:\n  generated_at: \"2026-03-04\"\n  subject: docz v2.3.0\n  results:\n    - id: C1\n      score: 1\n      observed: cosign signatures on all images\n    - id: C2\n      score: null\n```\n\n## Open Questions\n\n```docz-flow\ngates: [4]\nstages:\n  - name: Ingress\n    does: Terminates TLS\n    colour: blue\n  - name: Auth\n```\n",
+      "layout": {
+        "schema_version": 1,
+        "header": {
+          "eyebrow": "fixture · Design",
+          "title": "Widget blocks",
+          "id": "DESIGN-0004",
+          "status": "Draft",
+          "author": "Fixture Author",
+          "created": "2026-03-04",
+          "summary": {
+            "start": 13,
+            "end": 13
+          }
+        },
+        "sections": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "kind": "overview",
+            "component": "text",
+            "lines": {
+              "start": 11,
+              "end": 29
+            },
+            "regions": [
+              {
+                "kind": "overview",
+                "lines": {
+                  "start": 11,
+                  "end": 29
+                },
+                "body": 11
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Overview",
+                "id": "overview",
+                "line": 11
+              }
+            ]
+          },
+          {
+            "id": "detailed-design",
+            "title": "Detailed Design",
+            "kind": "detailed-design",
+            "component": "text",
+            "lines": {
+              "start": 31,
+              "end": 55
+            },
+            "regions": [
+              {
+                "kind": "detailed-design",
+                "lines": {
+                  "start": 31,
+                  "end": 55
+                },
+                "body": 31
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Detailed Design",
+                "id": "detailed-design",
+                "line": 31
+              }
+            ]
+          },
+          {
+            "id": "testing-strategy",
+            "title": "Testing Strategy",
+            "kind": "testing",
+            "component": "text",
+            "lines": {
+              "start": 57,
+              "end": 79
+            },
+            "regions": [
+              {
+                "kind": "testing",
+                "lines": {
+                  "start": 57,
+                  "end": 79
+                },
+                "body": 57
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Testing Strategy",
+                "id": "testing-strategy",
+                "line": 57
+              }
+            ]
+          },
+          {
+            "id": "open-questions",
+            "title": "Open Questions",
+            "kind": "open-questions",
+            "component": "text",
+            "lines": {
+              "start": 81,
+              "end": 90
+            },
+            "regions": [
+              {
+                "kind": "open-questions",
+                "lines": {
+                  "start": 81,
+                  "end": 90
+                },
+                "body": 81
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Open Questions",
+                "id": "open-questions",
+                "line": 81
+              }
+            ]
+          }
+        ],
+        "inferred": true,
+        "problems": []
+      }
     },
     "findings": [
       {
@@ -1105,7 +1884,503 @@
           "indent": 0
         }
       ],
-      "content": "---\nid: IMPL-0001\ntitle: \"Ship the cache\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n<!-- markdownlint-disable-file MD024 MD025 MD041 -->\n\n# IMPL-0001: Ship the cache\n\n<!--toc:start-->\n<!-- markdownlint-capture -->\n<!-- markdownlint-disable MD013 -->\n- [Objective](#objective)\n- [Scope](#scope)\n  - [In Scope](#in-scope)\n  - [Out of Scope](#out-of-scope)\n- [Implementation Phases](#implementation-phases)\n  - [Phase 1: Foundation](#phase-1-foundation)\n    - [Tasks](#tasks)\n    - [Success Criteria](#success-criteria)\n  - [Phase 2: Rollout](#phase-2-rollout)\n    - [Tasks](#tasks-1)\n    - [Success Criteria](#success-criteria-1)\n  - [Phase 3: Polish](#phase-3-polish)\n    - [Tasks](#tasks-2)\n    - [Success Criteria](#success-criteria-2)\n- [File Changes](#file-changes)\n- [Testing Plan](#testing-plan)\n- [Dependencies](#dependencies)\n- [References](#references)\n<!-- markdownlint-restore -->\n<!--toc:end-->\n\n<!--docz:objective:start-->\n## Objective\n\n<!-- What is being implemented? Link to the RFC/DESIGN it implements. -->\n\n**Implements:** DESIGN-0001\n\n<!--docz:objective:end-->\n\n<!--docz:scope:start-->\n## Scope\n\n<!--docz:in-scope:start-->\n### In Scope\n\n-\n\n<!--docz:in-scope:end-->\n\n<!--docz:out-of-scope:start-->\n### Out of Scope\n\n-\n\n<!--docz:out-of-scope:end-->\n<!--docz:scope:end-->\n\n## Implementation Phases\n\nEach phase builds on the previous one. A phase is complete when all its tasks\nare checked off and its success criteria are met.\n\n---\n\n<!--docz:phase:start-->\n### Phase 1: Foundation\n\n<!-- Describe what this phase establishes. Focus on the internal\n     building blocks that later phases depend on. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [x] Add the cache client\n- [ ] Wire the cache into the reader\n  - [ ] Invalidate on ingest\n- [ ] Task description\n- [ ] Write unit tests for ...\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- `go build ./...` succeeds with no errors\n- ...\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:phase:start-->\n### Phase 2: Rollout\n\n<!-- Describe what this phase delivers to users. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] Turn the cache on behind a flag\n- [ ] Task description\n- [ ] Write integration tests for ...\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- Feature X works end-to-end\n- ...\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:phase:start-->\n### Phase 3: Polish\n\n<!-- Harden, test, and prepare for release. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] Audit error messages for consistency\n- [ ] Ensure `make ci` passes\n- [ ] Review test coverage (target: >80%)\n- [ ] Clean up any TODO/FIXME comments\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- `make ci` passes with zero errors\n- Test coverage >80% for all packages\n- All error paths produce clear, actionable messages\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:file-changes:start-->\n## File Changes\n\n<!-- Key files that will be created or modified -->\n\n| File | Action | Description |\n| ---- | ------ | ----------- |\n|      | Create |             |\n|      | Modify |             |\n\n<!--docz:file-changes:end-->\n\n<!--docz:testing:start-->\n## Testing Plan\n\n- [ ] Unit tests for all exported functions\n- [ ] Integration tests using `t.TempDir()` for filesystem operations\n- [ ] Table-driven tests for functions with multiple input variations\n\n<!--docz:testing:end-->\n\n<!--docz:dependencies:start-->\n## Dependencies\n\n<!-- External dependencies, blocking work, prerequisites -->\n\n<!--docz:dependencies:end-->\n\n<!--docz:references:start-->\n## References\n\n<!-- Links to related RFCs, ADRs, designs, plans, issues -->\n\n<!--docz:references:end-->\n"
+      "content": "---\nid: IMPL-0001\ntitle: \"Ship the cache\"\nstatus: Draft\nauthor: Fixture Author\ncreated: 2026-03-04\n---\n\n<!-- markdownlint-disable-file MD024 MD025 MD041 -->\n\n# IMPL-0001: Ship the cache\n\n<!--toc:start-->\n<!-- markdownlint-capture -->\n<!-- markdownlint-disable MD013 -->\n- [Objective](#objective)\n- [Scope](#scope)\n  - [In Scope](#in-scope)\n  - [Out of Scope](#out-of-scope)\n- [Implementation Phases](#implementation-phases)\n  - [Phase 1: Foundation](#phase-1-foundation)\n    - [Tasks](#tasks)\n    - [Success Criteria](#success-criteria)\n  - [Phase 2: Rollout](#phase-2-rollout)\n    - [Tasks](#tasks-1)\n    - [Success Criteria](#success-criteria-1)\n  - [Phase 3: Polish](#phase-3-polish)\n    - [Tasks](#tasks-2)\n    - [Success Criteria](#success-criteria-2)\n- [File Changes](#file-changes)\n- [Testing Plan](#testing-plan)\n- [Dependencies](#dependencies)\n- [References](#references)\n<!-- markdownlint-restore -->\n<!--toc:end-->\n\n<!--docz:objective:start-->\n## Objective\n\n<!-- What is being implemented? Link to the RFC/DESIGN it implements. -->\n\n**Implements:** DESIGN-0001\n\n<!--docz:objective:end-->\n\n<!--docz:scope:start-->\n## Scope\n\n<!--docz:in-scope:start-->\n### In Scope\n\n-\n\n<!--docz:in-scope:end-->\n\n<!--docz:out-of-scope:start-->\n### Out of Scope\n\n-\n\n<!--docz:out-of-scope:end-->\n<!--docz:scope:end-->\n\n## Implementation Phases\n\nEach phase builds on the previous one. A phase is complete when all its tasks\nare checked off and its success criteria are met.\n\n---\n\n<!--docz:phase:start-->\n### Phase 1: Foundation\n\n<!-- Describe what this phase establishes. Focus on the internal\n     building blocks that later phases depend on. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [x] Add the cache client\n- [ ] Wire the cache into the reader\n  - [ ] Invalidate on ingest\n- [ ] Task description\n- [ ] Write unit tests for ...\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- `go build ./...` succeeds with no errors\n- ...\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:phase:start-->\n### Phase 2: Rollout\n\n<!-- Describe what this phase delivers to users. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] Turn the cache on behind a flag\n- [ ] Task description\n- [ ] Write integration tests for ...\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- Feature X works end-to-end\n- ...\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:phase:start-->\n### Phase 3: Polish\n\n<!-- Harden, test, and prepare for release. -->\n\n<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] Audit error messages for consistency\n- [ ] Ensure `make ci` passes\n- [ ] Review test coverage (target: >80%)\n- [ ] Clean up any TODO/FIXME comments\n\n<!--docz:tasks:end-->\n\n<!--docz:criteria:start-->\n#### Success Criteria\n\n- `make ci` passes with zero errors\n- Test coverage >80% for all packages\n- All error paths produce clear, actionable messages\n\n<!--docz:criteria:end-->\n<!--docz:phase:end-->\n\n---\n\n<!--docz:file-changes:start-->\n## File Changes\n\n<!-- Key files that will be created or modified -->\n\n| File | Action | Description |\n| ---- | ------ | ----------- |\n|      | Create |             |\n|      | Modify |             |\n\n<!--docz:file-changes:end-->\n\n<!--docz:testing:start-->\n## Testing Plan\n\n- [ ] Unit tests for all exported functions\n- [ ] Integration tests using `t.TempDir()` for filesystem operations\n- [ ] Table-driven tests for functions with multiple input variations\n\n<!--docz:testing:end-->\n\n<!--docz:dependencies:start-->\n## Dependencies\n\n<!-- External dependencies, blocking work, prerequisites -->\n\n<!--docz:dependencies:end-->\n\n<!--docz:references:start-->\n## References\n\n<!-- Links to related RFCs, ADRs, designs, plans, issues -->\n\n<!--docz:references:end-->\n",
+      "layout": {
+        "schema_version": 1,
+        "header": {
+          "eyebrow": "fixture · Implementation plan",
+          "title": "Ship the cache",
+          "id": "IMPL-0001",
+          "status": "Draft",
+          "author": "Fixture Author",
+          "created": "2026-03-04",
+          "summary": {
+            "start": 42,
+            "end": 42
+          }
+        },
+        "sections": [
+          {
+            "id": "objective",
+            "title": "Objective",
+            "kind": "objective",
+            "component": "text",
+            "lines": {
+              "start": 38,
+              "end": 43
+            },
+            "regions": [
+              {
+                "kind": "objective",
+                "lines": {
+                  "start": 38,
+                  "end": 43
+                },
+                "body": 38
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Objective",
+                "id": "objective",
+                "line": 38
+              }
+            ]
+          },
+          {
+            "id": "scope",
+            "title": "Scope",
+            "kind": "scope",
+            "component": "scope",
+            "lines": {
+              "start": 47,
+              "end": 61
+            },
+            "regions": [
+              {
+                "kind": "scope",
+                "lines": {
+                  "start": 47,
+                  "end": 61
+                },
+                "body": 47
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Scope",
+                "id": "scope",
+                "line": 47
+              },
+              {
+                "depth": 3,
+                "text": "In Scope",
+                "id": "in-scope",
+                "line": 50
+              },
+              {
+                "depth": 3,
+                "text": "Out of Scope",
+                "id": "out-of-scope",
+                "line": 57
+              }
+            ],
+            "facts": {
+              "scope": {
+                "cards": [
+                  {
+                    "kind": "in-scope",
+                    "variant": "ok",
+                    "label": "In scope",
+                    "lines": {
+                      "start": 50,
+                      "end": 53
+                    },
+                    "heading": 50
+                  },
+                  {
+                    "kind": "out-of-scope",
+                    "variant": "bad",
+                    "label": "Out of scope",
+                    "lines": {
+                      "start": 57,
+                      "end": 60
+                    },
+                    "heading": 57
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "implementation-phases",
+            "title": "Implementation Phases",
+            "kind": "phase",
+            "component": "phases",
+            "lines": {
+              "start": 64,
+              "end": 146
+            },
+            "regions": [
+              {
+                "kind": "phase",
+                "lines": {
+                  "start": 64,
+                  "end": 94
+                },
+                "body": 72
+              },
+              {
+                "kind": "phase",
+                "lines": {
+                  "start": 100,
+                  "end": 119
+                },
+                "body": 100
+              },
+              {
+                "kind": "phase",
+                "lines": {
+                  "start": 125,
+                  "end": 146
+                },
+                "body": 125
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Implementation Phases",
+                "id": "implementation-phases",
+                "line": 64
+              },
+              {
+                "depth": 3,
+                "text": "Phase 1: Foundation",
+                "id": "phase-1-foundation",
+                "line": 72
+              },
+              {
+                "depth": 4,
+                "text": "Tasks",
+                "id": "tasks",
+                "line": 78
+              },
+              {
+                "depth": 4,
+                "text": "Success Criteria",
+                "id": "success-criteria",
+                "line": 89
+              },
+              {
+                "depth": 3,
+                "text": "Phase 2: Rollout",
+                "id": "phase-2-rollout",
+                "line": 100
+              },
+              {
+                "depth": 4,
+                "text": "Tasks",
+                "id": "tasks-1",
+                "line": 105
+              },
+              {
+                "depth": 4,
+                "text": "Success Criteria",
+                "id": "success-criteria-1",
+                "line": 114
+              },
+              {
+                "depth": 3,
+                "text": "Phase 3: Polish",
+                "id": "phase-3-polish",
+                "line": 125
+              },
+              {
+                "depth": 4,
+                "text": "Tasks",
+                "id": "tasks-2",
+                "line": 130
+              },
+              {
+                "depth": 4,
+                "text": "Success Criteria",
+                "id": "success-criteria-2",
+                "line": 140
+              }
+            ],
+            "count": {
+              "done": 1,
+              "total": 11
+            },
+            "facts": {
+              "phases": {
+                "phases": [
+                  {
+                    "token": "1",
+                    "title": "Foundation",
+                    "line": 72,
+                    "lines": {
+                      "start": 64,
+                      "end": 94
+                    },
+                    "done": 1,
+                    "total": 4,
+                    "tasks": [
+                      {
+                        "id": "1.1",
+                        "state": "done",
+                        "lines": {
+                          "start": 80,
+                          "end": 80
+                        }
+                      },
+                      {
+                        "id": "1.2",
+                        "state": "open",
+                        "lines": {
+                          "start": 81,
+                          "end": 81
+                        }
+                      },
+                      {
+                        "id": "1.3",
+                        "state": "open",
+                        "lines": {
+                          "start": 83,
+                          "end": 83
+                        }
+                      },
+                      {
+                        "id": "1.4",
+                        "state": "open",
+                        "lines": {
+                          "start": 84,
+                          "end": 84
+                        }
+                      }
+                    ],
+                    "task_lists": [
+                      {
+                        "start": 78,
+                        "end": 85
+                      }
+                    ],
+                    "criteria": [
+                      {
+                        "start": 89,
+                        "end": 93
+                      }
+                    ]
+                  },
+                  {
+                    "token": "2",
+                    "title": "Rollout",
+                    "line": 100,
+                    "lines": {
+                      "start": 100,
+                      "end": 119
+                    },
+                    "done": 0,
+                    "total": 3,
+                    "tasks": [
+                      {
+                        "id": "2.1",
+                        "state": "open",
+                        "lines": {
+                          "start": 107,
+                          "end": 107
+                        }
+                      },
+                      {
+                        "id": "2.2",
+                        "state": "open",
+                        "lines": {
+                          "start": 108,
+                          "end": 108
+                        }
+                      },
+                      {
+                        "id": "2.3",
+                        "state": "open",
+                        "lines": {
+                          "start": 109,
+                          "end": 109
+                        }
+                      }
+                    ],
+                    "task_lists": [
+                      {
+                        "start": 105,
+                        "end": 110
+                      }
+                    ],
+                    "criteria": [
+                      {
+                        "start": 114,
+                        "end": 118
+                      }
+                    ]
+                  },
+                  {
+                    "token": "3",
+                    "title": "Polish",
+                    "line": 125,
+                    "lines": {
+                      "start": 125,
+                      "end": 146
+                    },
+                    "done": 0,
+                    "total": 4,
+                    "tasks": [
+                      {
+                        "id": "3.1",
+                        "state": "open",
+                        "lines": {
+                          "start": 132,
+                          "end": 132
+                        }
+                      },
+                      {
+                        "id": "3.2",
+                        "state": "open",
+                        "lines": {
+                          "start": 133,
+                          "end": 133
+                        }
+                      },
+                      {
+                        "id": "3.3",
+                        "state": "open",
+                        "lines": {
+                          "start": 134,
+                          "end": 134
+                        }
+                      },
+                      {
+                        "id": "3.4",
+                        "state": "open",
+                        "lines": {
+                          "start": 135,
+                          "end": 135
+                        }
+                      }
+                    ],
+                    "task_lists": [
+                      {
+                        "start": 130,
+                        "end": 136
+                      }
+                    ],
+                    "criteria": [
+                      {
+                        "start": 140,
+                        "end": 145
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "file-changes",
+            "title": "File Changes",
+            "kind": "file-changes",
+            "component": "text",
+            "lines": {
+              "start": 152,
+              "end": 160
+            },
+            "regions": [
+              {
+                "kind": "file-changes",
+                "lines": {
+                  "start": 152,
+                  "end": 160
+                },
+                "body": 152
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "File Changes",
+                "id": "file-changes",
+                "line": 152
+              }
+            ]
+          },
+          {
+            "id": "testing-plan",
+            "title": "Testing Plan",
+            "kind": "testing",
+            "component": "text",
+            "lines": {
+              "start": 164,
+              "end": 169
+            },
+            "regions": [
+              {
+                "kind": "testing",
+                "lines": {
+                  "start": 164,
+                  "end": 169
+                },
+                "body": 164
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Testing Plan",
+                "id": "testing-plan",
+                "line": 164
+              }
+            ]
+          },
+          {
+            "id": "dependencies",
+            "title": "Dependencies",
+            "kind": "dependencies",
+            "component": "text",
+            "lines": {
+              "start": 173,
+              "end": 176
+            },
+            "regions": [
+              {
+                "kind": "dependencies",
+                "lines": {
+                  "start": 173,
+                  "end": 176
+                },
+                "body": 173
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "Dependencies",
+                "id": "dependencies",
+                "line": 173
+              }
+            ]
+          },
+          {
+            "id": "references",
+            "title": "References",
+            "kind": "references",
+            "component": "text",
+            "lines": {
+              "start": 180,
+              "end": 183
+            },
+            "regions": [
+              {
+                "kind": "references",
+                "lines": {
+                  "start": 180,
+                  "end": 183
+                },
+                "body": 180
+              }
+            ],
+            "headings": [
+              {
+                "depth": 2,
+                "text": "References",
+                "id": "references",
+                "line": 180
+              }
+            ]
+          }
+        ],
+        "inferred": false,
+        "problems": []
+      }
     },
     "findings": [
       {

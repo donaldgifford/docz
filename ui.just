@@ -73,7 +73,7 @@ gen-themes:
 gen-themes-check:
     ./scripts/gen-themes-check.sh
 
-# Drift gate for pkg/theme's charcoal theme: regenerate it to a temporary
+# Drift gate for pkg/theme's charcoal and docz themes: regenerate them to a temporary
 # file from the installed design system and fail on a difference. The
 # file is written by `just gen-charcoal`, at the root.
 gen-charcoal-check:

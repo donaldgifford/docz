@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "pkg/doczcore as the single public core; cmd as a thin CLI shell (v1.0.0)",
+    "id": "ADR-0001",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-07-03",
+    "summary": {
+      "start": 46,
+      "end": 50
+    }
+  },
+  "sections": [
+    {
+      "id": "status",
+      "title": "Status",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 38,
+        "end": 42
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 38,
+            "end": 42
+          },
+          "body": 38
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Status",
+          "id": "status",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 44,
+        "end": 103
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 44,
+            "end": 103
+          },
+          "body": 44
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 44
+        },
+        {
+          "depth": 3,
+          "text": "What the code looks like today (the facts that make this feasible)",
+          "id": "what-the-code-looks-like-today-the-facts-that-make-this-feasible",
+          "line": 69
+        },
+        {
+          "depth": 3,
+          "text": "The benchmark",
+          "id": "the-benchmark",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 107,
+        "end": 199
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 107,
+            "end": 199
+          },
+          "body": 107
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 107
+        },
+        {
+          "depth": 3,
+          "text": "Scope — what moves",
+          "id": "scope--what-moves",
+          "line": 177
+        },
+        {
+          "depth": 3,
+          "text": "The compatibility contract (what v1.0 promises)",
+          "id": "the-compatibility-contract-what-v10-promises",
+          "line": 193
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 109
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 203,
+        "end": 261
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 203,
+            "end": 261
+          },
+          "body": 203
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 203
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 206
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 223
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 251
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 206,
+                "end": 219
+              },
+              "heading": 206
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 223,
+                "end": 247
+              },
+              "heading": 223
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 251,
+                "end": 260
+              },
+              "heading": 251
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "corner-cases",
+      "title": "Corner Cases",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 264,
+        "end": 309
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 264,
+            "end": 309
+          },
+          "body": 264
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Corner Cases",
+          "id": "corner-cases",
+          "line": 264
+        }
+      ]
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 311,
+        "end": 328
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 311,
+            "end": 328
+          },
+          "body": 311
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 311
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 313,
+              "lines": {
+                "start": 313,
+                "end": 313
+              },
+              "chosen": false
+            },
+            {
+              "line": 318,
+              "lines": {
+                "start": 318,
+                "end": 318
+              },
+              "chosen": false
+            },
+            {
+              "line": 322,
+              "lines": {
+                "start": 322,
+                "end": 322
+              },
+              "chosen": false
+            },
+            {
+              "line": 325,
+              "lines": {
+                "start": 325,
+                "end": 325
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 332,
+        "end": 443
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 332,
+            "end": 443
+          },
+          "body": 332
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 332
+        },
+        {
+          "depth": 3,
+          "text": "1. Package granularity — subpackage family or one flat package?",
+          "id": "1-package-granularity--subpackage-family-or-one-flat-package",
+          "line": 342
+        },
+        {
+          "depth": 3,
+          "text": "2. Sequencing against the in-flight v0.6.0?",
+          "id": "2-sequencing-against-the-in-flight-v060",
+          "line": 356
+        },
+        {
+          "depth": 3,
+          "text": "3. How do we treat the CLI-shaped packages (template, index, wiki) at v1.0?",
+          "id": "3-how-do-we-treat-the-cli-shaped-packages-template-index-wiki-at-v10",
+          "line": 371
+        },
+        {
+          "depth": 3,
+          "text": "4. toc vs docparse overlap in the public API?",
+          "id": "4-toc-vs-docparse-overlap-in-the-public-api",
+          "line": 389
+        },
+        {
+          "depth": 3,
+          "text": "5. What remains in internal/ after the move?",
+          "id": "5-what-remains-in-internal-after-the-move",
+          "line": 405
+        },
+        {
+          "depth": 3,
+          "text": "6. Embedded templates — how public?",
+          "id": "6-embedded-templates--how-public",
+          "line": 418
+        },
+        {
+          "depth": 3,
+          "text": "7. Post-1.0 compatibility & deprecation policy?",
+          "id": "7-post-10-compatibility--deprecation-policy",
+          "line": 431
+        }
+      ],
+      "count": {
+        "done": 7,
+        "total": 7
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Package granularity — subpackage family or one flat package?",
+              "line": 342,
+              "lines": {
+                "start": 342,
+                "end": 355
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 347,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 352,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 354,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 344
+              },
+              "resolutions": [
+                {
+                  "start": 344,
+                  "end": 345
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Sequencing against the in-flight v0.6.0?",
+              "line": 356,
+              "lines": {
+                "start": 356,
+                "end": 370
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 364,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 367,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 369,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "b",
+                "date": "2026-07-03",
+                "line": 358
+              },
+              "resolutions": [
+                {
+                  "start": 358,
+                  "end": 362
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "title": "How do we treat the CLI-shaped packages (template, index, wiki) at v1.0?",
+              "line": 371,
+              "lines": {
+                "start": 371,
+                "end": 388
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 377,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 380,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 383,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 387,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-07-03",
+                "line": 373
+              },
+              "resolutions": [
+                {
+                  "start": 373,
+                  "end": 375
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "title": "toc vs docparse overlap in the public API?",
+              "line": 389,
+              "lines": {
+                "start": 389,
+                "end": 404
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 396,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 400,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 402,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 403,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 391
+              },
+              "resolutions": [
+                {
+                  "start": 391,
+                  "end": 394
+                }
+              ]
+            },
+            {
+              "number": 5,
+              "title": "What remains in internal/ after the move?",
+              "line": 405,
+              "lines": {
+                "start": 405,
+                "end": 417
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 410,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 414,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 416,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 407
+              },
+              "resolutions": [
+                {
+                  "start": 407,
+                  "end": 408
+                }
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Embedded templates — how public?",
+              "line": 418,
+              "lines": {
+                "start": 418,
+                "end": 430
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 423,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 427,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 429,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "",
+                "date": "2026-07-03",
+                "line": 420
+              },
+              "resolutions": [
+                {
+                  "start": 420,
+                  "end": 421
+                }
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Post-1.0 compatibility & deprecation policy?",
+              "line": 431,
+              "lines": {
+                "start": 431,
+                "end": 443
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 438,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 442,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 443,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-07-03",
+                "line": 433
+              },
+              "resolutions": [
+                {
+                  "start": 433,
+                  "end": 436
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Decisions",
+      "kind": "decisions",
+      "component": "text",
+      "lines": {
+        "start": 447,
+        "end": 463
+      },
+      "regions": [
+        {
+          "kind": "decisions",
+          "lines": {
+            "start": 447,
+            "end": 463
+          },
+          "body": 447
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 447
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 467,
+        "end": 482
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 467,
+            "end": 482
+          },
+          "body": 467
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 467
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

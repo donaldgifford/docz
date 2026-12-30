@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "One parity fixture repository per built-in type",
+    "id": "INV-0011",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-09-20",
+    "summary": {
+      "start": 12,
+      "end": 14
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 1,
+        "end": 19
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 1,
+            "end": 19
+          },
+          "body": 16
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 21,
+        "end": 25
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 21,
+            "end": 25
+          },
+          "body": 21
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 27,
+        "end": 33
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 27,
+            "end": 33
+          },
+          "body": 27
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 35,
+        "end": 39
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 35,
+            "end": 39
+          },
+          "body": 35
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 41,
+        "end": 47
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 41,
+            "end": 47
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 49,
+        "end": 62
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 49,
+            "end": 62
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 49
+        },
+        {
+          "depth": 3,
+          "text": "The file tree is most of every golden",
+          "id": "the-file-tree-is-most-of-every-golden",
+          "line": 51
+        },
+        {
+          "depth": 3,
+          "text": "Collapsing does not change a single stdout",
+          "id": "collapsing-does-not-change-a-single-stdout",
+          "line": 58
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "The file tree is most of every golden",
+              "line": 51,
+              "lines": {
+                "start": 51,
+                "end": 57
+              }
+            },
+            {
+              "title": "Collapsing does not change a single stdout",
+              "line": 58,
+              "lines": {
+                "start": 58,
+                "end": 62
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 64,
+        "end": 70
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 64,
+            "end": 70
+          },
+          "body": 64
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 64
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 69,
+          "verdict": "no"
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 72,
+        "end": 75
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 72,
+            "end": 75
+          },
+          "body": 72
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 72
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

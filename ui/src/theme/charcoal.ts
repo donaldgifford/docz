@@ -132,12 +132,38 @@ export const CHARCOAL_GROUPS: readonly (readonly Entry[])[] = [
 export const CHARCOAL_NAME_COUNT = 58;
 
 /** The package's tokens.json, as far as the generator reads it. */
+export type TokenSet = Readonly<Record<string, { readonly $value: string }>>;
+
 export interface TokenFile {
-  readonly dark: Readonly<Record<string, { readonly $value: string }>>;
+  readonly dark: TokenSet;
+  /** The light set, which only the docz theme reads. */
+  readonly light?: TokenSet;
 }
 
+/** The two modes a set of tokens comes in. */
+export type Mode = "light" | "dark";
+
 const DARK_BLOCK = /(?:^|\n)\.dark \{([^}]*)\}/;
+const LIGHT_BLOCK = /(?:^|\n):root \{([^}]*)\}/;
 const COLOR_DECLARATION = /--color-([a-z0-9-]+):\s*([^;]+);/g;
+
+function ownBlock(css: string, block: RegExp, selector: string) {
+  const body = block.exec(css)?.[1];
+  if (body === undefined) {
+    throw new TokenError(`docz-tokens.css has no ${selector} block`);
+  }
+  const tokens = new Map<string, string>();
+  for (const match of body.matchAll(COLOR_DECLARATION)) {
+    const name = match[1] ?? "";
+    if (tokens.has(name)) {
+      throw new TokenError(
+        `docz-tokens.css gives --color-${name} two values in ${selector}`,
+      );
+    }
+    tokens.set(name, (match[2] ?? "").trim());
+  }
+  return tokens;
+}
 
 /**
  * doczDarkTokens reads docz-tokens.css's dark block: docz's own names
@@ -145,21 +171,12 @@ const COLOR_DECLARATION = /--color-([a-z0-9-]+):\s*([^;]+);/g;
  * would silently win.
  */
 export function doczDarkTokens(css: string): Map<string, string> {
-  const block = DARK_BLOCK.exec(css)?.[1];
-  if (block === undefined) {
-    throw new TokenError("docz-tokens.css has no .dark block");
-  }
-  const tokens = new Map<string, string>();
-  for (const match of block.matchAll(COLOR_DECLARATION)) {
-    const name = match[1] ?? "";
-    if (tokens.has(name)) {
-      throw new TokenError(
-        `docz-tokens.css gives --color-${name} two values in .dark`,
-      );
-    }
-    tokens.set(name, (match[2] ?? "").trim());
-  }
-  return tokens;
+  return ownBlock(css, DARK_BLOCK, ".dark");
+}
+
+/** doczLightTokens reads docz-tokens.css's `:root` block the same way. */
+export function doczLightTokens(css: string): Map<string, string> {
+  return ownBlock(css, LIGHT_BLOCK, ":root");
 }
 
 function rgba(hex: string, percent: number): string {
@@ -178,7 +195,13 @@ export function charcoalTokens(
   tokenFile: TokenFile,
   ownTokens: ReadonlyMap<string, string>,
   groups: readonly (readonly Entry[])[] = CHARCOAL_GROUPS,
+  mode: Mode = "dark",
+  fixed: ReadonlyMap<string, string> = new Map(),
 ): Map<string, string> {
+  const set = tokenFile[mode];
+  if (set === undefined) {
+    throw new TokenError(`tokens.json has no ${mode} set`);
+  }
   const entries = groups.flat();
   const table = new Map<string, Derivation>();
   for (const [name, derivation] of entries) {
@@ -202,8 +225,8 @@ export function charcoalTokens(
     }
   }
 
-  const source: TokenSource = (name) => tokenFile.dark[name]?.$value;
-  const values = new Map<string, string>();
+  const source: TokenSource = (name) => set[name]?.$value;
+  const values = new Map<string, string>(fixed);
 
   const valueOf = (name: string, trail: readonly string[]): string => {
     const known = values.get(name);
@@ -233,7 +256,7 @@ export function charcoalTokens(
         const value = ownTokens.get(name);
         if (value === undefined) {
           throw new TokenError(
-            `--color-${name} has no value: docz-tokens.css's .dark block does not define it`,
+            `--color-${name} has no value: docz-tokens.css's ${mode === "dark" ? ".dark" : ":root"} block does not define it`,
           );
         }
         return colorToHex(value);
@@ -247,8 +270,99 @@ export function charcoalTokens(
   return values;
 }
 
+/** The docz theme's tokens: the shell's look in each mode. */
+export interface DoczTheme {
+  readonly light: ReadonlyMap<string, string>;
+  readonly dark: ReadonlyMap<string, string>;
+}
+
+/**
+ * doczThemeTokens gives pkg/theme's docz theme its values (DESIGN-0032
+ * §3, IMPL-0036 question 3): the same table as charcoal, read against
+ * each of the package's sets and each block of docz-tokens.css. Its dark
+ * mode is charcoal's values exactly.
+ *
+ * One name does not follow the table in light: code-bg is dark in both
+ * modes, so code-fg is the dark set's foreground, not the light one's.
+ */
+export function doczThemeTokens(
+  tokenFile: TokenFile,
+  ownLight: ReadonlyMap<string, string>,
+  ownDark: ReadonlyMap<string, string>,
+): DoczTheme {
+  const dark = charcoalTokens(tokenFile, ownDark);
+  const codeFg = dark.get("code-fg");
+  if (codeFg === undefined) {
+    throw new TokenError("the derivation table has no code-fg");
+  }
+  const light = charcoalTokens(
+    tokenFile,
+    ownLight,
+    CHARCOAL_GROUPS,
+    "light",
+    new Map([["code-fg", codeFg]]),
+  );
+  return { light, dark };
+}
+
 const VERSION_MARK = "__PACKAGE_VERSION__";
 const TOKENS_MARK = "  /* @tokens */\n";
+const LIGHT_MARK = "  /* @tokens:light */\n";
+const DARK_MARK = "  /* @tokens:dark */\n";
+const SYSTEM_DARK_MARK = "    /* @tokens:system-dark */\n";
+
+function tokenBlock(
+  tokens: ReadonlyMap<string, string>,
+  groups: readonly (readonly Entry[])[],
+  indent: string,
+): string {
+  return groups
+    .map((group) =>
+      group
+        .map(([name]) => {
+          const value = tokens.get(name);
+          if (value === undefined) {
+            throw new TokenError(`--color-${name} has no value`);
+          }
+          return `${indent}--color-${name}: ${value};\n`;
+        })
+        .join(""),
+    )
+    .join("\n");
+}
+
+function requireMarks(template: string, marks: readonly string[]): void {
+  for (const mark of marks) {
+    if (template.split(mark).length !== 2) {
+      throw new TokenError(
+        `the template must hold ${JSON.stringify(mark)} exactly once`,
+      );
+    }
+  }
+}
+
+/**
+ * renderDocz fills docz.template.css: the package version, the light
+ * block, and the dark block twice, once under data-mode="dark" and once
+ * under prefers-color-scheme for a page with no data-mode, as paper has.
+ */
+export function renderDocz(
+  template: string,
+  version: string,
+  theme: DoczTheme,
+): string {
+  requireMarks(template, [
+    VERSION_MARK,
+    LIGHT_MARK,
+    DARK_MARK,
+    SYSTEM_DARK_MARK,
+  ]);
+  return template
+    .replace(VERSION_MARK, version)
+    .replace(LIGHT_MARK, tokenBlock(theme.light, CHARCOAL_GROUPS, "  "))
+    .replace(DARK_MARK, tokenBlock(theme.dark, CHARCOAL_GROUPS, "  "))
+    .replace(SYSTEM_DARK_MARK, tokenBlock(theme.dark, CHARCOAL_GROUPS, "    "));
+}
 
 /**
  * renderCharcoal fills the template: the package version in the header
@@ -261,25 +375,8 @@ export function renderCharcoal(
   tokens: ReadonlyMap<string, string>,
   groups: readonly (readonly Entry[])[] = CHARCOAL_GROUPS,
 ): string {
-  for (const mark of [VERSION_MARK, TOKENS_MARK]) {
-    if (template.split(mark).length !== 2) {
-      throw new TokenError(
-        `the charcoal template must hold ${JSON.stringify(mark)} exactly once`,
-      );
-    }
-  }
-  const block = groups
-    .map((group) =>
-      group
-        .map(([name]) => {
-          const value = tokens.get(name);
-          if (value === undefined) {
-            throw new TokenError(`--color-${name} has no value`);
-          }
-          return `  --color-${name}: ${value};\n`;
-        })
-        .join(""),
-    )
-    .join("\n");
-  return template.replace(VERSION_MARK, version).replace(TOKENS_MARK, block);
+  requireMarks(template, [VERSION_MARK, TOKENS_MARK]);
+  return template
+    .replace(VERSION_MARK, version)
+    .replace(TOKENS_MARK, tokenBlock(tokens, groups, "  "));
 }

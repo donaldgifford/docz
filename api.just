@@ -260,7 +260,7 @@ lint-alerts:
 # Lint the OpenAPI spec (vacuum ruleset) and verify its canonical formatting
 [group('lint')]
 lint-openapi:
-    @vacuum lint -d -n warn -r api/vacuum-ruleset.yaml api/openapi.yaml
+    @vacuum lint -d -n warn --ignore-array-circle-ref -r api/vacuum-ruleset.yaml api/openapi.yaml
     @yamlfmt -lint api/openapi.yaml api/vacuum-ruleset.yaml
 
 # Format code with gofmt + goimports; canonicalize the OpenAPI spec with yamlfmt

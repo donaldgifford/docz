@@ -87,15 +87,16 @@ broken.</p>
 <li data-state="open"><input type="checkbox" disabled><span class="text">The repository is listed by <code>GET /api/v1/repos</code></span></li>
 </ul>
 <h5 id="rollback">Rollback</h5>
-<ol>
-<li>Delete the repository row; the next install event re-adds it.</li>
+<div class="callout bad"><p class="callout-title">Rollback</p>
+<ol class="steps">
+<li id="step-1-r1"><span class="step-id">1.R1</span> Delete the repository row; the next install event re-adds it.
+</li>
 </ol>
+</div>
 <h4 id="procedure-2-re-index-search">Procedure 2: Re-index search</h4>
 <h5 id="steps-1">Steps</h5>
-<ul>
-<li>Restart the API so it re-applies the index settings</li>
-<li>Push any change under <code>docs/</code> to trigger an ingest</li>
-</ul>
+<ol class="steps">
+</ol>
 
 </section>
 <section class="panel" id="p-scenarios">
@@ -109,12 +110,12 @@ broken.</p>
 <dt>Likely cause</dt><dd>the App is not installed on the repository</dd>
 </dl>
 <h5 id="steps-2">Steps</h5>
-<ol>
-<li><p>Diagnose: list the installation's repositories.</p>
+<ol class="steps">
+<li id="step-s1-1"><span class="step-id">S1.1</span> Diagnose: list the installation's repositories.
 <pre><code class="language-sh">gh api /installation/repositories --jq &#39;.repositories[].full_name&#39;
 </code></pre>
 </li>
-<li><p>Resolve: add the repository to the installation, then retry Procedure 1.</p>
+<li id="step-s1-2"><span class="step-id">S1.2</span> Resolve: add the repository to the installation, then retry Procedure 1.
 </li>
 </ol>
 </div>

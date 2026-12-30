@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Keep frameworks in a register",
+    "id": "ADR-0001",
+    "status": "Accepted",
+    "author": "Parity Fixture",
+    "created": "2026-03-04"
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 27,
+        "end": 29
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 27,
+            "end": 29
+          },
+          "body": 27
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 33,
+        "end": 35
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 33,
+            "end": 35
+          },
+          "body": 33
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "text",
+      "lines": {
+        "start": 39,
+        "end": 45
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 39,
+            "end": 45
+          },
+          "body": 39
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 39
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 49,
+        "end": 69
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 49,
+            "end": 69
+          },
+          "body": 49
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 49
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 54
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 60
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 66
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 54,
+                "end": 56
+              },
+              "heading": 54
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 60,
+                "end": 62
+              },
+              "heading": 60
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 66,
+                "end": 68
+              },
+              "heading": 66
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "text",
+      "lines": {
+        "start": 73,
+        "end": 75
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 73,
+            "end": 75
+          },
+          "body": 73
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 79,
+        "end": 81
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 79,
+            "end": 81
+          },
+          "body": 79
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 79
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

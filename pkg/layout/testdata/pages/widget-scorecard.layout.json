@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · frameworks",
+    "title": "A scorecard widget",
+    "id": "DESIGN-0001",
+    "status": "Draft",
+    "author": "",
+    "created": ""
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 7,
+        "end": 33
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 7,
+            "end": 33
+          },
+          "body": 7
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Overview",
+          "id": "overview",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing",
+      "kind": "",
+      "component": "text",
+      "lines": {
+        "start": 34,
+        "end": 37
+      },
+      "regions": [
+        {
+          "kind": "",
+          "lines": {
+            "start": 34,
+            "end": 37
+          },
+          "body": 34
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Testing",
+          "id": "testing",
+          "line": 34
+        }
+      ]
+    }
+  ],
+  "inferred": true,
+  "problems": []
+}

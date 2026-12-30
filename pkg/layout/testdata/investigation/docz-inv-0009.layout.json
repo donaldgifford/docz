@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · Investigation",
+    "title": "ToC regeneration in docz update and markdownlint MD051",
+    "id": "INV-0009",
+    "status": "Concluded",
+    "author": "Donald Gifford",
+    "created": "2026-09-13",
+    "summary": {
+      "start": 43,
+      "end": 48
+    }
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "Question",
+      "kind": "question",
+      "component": "text",
+      "lines": {
+        "start": 41,
+        "end": 52
+      },
+      "regions": [
+        {
+          "kind": "question",
+          "lines": {
+            "start": 41,
+            "end": 52
+          },
+          "body": 41
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Question",
+          "id": "question",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "hypothesis",
+      "title": "Hypothesis",
+      "kind": "hypothesis",
+      "component": "text",
+      "lines": {
+        "start": 56,
+        "end": 65
+      },
+      "regions": [
+        {
+          "kind": "hypothesis",
+          "lines": {
+            "start": 56,
+            "end": 65
+          },
+          "body": 56
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Hypothesis",
+          "id": "hypothesis",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 69,
+        "end": 89
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 69,
+            "end": 89
+          },
+          "body": 69
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "Approach",
+      "kind": "approach",
+      "component": "text",
+      "lines": {
+        "start": 93,
+        "end": 116
+      },
+      "regions": [
+        {
+          "kind": "approach",
+          "lines": {
+            "start": 93,
+            "end": 116
+          },
+          "body": 93
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Approach",
+          "id": "approach",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "kind": "environment",
+      "component": "text",
+      "lines": {
+        "start": 120,
+        "end": 128
+      },
+      "regions": [
+        {
+          "kind": "environment",
+          "lines": {
+            "start": 120,
+            "end": 128
+          },
+          "body": 120
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Environment",
+          "id": "environment",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Findings",
+      "kind": "findings",
+      "component": "findings",
+      "lines": {
+        "start": 132,
+        "end": 294
+      },
+      "regions": [
+        {
+          "kind": "findings",
+          "lines": {
+            "start": 132,
+            "end": 294
+          },
+          "body": 132
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Findings",
+          "id": "findings",
+          "line": 132
+        },
+        {
+          "depth": 3,
+          "text": "Observation 1: docz update regenerates ToC fences — the excerpt is wrong",
+          "id": "observation-1-docz-update-regenerates-toc-fences--the-excerpt-is-wrong",
+          "line": 134
+        },
+        {
+          "depth": 3,
+          "text": "Observation 2: the pass is silent and undocumented where an agent looks",
+          "id": "observation-2-the-pass-is-silent-and-undocumented-where-an-agent-looks",
+          "line": 173
+        },
+        {
+          "depth": 3,
+          "text": "Observation 3: cases where a fence really is left stale, with no signal",
+          "id": "observation-3-cases-where-a-fence-really-is-left-stale-with-no-signal",
+          "line": 194
+        },
+        {
+          "depth": 3,
+          "text": "Observation 4: MD051 fires right after a successful docz update",
+          "id": "observation-4-md051-fires-right-after-a-successful-docz-update",
+          "line": 211
+        },
+        {
+          "depth": 3,
+          "text": "Observation 5: the marker format is Marksman's, and README names the wrong plugin",
+          "id": "observation-5-the-marker-format-is-marksmans-and-readme-names-the-wrong-plugin",
+          "line": 250
+        },
+        {
+          "depth": 3,
+          "text": "Observation 6: nothing gates drift, so MD051 in a downstream CI is the first alarm",
+          "id": "observation-6-nothing-gates-drift-so-md051-in-a-downstream-ci-is-the-first-alarm",
+          "line": 272
+        },
+        {
+          "depth": 3,
+          "text": "Observation 7 (side finding): doubled index markers in two generated READMEs",
+          "id": "observation-7-side-finding-doubled-index-markers-in-two-generated-readmes",
+          "line": 285
+        }
+      ],
+      "facts": {
+        "findings": {
+          "findings": [
+            {
+              "title": "Observation 1: docz update regenerates ToC fences — the excerpt is wrong",
+              "line": 134,
+              "lines": {
+                "start": 134,
+                "end": 172
+              }
+            },
+            {
+              "title": "Observation 2: the pass is silent and undocumented where an agent looks",
+              "line": 173,
+              "lines": {
+                "start": 173,
+                "end": 193
+              }
+            },
+            {
+              "title": "Observation 3: cases where a fence really is left stale, with no signal",
+              "line": 194,
+              "lines": {
+                "start": 194,
+                "end": 210
+              }
+            },
+            {
+              "title": "Observation 4: MD051 fires right after a successful docz update",
+              "line": 211,
+              "lines": {
+                "start": 211,
+                "end": 249
+              }
+            },
+            {
+              "title": "Observation 5: the marker format is Marksman's, and README names the wrong plugin",
+              "line": 250,
+              "lines": {
+                "start": 250,
+                "end": 271
+              }
+            },
+            {
+              "title": "Observation 6: nothing gates drift, so MD051 in a downstream CI is the first alarm",
+              "line": 272,
+              "lines": {
+                "start": 272,
+                "end": 284
+              }
+            },
+            {
+              "title": "Observation 7 (side finding): doubled index markers in two generated READMEs",
+              "line": 285,
+              "lines": {
+                "start": 285,
+                "end": 294
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "kind": "conclusion",
+      "component": "verdict",
+      "lines": {
+        "start": 298,
+        "end": 328
+      },
+      "regions": [
+        {
+          "kind": "conclusion",
+          "lines": {
+            "start": 298,
+            "end": 328
+          },
+          "body": 298
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Conclusion",
+          "id": "conclusion",
+          "line": 298
+        }
+      ],
+      "facts": {
+        "verdict": {
+          "line": 300,
+          "verdict": "no"
+        }
+      }
+    },
+    {
+      "id": "recommendation",
+      "title": "Recommendation",
+      "kind": "recommendation",
+      "component": "text",
+      "lines": {
+        "start": 332,
+        "end": 479
+      },
+      "regions": [
+        {
+          "kind": "recommendation",
+          "lines": {
+            "start": 332,
+            "end": 479
+          },
+          "body": 332
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Recommendation",
+          "id": "recommendation",
+          "line": 332
+        },
+        {
+          "depth": 3,
+          "text": "Decisions",
+          "id": "decisions",
+          "line": 375
+        },
+        {
+          "depth": 3,
+          "text": "1. Should docz update report ToC changes in normal (non-dry-run) output?",
+          "id": "1-should-docz-update-report-toc-changes-in-normal-non-dry-run-output",
+          "line": 395
+        },
+        {
+          "depth": 3,
+          "text": "2. Should docz recognise marker spelling variants such as the spaced mtoc form?",
+          "id": "2-should-docz-recognise-marker-spelling-variants-such-as-the-spaced-mtoc-form",
+          "line": 407
+        },
+        {
+          "depth": 3,
+          "text": "3. How far should the slug-fidelity fix go?",
+          "id": "3-how-far-should-the-slug-fidelity-fix-go",
+          "line": 424
+        },
+        {
+          "depth": 3,
+          "text": "4. Should docz update gain a CI-gating mode?",
+          "id": "4-should-docz-update-gain-a-ci-gating-mode",
+          "line": 437
+        },
+        {
+          "depth": 3,
+          "text": "5. Should this repo run markdownlint in CI now?",
+          "id": "5-should-this-repo-run-markdownlint-in-ci-now",
+          "line": 448
+        },
+        {
+          "depth": 3,
+          "text": "6. Where do the documentation fixes land?",
+          "id": "6-where-do-the-documentation-fixes-land",
+          "line": 460
+        },
+        {
+          "depth": 3,
+          "text": "7. What to do with the doubled index-marker pair (Observation 7)?",
+          "id": "7-what-to-do-with-the-doubled-index-marker-pair-observation-7",
+          "line": 471
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 483,
+        "end": 521
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 483,
+            "end": 521
+          },
+          "body": 483
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 483
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

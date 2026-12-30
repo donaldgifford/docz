@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "header": {
+    "eyebrow": "docz · ADR",
+    "title": "Remove plan from the built-in document types",
+    "id": "ADR-0003",
+    "status": "Accepted",
+    "author": "Donald Gifford",
+    "created": "2026-09-14",
+    "summary": {
+      "start": 33,
+      "end": 40
+    }
+  },
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "summary",
+      "component": "text",
+      "lines": {
+        "start": 31,
+        "end": 40
+      },
+      "regions": [
+        {
+          "kind": "summary",
+          "lines": {
+            "start": 31,
+            "end": 40
+          },
+          "body": 31
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Summary",
+          "id": "summary",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Context",
+      "kind": "context",
+      "component": "text",
+      "lines": {
+        "start": 44,
+        "end": 59
+      },
+      "regions": [
+        {
+          "kind": "context",
+          "lines": {
+            "start": 44,
+            "end": 59
+          },
+          "body": 44
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Context",
+          "id": "context",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision",
+      "kind": "decision",
+      "component": "decision",
+      "lines": {
+        "start": 63,
+        "end": 148
+      },
+      "regions": [
+        {
+          "kind": "decision",
+          "lines": {
+            "start": 63,
+            "end": 148
+          },
+          "body": 63
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Decision",
+          "id": "decision",
+          "line": 63
+        },
+        {
+          "depth": 3,
+          "text": "Supporting Data",
+          "id": "supporting-data",
+          "line": 112
+        },
+        {
+          "depth": 3,
+          "text": "What a legacy config does after removal",
+          "id": "what-a-legacy-config-does-after-removal",
+          "line": 123
+        }
+      ],
+      "facts": {
+        "decision": {
+          "line": 65
+        }
+      }
+    },
+    {
+      "id": "consequences",
+      "title": "Consequences",
+      "kind": "consequences",
+      "component": "consequences",
+      "lines": {
+        "start": 152,
+        "end": 189
+      },
+      "regions": [
+        {
+          "kind": "consequences",
+          "lines": {
+            "start": 152,
+            "end": 189
+          },
+          "body": 152
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Consequences",
+          "id": "consequences",
+          "line": 152
+        },
+        {
+          "depth": 3,
+          "text": "Positive",
+          "id": "positive",
+          "line": 155
+        },
+        {
+          "depth": 3,
+          "text": "Negative",
+          "id": "negative",
+          "line": 168
+        },
+        {
+          "depth": 3,
+          "text": "Neutral",
+          "id": "neutral",
+          "line": 182
+        }
+      ],
+      "facts": {
+        "consequences": {
+          "cards": [
+            {
+              "kind": "positive",
+              "variant": "ok",
+              "label": "Positive",
+              "lines": {
+                "start": 155,
+                "end": 164
+              },
+              "heading": 155
+            },
+            {
+              "kind": "negative",
+              "variant": "bad",
+              "label": "Negative",
+              "lines": {
+                "start": 168,
+                "end": 178
+              },
+              "heading": 168
+            },
+            {
+              "kind": "neutral",
+              "variant": "neutral",
+              "label": "Neutral",
+              "lines": {
+                "start": 182,
+                "end": 188
+              },
+              "heading": 182
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "alternatives-considered",
+      "title": "Alternatives Considered",
+      "kind": "alternatives",
+      "component": "alternatives",
+      "lines": {
+        "start": 193,
+        "end": 206
+      },
+      "regions": [
+        {
+          "kind": "alternatives",
+          "lines": {
+            "start": 193,
+            "end": 206
+          },
+          "body": 193
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Alternatives Considered",
+          "id": "alternatives-considered",
+          "line": 193
+        }
+      ],
+      "facts": {
+        "alternatives": {
+          "form": "items",
+          "alternatives": [
+            {
+              "line": 195,
+              "lines": {
+                "start": 195,
+                "end": 195
+              },
+              "chosen": false
+            },
+            {
+              "line": 198,
+              "lines": {
+                "start": 198,
+                "end": 198
+              },
+              "chosen": false
+            },
+            {
+              "line": 202,
+              "lines": {
+                "start": 202,
+                "end": 202
+              },
+              "chosen": false
+            },
+            {
+              "line": 205,
+              "lines": {
+                "start": 205,
+                "end": 205
+              },
+              "chosen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-questions",
+      "title": "Open Questions",
+      "kind": "open-questions",
+      "component": "questions",
+      "lines": {
+        "start": 210,
+        "end": 246
+      },
+      "regions": [
+        {
+          "kind": "open-questions",
+          "lines": {
+            "start": 210,
+            "end": 246
+          },
+          "body": 210
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "Open Questions",
+          "id": "open-questions",
+          "line": 210
+        },
+        {
+          "depth": 3,
+          "text": "1. Semver treatment",
+          "id": "1-semver-treatment",
+          "line": 215
+        },
+        {
+          "depth": 3,
+          "text": "2. Sequencing against the API work",
+          "id": "2-sequencing-against-the-api-work",
+          "line": 231
+        }
+      ],
+      "count": {
+        "done": 2,
+        "total": 2
+      },
+      "facts": {
+        "questions": {
+          "questions": [
+            {
+              "number": 1,
+              "title": "Semver treatment",
+              "line": 215,
+              "lines": {
+                "start": 215,
+                "end": 230
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 222,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 226,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 227,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 229,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "c",
+                "date": "2026-09-19",
+                "line": 217
+              },
+              "resolutions": [
+                {
+                  "start": 217,
+                  "end": 220
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Sequencing against the API work",
+              "line": 231,
+              "lines": {
+                "start": 231,
+                "end": 246
+              },
+              "options": [
+                {
+                  "letter": "a",
+                  "line": 238,
+                  "recommended": true
+                },
+                {
+                  "letter": "b",
+                  "line": 243,
+                  "recommended": false
+                },
+                {
+                  "letter": "c",
+                  "line": 245,
+                  "recommended": false
+                },
+                {
+                  "letter": "d",
+                  "line": 246,
+                  "recommended": false
+                }
+              ],
+              "resolved": {
+                "choice": "a",
+                "date": "2026-09-19",
+                "line": 233
+              },
+              "resolutions": [
+                {
+                  "start": 233,
+                  "end": 236
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "component": "text",
+      "lines": {
+        "start": 250,
+        "end": 263
+      },
+      "regions": [
+        {
+          "kind": "references",
+          "lines": {
+            "start": 250,
+            "end": 263
+          },
+          "body": 250
+        }
+      ],
+      "headings": [
+        {
+          "depth": 2,
+          "text": "References",
+          "id": "references",
+          "line": 250
+        }
+      ]
+    }
+  ],
+  "inferred": false,
+  "problems": []
+}

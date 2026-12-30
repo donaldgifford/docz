@@ -1,0 +1,138 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the rail of a adr > matches the recorded rail for the type's first document > adr/booty-adr-0001.layout.json 1`] = `
+[
+  "Status #status",
+  "Context #context",
+  "Decision #decision",
+  "Consequences #consequences",
+  "  Positive #positive",
+  "  Negative #negative",
+  "  Neutral #neutral",
+  "Alternatives Considered #alternatives-considered",
+  "References #references",
+]
+`;
+
+exports[`the rail of a design > matches the recorded rail for the type's first document > design/api-design-0001.layout.json 1`] = `
+[
+  "Overview #overview",
+  "Goals and Non-Goals #goals-and-non-goals",
+  "  Goals #goals",
+  "  Non-Goals #non-goals",
+  "Background #background",
+  "Detailed Design #detailed-design",
+  "  Service shape and package layout #service-shape-and-package-layout",
+  "  Consuming the docz parsing library (pkg/doczcore) #consuming-the-docz-parsing-library-pkgdoczcore",
+  "  GitHub App setup and onboarding #github-app-setup-and-onboarding",
+  "  Ingestion pipeline #ingestion-pipeline",
+  "  Auth and session model #auth-and-session-model",
+  "  Search #search",
+  "  Component / sequence overview #component--sequence-overview",
+  "API / Interface Changes #api--interface-changes",
+  "  HTTP / JSON endpoints #http--json-endpoints",
+  "  Reconciling the API contract with docz-site #reconciling-the-api-contract-with-docz-site",
+  "  Service config surface (environment variables) #service-config-surface-environment-variables",
+  "Data Model #data-model",
+  "Testing Strategy #testing-strategy",
+  "Migration / Rollout Plan #migration--rollout-plan",
+  "Open Questions #open-questions",
+  "  1. Reconcile the API path shape and versioning with docz-site? #1-reconcile-the-api-path-shape-and-versioning-with-docz-site",
+  "  2. How is the docz parsing library pinned while building? #2-how-is-the-docz-parsing-library-pinned-while-building",
+  "  3. HTTP router / framework? #3-http-router--framework",
+  "  4. Postgres access layer? #4-postgres-access-layer",
+  "  5. Database migration tool? #5-database-migration-tool",
+  "  6. REST or GraphQL for the JSON API? #6-rest-or-graphql-for-the-json-api",
+  "  7. Synchronous ingest or a background worker? #7-synchronous-ingest-or-a-background-worker",
+  "  8. Where are sessions stored? #8-where-are-sessions-stored",
+  "  9. Webhook retry / idempotency strategy? #9-webhook-retry--idempotency-strategy",
+  "  10. How is Okta/Keycloak group to repo authorization configured? #10-how-is-oktakeycloak-group-to-repo-authorization-configured",
+  "  11. Meilisearch API-key scoping for any direct site access? #11-meilisearch-api-key-scoping-for-any-direct-site-access",
+  "  12. Tag/release version snapshots now, or stay HEAD-only? #12-tagrelease-version-snapshots-now-or-stay-head-only",
+  "  13. Multi-org / multi-tenant model? #13-multi-org--multi-tenant-model",
+  "Decisions #decisions",
+  "References #references",
+]
+`;
+
+exports[`the rail of a impl > matches the recorded rail for the type's first document > impl/api-impl-0004.layout.json 1`] = `
+[
+  "Objective #objective",
+  "Scope #scope",
+  "  In Scope #in-scope",
+  "  Out of Scope #out-of-scope",
+  "Open Questions #open-questions",
+  "Executor conventions (read first) #executor-conventions-read-first",
+  "Reference: the docz-api target surface #reference-the-docz-api-target-surface",
+  "Implementation Phases #implementation-phases",
+  "  Phase 1: Repo plumbing quick fixes #phase-1-repo-plumbing-quick-fixes",
+  "  Phase 2: Chart core — helpers, deployment, values #phase-2-chart-core--helpers-deployment-values",
+  "  Phase 3: Backing services — store/queue rewire + Meilisearch #phase-3-backing-services--storequeue-rewire--meilisearch",
+  "  Phase 4: Chart observability, tests, and docs #phase-4-chart-observability-tests-and-docs",
+  "  Phase 5: CI and release consolidation #phase-5-ci-and-release-consolidation",
+  "  Phase 6: Local monitoring stack #phase-6-local-monitoring-stack",
+  "  Phase 7: contrib/ rewrite #phase-7-contrib-rewrite",
+  "Testing Plan #testing-plan",
+  "References #references",
+]
+`;
+
+exports[`the rail of a investigation > matches the recorded rail for the type's first document > investigation/docz-inv-0001.layout.json 1`] = `
+[
+  "Question #question",
+  "Hypothesis #hypothesis",
+  "Context #context",
+  "Approach #approach",
+  "Findings #findings",
+  "  Finding 1: ensureDocsIndex() is fully hardcoded #finding-1-ensuredocsindex-is-fully-hardcoded",
+  "  Finding 2: writeMkDocsYAML() hardcodes techdocs-core #finding-2-writemkdocsyaml-hardcodes-techdocs-core",
+  "  Finding 3: runInit() skips enabled check #finding-3-runinit-skips-enabled-check",
+  "  Finding 4: Template system already supports wiki-style templates #finding-4-template-system-already-supports-wiki-style-templates",
+  "Conclusion #conclusion",
+  "Recommendation #recommendation",
+  "  Change 1: Wiki index template #change-1-wiki-index-template",
+  "  Change 2: Configurable MkDocs plugins #change-2-configurable-mkdocs-plugins",
+  "  Change 3: docz init respects enabled: false #change-3-docz-init-respects-enabled-false",
+  "Decisions #decisions",
+  "References #references",
+]
+`;
+
+exports[`the rail of a rfc > matches the recorded rail for the type's first document > rfc/booty-rfc-0001.layout.json 1`] = `
+[
+  "Summary #summary",
+  "Problem Statement #problem-statement",
+  "Proposed Solution #proposed-solution",
+  "Design #design",
+  "  Layered architecture #layered-architecture",
+  "  Component design #component-design",
+  "  Comparison to shelley #comparison-to-shelley",
+  "  Multi-tenant data model #multi-tenant-data-model",
+  "Alternatives Considered #alternatives-considered",
+  "Implementation Phases #implementation-phases",
+  "  Phase 0 — Prerequisites #phase-0--prerequisites",
+  "  Phase 1 — adk-server + CLI + reference agent (single-tenant, no controller) #phase-1--adk-server--cli--reference-agent-single-tenant-no-controller",
+  "  Phase 2 — multi-tenant + adk-controller #phase-2--multi-tenant--adk-controller",
+  "  Phase 3 — sandbox runners #phase-3--sandbox-runners",
+  "  Phase 4 — skill registry v2 + ecosystem #phase-4--skill-registry-v2--ecosystem",
+  "Risks and Mitigations #risks-and-mitigations",
+  "Success Criteria #success-criteria",
+  "References #references",
+]
+`;
+
+exports[`the rail of a runbook > matches the recorded rail for the type's first document > runbook/legacy-onboarding.layout.json 1`] = `
+[
+  "Last Verified #last-verified",
+  "Overview #overview",
+  "When to Use #when-to-use",
+  "Prerequisites #prerequisites",
+  "Procedures #procedures",
+  "  Procedure 1: Onboard by hand #procedure-1-onboard-by-hand",
+  "  Procedure 2: Re-index search #procedure-2-re-index-search",
+  "Troubleshooting #troubleshooting",
+  "  Scenario: The onboard flag exits with "repo not found" #scenario-the-onboard-flag-exits-with-repo-not-found",
+  "Escalation #escalation",
+  "References #references",
+]
+`;

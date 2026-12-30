@@ -9,7 +9,10 @@ import {
   CHARCOAL_NAME_COUNT,
   charcoalTokens,
   doczDarkTokens,
+  doczLightTokens,
+  doczThemeTokens,
   renderCharcoal,
+  renderDocz,
   type Derivation,
   type TokenFile,
 } from "./charcoal";
@@ -220,6 +223,89 @@ describe("renderCharcoal", () => {
 
   it("refuses a template without its markers", () => {
     expect(() => renderCharcoal("/* nothing */", "1.0.0", tokens)).toThrow(
+      "exactly once",
+    );
+  });
+});
+
+describe("doczThemeTokens", () => {
+  const ownLight = doczLightTokens(doczTokens);
+  const theme = doczThemeTokens(tokenFile, ownLight, own);
+
+  it("gives all 58 names a value in both modes", () => {
+    for (const tokens of [theme.light, theme.dark]) {
+      expect(tokens.size).toBe(CHARCOAL_NAME_COUNT);
+      for (const value of tokens.values()) {
+        expect(value).toMatch(/^(#[0-9a-f]{6}|rgba\(\d+, \d+, \d+, 0\.\d+\))$/);
+      }
+    }
+  });
+
+  it("has charcoal's values in dark", () => {
+    expect([...theme.dark]).toEqual([...charcoalTokens(tokenFile, own)]);
+  });
+
+  it("reads the light set and docz-tokens.css's :root block in light", () => {
+    expect(theme.light.get("bg-raised")).toBe("#ffffff");
+    expect(theme.light.get("t-rfc")).toBe(ownLight.get("t-rfc"));
+    expect(theme.light.get("bg-base")).not.toBe(theme.dark.get("bg-base"));
+    expect(theme.light.get("link")).toBe(theme.light.get("accent"));
+  });
+
+  it("keeps code light on dark in both modes", () => {
+    expect(theme.light.get("code-bg")).toBe(theme.dark.get("code-bg"));
+    expect(theme.light.get("code-fg")).toBe(theme.dark.get("fg-primary"));
+  });
+
+  it("fails without a light set", () => {
+    expect(() =>
+      doczThemeTokens({ dark: tokenFile.dark }, ownLight, own),
+    ).toThrow("tokens.json has no light set");
+  });
+});
+
+describe("doczLightTokens", () => {
+  it("reads the :root block and not the dark one", () => {
+    const tokens = doczLightTokens(
+      ":root {\n  --color-a: #111111;\n}\n.dark {\n  --color-a: #222222;\n}\n",
+    );
+    expect([...tokens]).toEqual([["a", "#111111"]]);
+  });
+
+  it("fails without a :root block", () => {
+    expect(() => doczLightTokens(".dark {}")).toThrow("no :root block");
+  });
+});
+
+describe("renderDocz", () => {
+  const template = read("scripts/docz.template.css");
+  const theme = doczThemeTokens(tokenFile, doczLightTokens(doczTokens), own);
+  const css = renderDocz(template, "9.9.9", theme);
+
+  it("records the package version in the header", () => {
+    expect(css).toContain("@donaldgifford/design-system 9.9.9.");
+    expect(css).toContain("GENERATED");
+    expect(css).not.toContain("__PACKAGE_VERSION__");
+  });
+
+  it("writes light once and dark twice", () => {
+    expect(css).toContain(':root[data-theme="docz"] {');
+    expect(css).toContain(':root[data-theme="docz"][data-mode="dark"] {');
+    expect(css).toContain(':root[data-theme="docz"]:not([data-mode]) {');
+    expect(css.match(/--color-[a-z0-9-]+:/g)).toHaveLength(
+      CHARCOAL_NAME_COUNT * 3,
+    );
+    expect(css).not.toContain("@tokens");
+  });
+
+  it("is what pkg/theme holds", () => {
+    const committed = read("../pkg/theme/tokens/docz.css");
+    const version = /design-system (\d[^\s]*?)\.?\s/.exec(committed)?.[1] ?? "";
+    expect(renderDocz(template, version, theme)).toBe(committed);
+  });
+
+  it("refuses a template without its markers", () => {
+    expect(() => renderDocz("/* nothing */", "1.0.0", theme)).toThrow(
       "exactly once",
     );
   });
