@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Documentation
 
+- *(investigation)* INV-0042, archived and removed repositories
+- *(investigation)* Settle INV-0042's open questions
+- *(investigation)* Confirm that a repository made private stays readable
+- *(investigation)* Say when a repository made private is hidden
 - *(inv)* INV-0042, docz validate as a lint
 
 ## [2.10.0] - 2026-12-29
