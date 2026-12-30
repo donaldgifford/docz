@@ -28,6 +28,8 @@ const (
 	kindDependencies = "dependencies"
 	kindReferences   = "references"
 	kindDecisions    = "decisions"
+
+	kindOpenQuestions = "open-questions"
 )
 
 var headings = kinds.HeadingSpec{

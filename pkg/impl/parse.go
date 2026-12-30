@@ -78,7 +78,7 @@ func Parse(doc []byte) (Doc, error) {
 			out.Testing = shiftTasks(docparse.TaskItems(body), r)
 		case kindDependencies:
 			out.Dependencies = kinds.Body(body)
-		case "open-questions":
+		case kindOpenQuestions:
 			out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), r)
 		case kindDecisions:
 			out.Decisions = kinds.ShiftDecisions(kinds.Decisions(body), r)

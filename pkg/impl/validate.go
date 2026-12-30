@@ -35,7 +35,13 @@ const (
 	CodeTaskEmpty       = "impl.task.empty"
 	CodeVerifyNoCommand = "impl.task.verify-no-command"
 	CodeSkippedNoNote   = "impl.task.skipped-no-note"
+
+	CodeStatusOpenQuestion = "impl.status.open-question"
 )
+
+// statusCompleted is the one status a rule reads, folded: a repo may
+// capitalise its statuses however it likes.
+const statusCompleted = "completed"
 
 // Validate reports the findings only the typed model can see.
 //
@@ -68,6 +74,42 @@ func Validate(doc []byte) []validate.Finding {
 
 	for i := range parsed.Phases {
 		out = append(out, phaseFindings(&parsed.Phases[i], lines)...)
+	}
+
+	out = append(out, openQuestionsPastCompleted(&parsed)...)
+
+	return out
+}
+
+// openQuestionsPastCompleted reports a question left open in a plan whose
+// status says the work is done.
+//
+// An error, as it is for a design past approval: a reader draws the section
+// as so many open questions under a status that says nothing is open, so
+// either the status or the question is wrong. A question answered somewhere
+// else in the document is still open here, because the resolution blockquote
+// is the only place a consumer reads the answer from.
+func openQuestionsPastCompleted(parsed *Doc) []validate.Finding {
+	if !strings.EqualFold(strings.TrimSpace(string(parsed.Status)), statusCompleted) {
+		return nil
+	}
+
+	var out []validate.Finding
+
+	for _, question := range parsed.OpenQuestions {
+		if question.Resolved != nil {
+			continue
+		}
+
+		out = append(out, validate.Finding{
+			Code:     CodeStatusOpenQuestion,
+			Severity: validate.Error,
+			Line:     question.Line,
+			Kind:     kindOpenQuestions,
+			Detail: fmt.Sprintf(
+				"status is %s while open question %d is unresolved",
+				parsed.Status, question.Number),
+		})
 	}
 
 	return out
@@ -175,9 +217,12 @@ func phaseFindings(phase *Phase, lines []string) []validate.Finding {
 	}
 
 	if len(phase.Tasks) == 0 {
+		// An error: a phase is its tasks. One with none gives a consumer
+		// nothing to count and a tool running the plan nothing to do, and the
+		// template's own phases each ship with one (INV-0042).
 		out = append(out, validate.Finding{
 			Code:     CodeNoTasks,
-			Severity: validate.Warning,
+			Severity: validate.Error,
 			Line:     phase.Line,
 			Kind:     kindPhase,
 			Detail:   fmt.Sprintf("phase %s has no tasks", phase.Token),

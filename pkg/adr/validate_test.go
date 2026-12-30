@@ -53,6 +53,11 @@ func TestValidate_Rules(t *testing.T) {
 			want: nil,
 		},
 		{
+			name: "accepted with a question still open",
+			edit: acceptOpen,
+			want: []string{adr.CodeStatusOpenQuestion},
+		},
+		{
 			name: "proposed with an empty decision",
 			edit: emptyDecision,
 			want: nil,
@@ -204,9 +209,9 @@ func TestValidate_MissingRegionHasNoLine(t *testing.T) {
 	}
 }
 
-// TestValidate_Severities pins which of the three gates a CI run. Only an
-// accepted ADR with no decision is an error: the other two describe a document
-// that is readable but has not said everything it should.
+// TestValidate_Severities pins which rules gate a CI run. An accepted ADR with
+// no decision, or with a question still open, is an error: the other two
+// describe a document that is readable but has not said everything it should.
 func TestValidate_Severities(t *testing.T) {
 	t.Parallel()
 
@@ -216,6 +221,7 @@ func TestValidate_Severities(t *testing.T) {
 		want validate.Severity
 	}{
 		{chain(accept, emptyDecision), adr.CodeDecisionEmpty, validate.Error},
+		{acceptOpen, adr.CodeStatusOpenQuestion, validate.Error},
 		{emptyConsequences, adr.CodeConsequencesEmpty, validate.Warning},
 		{chain(supersede, dropForwardPointer), adr.CodeSupersededNoReference, validate.Warning},
 	}
@@ -298,10 +304,20 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 // loudly if the fixture no longer contains what it names, so a fixture change
 // fails here rather than quietly making a case assert nothing.
 
-// accept flips the fixture to the status that makes an empty decision an error.
+// accept flips the fixture to the status that makes an empty decision an
+// error, and settles the one question the fixture leaves open, which an
+// accepted ADR may not have.
 func accept(doc string) string {
+	return chain(acceptOpen, replace(openOption, openOption+"\n> **Resolved 2026-09-21: (a).**\n"))(doc)
+}
+
+// acceptOpen flips the status and leaves the open question open.
+func acceptOpen(doc string) string {
 	return replace("status: Proposed", "status: Accepted")(doc)
 }
+
+// openOption is the last option of the fixture's unresolved question.
+const openOption = "- b. An error once every document in the corpus carries markers\n"
 
 // supersede flips it to the status the forward-pointer rule reads.
 func supersede(doc string) string {

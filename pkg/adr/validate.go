@@ -29,6 +29,7 @@ const (
 	CodeDecisionEmpty         = "adr.decision.empty"
 	CodeConsequencesEmpty     = "adr.consequences.empty"
 	CodeSupersededNoReference = "adr.superseded.no-reference"
+	CodeStatusOpenQuestion    = "adr.status.open-question"
 )
 
 // The two statuses the rules read, folded. A repo configures its own status
@@ -74,13 +75,14 @@ func Validate(doc []byte) []validate.Finding {
 	// never disagree about where a region is.
 	regions, _ := kinds.ResolveRegions(doc, headings)
 
-	// Three rules, each of which reports at most once, so the worst case never
-	// grows the slice.
+	// Three rules that report at most once each, and one that reports per
+	// open question.
 	out := make([]validate.Finding, 0, 3)
 
 	out = append(out, emptyDecision(doc, &parsed, regions)...)
 	out = append(out, emptyConsequences(doc, &parsed, regions)...)
 	out = append(out, supersededWithoutReference(doc, &parsed, regions)...)
+	out = append(out, openQuestionsPastAccepted(&parsed)...)
 
 	// A correct document reports nil rather than an empty slice, the way every
 	// reader in kinds does: a caller that marshals the result gets no findings
@@ -92,9 +94,41 @@ func Validate(doc []byte) []validate.Finding {
 	return out
 }
 
+// openQuestionsPastAccepted reports a question left open in an accepted ADR.
+//
+// An error, as it is for an RFC and a design: a decision the repo has
+// accepted with a question still drawn as open has either the wrong status or
+// an answer written where no consumer reads it. A proposed ADR may have as
+// many open questions as it likes.
+func openQuestionsPastAccepted(parsed *Doc) []validate.Finding {
+	if !strings.EqualFold(strings.TrimSpace(string(parsed.Status)), statusAccepted) {
+		return nil
+	}
+
+	var out []validate.Finding
+
+	for _, question := range parsed.OpenQuestions {
+		if question.Resolved != nil {
+			continue
+		}
+
+		out = append(out, validate.Finding{
+			Code:     CodeStatusOpenQuestion,
+			Severity: validate.Error,
+			Line:     question.Line,
+			Kind:     kindOpenQuestions,
+			Detail: fmt.Sprintf(
+				"status is %s while open question %d is unresolved",
+				parsed.Status, question.Number),
+		})
+	}
+
+	return out
+}
+
 // emptyDecision reports an accepted ADR whose decision section says nothing.
 //
-// The one error this package reports, and the only rule that reads the status:
+// One of the two rules that read the status:
 // an ADR is the record of a decision, so one the repo has accepted with an
 // empty Decision has recorded nothing a reader can act on. A proposed ADR with
 // an empty decision is a draft, which is exactly what a draft looks like.

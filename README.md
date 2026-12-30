@@ -994,6 +994,39 @@ which is what makes that flag the CI gate: a stale ToC and a drifted index
 are `docz update`'s work, so someone running `docz validate` by hand sees
 them without being stopped by them.
 
+### What Is an Error
+
+A finding is an **error** when the section is written so that `docz` cannot
+read it: the reader then draws it as plain text, and the typed readers and
+any tool built on them see nothing there. Style and completeness are
+warnings. The errors authors meet most:
+
+| Code | The document has |
+|------|------------------|
+| `open-questions.unread` | An Open Questions section with content and no question `docz` could read |
+| `open-questions.numbering` | Two questions with one number, or a number that goes backwards |
+| `tasks.nested-checkbox` | A checkbox indented under a task, which is not counted as a task |
+| `tasks.not-checkbox` | A plain bullet in a Tasks section |
+| `impl.phase.no-tasks` | A phase with no tasks |
+| `region.duplicate-singleton` | Two sections of a kind a document holds one of |
+| `<type>.status.open-question` | A question still open in an Accepted RFC or ADR, an Approved or Implemented design, or a Completed IMPL |
+
+An open question is a level-3 heading numbered from 1, with lettered
+options under it and, once it is answered, a `Resolved` blockquote:
+
+```markdown
+### 1. Where does the cache live?
+
+- a. In memory *(recommendation)*
+- b. On disk
+
+> **Resolved 2026-01-31: (a).** Nothing outlives the process.
+```
+
+The rule is about how the section is written, never about whether a question
+has been answered: a draft may have as many open questions as it likes. A
+section with none says so in one paragraph ("None outstanding.").
+
 ### Fixing Documents
 
 `docz validate --fix` writes two things and nothing else:
