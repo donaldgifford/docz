@@ -70,6 +70,21 @@ func TestValidate_Rules(t *testing.T) {
 			want: []string{impl.CodeNoHeading},
 		},
 		{
+			// The fixture's own verify-line finding, plus one per question a
+			// finished plan leaves open. The resolved one is not reported.
+			name: "completed with a question still open",
+			edit: chain(
+				replace("status: In Progress", "status: Completed"),
+				replace("<!--docz:references:start-->", questions+"<!--docz:references:start-->"),
+			),
+			want: []string{impl.CodeVerifyNoCommand, impl.CodeStatusOpenQuestion},
+		},
+		{
+			name: "in progress with a question still open",
+			edit: replace("<!--docz:references:start-->", questions+"<!--docz:references:start-->"),
+			want: []string{impl.CodeVerifyNoCommand},
+		},
+		{
 			// The verify line that is already in the fixture, plus a second.
 			name: "a verify line with no command",
 			edit: replace("verify: `go test ./pkg/impl/...`", "verify: run the tests"),
@@ -231,5 +246,23 @@ func replace(old, with string) func(string) string {
 		}
 
 		return strings.Replace(doc, old, with, 1)
+	}
+}
+
+// questions is an open-questions region with one question settled and one
+// not, which the grammar fixture does not carry.
+const questions = "<!--docz:open-questions:start-->\n## Open Questions\n\n" +
+	"### 1. Settled?\n\n- a. Yes.\n\n> **Resolved 2026-09-21: (a).**\n\n" +
+	"### 2. Still open?\n\n- a. Yes.\n- b. No.\n" +
+	"<!--docz:open-questions:end-->\n\n"
+
+// chain applies edits in order.
+func chain(edits ...func(string) string) func(string) string {
+	return func(doc string) string {
+		for _, edit := range edits {
+			doc = edit(doc)
+		}
+
+		return doc
 	}
 }

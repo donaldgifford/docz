@@ -82,7 +82,20 @@ created: {{ .Date }}
 <!--docz:open-questions:start-->
 ## Open Questions
 
-<!-- Unresolved decisions or areas needing further investigation -->
+<!--
+Unresolved decisions or areas needing further investigation. docz reads a
+question only in this shape, and `docz validate` reports any other:
+
+### 1. The question?
+
+- a. The first option *(recommendation)*
+- b. Another option
+
+> **Resolved 2026-01-31: (a).** Why, in a sentence.
+
+The Resolved line is added once the question is answered. With no
+questions, write one paragraph saying so.
+-->
 
 <!--docz:open-questions:end-->
 

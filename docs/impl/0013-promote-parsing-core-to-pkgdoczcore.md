@@ -409,6 +409,8 @@ so this matters.
   doc handling than a status byte-patch.
 - Other.
 
+> **Resolved 2026-06-30: (a).** See [Decisions](#decisions).
+
 ### 2. Where does the consumer import smoke test live? (DESIGN-0007 OQ8)
 
 - **a. (Recommended)** A separate module under `test/consumer/` with its own
@@ -420,6 +422,8 @@ so this matters.
 - c. Both — in-repo test for fast local feedback plus the separate module in CI.
 - Other.
 
+> **Resolved 2026-06-30: (a).** See [Decisions](#decisions).
+
 ### 3. Confirm `docz export --json` stays deferred? (DESIGN-0007 OQ3)
 
 - **a. (Recommended)** Defer entirely — not in this IMPL. Ship the promotion +
@@ -429,6 +433,8 @@ so this matters.
 - b. Include a minimal `docz export --json` in this plan as a bonus increment
   (adds a Phase 5, a new CLI command, and a golden manifest fixture).
 - Other.
+
+> **Resolved 2026-06-30: (a).** See [Decisions](#decisions).
 
 ### 4. When is `v0.5.0` cut relative to the PR?
 
@@ -441,6 +447,8 @@ so this matters.
 - c. Batch `v0.5.0` with other pending `main` changes into one release.
 - Other.
 
+> **Resolved 2026-06-30:** label-driven, with no manual tag. See [Decisions](#decisions).
+
 ### 5. Single atomic PR or a staged move?
 
 - **a. (Recommended)** One atomic PR — `git mv` + the import sweep +
@@ -452,6 +460,8 @@ so this matters.
   the sweep proves too large to land at once. The shim must not survive the
   release (OQ2a).
 - Other.
+
+> **Resolved 2026-06-30: (a).** See [Decisions](#decisions).
 <!--docz:open-questions:end-->
 
 <!--docz:decisions:start-->

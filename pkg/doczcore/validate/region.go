@@ -105,7 +105,7 @@ func checkSingletons(regions []docparse.Region) []Finding {
 
 		out = append(out, Finding{
 			Code:     "region.duplicate-singleton",
-			Severity: Warning,
+			Severity: Error,
 			Line:     r.Start,
 			Kind:     r.Kind,
 			Detail: fmt.Sprintf("a document holds one %q region%s; the first is at line %d",

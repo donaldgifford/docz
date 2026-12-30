@@ -192,7 +192,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:summary:start-->\n## Summary\n\none\n<!--docz:summary:end-->\n" +
 				"<!--docz:summary:start-->\n## Summary\n\ntwo\n<!--docz:summary:end-->\n",
 			wantCode: "region.duplicate-singleton",
-			wantSev:  validate.Warning,
+			wantSev:  validate.Error,
 		},
 		{
 			name: "region.wrong-parent: tasks outside a phase",
@@ -274,7 +274,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"### 1. First?\n\n- a. Yes.\n\n### 1. Also first?\n\n- a. Yes.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.numbering",
-			wantSev:  validate.Warning,
+			wantSev:  validate.Error,
 		},
 		{
 			name: "open-questions.numbering: a reversal",
@@ -283,7 +283,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"### 2. Second?\n\n- a. Yes.\n\n### 1. First?\n\n- a. Yes.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.numbering",
-			wantSev:  validate.Warning,
+			wantSev:  validate.Error,
 		},
 		{
 			// A gap is what a document has after it resolves questions and
@@ -304,6 +304,53 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body: goodFrontmatter +
 				"<!--docz:open-questions:start-->\n## Open Questions\n\n" +
 				"### 1. First?\n\n- **a. (Recommendation) Yes.**\n" +
+				"<!--docz:open-questions:end-->\n",
+		},
+		{
+			// INV-0042: the spelling 74 of one repository's 98 sections use.
+			name: "open-questions.unread: questions written as bullets",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\n- Which clients do we support?\n- What is the baseline?\n" +
+				"<!--docz:open-questions:end-->\n",
+			wantCode: "open-questions.unread",
+			wantSev:  validate.Error,
+		},
+		{
+			name: "open-questions.unread: a heading that is not numbered",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\n### Q1. Which clients?\n\n- a. All of them.\n" +
+				"<!--docz:open-questions:end-->\n",
+			wantCode: "open-questions.unread",
+			wantSev:  validate.Error,
+		},
+		{
+			name: "open-questions.unread: paragraphs of prose",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\nOne thing is unclear.\n\nAnother thing is unclear.\n\nSo is a third.\n" +
+				"<!--docz:open-questions:end-->\n",
+			wantCode: "open-questions.unread",
+			wantSev:  validate.Error,
+		},
+		{
+			name: "open-questions.unread: a table of answers",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\n| # | Question | Decision |\n| --- | --- | --- |\n| 1 | Which? | a |\n" +
+				"<!--docz:open-questions:end-->\n",
+			wantCode: "open-questions.unread",
+			wantSev:  validate.Error,
+		},
+		{
+			// The honest way to say there are none.
+			name: "open-questions: a paragraph saying there are none passes",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\nNone outstanding. Every question was answered in review;\nsee Decisions below.\n" +
+				"<!--docz:open-questions:end-->\n",
+		},
+		{
+			// What the design template ships.
+			name: "open-questions: a region holding only a comment passes",
+			body: goodFrontmatter +
+				"<!--docz:open-questions:start-->\n## Open Questions\n\n<!-- Unresolved decisions -->\n" +
 				"<!--docz:open-questions:end-->\n",
 		},
 		{
@@ -337,7 +384,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] a real task\n  - [ ] nested\n" +
 				"<!--docz:tasks:end-->\n",
 			wantCode: "tasks.nested-checkbox",
-			wantSev:  validate.Warning,
+			wantSev:  validate.Error,
 		},
 		{
 			name: "tasks: checkboxes at the top level pass",
