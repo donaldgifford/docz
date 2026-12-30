@@ -9,6 +9,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 - *(inv)* INV-0042, docz validate as a lint
 
+### Miscellaneous Tasks
+
+- *(publish)* Fail when a chart push fails
+
 ## [2.10.0] - 2026-12-29
 
 ### Features
