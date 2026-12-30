@@ -14,6 +14,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(inv)* INV-0042, docz validate as a lint
 - Write five documents' open questions in the format docz reads
 
+### Miscellaneous Tasks
+
+- *(chart)* Bump charts/docz to 1.9.0 for 2.11.0
+
 ## [2.10.0] - 2026-12-29
 
 ### Features
