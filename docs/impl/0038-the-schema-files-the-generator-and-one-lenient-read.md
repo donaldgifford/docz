@@ -766,16 +766,29 @@ difference goes in the migration guide.
   The heading-table and skeleton tests are deleted for all six types;
   `gen-schema-check` holds both now. The kind catalogue's test stays
   until the catalogue is generated.
-- [ ] Generate the kind catalogue's entries (`Singleton` and which `Check`)
+- [x] Generate the kind catalogue's entries (`Singleton` and which `Check`)
   from the schema, leaving the `Check` functions hand-written.
+  `check/catalogue_gen.go`, from each region's `repeat` and a new `check`
+  attribute; the fifty entries are the hand-written ones. The
+  agreement test stays for what is still stated by hand: that a kind's
+  reader is the one its check reads.
 - [ ] Generate the `Layout*` components of `api/openapi.yaml` and
   `api/layout.schema.json` from the schema (Open Question 10), with
   the hand-written ones as the test: the generated files are
   byte-identical to them, or each difference is reviewed and listed.
-- [ ] Follow each changed type through `pkg/layout`, `pkg/export`, the
+  deferred - human required: Open Question 10 was answered (b), without
+  adding the layout's facts to the schema files, and nothing in
+  `schema/*.hcl` declares them, so there is nothing to generate the
+  twenty-two definitions from. It needs (c), a schema file for the
+  layout model, or (a), a follow-up. `TestOpenAPILayoutSchemasMatch`
+  already holds the two hand-written files to each other.
+- [x] Follow each changed type through `pkg/layout`, `pkg/export`, the
   server, and the MCP tools, and confirm the HTTP and CLI contracts did
   not move: the contract tests pass with no fixture regenerated.
-- [ ] Update `pkg/CLAUDE.md`: which files in a type package are generated
+  No fixture was regenerated for this phase: `pkg/layout`'s and
+  `pkg/export`'s goldens, the server's tests, and both contract tests
+  pass as they were.
+- [x] Update `pkg/CLAUDE.md`: which files in a type package are generated
   and what a new region needs.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.6` with `just release` from
