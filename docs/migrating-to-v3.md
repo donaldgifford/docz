@@ -208,9 +208,11 @@ is not a built-in type's gets the general and frontmatter findings.
 
 ### Generated type packages
 
-From `v3.0.0-beta.6` a type package's `Doc` struct, its kind constants,
-and its heading table are written by the generator from `schema/<type>.hcl`
-(`doc_gen.go`, `headings_gen.go`). `pkg/adr` is the first.
+A type package's kind constants and heading table are written by the
+generator from `schema/<type>.hcl` (`headings_gen.go`), for all six types,
+and so is the `Doc` struct of `pkg/adr`, `pkg/rfc`, `pkg/design`, and
+`pkg/investigation` (`doc_gen.go`). `pkg/impl` and `pkg/runbook` keep
+their hand-written `Doc`.
 
 - **`pkg/adr`: `apidiff` reports no difference.** Every exported name,
   type, and signature is what it was.
@@ -219,6 +221,14 @@ and its heading table are written by the generator from `schema/<type>.hcl`
   keyed literal and every field access are unaffected. An unkeyed
   `adr.Doc{…}` literal no longer compiles as written, and code that walks
   the struct by reflection sees the new order.
+- **`pkg/rfc`, `pkg/design`, `pkg/investigation`: `apidiff` reports no
+  difference**, and the same kind of reordering applies. A `Doc`'s
+  fields follow the template's section order: `rfc.Doc` ends
+  `References`, `OpenQuestions`; `design.Doc` ends `OpenQuestions`,
+  `References`, `Decisions`; `investigation.Doc` ends `Recommendation`,
+  `References`, `OpenQuestions`, `Decisions`.
+- **`Headings()` is unchanged for every type**: the generated tables
+  equal the hand-written ones entry for entry.
 - **Doc comments are the schema's.** The text `go doc` prints for `Doc`,
   `Consequences`, and their fields comes from the `doc` attributes in
   `schema/adr.hcl`.

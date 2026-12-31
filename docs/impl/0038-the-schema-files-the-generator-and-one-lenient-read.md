@@ -746,13 +746,26 @@ difference goes in the migration guide.
   > skeletons for all six types, `Doc` for RFC, design, and
   > investigation, and IMPL and runbook decided after those. Phases 0 to
   > 6 ship as one pull request and one beta.
-- [ ] RFC: the same generated files, corpus, fuzz, and migration notes.
-- [ ] Design: the same.
-- [ ] Investigation: the same.
+- [x] RFC: the same generated files, corpus, fuzz, and migration notes.
+  No golden changed, `apidiff` reports nothing, and sixty seconds of
+  `FuzzParse` ran clean. `Risk` and the functions for alternatives,
+  risks, and criteria are hand-written.
+- [x] Design: the same. No field needed a hand-written function.
+- [x] Investigation: the same. A region may now fill more than one
+  field (`also` blocks with `fill_doc`), which the context and the
+  conclusion do; six of eleven regions use a hand-written function.
 - [ ] IMPL: the same, including the phase and task grammar's fields.
+  The heading table and the skeleton are generated. deferred - human
+  required: its `Doc` is decided after the three plain types (the
+  trial gate's answer).
 - [ ] Runbook: the same.
-- [ ] Delete the three agreement tests from Phase 2 for each type as its
+  The heading table and the skeleton are generated. deferred - human
+  required: its `Doc`, as IMPL's.
+- [x] Delete the three agreement tests from Phase 2 for each type as its
   tables become generated, since there is nothing left to agree with.
+  The heading-table and skeleton tests are deleted for all six types;
+  `gen-schema-check` holds both now. The kind catalogue's test stays
+  until the catalogue is generated.
 - [ ] Generate the kind catalogue's entries (`Singleton` and which `Check`)
   from the schema, leaving the `Check` functions hand-written.
 - [ ] Generate the `Layout*` components of `api/openapi.yaml` and
