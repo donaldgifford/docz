@@ -1,10 +1,7 @@
 package ingest
 
 import (
-	"fmt"
-	"strings"
-
-	"gopkg.in/yaml.v3"
+	"errors"
 
 	"github.com/donaldgifford/docz/v3/internal/queue"
 	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
@@ -20,99 +17,74 @@ type ConfigError = queue.ConfigError
 // the repository they came from (DESIGN-0031 §3). It is the only place that
 // decides, so whatever checks a config beforehand agrees with the ingest.
 //
-// Parsing is doczcfg.ParseBytes: the decode and normalisation doczcfg.Load
-// applies, with no file written and no $HOME/.docz.yaml merged. On top of docz's
-// own validation, the blocks docz-api cannot do without must really be in the
-// file, because ParseBytes fills in whatever is missing. A private repository
-// must also say who may read it.
+// The checking is doczcfg.Check, which `docz validate` runs too: the decode
+// and normalisation doczcfg.Load applies, docz's own validation, the blocks
+// that must really be in the file (ParseBytes fills in whatever is missing),
+// and, for a private repository, a scope under access. This function only
+// picks the finding that keeps the repository out and words it for the
+// ingest page, under the queue's codes.
 //
 // The error is a *ConfigError. Warnings do not keep a repository out.
 func CheckConfig(raw []byte, private bool) (cfg doczcfg.Config, warnings []string, err error) {
-	cfg, err = doczcfg.ParseBytes(raw)
-	if err != nil {
-		return doczcfg.Config{}, nil, &ConfigError{
-			Code:    queue.ConfigUnparseable,
-			Message: ".docz.yaml cannot be read: " + strings.TrimPrefix(err.Error(), "yaml: "),
-			Err:     err,
+	cfg, found := doczcfg.Check(raw, doczcfg.CheckOptions{Private: private})
+
+	// What a file is refused for, most basic first: a file that does not
+	// parse, then a block that is not there, then a value that is wrong.
+	for _, code := range []string{
+		finding.CodeConfigUnparseable, finding.CodeConfigBlockMissing, finding.CodeConfigInvalid,
+	} {
+		for i := range found {
+			if found[i].Code == code {
+				return doczcfg.Config{}, nil, refusal(&found[i])
+			}
 		}
 	}
 
-	blocks, err := declaredBlocks(raw)
-	if err != nil {
-		return doczcfg.Config{}, nil, &ConfigError{
-			Code: queue.ConfigUnparseable, Message: ".docz.yaml cannot be read: " + err.Error(), Err: err,
-		}
-	}
-	if err := blocks.require(private); err != nil {
-		return doczcfg.Config{}, nil, err
-	}
-
-	found := cfg.Validate()
 	for i := range found {
-		if found[i].Severity == finding.Warning {
+		// The server knows whether the repository is private, so the
+		// CLI's "it would be refused if it were" is not its to repeat.
+		if found[i].Severity == finding.Warning && found[i].Code != finding.CodeConfigAccessUnset {
 			warnings = append(warnings, found[i].Detail)
 		}
 	}
-	if err := doczcfg.FirstError(found); err != nil {
-		return doczcfg.Config{}, warnings, &ConfigError{
-			Code: queue.ConfigInvalid, Message: ".docz.yaml is not valid: " + err.Error(), Err: err,
-		}
-	}
+
 	return cfg, warnings, nil
 }
 
-// blocks is what a .docz.yaml really declares, before docz fills in defaults.
-type blocks struct {
-	DocsDir *string        `yaml:"docs_dir"`
-	Types   map[string]any `yaml:"types"`
-	Access  struct {
-		Scopes []string `yaml:"scopes"`
-	} `yaml:"access"`
-}
-
-func declaredBlocks(raw []byte) (*blocks, error) {
-	var b blocks
-	if err := yaml.Unmarshal(raw, &b); err != nil {
-		return nil, fmt.Errorf("read its blocks: %w", err)
-	}
-	return &b, nil
-}
-
-// require returns a *ConfigError for the first required block that is missing,
-// naming it and what to add.
-func (b *blocks) require(private bool) error {
+// refusal words one finding as the *ConfigError the ingest page shows.
+func refusal(f *finding.Finding) *ConfigError {
 	const old = "The config may be from an older docz. Add, for example:\n\n"
 
-	if b.DocsDir == nil {
+	switch f.Code {
+	case finding.CodeConfigUnparseable:
+		return &ConfigError{
+			Code: queue.ConfigUnparseable, Message: ".docz.yaml cannot be read: " + f.Detail, Err: errors.New(f.Detail),
+		}
+	case finding.CodeConfigInvalid:
+		return &ConfigError{
+			Code: queue.ConfigInvalid, Message: ".docz.yaml is not valid: " + f.Detail, Err: errors.New(f.Detail),
+		}
+	}
+
+	switch f.Kind {
+	case "docs_dir":
 		return &ConfigError{
 			Code:    queue.ConfigIncomplete,
 			Message: ".docz.yaml has no docs_dir. " + old + "docs_dir: docs",
 		}
-	}
-	if len(b.Types) == 0 {
+	case "types":
 		return &ConfigError{
 			Code:    queue.ConfigIncomplete,
 			Message: ".docz.yaml has no types: block, or an empty one. " + old + "types:\n  rfc:\n    enabled: true",
 		}
-	}
-	if private && !b.namesScope() {
+	case "access.scopes":
 		return &ConfigError{
 			Code: queue.AccessMissing,
 			Message: "This repository is private and its .docz.yaml does not say who may read it. " +
 				"Add an access: block that names a scope. public:read lets everyone who can sign in to docz read it:\n\n" +
 				"access:\n  scopes:\n    - " + doczcfg.ScopePublicRead,
 		}
+	default:
+		return &ConfigError{Code: queue.ConfigIncomplete, Message: ".docz.yaml is incomplete: " + f.Detail}
 	}
-	return nil
-}
-
-// namesScope reports whether the access: block names at least one scope. An
-// empty block does not: docz reads it as public:read, which nobody chose.
-func (b *blocks) namesScope() bool {
-	for _, s := range b.Access.Scopes {
-		if strings.TrimSpace(s) != "" {
-			return true
-		}
-	}
-	return false
 }

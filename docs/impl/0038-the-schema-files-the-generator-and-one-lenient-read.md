@@ -500,7 +500,7 @@ check that the CLI and the server both run.
   at all.
 - [x] Report each validation error as `config.invalid` and a file that
   does not parse as `config.unparseable`.
-- [ ] Move the required-block check from `internal/ingest` into `pkg/`
+- [x] Move the required-block check from `internal/ingest` into `pkg/`
   as `config.block.missing`, taking whether the repository is private as
   an option. `internal/ingest.CheckConfig` calls it and keeps its own
   error codes.
