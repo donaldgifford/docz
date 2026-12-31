@@ -12,6 +12,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(investigation)* Settle INV-0042's open questions
 - *(investigation)* Confirm that a repository made private stays readable
 - *(investigation)* Say when a repository made private is hidden
+- *(inv)* Add INV-0044, Donald Loop template selection and activation
 
 ### Miscellaneous Tasks
 
