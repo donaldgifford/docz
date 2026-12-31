@@ -9,6 +9,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/adr"
 	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
@@ -197,4 +198,87 @@ func TestDoczSchema_SkeletonsAreTheEmbeddedOnes(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestDoczSchema_ConfigKeysAreTheStructs holds schema/config.hcl to
+// config.Config: every yaml key the structs decode, with its type, in the
+// structs' order, and no key the structs do not have.
+func TestDoczSchema_ConfigKeysAreTheStructs(t *testing.T) {
+	t.Parallel()
+
+	cfg := doczSchema(t).Config
+	if cfg == nil {
+		t.Fatal("the schema has no config block")
+	}
+
+	want := structKeys(t, reflect.TypeFor[config.Config](), "")
+	got := flatKeys(cfg.Keys, "")
+
+	if !slices.Equal(got, want) {
+		t.Errorf("config keys differ from config.Config:\nschema: %s\nstruct: %s",
+			strings.Join(got, "\n        "), strings.Join(want, "\n        "))
+	}
+}
+
+// flatKeys lists a tree of keys as "path type" lines, depth-first.
+func flatKeys(keys []Key, prefix string) []string {
+	out := make([]string, 0, len(keys))
+
+	for i := range keys {
+		path := prefix + keys[i].Name
+		out = append(out, path+" "+keys[i].Type)
+		out = append(out, flatKeys(keys[i].Keys, path+".")...)
+	}
+
+	return out
+}
+
+// structKeys lists a struct's yaml keys the same way, reading each field's
+// Go type as the key type the schema would give it.
+func structKeys(t *testing.T, typ reflect.Type, prefix string) []string {
+	t.Helper()
+
+	var out []string
+
+	for i := range typ.NumField() {
+		field := typ.Field(i)
+
+		name, _, _ := strings.Cut(field.Tag.Get("yaml"), ",")
+		if !field.IsExported() || name == "" || name == "-" {
+			continue
+		}
+
+		path := prefix + name
+
+		switch ft := field.Type; ft.Kind() {
+		case reflect.String:
+			out = append(out, path+" "+keyString)
+		case reflect.Bool:
+			out = append(out, path+" "+keyBool)
+		case reflect.Int:
+			out = append(out, path+" "+keyInt)
+		case reflect.Slice:
+			if ft.Elem().Kind() != reflect.String {
+				t.Fatalf("%s is a list of %s, which the schema has no type for", path, ft.Elem())
+			}
+
+			out = append(out, path+" "+keyStrings)
+		case reflect.Struct:
+			out = append(out, path+" "+keyObject)
+			out = append(out, structKeys(t, ft, path+".")...)
+		case reflect.Map:
+			if ft.Elem().Kind() == reflect.String {
+				out = append(out, path+" "+keyStringMap)
+
+				continue
+			}
+
+			out = append(out, path+" "+keyMap)
+			out = append(out, structKeys(t, ft.Elem(), path+".")...)
+		default:
+			t.Fatalf("%s is a %s, which the schema has no type for", path, ft)
+		}
+	}
+
+	return out
 }

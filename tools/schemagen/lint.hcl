@@ -11,6 +11,10 @@ block "type" {
   labels = 1
 }
 
+block "config" {
+  labels = 0
+}
+
 attribute "go_package" {
   block    = "core"
   required = true
@@ -57,4 +61,14 @@ attribute "code_prefix" {
 unique {
   block_kind = "type"
   attribute  = "go_package"
+}
+
+attribute "go_package" {
+  block = "config"
+  type  = string
+}
+
+attribute "json_schema" {
+  block = "config"
+  type  = string
 }

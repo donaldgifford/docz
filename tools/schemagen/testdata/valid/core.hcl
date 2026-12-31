@@ -34,3 +34,43 @@ core {
     unread   = "checklist"
   }
 }
+
+config {
+  go_package  = "pkg/settings"
+  json_schema = "api/schema/settings.schema.json"
+
+  key "dir" {
+    type     = "string"
+    required = "always"
+    summary  = "Where the notes are."
+  }
+
+  key "kinds" {
+    type = "map"
+
+    key "enabled" {
+      type = "bool"
+    }
+
+    key "labels" {
+      type = "strings"
+    }
+  }
+
+  key "site" {
+    type = "object"
+
+    key "titles" {
+      type = "string_map"
+    }
+
+    key "depth" {
+      type = "int"
+    }
+
+    key "readers" {
+      type     = "strings"
+      required = "private"
+    }
+  }
+}

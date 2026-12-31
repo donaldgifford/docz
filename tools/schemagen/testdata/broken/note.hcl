@@ -40,3 +40,26 @@ type "note" {
     fix      = "Raise the set's version first."
   }
 }
+
+config {
+  key "docs" {
+    type = "path"
+  }
+
+  key "types" {
+    type     = "map"
+    required = "sometimes"
+  }
+
+  key "name" {
+    type = "string"
+
+    key "inner" {
+      type = "bool"
+    }
+  }
+
+  key "name" {
+    type = "string"
+  }
+}

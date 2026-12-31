@@ -3,9 +3,59 @@ package main
 // Schema is every schema file in a directory, merged: one core block and one
 // type block per document type.
 type Schema struct {
-	Core  *Core  `hcl:"core,block"`
-	Types []Type `hcl:"type,block"`
+	Core   *Core   `hcl:"core,block"`
+	Config *Config `hcl:"config,block"`
+	Types  []Type  `hcl:"type,block"`
 }
+
+// Config is the schema of a configuration file: every key it may hold.
+type Config struct {
+	// Package is the directory, relative to the root, of the Go package
+	// that receives the tree of known keys.
+	Package string `hcl:"go_package,optional"`
+
+	// JSONSchema is the file, relative to the root, that receives a JSON
+	// Schema for the configuration file. Empty writes none.
+	JSONSchema string `hcl:"json_schema,optional"`
+
+	Keys []Key `hcl:"key,block"`
+}
+
+// Key is one key of a configuration file.
+type Key struct {
+	Name string `hcl:"name,label"`
+
+	// Type is one of the key types below.
+	Type string `hcl:"type"`
+
+	// Required is empty for a key a file may leave out, "always" for one
+	// every file must write, and "private" for one a private repository's
+	// file must.
+	Required string `hcl:"required,optional"`
+
+	// Summary is one sentence saying what the key holds.
+	Summary string `hcl:"summary,optional"`
+
+	// Keys are the keys nested in an object, or in each entry of a map.
+	Keys []Key `hcl:"key,block"`
+}
+
+// The types a key may have.
+const (
+	keyString    = "string"
+	keyBool      = "bool"
+	keyInt       = "int"
+	keyStrings   = "strings"
+	keyStringMap = "string_map"
+	keyObject    = "object"
+	keyMap       = "map"
+)
+
+// The values of a key's required attribute.
+const (
+	requiredAlways  = "always"
+	requiredPrivate = "private"
+)
 
 // Core holds the rules that belong to no type, and says where the catalogue
 // and the page of codes are written.

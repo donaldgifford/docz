@@ -480,8 +480,11 @@ check that the CLI and the server both run.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Write `schema/config.hcl`: every key `.docz.yaml` may hold, its
-  type, and which blocks a repository must declare.
+- [x] Write `schema/config.hcl`: every key `.docz.yaml` may hold, its
+  type, and which blocks a repository must declare (`required` is
+  `always` for `docs_dir` and `types`, and `private` for
+  `access.scopes`). A test holds the tree to `config.Config`'s yaml
+  tags and Go types.
 - [ ] Generate `api/schema/docz-config.schema.json`, a JSON Schema for the
   file, and a test that the config `docz init` writes validates against
   it, as does every parity fixture's.

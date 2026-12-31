@@ -21,7 +21,7 @@ func Load(dir string) (Schema, error) {
 
 	loader := hclkit.New(
 		hclkit.WithMergeMode(hclkit.MergeAppend),
-		hclkit.WithValidators(ruleValidator{}, readerValidator{}),
+		hclkit.WithValidators(ruleValidator{}, readerValidator{}, keyValidator{}),
 	)
 
 	if diags := loader.LoadDir(dir, &schema); diags.HasErrors() {
