@@ -195,9 +195,12 @@ is over. No command behaves differently when this phase ends.
   `README.md`, and `DEVELOPMENT.md` where it names a moved package or
   `/v2`.
 - [x] Note in ADR-0001 and ADR-0002 that ADR-0006 supersedes the freeze.
-- [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
-  with `dont-release`, and cut `v3.0.0-beta.1` with `just release` from
-  the merge commit.
+- [x] Bump `charts/docz` to the beta (2.0.0-beta.1, appVersion
+  3.0.0-beta.1) and regenerate the changelog last.
+- [ ] Merge with `dont-release` and cut `v3.0.0-beta.1` with
+  `just release` from the merge commit. **deferred - human required:**
+  pushing the branch, opening and merging the pull request, and pushing
+  the tag are the maintainer's to do or to ask for.
 
 <!--docz:tasks:end-->
 
@@ -214,6 +217,13 @@ is over. No command behaves differently when this phase ends.
   `config`, shown once by hand.
 - `go install .../docz/v3/cmd/docz@v3.0.0-beta.1` works from a clean
   module cache.
+
+Checked 2026-12-30 on `feat/v3-cut`: `just ci` and `just parity` pass with
+no `/v2` import outside `docs/`, the changelog, and corpus fixtures that
+quote the path as document text; `docz validate --format json` over
+`docs/` is byte-identical to the v2.11.0 release binary's (101,883 bytes);
+the layer test failed when `toc` was given an import of `config` and
+passed when it was removed. The `go install` line waits on the tag.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
