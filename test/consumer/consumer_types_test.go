@@ -1,6 +1,6 @@
 package consumer
 
-// The v2.0.0 surface proof (IMPL-0018 Phase 1): the region walker, the
+// The type layer (IMPL-0018 Phase 1, laid out as ADR-0006 has it): the region walker, the
 // generic validator, the kinds readers, all five type packages, and the
 // docwrite byte cores, each exercised from outside the module.
 //

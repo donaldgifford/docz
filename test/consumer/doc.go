@@ -4,16 +4,20 @@
 // document -> config typed-field link fails here at compile time
 // (DESIGN-0007 Testing Strategy; IMPL-0013 Phase 3; IMPL-0014 Phase 5).
 //
-// The v1 surface is the five frozen pkg/doczcore subpackages — config,
-// document, docparse, docwrite, toc. IMPL-0018 Phase 1 adds the v2 type
-// layer: pkg/doczcore/kinds and pkg/doczcore/validate, plus the five type
-// packages pkg/rfc, pkg/adr, pkg/design, pkg/impl, and pkg/investigation.
-// Phase 2 adds the three promotions that emptied internal/:
-// pkg/docz/doctemplate, pkg/docz/index, and pkg/wiki. Phase 3 adds
-// pkg/docz/repo, the repository tier, IMPL-0022 adds pkg/runbook, and
-// IMPL-0023 adds pkg/export/confluence. Eighteen pkg/ packages in all.
+// The surface is two trees (ADR-0006). The general one, pkg/doczcore, is
+// docfile, finding, docparse, kinds, check, toc, and docwrite: code that
+// knows nothing of docz's types or config. docz's own, pkg/docz, is config,
+// document, doctemplate, index, repo, validate, and doccreate. Above both
+// are the six type packages (pkg/rfc, pkg/adr, pkg/design, pkg/impl,
+// pkg/investigation, pkg/runbook), pkg/layout, pkg/wiki, pkg/theme, and the
+// two exporters. Every one is imported here by its public path.
 //
-// repo is the one that decides whether the v2 claim holds. Every other file
+// The files are named for what they exercise: consumer_v1 and consumer_v12
+// for the surface v1 promoted, consumer_types for the readers, rules, and
+// type packages, consumer_repo for the repository tier, and one file each
+// for the rest.
+//
+// repo is the one that decides whether the library claim holds. Every other file
 // here proves a primitive is reachable; repo proves the operation is, so a
 // consumer that wants to scaffold a repo, refresh its indexes, move a
 // status, validate a tree, or migrate an unmarked document does not

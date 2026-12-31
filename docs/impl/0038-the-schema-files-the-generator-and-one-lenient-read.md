@@ -184,7 +184,7 @@ is over. No command behaves differently when this phase ends.
   beside the frontmatter rules. A test there holds
   `validate.Document`'s findings less the `frontmatter.*`,
   `schema.name`, and `file.name` codes equal to `check.Document`'s.
-- [ ] Rename `test/consumer`'s `consumer_v2_*` files and bring its
+- [x] Rename `test/consumer`'s `consumer_v2_*` files and bring its
   `doc.go` and comments up to the v3 layout.
 - [ ] Start `docs/migrating-to-v3.md` with a table of every moved package
   and changed name, old beside new. The otel tracer names under

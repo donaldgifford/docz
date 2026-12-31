@@ -3,7 +3,7 @@ package consumer
 // The repository tier (IMPL-0018 Phase 3): pkg/docz/repo exercised from
 // outside the module.
 //
-// This is the package that decides whether the v2 claim is true. Everything
+// This is the package that decides whether the library claim is true. Everything
 // else here proves a primitive is reachable; repo proves the *operation* is,
 // so a consumer that wants to scaffold a repo, refresh its indexes, move a
 // status, or validate a tree does not reimplement cmd/ to get it. That every
