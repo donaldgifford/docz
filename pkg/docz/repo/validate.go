@@ -120,6 +120,12 @@ type ValidateReport struct {
 	// case.
 	Index []IndexDrift `json:"index,omitempty"`
 
+	// Config is what is wrong with the repository's .docz.yaml, from
+	// config.Check. Validate leaves it empty: a Repo holds a Config and
+	// not the bytes it was read from, so the caller that read the file
+	// fills it in and counts it, as `docz validate` does.
+	Config []finding.Finding `json:"config,omitempty"`
+
 	// Errors and Warnings are the totals over every finding in Docs and
 	// Templates, by severity. ValidateOptions.Strict does not change them:
 	// which total a caller fails on is the caller's policy, and a library

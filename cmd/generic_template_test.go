@@ -28,6 +28,8 @@ types:
     id_prefix: FW
     id_width: 4
     statuses: [Draft, Active]
+access:
+  scopes: [public:read]
 `
 
 // genericNote is the stderr line both commands print for frameworks.

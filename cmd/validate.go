@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -125,6 +127,17 @@ func (r *Runner) validate(ctx context.Context, opts validateOpts, args []string)
 		return err
 	}
 
+	if r.ConfigBroken {
+		report := repo.ValidateReport{Config: r.configFindings()}
+		retally(&report)
+
+		if err := r.printValidateReport(format, &report); err != nil {
+			return err
+		}
+
+		return validateOutcome(&report, opts.strict)
+	}
+
 	rp := r.repoOrOpen()
 
 	if len(args) == 1 && isDocumentArg(&r.Cfg, args[0]) {
@@ -153,7 +166,7 @@ func (r *Runner) validate(ctx context.Context, opts validateOpts, args []string)
 // Extracted because `--fix` runs it twice — once to find what to mark, once to
 // report what is left — and a fix that reported against a different set of
 // checks than it decided from would be reporting about a different repository.
-func (*Runner) validatePass(
+func (r *Runner) validatePass(
 	ctx context.Context, rp *repo.Repo, args []string, opts validateOpts,
 ) (repo.ValidateReport, error) {
 	report, err := rp.Validate(ctx, args, repo.ValidateOptions{Strict: opts.strict})
@@ -163,7 +176,39 @@ func (*Runner) validatePass(
 
 	applyTypeTier(&report)
 
+	// The configuration's findings ride every run over a type or the
+	// whole repository. One document is checked alone, without them.
+	report.Config = r.configFindings()
+	retally(&report)
+
 	return report, nil
+}
+
+// configFindings checks the .docz.yaml the run read. A Runner with no
+// ConfigFile, and a file that is not there, have none.
+func (r *Runner) configFindings() []finding.Finding {
+	if r.ConfigFile == "" {
+		return nil
+	}
+
+	raw, err := os.ReadFile(r.ConfigFile)
+	if err != nil {
+		return nil
+	}
+
+	_, found := config.Check(raw, config.CheckOptions{})
+
+	return found
+}
+
+// configLabel is the path config findings print under: relative to the
+// repository root when the file is inside it.
+func (r *Runner) configLabel() string {
+	if rel, err := filepath.Rel(r.RepoRoot, r.ConfigFile); err == nil && r.RepoRoot != "" && filepath.IsLocal(rel) {
+		return filepath.ToSlash(rel)
+	}
+
+	return r.ConfigFile
 }
 
 // validateDocument is `docz validate <id|path>`: one document, read once,
@@ -469,6 +514,15 @@ func sortFindings(findings []finding.Finding) {
 func retally(report *repo.ValidateReport) {
 	report.Errors, report.Warnings = 0, 0
 
+	for i := range report.Config {
+		switch report.Config[i].Severity {
+		case finding.Error:
+			report.Errors++
+		case finding.Warning:
+			report.Warnings++
+		}
+	}
+
 	for _, group := range [][]repo.DocFindings{report.Docs, report.Templates} {
 		for i := range group {
 			for _, f := range group[i].Findings {
@@ -505,6 +559,15 @@ func (r *Runner) printValidateReport(format string, report *repo.ValidateReport)
 // region missing from every document made from it, so seeing the template
 // first is seeing the cause first.
 func (r *Runner) printValidateText(report *repo.ValidateReport) error {
+	// The configuration first: a wrong docs_dir or type block is the cause
+	// of whatever the documents below it report.
+	for i := range report.Config {
+		f := &report.Config[i]
+		if _, err := fmt.Fprintf(r.Out, "%s:%d %s %s\n", r.configLabel(), f.Line, f.Code, f.Detail); err != nil {
+			return err
+		}
+	}
+
 	for _, group := range [][]repo.DocFindings{report.Templates, report.Docs} {
 		for i := range group {
 			if err := r.printDocFindings(&group[i]); err != nil {

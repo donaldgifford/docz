@@ -512,10 +512,10 @@ check that the CLI and the server both run.
   One code has one severity in the catalogue, so the warning is its own
   code, `config.access.unset`, and `config.block.missing` is always an
   error.
-- [ ] Every command other than `validate` prints config warnings on
+- [x] Every command other than `validate` prints config warnings on
   stderr as it does today, from the findings' details (Open Question
   6).
-- [ ] `docz validate` prints config findings first, as
+- [x] `docz validate` prints config findings first, as
   `.docz.yaml:line code detail`, with no flag of their own: plain
   `validate` reports them and `--strict` exits 1 on the warnings.
 - [ ] Add a `config` array to `docz validate --format json`, count its
