@@ -300,9 +300,13 @@ behaves differently when this phase ends.
   the extension is the three modules named in `TestThirdPartyAllowed`;
   a probe file importing `hcl/v2` from `finding` failed the test for
   every package that depends on `finding`, and passed once removed.
-- [ ] A test that the catalogue is closed both ways: every code a finding
+- [x] A test that the catalogue is closed both ways: every code a finding
   can carry is in the catalogue, and every catalogue entry is emitted by
-  some test in the tree.
+  some test in the tree. It is `test/catalogue`: every finding literal
+  under `pkg/`, `cmd/`, and `internal/` takes a generated constant and
+  `finding.SeverityOf`, the constants and the catalogue are one set, and
+  each code is named by a test. `template.render` was named by none and
+  got one.
 - [ ] Wire `gen-schema-check`, `schema-fmt`, and `schema-lint` into
   `just ci` and into CI, and widen the `go` path filter to `schema/**`
   and `tools/**`.

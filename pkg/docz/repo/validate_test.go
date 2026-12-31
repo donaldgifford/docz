@@ -764,6 +764,34 @@ func TestValidate_TemplateThatResolvesNowhere(t *testing.T) {
 	}
 }
 
+// TestValidate_TemplateThatDoesNotRender is a template that resolves and is
+// not valid text/template: the template check has to render before it can
+// read, so the failure is a finding against that type and the run goes on.
+func TestValidate_TemplateThatDoesNotRender(t *testing.T) {
+	t.Parallel()
+
+	r := vtestRepo(t)
+	vtestTypeWithTemplate(t, r, "frameworks", "FW",
+		[]byte("---\nid: {{ .Prefix }-{{ .Number }}\n---\n\n# {{ .Title }}\n"))
+
+	report, err := r.Validate(t.Context(), []string{"frameworks", "adr"}, ValidateOptions{})
+	if err != nil {
+		t.Fatalf("Validate: %v", err)
+	}
+
+	if len(report.Templates) != 2 {
+		t.Fatalf("Templates has %d entries, want 2: the run stopped at the broken type", len(report.Templates))
+	}
+
+	if !vtestHasCode(report.Templates[0].Findings, finding.CodeTemplateRender) {
+		t.Errorf("no %s finding; got:\n  %s", finding.CodeTemplateRender, vtestCodes(report.Templates[0].Findings))
+	}
+
+	if vtestHasCode(report.Templates[1].Findings, finding.CodeTemplateRender) {
+		t.Errorf("the adr template did not render either:\n  %s", vtestCodes(report.Templates[1].Findings))
+	}
+}
+
 // TestValidate_GenericFallbackType is issue #92 from the validator's side: a
 // custom type with no template creates from the generic one, and the document
 // that produces validates clean against the embedded default schema rather
