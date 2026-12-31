@@ -22,10 +22,18 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(cli)* Add docz schema
 - *(cli)* Add docz explain
 - *(validate)* Give every reader an unread rule
+- *(schema)* Write schema/config.hcl, every key .docz.yaml may hold
+- *(schema)* Generate a JSON Schema for .docz.yaml
+- *(config)* Generate the tree of known keys as Go data
+- *(config)* [**breaking**] Return findings from Config.Validate
+- *(config)* Add Check, the findings of a .docz.yaml's bytes
+- *(validate)* Report the configuration's findings first
+- *(cli)* Add the config array to validate's JSON contract
 
 ### Bug Fixes
 
 - *(schemagen)* Mark the report line's unchecked write as every command's is
+- *(config)* Read the file with the yaml module the library already uses
 
 ### Refactor
 
@@ -34,6 +42,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - [**breaking**] Add pkg/doczcore/docfile for what readers and writers share
 - [**breaking**] Split validate and docwrite between the two trees
 - *(validate)* Take each finding's severity from the catalogue
+- *(ingest)* Run config.Check for the required blocks
 
 ### Documentation
 
@@ -57,6 +66,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Document docz schema and docz explain
 - *(migrating)* Note the three new unread warnings
 - *(impl)* Record Phase 2's checks and defer the merge and the tag
+- Describe the config's findings and Config.Validate's new shape
+- *(impl)* Record Phase 3's checks and defer the merge and the tag
 
 ### Testing
 
@@ -69,6 +80,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(check)* Hold the schema's readers to the kind catalogue
 - *(cli)* Hold docz schema and docz explain in the contract test
 - *(ui)* Mark docz schema's list as an output docz-review never reads
+- *(config)* Hold Validate's findings to the catalogue
 
 ### Miscellaneous Tasks
 
@@ -79,6 +91,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Run the schema checks in just ci and on every pull request
 - *(chart)* Bump charts/docz to 2.0.0-beta.2 for v3.0.0-beta.2
 - *(chart)* Bump charts/docz to 2.0.0-beta.3 for v3.0.0-beta.3
+- *(config)* Write this repository's access scope out
+- *(chart)* Bump charts/docz to 2.0.0-beta.4 for v3.0.0-beta.4
 
 ## [2.11.0] - 2026-12-30
 
