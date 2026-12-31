@@ -366,7 +366,7 @@ hclkit := "go run github.com/donaldgifford/hclkit/cmd/hclkit"
 # rewrite: go run github.com/donaldgifford/hclkit/cmd/hclkit fmt schema/*.hcl
 [group('lint')]
 schema-fmt:
-    @{{ hclkit }} fmt --check schema/*.hcl tools/schemagen/lint.hcl
+    @{{ hclkit }} fmt --check schema/*.hcl tools/schemagen/*.hcl
 
 # Lint the schema files' top-level shape against tools/schemagen/lint.hcl
 [group('lint')]

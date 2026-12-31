@@ -368,10 +368,13 @@ says.
   `toc_marker`, and a `frontmatter` block per key in `schema/core.hcl`,
   held to `document.Frontmatter` and to `docparse` by
   `tools/schemagen/docz_test.go`.
-- [ ] Declare the reader set in the generator as a closed list (`questions`,
+- [x] Declare the reader set in the generator as a closed list (`questions`,
   `checklist`, `items`, `ordered`, `table`, `field`, `references`,
   `decisions`, `text`) with each reader's options, and register hclkit's
-  reference validator so a region naming any other reader fails.
+  reference validator so a region naming any other reader fails. The
+  list is `tools/schemagen/readers.hcl`, embedded and handed to
+  `validate.NewRefValidator` beside the schema files' bodies; a table
+  with no `columns`, or `fields` on any reader but `field`, fails too.
 - [ ] A test per type that the schema's regions equal the package's
   hand-written `headings` table, entry for entry.
 - [ ] A test per type that the skeleton the schema implies equals

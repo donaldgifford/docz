@@ -2,6 +2,7 @@ package main
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -53,10 +54,16 @@ func TestLoad_ReportsEveryProblemWithItsPosition(t *testing.T) {
 	}
 
 	for _, want := range []string{
-		"core.hcl:5", // severity
-		"core.hcl:6", // since
-		"core.hcl:7", // summary
-		"note.hcl:4", // duplicate, and outside its type
+		"core.hcl:5",  // severity
+		"core.hcl:6",  // since
+		"core.hcl:7",  // summary
+		"note.hcl:29", // duplicate, and outside its type
+		"note.hcl:9",  // a reader outside the closed set
+		"note.hcl:13", // a table with no columns
+		"note.hcl:25", // fields on a text region
+		"Reference to undeclared reader",
+		"Reader option missing",
+		"Option of another reader",
 		"Unknown severity",
 		"Schema version below 1",
 		"Empty summary",
@@ -75,5 +82,33 @@ func TestLoad_NeedsACoreBlock(t *testing.T) {
 	_, err := Load(filepath.Join("testdata", "nocore"))
 	if err == nil || !strings.Contains(err.Error(), "no core block") {
 		t.Errorf("err = %v", err)
+	}
+}
+
+func TestReaders_ClosedSet(t *testing.T) {
+	t.Parallel()
+
+	readers, err := Readers()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	names := make([]string, 0, len(readers))
+	for i := range readers {
+		names = append(names, readers[i].Name)
+
+		for _, option := range readers[i].Options {
+			if !slices.Contains(regionOptions, option) {
+				t.Errorf("reader %s takes %q, which no region attribute holds", readers[i].Name, option)
+			}
+		}
+	}
+
+	want := []string{
+		"checklist", "decisions", "field", "items", "ordered",
+		"questions", "references", "table", readerText,
+	}
+	if !slices.Equal(names, want) {
+		t.Errorf("readers = %v, want %v", names, want)
 	}
 }
