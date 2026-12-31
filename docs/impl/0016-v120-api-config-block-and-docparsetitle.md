@@ -554,7 +554,7 @@ path-validated) needs a decision.
 <!--docz:open-questions:start-->
 ## Open Questions
 
-**None.** All eight were resolved **(a)** on 2026-08-11; see **Decisions**
+All eight were resolved **(a)** on 2026-08-11; see **Decisions**
 below. They are kept here for the alternatives, which record what was weighed.
 
 ### 1. What rules apply to `api.exclude` entries?
@@ -580,6 +580,8 @@ trailing `/`.
 - **d. Give `exclude` its own validator.** Most precise, and reintroduces
   exactly the duplication INV-0007 Decision 2 exists to prevent.
 
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
+
 ### 2. What should the shared path validator's signature be?
 
 INV-0007 Decision 2 settled *that* it is shared and unexported, not its shape.
@@ -599,6 +601,8 @@ INV-0007 Decision 2 settled *that* it is shared and unexported, not its shape.
   Tempting, since the `additional_docs`-specific rules need both — but those
   rules are *not* shared, so the helper should stay a free function and the
   block-specific checks stay in `validateAPI`.
+
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
 
 ### 3. Should `internal/wiki.firstH1` collapse onto `docparse.Title`?
 
@@ -621,6 +625,8 @@ this moves some MkDocs nav titles.
 - **d. Defer to a follow-up PR** so `v1.2.0` carries no `internal/wiki` change.
   Cleanest release diff; in practice the follow-up competes with docz-api work
   and does not happen.
+
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
 
 ### 4. How should `Title` treat a setext H1?
 
@@ -646,6 +652,8 @@ docz-generated documents.
   additive and safe, so this is defensible; it just means the first repo to hit
   it gets a wrong title.
 
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
+
 ### 5. Should `Title` skip YAML frontmatter?
 
 `wiki.firstH1` toggles on `---` lines to avoid matching inside frontmatter.
@@ -663,6 +671,8 @@ docz-generated documents.
   practice; worth stating explicitly so a `---` horizontal rule mid-document is
   never mistaken for a frontmatter opener.
 
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
+
 ### 6. Where does the consumer proof for the new surface live?
 
 - **a. (Recommendation) A new `test/consumer/consumer_v12_test.go`.** Follows
@@ -674,6 +684,8 @@ docz-generated documents.
   explicitly says it is the v1.0.0 surface proof.
 - **c. Extend `consumer_test.go`**, the original config+document file. Wrong
   home — `docparse.Title` is neither.
+
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
 
 ### 7. PR and release strategy for this branch?
 
@@ -691,6 +703,8 @@ docz-generated documents.
   Recommendation 1 warns against, because docz-api fills the gap with its own
   H1 parser.
 
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
+
 ### 8. Should Phase 2 extend the existing fixtures or add a new one?
 
 - **a. (Recommendation) Both — extend `renderFacts` so the two existing
@@ -704,6 +718,8 @@ docz-generated documents.
 - **c. Extend the existing fixtures only.** No new file, at the cost of
   stuffing fenced-H1 and setext oddities into fixtures meant to read like real
   documents.
+
+> **Resolved 2026-08-11: (a).** See [Decisions](#decisions).
 
 ### 9. Should `docs_dir` itself be path-validated? (raised in Phase 1)
 
@@ -737,13 +753,19 @@ not a fix.
 - **d. Defer to its own doc.** It is a pre-existing hole, not one this feature
   opened, and a breaking config change deserves its own DESIGN + a deprecation
   window. Cost: the hole stays open through `v1.2.0`.
+
+> **Resolved 2026-12-30: (d).** v1.2.0 shipped without it and `docs_dir` is
+> still not path-validated. Recorded when `impl.status.open-question`
+> arrived (INV-0042); the fix is a new hard config error and wants its own
+> design.
 <!--docz:open-questions:end-->
 
 <!--docz:decisions:start-->
 ## Decisions
 
 All eight open questions resolved **(a)** on 2026-08-11. Question 9 was raised
-during Phase 1 and is **open**.
+during Phase 1 and was not decided before the release; it is recorded as
+deferred **(d)** under the question.
 
 | # | Question | Resolution |
 | - | -------- | ---------- |

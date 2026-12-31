@@ -3,11 +3,24 @@
 All notable changes to this project are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
-## [unreleased]
+## [2.11.0] - 2026-12-30
+
+### Features
+
+- *(validate)* Report sections docz cannot read as errors
 
 ### Documentation
 
+- *(investigation)* INV-0042, archived and removed repositories
+- *(investigation)* Settle INV-0042's open questions
+- *(investigation)* Confirm that a repository made private stays readable
+- *(investigation)* Say when a repository made private is hidden
 - *(inv)* INV-0042, docz validate as a lint
+- Write five documents' open questions in the format docz reads
+
+### Miscellaneous Tasks
+
+- *(chart)* Bump charts/docz to 1.9.0 for 2.11.0
 
 ### Miscellaneous Tasks
 

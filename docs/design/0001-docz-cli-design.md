@@ -48,6 +48,7 @@ created: 2026-02-22
 - [Migration from Bash Scripts](#migration-from-bash-scripts)
 - [Testing Strategy](#testing-strategy)
 - [Future Considerations](#future-considerations)
+- [Open Questions](#open-questions)
 - [Resolved Decisions](#resolved-decisions)
 - [References](#references)
 <!-- markdownlint-restore -->
@@ -858,6 +859,13 @@ These are explicitly **out of scope** for v1 but noted for later:
 <!--docz:non-goals:end-->
 
 <!--docz:open-questions:start-->
+## Open Questions
+
+None outstanding. The seven questions this design raised are settled in
+[Resolved Decisions](#resolved-decisions) below.
+<!--docz:open-questions:end-->
+
+<!--docz:decisions:start-->
 ## Resolved Decisions
 
 1. **Filename format** -- Keep `NNNN-slug.md` without a type prefix in the
@@ -894,7 +902,7 @@ These are explicitly **out of scope** for v1 but noted for later:
    `docs/{adr,rfc,design,impl}/README.md`. If the README files already exist,
    they are **not overwritten** unless `--force` is passed. Directories are
    always created if missing (mkdir -p semantics).
-<!--docz:open-questions:end-->
+<!--docz:decisions:end-->
 
 <!--docz:references:start-->
 ## References

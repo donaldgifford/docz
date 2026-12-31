@@ -80,7 +80,7 @@ func (h *Handler) handleInstallationRepos(ctx context.Context, ev *github.Instal
 }
 
 // handleRepository re-ingests a registered repository that was made private or
-// public, so that who may read it is judged again (INV-0042). An App gets this
+// public, so that who may read it is judged again (INV-0043). An App gets this
 // event only if it subscribes to it; without it, the next ingest or check finds
 // the same.
 func (h *Handler) handleRepository(ctx context.Context, ev *github.RepositoryEvent) error {

@@ -171,6 +171,11 @@ const issueStaleFixtureToC = "#127: a fixture's v1.2.2 ToC lacks the MD013 lines
 // sides, so only these three lines are mapped.
 const issueEmptyKeys = "#196: docz init writes an empty list as [] and an empty string as \"\""
 
+// issueQuestionGrammar is the one rewrite that is not a lint fix: the design
+// template's Open Questions comment shows the grammar docz reads, since a
+// section written any other way is now an error (INV-0042, #287, #288).
+const issueQuestionGrammar = "#287: the design template's Open Questions comment shows the question grammar"
+
 // lintRewrites is every v2 line the lint fixes changed. Nothing here is a
 // pattern: a line the fixes changed that is not listed is a regression.
 var lintRewrites = []lintRewrite{
@@ -183,6 +188,26 @@ var lintRewrites = []lintRewrite{
 		Issue: "#127: the IMPL and runbook templates repeat headings per phase or procedure (MD024)",
 		V2:    []string{"<!-- markdownlint-disable-file MD024 MD025 MD041 -->"},
 		V1:    []string{"<!-- markdownlint-disable-file MD025 MD041 -->"},
+	},
+	{
+		Issue: issueQuestionGrammar,
+		V2: []string{
+			"<!--",
+			"Unresolved decisions or areas needing further investigation. docz reads a",
+			"question only in this shape, and `docz validate` reports any other:",
+			"",
+			"### 1. The question?",
+			"",
+			"- a. The first option *(recommendation)*",
+			"- b. Another option",
+			"",
+			"> **Resolved 2026-01-31: (a).** Why, in a sentence.",
+			"",
+			"The Resolved line is added once the question is answered. With no",
+			"questions, write one paragraph saying so.",
+			"-->",
+		},
+		V1: []string{"<!-- Unresolved decisions or areas needing further investigation -->"},
 	},
 	{
 		Issue: issueTemplateLine,

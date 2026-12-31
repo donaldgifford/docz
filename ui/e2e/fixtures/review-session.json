@@ -2385,7 +2385,7 @@
     "findings": [
       {
         "code": "tasks.nested-checkbox",
-        "severity": "warning",
+        "severity": "error",
         "line": 82,
         "kind": "tasks",
         "detail": "nested checkbox is not a task: Invalidate on ingest"

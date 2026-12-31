@@ -104,7 +104,7 @@ func (w *Worker) WithOutcomes(r OutcomeRecorder) *Worker {
 
 // KeepPrivatized makes the worker go on serving a repository that was made
 // private and whose config does not let docz-api ingest it. Without it, such a
-// repository is hidden from readers (INV-0042). Call it before Start.
+// repository is hidden from readers (INV-0043). Call it before Start.
 func (w *Worker) KeepPrivatized() *Worker {
 	w.keepPrivatized = true
 	return w

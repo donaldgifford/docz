@@ -154,8 +154,12 @@ func checkReferences(region []byte, at docparse.Region) []Finding {
 	return out
 }
 
-// checkOpenQuestions reports questions numbered out of order and questions
-// with no options.
+// checkOpenQuestions reports a section no question was read from, questions
+// numbered out of order, and questions with no options.
+//
+// The first is the one the other two cannot see: both read what
+// kinds.OpenQuestions returned, so a section it returned nothing for used to
+// report nothing, and a reader drew it as plain text (INV-0042).
 //
 // Numbering is checked against the previous number rather than against
 // position, because a gap is legitimate and a repeat or a reversal is not. A
@@ -166,15 +170,20 @@ func checkReferences(region []byte, at docparse.Region) []Finding {
 // same, or a later question numbered lower than an earlier one, either of
 // which makes a reference like "Open Question 4" ambiguous.
 func checkOpenQuestions(region []byte, at docparse.Region) []Finding {
+	questions := kinds.OpenQuestions(region)
+	if len(questions) == 0 {
+		return unreadQuestions(region, at)
+	}
+
 	var out []Finding
 
 	prev := 0
 
-	for _, q := range kinds.OpenQuestions(region) {
+	for _, q := range questions {
 		if q.Number <= prev {
 			out = append(out, Finding{
 				Code:     "open-questions.numbering",
-				Severity: Warning,
+				Severity: Error,
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
 				Detail: fmt.Sprintf("question is numbered %d, which does not follow %d",
@@ -198,12 +207,90 @@ func checkOpenQuestions(region []byte, at docparse.Region) []Finding {
 	return out
 }
 
+// unreadQuestions reports an open-questions region that holds something and
+// no question.
+//
+// An error, because it is the difference between what the author wrote and
+// what every consumer sees: the layout model draws the section as text, the
+// typed models report no questions, and a status rule that counts open
+// questions counts none (INV-0042). It is about how the section is written
+// and never about whether a question has been answered.
+//
+// One paragraph of prose is not reported. "None outstanding; see Decisions
+// below." is the commonest honest way to say there are no questions, and it
+// is what the section should say once they have moved elsewhere. Paragraphs
+// rather than lines, because a sentence wrapped at 80 columns is as many
+// lines as its author's editor made it.
+func unreadQuestions(region []byte, at docparse.Region) []Finding {
+	body := kinds.Body(region)
+	if body == "" {
+		return nil
+	}
+
+	const want = `a question is a heading like "### 1. Title" with lettered options under it`
+
+	finding := func(line int, detail string) []Finding {
+		return []Finding{{
+			Code:     "open-questions.unread",
+			Severity: Error,
+			Line:     line,
+			Kind:     kindOpenQuestions,
+			Detail:   detail,
+		}}
+	}
+
+	for _, h := range docparse.Headings(region) {
+		if h.Level != questionLevel {
+			continue
+		}
+
+		return finding(at.Start+h.Line, fmt.Sprintf(
+			"no question was read: %s, and this section has %q",
+			want, "### "+truncate(h.Text)))
+	}
+
+	for _, item := range docparse.ListItems(region) {
+		if item.Indent != 0 || item.Text == "" {
+			continue
+		}
+
+		return finding(at.Start+item.Line,
+			"questions are written as a list, so none was read: "+want)
+	}
+
+	if len(docparse.Tables(region)) == 0 && paragraphs(body) <= 1 {
+		return nil
+	}
+
+	return finding(at.Start, "section has content and no question was read: "+want)
+}
+
+// questionLevel is the heading level kinds.OpenQuestions reads.
+const questionLevel = 3
+
+// paragraphs counts the runs of non-blank lines in a body.
+func paragraphs(body string) int {
+	n, inside := 0, false
+
+	for line := range strings.SplitSeq(body, "\n") {
+		blank := strings.TrimSpace(line) == ""
+		if !blank && !inside {
+			n++
+		}
+
+		inside = !blank
+	}
+
+	return n
+}
+
 // checkTasks reports a top-level bullet in a tasks region that is not a
 // checkbox, and a nested checkbox.
 //
-// A nested checkbox is a warning rather than an error because the corpus
-// has them and they read fine; what they are not is a task, so a consumer
-// counting progress would be wrong to include them (INV-0010 Obs 3).
+// A nested checkbox is an error. The corpus has them and they read fine as
+// prose, but they are not tasks: no consumer counts them, so a plan whose
+// work is written that way reports progress it does not have (INV-0010 Obs
+// 3, INV-0042).
 func checkTasks(region []byte, at docparse.Region) []Finding {
 	var out []Finding
 
@@ -214,7 +301,7 @@ func checkTasks(region []byte, at docparse.Region) []Finding {
 		if task.Indent > 0 {
 			out = append(out, Finding{
 				Code:     "tasks.nested-checkbox",
-				Severity: Warning,
+				Severity: Error,
 				Line:     at.Start + task.Line,
 				Kind:     kindTasks,
 				Detail: fmt.Sprintf("nested checkbox is not a task: %s",
