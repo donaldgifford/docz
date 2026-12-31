@@ -242,6 +242,9 @@ func TestLayerRules_ThirdPartyDependencies(t *testing.T) {
 				continue
 			}
 
+			// This is also what keeps hclkit, hashicorp/hcl, and go-cty out
+			// of pkg/: the generator under tools/ reads the schema files,
+			// and what it writes is plain Go.
 			if !thirdPartyAllowed(pkg, dep) {
 				t.Errorf("%s depends on %s, which is not in the allow-list", pkg, dep)
 			}
@@ -289,6 +292,12 @@ func TestThirdPartyAllowed(t *testing.T) {
 		{"pkg/exporter", "github.com/yuin/goldmark", false},
 		{"pkg/export/confluence", "github.com/yuin/goldmarkish", false},
 		{"pkg/docz/config", "github.com/spf13/cobra", false},
+		// The schema files are read by the generator only (IMPL-0038): no
+		// package under pkg/ parses HCL, so a consumer never builds it.
+		{"pkg/doczcore/finding", "github.com/donaldgifford/hclkit/pkg/hclkit", false},
+		{"pkg/docz/validate", "github.com/hashicorp/hcl/v2", false},
+		{"pkg/docz/config", "github.com/hashicorp/hcl/v2/gohcl", false},
+		{"pkg/rfc", "github.com/zclconf/go-cty/cty", false},
 	}
 
 	for _, tt := range tests {

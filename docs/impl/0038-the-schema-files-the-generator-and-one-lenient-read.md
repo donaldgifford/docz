@@ -294,9 +294,12 @@ behaves differently when this phase ends.
   14). Write the lint schema for docz's schema files:
   `tools/schemagen/lint.hcl`, outside `schema/` so the generator does
   not read it as a schema file.
-- [ ] Extend the layer test: nothing under `pkg/` imports hclkit,
+- [x] Extend the layer test: nothing under `pkg/` imports hclkit,
   `hashicorp/hcl`, or `go-cty`. Prove it by adding an import by hand and
-  watching it fail.
+  watching it fail. The third-party allow-list already refused them, so
+  the extension is the three modules named in `TestThirdPartyAllowed`;
+  a probe file importing `hcl/v2` from `finding` failed the test for
+  every package that depends on `finding`, and passed once removed.
 - [ ] A test that the catalogue is closed both ways: every code a finding
   can carry is in the catalogue, and every catalogue entry is emitted by
   some test in the tree.
