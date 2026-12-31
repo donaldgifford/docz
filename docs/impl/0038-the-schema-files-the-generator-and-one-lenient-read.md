@@ -375,9 +375,9 @@ says.
   list is `tools/schemagen/readers.hcl`, embedded and handed to
   `validate.NewRefValidator` beside the schema files' bodies; a table
   with no `columns`, or `fields` on any reader but `field`, fails too.
-- [ ] A test per type that the schema's regions equal the package's
+- [x] A test per type that the schema's regions equal the package's
   hand-written `headings` table, entry for entry.
-- [ ] A test per type that the skeleton the schema implies equals
+- [x] A test per type that the skeleton the schema implies equals
   `templates/schema/<type>.md`, line for line.
 - [ ] A test that each kind's reader and `repeat` agree with the kind
   catalogue's `Check` and `Singleton`.

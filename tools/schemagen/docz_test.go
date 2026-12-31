@@ -7,8 +7,16 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 // The tests in this file hold docz's own schema files, under schema/ at the
@@ -97,5 +105,96 @@ func TestDoczSchema_MarkersAreTheWalkers(t *testing.T) {
 
 	if core.TocMarker != docparse.TocKind {
 		t.Errorf("toc_marker = %q, want %q", core.TocMarker, docparse.TocKind)
+	}
+}
+
+// headingTables is each type package's hand-written inference table.
+var headingTables = map[string]func() kinds.HeadingSpec{
+	"rfc":           rfc.Headings,
+	"adr":           adr.Headings,
+	"design":        design.Headings,
+	"impl":          impl.Headings,
+	"investigation": investigation.Headings,
+	"runbook":       runbook.Headings,
+}
+
+// TestDoczSchema_RegionsAreTheHeadingTables holds each type's regions to
+// its package's headings table, entry for entry and in the table's order.
+// A heading's text is folded as inference folds it; nothing else differs.
+func TestDoczSchema_RegionsAreTheHeadingTables(t *testing.T) {
+	t.Parallel()
+
+	schema := doczSchema(t)
+
+	if len(schema.Types) != len(headingTables) {
+		t.Fatalf("the schema has %d types and %d have a headings table", len(schema.Types), len(headingTables))
+	}
+
+	for i := range schema.Types {
+		typ := &schema.Types[i]
+
+		t.Run(typ.Name, func(t *testing.T) {
+			t.Parallel()
+
+			table, ok := headingTables[typ.Name]
+			if !ok {
+				t.Fatalf("no headings table for %s", typ.Name)
+			}
+
+			want := table()
+			flat := typ.Flatten()
+
+			if len(flat) != len(want) {
+				t.Fatalf("the schema has %d regions and the table %d entries", len(flat), len(want))
+			}
+
+			for j := range flat {
+				got := kinds.HeadingRule{
+					Kind:   flat[j].Kind,
+					Level:  flat[j].Heading.Level,
+					Text:   strings.ToLower(flat[j].Heading.Text),
+					Prefix: strings.ToLower(flat[j].Heading.Prefix),
+					Parent: flat[j].Parent,
+				}
+
+				if got != want[j] {
+					t.Errorf("entry %d: schema %+v, table %+v", j, got, want[j])
+				}
+			}
+		})
+	}
+}
+
+// TestDoczSchema_SkeletonsAreTheEmbeddedOnes holds the marker skeleton each
+// type's schema implies to templates/schema/<type>.md, line for line.
+func TestDoczSchema_SkeletonsAreTheEmbeddedOnes(t *testing.T) {
+	t.Parallel()
+
+	schema := doczSchema(t)
+
+	for i := range schema.Types {
+		typ := &schema.Types[i]
+
+		t.Run(typ.Name, func(t *testing.T) {
+			t.Parallel()
+
+			embedded, err := doctemplate.EmbeddedSchema(typ.Name)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			want := strings.Split(strings.TrimRight(string(embedded), "\n"), "\n")
+			got := strings.Split(strings.TrimRight(Skeleton(schema.Core, typ), "\n"), "\n")
+
+			if len(got) != len(want) {
+				t.Errorf("the schema implies %d lines and the skeleton has %d", len(got), len(want))
+			}
+
+			for j := 0; j < len(got) && j < len(want); j++ {
+				if got[j] != want[j] {
+					t.Errorf("line %d: schema %q, skeleton %q", j+1, got[j], want[j])
+				}
+			}
+		})
 	}
 }
