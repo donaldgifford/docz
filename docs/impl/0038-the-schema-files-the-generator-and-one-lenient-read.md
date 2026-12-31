@@ -492,23 +492,26 @@ check that the CLI and the server both run.
 - [x] Change `Config.Validate` to return findings, every one of them,
   where it returns warning strings and the first error (Open Question
   4). The detail of each warning keeps today's wording.
-- [ ] Report `config.key.unknown`, a warning, for a key the tree does not
+- [x] Report `config.key.unknown`, a warning, for a key the tree does not
   hold, at its line. It needs the raw bytes, so it is a function beside
   `ParseBytes`.
-- [ ] Report `config.type.removed` for a `types.plan` block, saying the
+- [x] Report `config.type.removed` for a `types.plan` block, saying the
   type was removed and is now a custom type. A custom type is no finding
   at all.
-- [ ] Report each validation error as `config.invalid` and a file that
+- [x] Report each validation error as `config.invalid` and a file that
   does not parse as `config.unparseable`.
 - [ ] Move the required-block check from `internal/ingest` into `pkg/`
   as `config.block.missing`, taking whether the repository is private as
   an option. `internal/ingest.CheckConfig` calls it and keeps its own
   error codes.
-- [ ] Set the severities (Open Question 5): no `docs_dir` or no
+- [x] Set the severities (Open Question 5): no `docs_dir` or no
   `types:` is an error, since docz-api refuses the repository. No
   scope under `access:` is a warning for the CLI, which `--strict`
   fails on like any other, and an error for a caller that knows the
   repository is private, which is the server.
+  One code has one severity in the catalogue, so the warning is its own
+  code, `config.access.unset`, and `config.block.missing` is always an
+  error.
 - [ ] Every command other than `validate` prints config warnings on
   stderr as it does today, from the findings' details (Open Question
   6).
