@@ -83,6 +83,7 @@ func Generate(schema *Schema) (Files, error) {
 var generators = []func(*Schema, Files) error{
 	genCatalogue,
 	genCodes,
+	genPage,
 }
 
 // File and directory modes for what the generator writes.

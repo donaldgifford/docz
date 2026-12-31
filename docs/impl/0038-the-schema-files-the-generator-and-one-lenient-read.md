@@ -275,7 +275,7 @@ behaves differently when this phase ends.
   constants rename; `docs/migrating-to-v3.md` lists them.
 - [x] Take each finding's severity from the catalogue at the emit site, in
   place of the literal beside it (Open Question 2).
-- [ ] Generate one file, `docs/reference/codes.md`, with a section per
+- [x] Generate one file, `docs/reference/codes.md`, with a section per
   code grouped by family: the code as the heading, its severity, the
   version it arrived in, the summary, and the fix. It passes
   markdownlint and fits 80 columns.

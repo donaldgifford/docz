@@ -114,3 +114,20 @@ func TestGenerate_RefusesTwoCodesWithOneName(t *testing.T) {
 		t.Fatal("two codes with one constant name generated")
 	}
 }
+
+func TestWrap(t *testing.T) {
+	t.Parallel()
+
+	long := "a" + string(bytes.Repeat([]byte("b"), pageWidth+5))
+	text := "one two " + long + " three " + string(bytes.Repeat([]byte("word "), 40))
+
+	for _, line := range bytes.Split([]byte(wrap(text)), []byte("\n")) {
+		if len(line) > pageWidth && string(line) != long {
+			t.Errorf("line of %d: %s", len(line), line)
+		}
+	}
+
+	if got := wrap("  a   b  "); got != "a b\n" {
+		t.Errorf("wrap = %q", got)
+	}
+}
