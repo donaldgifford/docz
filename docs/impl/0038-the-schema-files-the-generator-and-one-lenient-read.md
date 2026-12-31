@@ -313,9 +313,12 @@ behaves differently when this phase ends.
   `tools/**`.
 - [x] Record the generator, the schema directory, and the catalogue in the
   root `CLAUDE.md`'s table and in the general tree's `CLAUDE.md`.
-- [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
-  with `dont-release`, and cut `v3.0.0-beta.2` with `just release` from
-  the merge commit.
+- [x] Bump `charts/docz` to the beta (chart `2.0.0-beta.2`, appVersion
+  `3.0.0-beta.2`) and regenerate the changelog last.
+- [ ] Merge with `dont-release` and cut `v3.0.0-beta.2` with
+  `just release` from the merge commit.
+  **deferred - human required:** pushing, the pull request, the merge,
+  and the tag are the maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -330,6 +333,16 @@ behaves differently when this phase ends.
 - The closed-both-ways test passes with no exemption list.
 - `test/consumer`'s `go.sum` gains no line.
 - `just ci` passes.
+
+Checked 2026-12-31 on `feat/v3-cut`. `just gen-schema-check` exits 0 on
+the clean tree and 1, naming the file, after a line was appended to
+`pkg/rfc/codes_gen.go`. `docz validate --format json` over this
+repository's `docs/` is byte for byte what the v2.11.0 release binary
+prints (101,883 bytes), and the two agree over each of the seven fixture
+repositories under `test/parity` and `pkg/` that carry a `.docz.yaml`.
+`test/catalogue` passes with no exemption list; it failed first for
+`template.render`, which no test named. `test/consumer/go.sum` is
+unchanged from `main`. `just ci` passes.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
