@@ -255,13 +255,13 @@ behaves differently when this phase ends.
   its label, so the validator is the generator's: a duplicate code, an
   unknown severity, a `since` below 1, an empty summary or fix, and a
   code outside its type's prefix.
-- [ ] Write `schema/core.hcl` with one `rule` per code that belongs to no
+- [x] Write `schema/core.hcl` with one `rule` per code that belongs to no
   type: `file.*`, `frontmatter.*`, `marker.*`, `region.*`, `schema.*`,
   `template.*`, `toc.*`, `content.*`, `references.*`, `open-questions.*`,
   `tasks.*`, `steps.*`, and `index.drift`.
-- [ ] Write `schema/{rfc,adr,design,impl,investigation,runbook}.hcl` with
+- [x] Write `schema/{rfc,adr,design,impl,investigation,runbook}.hcl` with
   that type's statuses and one `rule` per `<type>.*` code.
-- [ ] Give every rule its severity as the code emits it today, `since = 1`,
+- [x] Give every rule its severity as the code emits it today, `since = 1`,
   a one-sentence `summary`, and a `fix`. Take the wording from the
   comment above each emit site.
 - [ ] Generate the catalogue as Go data in the general tree: a `CodeInfo`
