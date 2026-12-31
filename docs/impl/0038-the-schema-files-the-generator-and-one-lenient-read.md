@@ -194,7 +194,7 @@ is over. No command behaves differently when this phase ends.
   `pkg/docz/` has its own, and correct each area's `CLAUDE.md`,
   `README.md`, and `DEVELOPMENT.md` where it names a moved package or
   `/v2`.
-- [ ] Note in ADR-0001 and ADR-0002 that ADR-0006 supersedes the freeze.
+- [x] Note in ADR-0001 and ADR-0002 that ADR-0006 supersedes the freeze.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.1` with `just release` from
   the merge commit.
