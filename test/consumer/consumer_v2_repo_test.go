@@ -1,6 +1,6 @@
 package consumer
 
-// The repository tier (IMPL-0018 Phase 3): pkg/doczcore/repo exercised from
+// The repository tier (IMPL-0018 Phase 3): pkg/docz/repo exercised from
 // outside the module.
 //
 // This is the package that decides whether the v2 claim is true. Everything
@@ -16,8 +16,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // repoFixture builds a scaffolded repository in a temp directory and returns

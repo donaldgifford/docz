@@ -18,7 +18,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/internal/auth"
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // Lifetimes and key prefixes of the flow's transient state (DESIGN-0023

@@ -21,8 +21,9 @@ const modulePath = "github.com/donaldgifford/docz/v3"
 // accident. pkg/wiki is deliberately absent: it sits beside the type packages
 // at L3, not inside the core.
 var corePackages = []string{
-	"config", "document", "docparse", "docwrite", "toc", "kinds", "validate",
-	"doctemplate", "index", "repo",
+	"doczcore/docparse", "doczcore/docwrite", "doczcore/toc", "doczcore/kinds",
+	"doczcore/validate",
+	"docz/config", "docz/document", "docz/doctemplate", "docz/index", "docz/repo",
 }
 
 // listPackages returns every package under pkg/.
@@ -86,7 +87,7 @@ func TestLayerRules_CoreNeverImportsATypePackage(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			pkg := modulePath + "/pkg/doczcore/" + name
+			pkg := modulePath + "/pkg/" + name
 
 			for _, dep := range deps(t, pkg) {
 				for _, bad := range forbidden {
@@ -108,6 +109,7 @@ func TestLayerRules_CoreNeverImportsATypePackage(t *testing.T) {
 				// stdlib-only and imports nothing of docz's.
 				if strings.HasPrefix(dep, modulePath+"/pkg/") &&
 					!strings.HasPrefix(dep, modulePath+"/pkg/doczcore/") &&
+					!strings.HasPrefix(dep, modulePath+"/pkg/docz/") &&
 					dep != modulePath+"/pkg/theme" {
 					t.Errorf("%s imports %s; the core imports only pkg/theme outside doczcore", pkg, dep)
 				}
@@ -216,15 +218,15 @@ func TestThirdPartyAllowed(t *testing.T) {
 		pkg, dep string
 		want     bool
 	}{
-		{"pkg/doczcore/config", "go.yaml.in/yaml/v3", true},
+		{"pkg/docz/config", "go.yaml.in/yaml/v3", true},
 		{"pkg/export/confluence", "go.yaml.in/yaml/v3", true},
 		{"pkg/export/confluence", "github.com/yuin/goldmark", true},
 		{"pkg/export/confluence", "github.com/yuin/goldmark/extension", true},
-		{"pkg/doczcore/repo", "github.com/yuin/goldmark", false},
+		{"pkg/docz/repo", "github.com/yuin/goldmark", false},
 		{"pkg/wiki", "github.com/yuin/goldmark/ast", false},
 		{"pkg/exporter", "github.com/yuin/goldmark", false},
 		{"pkg/export/confluence", "github.com/yuin/goldmarkish", false},
-		{"pkg/doczcore/config", "github.com/spf13/cobra", false},
+		{"pkg/docz/config", "github.com/spf13/cobra", false},
 	}
 
 	for _, tt := range tests {

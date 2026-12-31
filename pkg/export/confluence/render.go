@@ -14,8 +14,8 @@ import (
 	"github.com/yuin/goldmark/renderer/html"
 	"github.com/yuin/goldmark/util"
 
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // DefaultViewerKey is the production extension key of Atlassian Labs'

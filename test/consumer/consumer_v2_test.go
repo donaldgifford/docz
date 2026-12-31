@@ -17,7 +17,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/adr"
 	"github.com/donaldgifford/docz/v3/pkg/design"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"

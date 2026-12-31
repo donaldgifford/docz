@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // installListRunner wires up the package-level runner for the list

@@ -12,7 +12,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/internal/auth"
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // The grants the token endpoint serves.

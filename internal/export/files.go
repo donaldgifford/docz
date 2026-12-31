@@ -8,10 +8,10 @@ import (
 	"unicode"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
-	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/index"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/index"
 )
 
 // files builds the repository tree an export reads, keyed by repository

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // fixtureRepo copies a parity fixture into a temporary directory and opens

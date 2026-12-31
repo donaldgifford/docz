@@ -10,7 +10,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/internal/auth"
 	"github.com/donaldgifford/docz/v3/internal/session"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // ScopeAdmin is the scope the admin endpoints ask for; see auth.ScopeAdmin.

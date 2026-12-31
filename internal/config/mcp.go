@@ -14,7 +14,7 @@ import (
 	"github.com/spf13/viper"
 
 	"github.com/donaldgifford/docz/v3/internal/auth"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // Defaults for the MCP server, the authorization server, and scoped access

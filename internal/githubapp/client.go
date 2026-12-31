@@ -23,8 +23,8 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/donaldgifford/docz/v3/internal/ingest"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 const (

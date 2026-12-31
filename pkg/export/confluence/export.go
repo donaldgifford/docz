@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io/fs"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // propertyKey is the content property that marks a page as the sync's.

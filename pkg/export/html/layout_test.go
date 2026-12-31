@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
 )
 
 // placedByParent are kinds that only ever sit inside another region and

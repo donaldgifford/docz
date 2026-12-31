@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/export/html"
 	"github.com/donaldgifford/docz/v3/pkg/theme"

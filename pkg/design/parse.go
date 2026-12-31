@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"fmt"
 
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 

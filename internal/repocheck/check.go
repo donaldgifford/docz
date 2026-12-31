@@ -27,7 +27,7 @@ import (
 	"github.com/donaldgifford/docz/v3/internal/queue"
 	"github.com/donaldgifford/docz/v3/internal/store"
 	"github.com/donaldgifford/docz/v3/internal/telemetry"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 const (

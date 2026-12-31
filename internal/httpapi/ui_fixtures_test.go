@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 

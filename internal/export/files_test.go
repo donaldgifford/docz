@@ -12,8 +12,8 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 

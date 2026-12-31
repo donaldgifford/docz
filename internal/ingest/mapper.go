@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 // createdLayout is the docz frontmatter date format ("2026-01-15").

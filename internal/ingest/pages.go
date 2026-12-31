@@ -10,9 +10,9 @@ import (
 	"unicode"
 
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
 	doczparse "github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // buildPages maps fetched blobs to the page rows an enabled api: block

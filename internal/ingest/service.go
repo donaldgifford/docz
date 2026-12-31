@@ -18,8 +18,8 @@ import (
 	"github.com/donaldgifford/docz/v3/internal/queue"
 	"github.com/donaldgifford/docz/v3/internal/search"
 	"github.com/donaldgifford/docz/v3/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 // tracer is the instrumentation scope for the ingest pipeline spans.

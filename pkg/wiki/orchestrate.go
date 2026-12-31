@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 )
 
 // defaultSiteName is the site name of last resort, used only when the

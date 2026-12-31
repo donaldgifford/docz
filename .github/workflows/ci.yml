@@ -266,7 +266,7 @@ jobs:
   docs:
     name: Docs and repository checks
     # Runs on every PR, because some Go tests read the real tree rather
-    # than fixtures: pkg/doczcore/repo's migration test runs InsertRegions
+    # than fixtures: pkg/docz/repo's migration test runs InsertRegions
     # over this repository's docs/, and test/archive scans every tracked
     # file and reads .docz.yaml. A docs-only PR can break either one, and
     # it skips Test Go, so they run here. pkg/theme reads ui/bun.lock, to
@@ -290,7 +290,7 @@ jobs:
         run: just validate
 
       - name: Run the tests that read the real tree
-        run: go test ./pkg/doczcore/repo/... ./test/archive/... ./pkg/theme/...
+        run: go test ./pkg/docz/repo/... ./test/archive/... ./pkg/theme/...
 
   security:
     name: Security Scan

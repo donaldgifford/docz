@@ -12,10 +12,10 @@ import (
 	"github.com/spf13/cobra"
 
 	clischema "github.com/donaldgifford/docz/v3/api/cli"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
 	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 

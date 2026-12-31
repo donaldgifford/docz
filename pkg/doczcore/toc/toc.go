@@ -9,8 +9,8 @@ import (
 	"bytes"
 	"strings"
 
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // Markers used to delimit the ToC region in a document.

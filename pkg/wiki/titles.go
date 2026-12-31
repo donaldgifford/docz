@@ -6,8 +6,8 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // DirTitle resolves a directory name to a human-friendly nav title.

@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 // CreateOptions holds the inputs for creating a new document.

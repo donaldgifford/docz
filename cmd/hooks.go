@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 	"github.com/donaldgifford/docz/v3/pkg/export/html"
 )

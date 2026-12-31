@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // ADR-0003 removes `plan` from the built-in catalogue on the v2 line. A repo
