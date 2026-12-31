@@ -128,6 +128,13 @@ core {
     fix      = "Correct the spelling, or remove the key."
   }
 
+  rule "config.schema-version.unknown" {
+    severity = "warning"
+    since    = 1
+    summary  = "The configuration states a schema version newer than this docz knows."
+    fix      = "Upgrade docz, or lower schema_version in .docz.yaml to a version this docz knows. Until then the repository is read at the newest version it does know."
+  }
+
   rule "config.theme.unknown" {
     severity = "warning"
     since    = 1

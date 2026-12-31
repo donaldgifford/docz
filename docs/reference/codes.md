@@ -114,6 +114,17 @@ The configuration holds a key docz does not read.
 
 **Fix:** Correct the spelling, or remove the key.
 
+### config.schema-version.unknown
+
+- Severity: warning
+- Since: 1
+
+The configuration states a schema version newer than this docz knows.
+
+**Fix:** Upgrade docz, or lower schema_version in .docz.yaml to a version this
+docz knows. Until then the repository is read at the newest version it does
+know.
+
 ### config.theme.unknown
 
 - Severity: warning

@@ -19,6 +19,9 @@ const (
 	// CodeConfigKeyUnknown is config.key.unknown. The configuration holds a key docz does not read.
 	CodeConfigKeyUnknown = "config.key.unknown"
 
+	// CodeConfigSchemaVersionUnknown is config.schema-version.unknown. The configuration states a schema version newer than this docz knows.
+	CodeConfigSchemaVersionUnknown = "config.schema-version.unknown"
+
 	// CodeConfigThemeUnknown is config.theme.unknown. html.theme names a theme docz does not have, and the default is used.
 	CodeConfigThemeUnknown = "config.theme.unknown"
 

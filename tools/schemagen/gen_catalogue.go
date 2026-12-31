@@ -59,6 +59,9 @@ func genCatalogue(schema *Schema, files Files) error {
 	b.WriteString(generatedHeader)
 	fmt.Fprintf(&b, "package %s\n\n", path.Base(schema.Core.Package))
 	b.WriteString(catalogueDecls)
+	fmt.Fprintf(&b, "// SchemaVersion is the version of the schema set this catalogue was\n"+
+		"// generated from: the newest version a rule's Since can name.\n"+
+		"const SchemaVersion = %d\n\n", schema.Core.Version)
 	b.WriteString("// catalogue is every code, ordered by code.\nvar catalogue = []CodeInfo{\n")
 
 	for _, e := range schema.entries() {

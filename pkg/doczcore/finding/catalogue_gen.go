@@ -53,6 +53,10 @@ func SeverityOf(code string) Severity {
 	return info.Severity
 }
 
+// SchemaVersion is the version of the schema set this catalogue was
+// generated from: the newest version a rule's Since can name.
+const SchemaVersion = 1
+
 // catalogue is every code, ordered by code.
 var catalogue = []CodeInfo{
 	{
@@ -134,6 +138,14 @@ var catalogue = []CodeInfo{
 		Since:    1,
 		Summary:  "The configuration holds a key docz does not read.",
 		Fix:      "Correct the spelling, or remove the key.",
+	},
+	{
+		Code:     "config.schema-version.unknown",
+		Type:     "",
+		Severity: Warning,
+		Since:    1,
+		Summary:  "The configuration states a schema version newer than this docz knows.",
+		Fix:      "Upgrade docz, or lower schema_version in .docz.yaml to a version this docz knows. Until then the repository is read at the newest version it does know.",
 	},
 	{
 		Code:     "config.theme.unknown",
