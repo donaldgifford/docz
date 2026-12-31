@@ -14,6 +14,14 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(schemagen)* Generate the code catalogue into the finding package
 - *(schemagen)* [**breaking**] Generate every package's code constants from the schema
 - *(schemagen)* Generate docs/reference/codes.md, a section per code
+- *(schema)* Add every region to the six type schema files
+- *(schema)* Declare the frontmatter keys and the marker prefix in core.hcl
+- *(schemagen)* Hold a region's reader to a closed set
+- *(schemagen)* Generate the schema model as JSON under api/schema
+- *(api)* Add the closed JSON Schema for the schema files
+- *(cli)* Add docz schema
+- *(cli)* Add docz explain
+- *(validate)* Give every reader an unread rule
 
 ### Bug Fixes
 
@@ -45,6 +53,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(wiki)* Add the finding codes page to the nav under Reference
 - *(claude)* Record the schema files, the generator, and the catalogue
 - *(impl)* Record Phase 1's checks and defer the merge and the tag
+- *(impl)* Record the new unread rules' counts
+- Document docz schema and docz explain
+- *(migrating)* Note the three new unread warnings
+- *(impl)* Record Phase 2's checks and defer the merge and the tag
 
 ### Testing
 
@@ -53,6 +65,10 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(schemagen)* Hold the rule validator to every problem and its position
 - *(layer)* Name hclkit, hcl, and go-cty as refused under pkg/
 - *(catalogue)* Hold the code catalogue closed both ways
+- *(schemagen)* Hold the schema's regions to the tables and skeletons
+- *(check)* Hold the schema's readers to the kind catalogue
+- *(cli)* Hold docz schema and docz explain in the contract test
+- *(ui)* Mark docz schema's list as an output docz-review never reads
 
 ### Miscellaneous Tasks
 
@@ -62,6 +78,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(just)* Add schema-fmt and schema-lint over hclkit's CLI
 - Run the schema checks in just ci and on every pull request
 - *(chart)* Bump charts/docz to 2.0.0-beta.2 for v3.0.0-beta.2
+- *(chart)* Bump charts/docz to 2.0.0-beta.3 for v3.0.0-beta.3
 
 ## [2.11.0] - 2026-12-30
 
