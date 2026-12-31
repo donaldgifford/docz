@@ -66,5 +66,6 @@ docz create design "Your Design Title"
 | DESIGN-0030 | Windows support for the docz CLI and library | Implemented | 2026-12-03 | Donald Gifford | [0030-windows-support-for-the-docz-cli-and-library.md](0030-windows-support-for-the-docz-cli-and-library.md) |
 | DESIGN-0031 | A repository ingest page: check for missed docz repositories and re-ingest them | Implemented | 2026-12-24 | Donald Gifford | [0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md](0031-a-repository-ingest-page-check-for-missed-docz-repositories-and.md) |
 | DESIGN-0032 | One document layout for the reader, the export, and the review page, in the design system's look | Draft | 2026-12-28 | Donald Gifford | [0032-one-document-layout-for-the-reader-the-export-and-the-review.md](0032-one-document-layout-for-the-reader-the-export-and-the-review.md) |
+| DESIGN-0033 | A versioned schema per document type and a generator | Draft | 2026-12-30 | Donald Gifford | [0033-a-versioned-schema-per-document-type-and-a-generator.md](0033-a-versioned-schema-per-document-type-and-a-generator.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->
