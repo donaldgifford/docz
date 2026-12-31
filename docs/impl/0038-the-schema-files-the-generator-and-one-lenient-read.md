@@ -264,8 +264,9 @@ behaves differently when this phase ends.
 - [x] Give every rule its severity as the code emits it today, `since = 1`,
   a one-sentence `summary`, and a `fix`. Take the wording from the
   comment above each emit site.
-- [ ] Generate the catalogue as Go data in the general tree: a `CodeInfo`
-  struct, `Codes()`, and `LookupCode(code)`. Type codes are in it as
+- [x] Generate the catalogue as Go data in the general tree: a `CodeInfo`
+  struct, `Codes()`, `LookupCode(code)`, and `SeverityOf(code)`, written
+  to `pkg/doczcore/finding/catalogue_gen.go`. Type codes are in it as
   data, so the core still imports no type package.
 - [ ] Generate the code constants: a `codes_gen.go` in each type package
   replacing its hand-written `Code*` block, and one for the core's codes,

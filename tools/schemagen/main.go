@@ -80,7 +80,9 @@ func Generate(schema *Schema) (Files, error) {
 
 // generators is every output, in the order they run. Each adds its files to
 // the set; none reads what another wrote.
-var generators []func(*Schema, Files) error
+var generators = []func(*Schema, Files) error{
+	genCatalogue,
+}
 
 // File and directory modes for what the generator writes.
 const (
