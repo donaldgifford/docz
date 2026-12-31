@@ -245,10 +245,16 @@ behaves differently when this phase ends.
 - [x] Create the generator in `tools/schemagen/`, with the schema's Go
   structs: `Type`, `Status`, `Region`, `Heading`, `Rule`, and the `core`
   file's shape. Decode with hclkit's `LoadDir`.
-- [ ] The generator takes a schema directory and an output package path
-  as arguments and names no docz package in its own code.
-- [ ] Register hclkit's uniqueness validator for rule codes across files
-  and report every decode error with its file and line.
+- [x] The generator takes a schema directory and an output root as
+  arguments (`-schema`, `-root`, and `-check`, which writes nothing) and
+  names no docz package in its own code: each output path is a
+  `go_package` or `page` attribute in the schema files.
+- [x] Register a validator for rule codes across files through hclkit's
+  `WithValidators` and report every problem with its file and line.
+  hclkit's own `UniqueValidator` reads an attribute and a rule's code is
+  its label, so the validator is the generator's: a duplicate code, an
+  unknown severity, a `since` below 1, an empty summary or fix, and a
+  code outside its type's prefix.
 - [ ] Write `schema/core.hcl` with one `rule` per code that belongs to no
   type: `file.*`, `frontmatter.*`, `marker.*`, `region.*`, `schema.*`,
   `template.*`, `toc.*`, `content.*`, `references.*`, `open-questions.*`,
