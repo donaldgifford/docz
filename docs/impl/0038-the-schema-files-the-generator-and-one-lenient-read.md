@@ -518,11 +518,11 @@ check that the CLI and the server both run.
 - [x] `docz validate` prints config findings first, as
   `.docz.yaml:line code detail`, with no flag of their own: plain
   `validate` reports them and `--strict` exits 1 on the warnings.
-- [ ] Add a `config` array to `docz validate --format json`, count its
+- [x] Add a `config` array to `docz validate --format json`, count its
   findings in `errors` and `warnings`, bump the `$version` of
   `api/cli/validate.schema.json`, and regenerate the reader's CLI
   types.
-- [ ] Add the `config.*` rules to `schema/core.hcl`, so they are on the page
+- [x] Add the `config.*` rules to `schema/core.hcl`, so they are on the page
   and `docz explain` knows them.
 - [ ] Tests: an unknown top-level key, an unknown nested key, a key under
   a custom type's block, `plan`, two errors at once, and each required

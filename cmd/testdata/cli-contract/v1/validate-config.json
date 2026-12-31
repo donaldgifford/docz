@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "docs": [
+    {
+      "type": "rfc",
+      "path": "docs/rfc/0001-consolidate-the-release-pipeline.md",
+      "schema": "rfc",
+      "content_sha256": "fd3f2c80cac7b3c41a734344c359739d319de077df0ef620e4931a8ae9e259f8",
+      "findings": [
+        {
+          "code": "toc.stale",
+          "severity": "warning",
+          "line": 13,
+          "kind": "toc",
+          "detail": "table of contents is out of date; run docz update to regenerate it"
+        },
+        {
+          "code": "rfc.alternatives.empty",
+          "severity": "warning",
+          "line": 47,
+          "kind": "alternatives",
+          "detail": "the alternatives section holds no alternatives, so the proposal reads as though nothing else was considered"
+        }
+      ]
+    },
+    {
+      "type": "adr",
+      "path": "docs/adr/0001-drop-the-plan-doc-type.md",
+      "schema": "adr",
+      "content_sha256": "f758bf15ef908d1a14ef96c92ddabc46f5fa9f64eda7e88ad1b08072125bf0d2",
+      "findings": [
+        {
+          "code": "toc.stale",
+          "severity": "warning",
+          "line": 13,
+          "kind": "toc",
+          "detail": "table of contents is out of date; run docz update to regenerate it"
+        },
+        {
+          "code": "adr.consequences.empty",
+          "severity": "warning",
+          "line": 49,
+          "kind": "consequences",
+          "detail": "no positive, negative, or neutral consequences are listed"
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "type": "rfc",
+      "path": "",
+      "schema": "rfc"
+    },
+    {
+      "type": "adr",
+      "path": "",
+      "schema": "adr"
+    }
+  ],
+  "index": [
+    {
+      "type": "rfc",
+      "path": "docs/rfc/README.md"
+    },
+    {
+      "type": "adr",
+      "path": "docs/adr/README.md"
+    }
+  ],
+  "config": [
+    {
+      "code": "config.access.unset",
+      "severity": "warning",
+      "line": 0,
+      "kind": "access.scopes",
+      "detail": "access.scopes names nothing; docz-api refuses a private repository without it"
+    },
+    {
+      "code": "config.type.removed",
+      "severity": "warning",
+      "line": 30,
+      "kind": "types.plan",
+      "detail": "plan was a built-in type through v1 and was removed in v2; this block is read as a custom type"
+    }
+  ],
+  "errors": 0,
+  "warnings": 6
+}

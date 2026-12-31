@@ -244,6 +244,13 @@ func TestCLIJSONContract(t *testing.T) {
 		_ = r.validate(t.Context(), validateOpts{format: formatJSON}, []string{"RFC-0001"})
 		contractCheck(t, schemas["validate"], "validate-document", out.Bytes())
 
+		// The legacy fixture's configuration has a plan block and names
+		// no scope, so its report carries the config array.
+		cr, cout, croot := fixtureRunner(t, "legacy")
+		cr.ConfigFile = filepath.Join(croot, ".docz.yaml")
+		_ = cr.validate(t.Context(), validateOpts{format: formatJSON}, nil)
+		contractCheck(t, schemas["validate"], "validate-config", cout.Bytes())
+
 		vr, vout, _ := vtestRunner(t, vtestUnmarked())
 		_ = vr.validate(t.Context(), validateOpts{format: formatJSON, fix: true}, nil)
 		contractCheck(t, schemas["validate"], "validate-fix", vout.Bytes())
