@@ -49,11 +49,20 @@ core {
     summary = "The marker skeleton the document follows, when it is not its type's own."
   }
 
+  rule "checklist.unread" {
+    severity = "warning"
+    since    = 1
+    summary  = "A task list section has content and no checkbox could be read from it."
+    fix      = "Write each task as - [ ] followed by the task."
+    unread   = "checklist"
+  }
+
   rule "content.no-table" {
     severity = "warning"
     since    = 1
     summary  = "A section whose kind is a table is written as prose."
     fix      = "Write the section as a table with the template's columns."
+    unread   = "table"
   }
 
   rule "content.not-bullets" {
@@ -61,6 +70,7 @@ core {
     since    = 1
     summary  = "A section whose kind is a list of bullets has content and no bullet."
     fix      = "Write each entry as a dash bullet."
+    unread   = "items"
   }
 
   rule "content.not-ordered" {
@@ -75,6 +85,14 @@ core {
     since    = 1
     summary  = "A table is missing a column its kind reads."
     fix      = "Add the missing column to the header row, as the template has it."
+  }
+
+  rule "field.unread" {
+    severity = "warning"
+    since    = 1
+    summary  = "A section read by its bold labels has content and none of its labels."
+    fix      = "Write each value on a line that opens with its label in bold, like **Answer:** Yes."
+    unread   = "field"
   }
 
   rule "file.crlf" {
@@ -187,6 +205,15 @@ core {
     since    = 1
     summary  = "The open-questions section has content and no question could be read from it."
     fix      = "Write each question as a heading like \"### 1. Title\" with lettered options under it."
+    unread   = "questions"
+  }
+
+  rule "ordered.unread" {
+    severity = "warning"
+    since    = 1
+    summary  = "A section read as a numbered list has content and no list."
+    fix      = "Write the steps as a numbered list."
+    unread   = "ordered"
   }
 
   rule "references.no-link" {

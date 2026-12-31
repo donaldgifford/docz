@@ -46,46 +46,62 @@
   "readers": [
     {
       "name": "checklist",
-      "options": []
+      "options": [],
+      "unread": "checklist.unread"
     },
     {
       "name": "decisions",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "field",
       "options": [
         "fields"
-      ]
+      ],
+      "unread": "field.unread"
     },
     {
       "name": "items",
-      "options": []
+      "options": [],
+      "unread": "content.not-bullets"
     },
     {
       "name": "ordered",
-      "options": []
+      "options": [],
+      "unread": "ordered.unread"
     },
     {
       "name": "questions",
-      "options": []
+      "options": [],
+      "unread": "open-questions.unread"
     },
     {
       "name": "references",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "table",
       "options": [
         "columns"
-      ]
+      ],
+      "unread": "content.no-table"
     },
     {
       "name": "text",
-      "options": []
+      "options": [],
+      "unread": ""
     }
   ],
   "rules": [
+    {
+      "code": "checklist.unread",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A task list section has content and no checkbox could be read from it.",
+      "fix": "Write each task as - [ ] followed by the task."
+    },
     {
       "code": "content.no-table",
       "severity": "warning",
@@ -113,6 +129,13 @@
       "since": 1,
       "summary": "A table is missing a column its kind reads.",
       "fix": "Add the missing column to the header row, as the template has it."
+    },
+    {
+      "code": "field.unread",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A section read by its bold labels has content and none of its labels.",
+      "fix": "Write each value on a line that opens with its label in bold, like **Answer:** Yes."
     },
     {
       "code": "file.crlf",
@@ -225,6 +248,13 @@
       "since": 1,
       "summary": "The open-questions section has content and no question could be read from it.",
       "fix": "Write each question as a heading like \"### 1. Title\" with lettered options under it."
+    },
+    {
+      "code": "ordered.unread",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A section read as a numbered list has content and no list.",
+      "fix": "Write the steps as a numbered list."
     },
     {
       "code": "references.no-link",

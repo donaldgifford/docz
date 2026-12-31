@@ -325,7 +325,7 @@ func checkTasks(region []byte, at docparse.Region) []finding.Finding {
 		})
 	}
 
-	return out
+	return append(out, checklistUnread(region, at)...)
 }
 
 // The content rules below check that what a region holds is the right
@@ -391,7 +391,7 @@ func checkOrderedList(region []byte, at docparse.Region) []finding.Finding {
 		}
 	}
 
-	return nil
+	return orderedUnread(region, at)
 }
 
 // checkSteps reports a runbook steps region whose list has no numbered item
@@ -406,7 +406,7 @@ func checkOrderedList(region []byte, at docparse.Region) []finding.Finding {
 func checkSteps(region []byte, at docparse.Region) []finding.Finding {
 	items := docparse.ListItems(region)
 	if len(items) == 0 {
-		return nil
+		return orderedUnread(region, at)
 	}
 
 	for _, item := range items {

@@ -17,4 +17,20 @@ core {
     summary  = "The table of contents does not match the headings."
     fix      = "Run the update command to regenerate it."
   }
+
+  rule "steps.unread" {
+    severity = "warning"
+    since    = 2
+    summary  = "A steps section has content and no numbered item."
+    fix      = "Number the steps."
+    unread   = "ordered"
+  }
+
+  rule "checks.unread" {
+    severity = "warning"
+    since    = 2
+    summary  = "A checks section has content and no checkbox."
+    fix      = "Write each check as a checkbox."
+    unread   = "checklist"
+  }
 }

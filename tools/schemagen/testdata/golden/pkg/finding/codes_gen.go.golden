@@ -9,4 +9,10 @@ const (
 
 	// CodeTocStale is toc.stale. The table of contents does not match the headings.
 	CodeTocStale = "toc.stale"
+
+	// CodeStepsUnread is steps.unread. A steps section has content and no numbered item.
+	CodeStepsUnread = "steps.unread"
+
+	// CodeChecksUnread is checks.unread. A checks section has content and no checkbox.
+	CodeChecksUnread = "checks.unread"
 )

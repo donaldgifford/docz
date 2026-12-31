@@ -100,9 +100,13 @@
     "reader": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "options"],
+      "required": ["name", "options", "unread"],
       "properties": {
         "name": { "$ref": "#/$defs/readerName" },
+        "unread": {
+          "type": "string",
+          "description": "The code of the finding for a region with content this reader reads nothing from; empty for a reader that need not read"
+        },
         "options": {
           "type": "array",
           "items": { "enum": ["columns", "fields"] }

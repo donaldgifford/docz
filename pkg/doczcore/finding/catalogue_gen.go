@@ -96,6 +96,14 @@ var catalogue = []CodeInfo{
 		Fix:      "Name the superseding ADR by its id in the document.",
 	},
 	{
+		Code:     "checklist.unread",
+		Type:     "",
+		Severity: Warning,
+		Since:    1,
+		Summary:  "A task list section has content and no checkbox could be read from it.",
+		Fix:      "Write each task as - [ ] followed by the task.",
+	},
+	{
 		Code:     "content.no-table",
 		Type:     "",
 		Severity: Warning,
@@ -158,6 +166,14 @@ var catalogue = []CodeInfo{
 		Since:    1,
 		Summary:  "A question is still open at a status that says the document is settled (Approved or Implemented).",
 		Fix:      "Resolve the question with a > **Resolved DATE: (a).** blockquote under it, or move the status back.",
+	},
+	{
+		Code:     "field.unread",
+		Type:     "",
+		Severity: Warning,
+		Since:    1,
+		Summary:  "A section read by its bold labels has content and none of its labels.",
+		Fix:      "Write each value on a line that opens with its label in bold, like **Answer:** Yes.",
 	},
 	{
 		Code:     "file.crlf",
@@ -390,6 +406,14 @@ var catalogue = []CodeInfo{
 		Since:    1,
 		Summary:  "The open-questions section has content and no question could be read from it.",
 		Fix:      "Write each question as a heading like \"### 1. Title\" with lettered options under it.",
+	},
+	{
+		Code:     "ordered.unread",
+		Type:     "",
+		Severity: Warning,
+		Since:    1,
+		Summary:  "A section read as a numbered list has content and no list.",
+		Fix:      "Write the steps as a numbered list.",
 	},
 	{
 		Code:     "references.no-link",

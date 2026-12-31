@@ -4,6 +4,9 @@ package finding
 
 // The codes this package's rules report, one per rule in the schema files.
 const (
+	// CodeChecklistUnread is checklist.unread. A task list section has content and no checkbox could be read from it.
+	CodeChecklistUnread = "checklist.unread"
+
 	// CodeContentNoTable is content.no-table. A section whose kind is a table is written as prose.
 	CodeContentNoTable = "content.no-table"
 
@@ -15,6 +18,9 @@ const (
 
 	// CodeContentTableColumns is content.table-columns. A table is missing a column its kind reads.
 	CodeContentTableColumns = "content.table-columns"
+
+	// CodeFieldUnread is field.unread. A section read by its bold labels has content and none of its labels.
+	CodeFieldUnread = "field.unread"
 
 	// CodeFileCrlf is file.crlf. The file holds a bare carriage return, one that is not part of a CRLF line ending.
 	CodeFileCrlf = "file.crlf"
@@ -63,6 +69,9 @@ const (
 
 	// CodeOpenQuestionsUnread is open-questions.unread. The open-questions section has content and no question could be read from it.
 	CodeOpenQuestionsUnread = "open-questions.unread"
+
+	// CodeOrderedUnread is ordered.unread. A section read as a numbered list has content and no list.
+	CodeOrderedUnread = "ordered.unread"
 
 	// CodeReferencesNoLink is references.no-link. A reference has no link.
 	CodeReferencesNoLink = "references.no-link"

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
@@ -53,7 +54,32 @@ func Validate(doc []byte) []finding.Finding {
 		out = append(out, f)
 	}
 
-	return out
+	return append(out, unreadConclusion(doc, regions, out)...)
+}
+
+// unreadConclusion reports a conclusion region that has content and no
+// "**Answer:**" line, while nothing above has said so: at a finished status
+// the missing answer is inv.conclusion.no-answer, an error, and saying it
+// twice in different words would train a reader to skim both.
+//
+// The context region is read by its label too and has no call here, for
+// the same reason: a context with content and no "**Triggered by:**" line
+// is inv.context.no-trigger whatever the status. The template's own
+// unfilled label line is found, so a new document trips neither.
+func unreadConclusion(doc []byte, regions []docparse.Region, reported []finding.Finding) []finding.Finding {
+	for i := range reported {
+		if reported[i].Code == CodeConclusionNoAnswer {
+			return nil
+		}
+	}
+
+	for _, r := range regions {
+		if r.Kind == kindConclusion && r.Closed {
+			return check.FieldsUnread(kinds.RegionBytes(doc, r), r, fieldAnswer)
+		}
+	}
+
+	return nil
 }
 
 // triggerFinding reports a context region that does not say what prompted the

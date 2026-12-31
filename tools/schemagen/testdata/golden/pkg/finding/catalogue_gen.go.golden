@@ -56,6 +56,14 @@ func SeverityOf(code string) Severity {
 // catalogue is every code, ordered by code.
 var catalogue = []CodeInfo{
 	{
+		Code:     "checks.unread",
+		Type:     "",
+		Severity: Warning,
+		Since:    2,
+		Summary:  "A checks section has content and no checkbox.",
+		Fix:      "Write each check as a checkbox.",
+	},
+	{
 		Code:     "nt.steps.none",
 		Type:     "note",
 		Severity: Error,
@@ -70,6 +78,14 @@ var catalogue = []CodeInfo{
 		Since:    1,
 		Summary:  "A section the schema requires is not in the document.",
 		Fix:      "Add the section, with its heading, where the template has it.",
+	},
+	{
+		Code:     "steps.unread",
+		Type:     "",
+		Severity: Warning,
+		Since:    2,
+		Summary:  "A steps section has content and no numbered item.",
+		Fix:      "Number the steps.",
 	},
 	{
 		Code:     "toc.stale",

@@ -408,10 +408,17 @@ says.
   `api/schema` and is validated against that package's shape. `explain`
   prints text, so its contract is two committed outputs under
   `cmd/testdata/explain/`.
-- [ ] Give every reader its unread rule in the schema, and implement the
+- [x] Give every reader its unread rule in the schema, and implement the
   ones that do not exist yet as warnings: a `checklist`, `items`,
   `ordered`, `table`, or `field` region with content the reader read
-  nothing from.
+  nothing from. A rule names its reader in an `unread` attribute, and a
+  reader with `must_read` needs one. Three existed under other names
+  (`open-questions.unread`, `content.not-bullets` for `items`,
+  `content.no-table` for `table`); `checklist.unread`,
+  `ordered.unread`, and `field.unread` are new. `text`, `references`,
+  and `decisions` need not read. `field.unread` is reported only where
+  no type rule already says the label is missing, which leaves an
+  investigation's conclusion at an unfinished status.
 - [ ] Run the new unread rules over this repository and the parity
   fixtures and record the counts in this document before deciding any
   severity.

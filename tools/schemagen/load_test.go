@@ -15,7 +15,7 @@ func TestLoad(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if schema.Core.Package != "pkg/finding" || len(schema.Core.Rules) != 2 {
+	if schema.Core.Package != "pkg/finding" || len(schema.Core.Rules) != 4 {
 		t.Errorf("core = %+v", schema.Core)
 	}
 
@@ -111,5 +111,37 @@ func TestReaders_ClosedSet(t *testing.T) {
 	}
 	if !slices.Equal(names, want) {
 		t.Errorf("readers = %v, want %v", names, want)
+	}
+}
+
+func TestLoad_UnreadRulesCoverTheReaders(t *testing.T) {
+	t.Parallel()
+
+	schema, err := Load(filepath.Join("testdata", "valid"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := schema.unreadRule("ordered"); got != "steps.unread" {
+		t.Errorf("ordered's unread rule = %q", got)
+	}
+
+	// Without its rule, a reader a region names is uncovered.
+	without := schema
+	without.Core = &Core{Rules: schema.Core.Rules[:3]}
+
+	if err := checkUnreadRules(&without); err == nil || !strings.Contains(err.Error(), `"checklist" has no unread rule`) {
+		t.Errorf("a missing unread rule: %v", err)
+	}
+
+	// Two rules for one reader, and a rule for a reader that need not read.
+	extra := schema
+	extra.Core = &Core{Rules: append(slices.Clone(schema.Core.Rules),
+		Rule{Code: "steps.again", Unread: "ordered"}, Rule{Code: "prose.unread", Unread: readerText})}
+
+	err = checkUnreadRules(&extra)
+	if err == nil || !strings.Contains(err.Error(), "has 2 unread rules") ||
+		!strings.Contains(err.Error(), `"text" need not read`) {
+		t.Errorf("extra unread rules: %v", err)
 	}
 }

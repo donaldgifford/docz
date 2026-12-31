@@ -37,6 +37,10 @@ func Load(dir string) (Schema, error) {
 		return Schema{}, fmt.Errorf("schema in %s has no core block", dir)
 	}
 
+	if err := checkUnreadRules(&schema); err != nil {
+		return Schema{}, fmt.Errorf("schema in %s is not valid: %w", dir, err)
+	}
+
 	return schema, nil
 }
 

@@ -10,43 +10,52 @@
   "readers": [
     {
       "name": "checklist",
-      "options": []
+      "options": [],
+      "unread": "checks.unread"
     },
     {
       "name": "decisions",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "field",
       "options": [
         "fields"
-      ]
+      ],
+      "unread": ""
     },
     {
       "name": "items",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "ordered",
-      "options": []
+      "options": [],
+      "unread": "steps.unread"
     },
     {
       "name": "questions",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "references",
-      "options": []
+      "options": [],
+      "unread": ""
     },
     {
       "name": "table",
       "options": [
         "columns"
-      ]
+      ],
+      "unread": ""
     },
     {
       "name": "text",
-      "options": []
+      "options": [],
+      "unread": ""
     }
   ],
   "rules": [
@@ -63,6 +72,20 @@
       "since": 1,
       "summary": "The table of contents does not match the headings.",
       "fix": "Run the update command to regenerate it."
+    },
+    {
+      "code": "steps.unread",
+      "severity": "warning",
+      "since": 2,
+      "summary": "A steps section has content and no numbered item.",
+      "fix": "Number the steps."
+    },
+    {
+      "code": "checks.unread",
+      "severity": "warning",
+      "since": 2,
+      "summary": "A checks section has content and no checkbox.",
+      "fix": "Write each check as a checkbox."
     }
   ]
 }

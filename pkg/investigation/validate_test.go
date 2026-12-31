@@ -77,9 +77,12 @@ func TestValidate_Rules(t *testing.T) {
 		{
 			// The status gate: an investigation still running is allowed to have
 			// no answer yet, which is the state it spends most of its life in.
+			// A conclusion with nothing written in it yet says nothing at all.
 			name: "an unfinished document with no Answer field",
 			edit: both(replace("status: Concluded", "status: In Progress"), withoutAnswer),
-			want: nil,
+			// Not an error, and still said: the conclusion has content and
+			// the reader finds nothing in it.
+			want: []string{finding.CodeFieldUnread},
 		},
 		{
 			// A document with no context region at all is region.missing in the

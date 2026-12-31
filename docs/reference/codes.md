@@ -62,6 +62,17 @@ A superseded ADR does not say which record supersedes it.
 
 **Fix:** Name the superseding ADR by its id in the document.
 
+## checklist
+
+### checklist.unread
+
+- Severity: warning
+- Since: 1
+
+A task list section has content and no checkbox could be read from it.
+
+**Fix:** Write each task as - [ ] followed by the task.
+
 ## content
 
 ### content.no-table
@@ -145,6 +156,18 @@ or Implemented).
 
 **Fix:** Resolve the question with a > **Resolved DATE: (a).** blockquote under
 it, or move the status back.
+
+## field
+
+### field.unread
+
+- Severity: warning
+- Since: 1
+
+A section read by its bold labels has content and none of its labels.
+
+**Fix:** Write each value on a line that opens with its label in bold, like
+**Answer:** Yes.
 
 ## file
 
@@ -445,6 +468,17 @@ The open-questions section has content and no question could be read from it.
 
 **Fix:** Write each question as a heading like "### 1. Title" with lettered
 options under it.
+
+## ordered
+
+### ordered.unread
+
+- Severity: warning
+- Since: 1
+
+A section read as a numbered list has content and no list.
+
+**Fix:** Write the steps as a numbered list.
 
 ## references
 

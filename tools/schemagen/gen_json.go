@@ -43,6 +43,10 @@ type jsonField struct {
 type jsonReader struct {
 	Name    string   `json:"name"`
 	Options []string `json:"options"`
+
+	// Unread is the code of the reader's unread rule, and empty for a
+	// reader that need not read.
+	Unread string `json:"unread"`
 }
 
 type jsonStatus struct {
@@ -111,7 +115,11 @@ func genJSON(schema *Schema, files Files) error {
 	}
 
 	for i := range readers {
-		out.Readers = append(out.Readers, jsonReader{Name: readers[i].Name, Options: orEmpty(readers[i].Options)})
+		out.Readers = append(out.Readers, jsonReader{
+			Name:    readers[i].Name,
+			Options: orEmpty(readers[i].Options),
+			Unread:  schema.unreadRule(readers[i].Name),
+		})
 	}
 
 	for i := range schema.Types {
@@ -165,7 +173,8 @@ func jsonRegions(regions []Region) []jsonRegion {
 func jsonRules(rules []Rule) []jsonRule {
 	out := make([]jsonRule, 0, len(rules))
 	for i := range rules {
-		out = append(out, jsonRule(rules[i]))
+		r := &rules[i]
+		out = append(out, jsonRule{Code: r.Code, Severity: r.Severity, Since: r.Since, Summary: r.Summary, Fix: r.Fix})
 	}
 
 	return out

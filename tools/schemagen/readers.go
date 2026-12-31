@@ -31,6 +31,11 @@ type Reader struct {
 
 	// Options are the region attributes this reader takes.
 	Options []string `hcl:"options,optional"`
+
+	// MustRead says a region with content this reader reads nothing from
+	// is a finding, so one rule in the schema names the reader as the one
+	// it is the unread rule of.
+	MustRead bool `hcl:"must_read,optional"`
 }
 
 // readerSet is the shape of readers.hcl.
@@ -89,6 +94,8 @@ func (readerValidator) Validate(bodies []hcl.Body, ctx *hcl.EvalContext) hcl.Dia
 
 	all := append(slices.Clone(bodies), declared.Body)
 	diags = append(diags, validate.NewRefValidator("reader", "reader").Validate(all, ctx)...)
+	// A rule's unread attribute names the reader it is the unread rule of.
+	diags = append(diags, validate.NewRefValidator("unread", "reader").Validate(all, ctx)...)
 
 	for _, body := range bodies {
 		syn, ok := body.(*hclsyntax.Body)
@@ -141,4 +148,65 @@ func checkRegionOptions(body *hclsyntax.Body, options map[string][]string, ctx *
 	}
 
 	return diags
+}
+
+// checkUnreadRules holds the schema to one unread rule for each reader that
+// must read and that a region names, at most one for any reader, and none
+// for a reader that need not read. It runs after the decode: a reader with
+// no rule is nowhere in the files, so it has no position.
+func checkUnreadRules(schema *Schema) error {
+	readers, err := Readers()
+	if err != nil {
+		return err
+	}
+
+	rules := make(map[string][]string)
+	for _, e := range schema.entries() {
+		if e.Unread != "" {
+			rules[e.Unread] = append(rules[e.Unread], e.Code)
+		}
+	}
+
+	used := make(map[string]bool)
+
+	for i := range schema.Types {
+		flat := schema.Types[i].Flatten()
+		for j := range flat {
+			used[flat[j].ReaderName()] = true
+		}
+	}
+
+	var problems []string
+
+	for i := range readers {
+		name, codes := readers[i].Name, rules[readers[i].Name]
+
+		switch {
+		case readers[i].MustRead && used[name] && len(codes) == 0:
+			problems = append(problems, fmt.Sprintf("reader %q has no unread rule", name))
+		case readers[i].MustRead && len(codes) > 1:
+			problems = append(problems,
+				fmt.Sprintf("reader %q has %d unread rules: %s", name, len(codes), strings.Join(codes, ", ")))
+		case !readers[i].MustRead && len(codes) > 0:
+			problems = append(problems,
+				fmt.Sprintf("reader %q need not read, and %s is its unread rule", name, strings.Join(codes, ", ")))
+		}
+	}
+
+	if len(problems) > 0 {
+		return fmt.Errorf("the unread rules do not cover the readers: %s", strings.Join(problems, "; "))
+	}
+
+	return nil
+}
+
+// unreadRule returns the code of a reader's unread rule, or empty.
+func (s *Schema) unreadRule(reader string) string {
+	for _, e := range s.entries() {
+		if e.Unread == reader {
+			return e.Code
+		}
+	}
+
+	return ""
 }

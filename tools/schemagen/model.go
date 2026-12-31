@@ -136,6 +136,11 @@ type Rule struct {
 
 	// Fix is what the author does about it.
 	Fix string `hcl:"fix"`
+
+	// Unread names the reader this rule is the unread rule of: the finding
+	// for a region with content that reader reads nothing from. Empty for
+	// every other rule.
+	Unread string `hcl:"unread,optional"`
 }
 
 // The two severities a rule may name.

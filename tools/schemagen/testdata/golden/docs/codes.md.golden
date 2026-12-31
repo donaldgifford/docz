@@ -6,6 +6,17 @@ Every code a finding can carry, grouped by its first word. A code is the stable
 part of a finding: the wording beside it may change and the code does not. Since
 is the schema version a rule arrived in.
 
+## checks
+
+### checks.unread
+
+- Severity: warning
+- Since: 2
+
+A checks section has content and no checkbox.
+
+**Fix:** Write each check as a checkbox.
+
 ## nt
 
 ### nt.steps.none
@@ -28,6 +39,17 @@ A note has no steps.
 A section the schema requires is not in the document.
 
 **Fix:** Add the section, with its heading, where the template has it.
+
+## steps
+
+### steps.unread
+
+- Severity: warning
+- Since: 2
+
+A steps section has content and no numbered item.
+
+**Fix:** Number the steps.
 
 ## toc
 
