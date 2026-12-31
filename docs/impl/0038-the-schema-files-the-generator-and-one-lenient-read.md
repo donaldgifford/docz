@@ -141,40 +141,59 @@ is over. No command behaves differently when this phase ends.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Write the ADR that supersedes the v1-shape freeze of ADR-0001 and
+- [x] Write the ADR that supersedes the v1-shape freeze of ADR-0001 and
   ADR-0002 for the v3 line, and says the shapes are settled again at
-  v3.0.0.
-- [ ] Create `release/v2` from `main` at the last v2 release and record
-  in `.github/CLAUDE.md` what it takes (Open Question 17).
-- [ ] Change the module path to `/v3`: `go.mod`, every import, `ui/go.mod`,
-  `test/consumer/go.mod` and its `replace`, `module_path` in `docz.just`
-  and `go_package` in `api.just`, and the Dockerfiles.
-- [ ] Check the version ldflags by running the built binary's `version`
+  v3.0.0. It is ADR-0006, Accepted.
+- [x] Create `release/v2` from `main` at the last v2 release (Open
+  Question 17). It is on origin at the merge of #291, which is v2.11.0
+  plus documents.
+- [ ] Record in `.github/CLAUDE.md` what a v2 fix release from
+  `release/v2` takes: every workflow there triggers on `main` only.
+- [x] Change the module path to `/v3`: `go.mod`, every import, `ui/go.mod`,
+  `test/consumer/go.mod` and its `replace`, `module_path` in `docz.just`,
+  `go_package` in `api.just`, and the ldflags in `.goreleaser.yml`. The
+  Dockerfiles name no module path.
+- [x] Check the version ldflags by running the built binary's `version`
   command: a `-X` naming a path no package has is ignored silently.
-- [ ] Move docz's own packages (`config`, `document`, `doctemplate`,
+- [x] Move docz's own packages (`config`, `document`, `doctemplate`,
   `index`, `repo`) from `pkg/doczcore/` to `pkg/docz/`, leaving
   `docparse` and `kinds` where they are: `pkg/doczcore/` becomes the
   general tree (Open Question 16).
-- [ ] Move `Finding`, `Severity`, and the JSON shape of a finding into
-  `pkg/doczcore/finding`, which `config` may import.
-- [ ] Move the two things `toc` takes from docz (the line-ending helper
-  and the file mode) into the general tree, so `toc` stays in
-  `pkg/doczcore/` with no import of `pkg/docz/`.
-- [ ] Split `validate`: the region, marker, and reader rules and the kind
-  catalogue stay in `pkg/doczcore/`; the frontmatter rules and the
-  composition that needs a `config.TypeConfig` go to `pkg/docz/validate`.
-- [ ] Split `docwrite`: task state, status bytes, and region splicing go
-  stay in `pkg/doczcore/docwrite`; `Create` and `NextNumber` go to
-  `pkg/docz/`.
-- [ ] Rewrite `pkg/doczcore/layer_test.go`'s rules for the new layout: the
-  general tree imports nothing from docz's; the core still imports no
-  type package; `pkg/` still imports nothing from `internal/`.
-- [ ] Rewrite `test/consumer` for the v3 paths, keeping every assertion.
+- [x] Move `Finding`, `Severity`, and the JSON shape of a finding into
+  `pkg/doczcore/finding`, which `config` may import. `finding.Sort` is
+  exported for the tiers that compose.
+- [x] Move what the general packages take from docz into the general
+  tree, as `pkg/doczcore/docfile`: `NormalizeLineEndings`,
+  `ErrNoFrontmatter`, `ErrUnsupportedLineEndings`, `FileMode`, and
+  `DirMode`. `toc` and `docwrite` then import nothing of `pkg/docz/`.
+- [x] Split `validate`: the region, marker, and reader rules and the kind
+  catalogue are `pkg/doczcore/check`, with an `Options` that has no
+  `Type` or `Filename`; the frontmatter rules and the `Document` that
+  runs both are `pkg/docz/validate`.
+- [x] Split `docwrite`: status and task state stay in
+  `pkg/doczcore/docwrite`; `Create`, `NextNumber`, and `Render` are
+  `pkg/docz/doccreate`.
+- [x] Rewrite `pkg/doczcore/layer_test.go`'s rules for the new layout: the
+  general tree imports only itself and the standard library; neither
+  tree imports a type package; `pkg/` still imports nothing from
+  `internal/`.
+- [x] Rewrite `test/consumer` for the v3 paths, keeping every assertion.
+- [ ] Give `pkg/doczcore/check` tests of its own for `Document`: the
+  code-family, fuzz, and runbook-kind tests moved to
+  `pkg/docz/validate` with the frontmatter rules, and only the schema
+  test stayed. Add a test that `validate.Document`'s findings less the
+  `frontmatter.*` and `schema.name` codes equal `check.Document`'s.
+- [ ] Rename `test/consumer`'s `consumer_v2_*` files and bring its
+  `doc.go` and comments up to the v3 layout.
 - [ ] Start `docs/migrating-to-v3.md` with a table of every moved package
-  and changed name, old beside new.
+  and changed name, old beside new. The otel tracer names under
+  `internal/` carry the module path and so changed to `/v3` too.
 - [ ] Update the root `CLAUDE.md` (the module path, the frozen-package
-  sentence, the area table) and each area's `CLAUDE.md` that names a
-  moved package.
+  sentence, the area table), split `pkg/doczcore/CLAUDE.md` so
+  `pkg/docz/` has its own, and correct each area's `CLAUDE.md`,
+  `README.md`, and `DEVELOPMENT.md` where it names a moved package or
+  `/v2`.
+- [ ] Note in ADR-0001 and ADR-0002 that ADR-0006 supersedes the freeze.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.1` with `just release` from
   the merge commit.
