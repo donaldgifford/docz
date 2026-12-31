@@ -601,8 +601,10 @@ call, and the server starts looking at what it ingests.
   is generated from the list of schema files.
 - [x] Replace `typeValidator` and `applyTypeTier` in `cmd/validate.go`
   with that call. `cmd/validate_test.go` passes unedited.
-- [ ] Extend the layer test: `pkg/doccheck`, `pkg/layout`, `pkg/export`,
+- [x] Extend the layer test: `pkg/doccheck`, `pkg/layout`, `pkg/export`,
   and `cmd/` are the only importers of a type package.
+  `internal/mcp` is allowed by name too: it serves a document's typed
+  fields, which `pkg/doccheck` does not return.
 - [ ] Add `Read` and `pkg/doccheck` to `test/consumer`.
 - [ ] In docz-api, call `pkg/doccheck` for each document at ingest,
   against the repository's own config. Log one line per document that has

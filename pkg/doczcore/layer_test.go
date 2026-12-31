@@ -381,3 +381,62 @@ func TestLayerRules_LayoutImportsNoRenderer(t *testing.T) {
 		}
 	}
 }
+
+// TestLayerRules_WhoImportsATypePackage holds the importers of a type
+// package to a short list (IMPL-0038 Phase 4): pkg/doccheck, which is the
+// switch from a type's name to its package; pkg/layout, which reads the
+// typed models for its facts; pkg/export and cmd/, the surfaces; and
+// internal/mcp, which serves a document's typed fields. Anything else that
+// wants a document checked by name calls pkg/doccheck, so a seventh type
+// is a schema file and not a hunt for switches.
+//
+// Direct production imports only. A package that reaches a type package
+// through pkg/doccheck is doing what the rule asks.
+func TestLayerRules_WhoImportsATypePackage(t *testing.T) {
+	t.Parallel()
+
+	typePackages := map[string]bool{}
+	for _, name := range []string{"rfc", "adr", "design", "impl", "investigation", "runbook"} {
+		typePackages[modulePath+"/pkg/"+name] = true
+	}
+
+	allowed := func(pkg string) bool {
+		for _, prefix := range []string{"/pkg/doccheck", "/pkg/layout", "/pkg/export", "/cmd", "/internal/mcp"} {
+			if pkg == modulePath+prefix || strings.HasPrefix(pkg, modulePath+prefix+"/") {
+				return true
+			}
+		}
+
+		return false
+	}
+
+	out, err := exec.CommandContext(t.Context(), "go", "list",
+		"-f", `{{.ImportPath}} {{join .Imports " "}}`, modulePath+"/...").Output()
+	if err != nil {
+		t.Fatalf("go list %s/...: %v", modulePath, err)
+	}
+
+	importers := 0
+
+	for _, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		fields := strings.Fields(line)
+		pkg := fields[0]
+
+		for _, dep := range fields[1:] {
+			if !typePackages[dep] {
+				continue
+			}
+
+			importers++
+
+			if !allowed(pkg) {
+				t.Errorf("%s imports %s; call pkg/doccheck with the type's name instead", pkg, dep)
+			}
+		}
+	}
+
+	// The detector sees what it claims to: pkg/doccheck imports all six.
+	if importers < len(typePackages) {
+		t.Errorf("found %d imports of a type package, want at least %d", importers, len(typePackages))
+	}
+}
