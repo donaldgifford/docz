@@ -6,8 +6,8 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this package reports (DESIGN-0015 §4). Constants because a
@@ -48,16 +48,16 @@ const statusAccepted = "accepted"
 // A document Parse rejects yields exactly one finding. Every check below
 // reads a parsed Doc, so reporting more would mean guessing at a document the
 // parser could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   strings.TrimPrefix(err.Error(), "rfc: "),
 		}}
 	}
@@ -84,7 +84,7 @@ func Validate(doc []byte) []validate.Finding {
 // A warning rather than an error, because the section is empty in every
 // freshly created document and filling it in is review's job, not the
 // author's first draft.
-func emptyAlternatives(doc []byte, parsed *Doc) []validate.Finding {
+func emptyAlternatives(doc []byte, parsed *Doc) []finding.Finding {
 	if len(parsed.Alternatives) > 0 {
 		return nil
 	}
@@ -97,9 +97,9 @@ func emptyAlternatives(doc []byte, parsed *Doc) []validate.Finding {
 			continue
 		}
 
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeAlternativesEmpty,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     headingLine(doc, r),
 			Kind:     kindAlternatives,
 			Detail: "the alternatives section holds no alternatives, " +
@@ -136,17 +136,17 @@ func headingLine(doc []byte, r docparse.Region) int {
 // the section gets written. The row is still worth flagging: a risks table
 // read by a consumer is a list of things somebody is handling, and a blank
 // mitigation claims a handler nobody assigned.
-func unmitigatedRisks(parsed *Doc) []validate.Finding {
-	var out []validate.Finding
+func unmitigatedRisks(parsed *Doc) []finding.Finding {
+	var out []finding.Finding
 
 	for _, risk := range parsed.Risks {
 		if risk.Mitigation != "" {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeRisksNoMitigation,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     risk.Line,
 			Kind:     kindRisks,
 			Detail:   fmt.Sprintf("risk %q has no mitigation", risk.Risk),
@@ -169,21 +169,21 @@ func unmitigatedRisks(parsed *Doc) []validate.Finding {
 // the same — and each unresolved question is its own piece of work, so a
 // finding per question points at every line somebody has to visit rather than
 // only the first.
-func openQuestionsPastAccepted(parsed *Doc) []validate.Finding {
+func openQuestionsPastAccepted(parsed *Doc) []finding.Finding {
 	if !strings.EqualFold(string(parsed.Status), statusAccepted) {
 		return nil
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for _, question := range parsed.OpenQuestions {
 		if question.Resolved != nil {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(

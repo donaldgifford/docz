@@ -7,8 +7,8 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this package reports (DESIGN-0015 §4). Constants because a
@@ -49,16 +49,16 @@ const (
 // A document Parse rejects yields exactly one finding. Every check below reads
 // a parsed Doc, so reporting more would mean guessing at a document the parser
 // could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   strings.TrimPrefix(err.Error(), "investigation: "),
 		}}
 	}
@@ -69,7 +69,7 @@ func Validate(doc []byte) []validate.Finding {
 	// the region that should have carried it.
 	regions, _ := kinds.ResolveRegions(doc, headings)
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	if f, ok := triggerFinding(&parsed, regions); ok {
 		out = append(out, f)
@@ -89,15 +89,15 @@ func Validate(doc []byte) []validate.Finding {
 // investigation with no context section at all is region.missing in the
 // generic tier, and saying it twice in different words would train a reader to
 // skim both.
-func triggerFinding(parsed *Doc, regions []docparse.Region) (validate.Finding, bool) {
+func triggerFinding(parsed *Doc, regions []docparse.Region) (finding.Finding, bool) {
 	at, ok := regionStart(regions, kindContext)
 	if !ok || parsed.TriggeredBy != "" {
-		return validate.Finding{}, false
+		return finding.Finding{}, false
 	}
 
-	return validate.Finding{
+	return finding.Finding{
 		Code:     CodeContextNoTrigger,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     at,
 		Kind:     kindContext,
 		Detail: `context region has no "**Triggered by:**" field, ` +
@@ -109,7 +109,7 @@ func triggerFinding(parsed *Doc, regions []docparse.Region) (validate.Finding, b
 // two: an answer that is missing when the status says the work is over, or one
 // that does not open with a verdict. The two cannot both hold, because the
 // second needs the answer the first says is absent.
-func conclusionFinding(parsed *Doc, regions []docparse.Region) (validate.Finding, bool) {
+func conclusionFinding(parsed *Doc, regions []docparse.Region) (finding.Finding, bool) {
 	// 0 when the document has no conclusion region, which Finding documents as
 	// "the whole document" — and for the no-answer rule that is the truth: the
 	// missing answer is not on any line.
@@ -117,15 +117,15 @@ func conclusionFinding(parsed *Doc, regions []docparse.Region) (validate.Finding
 
 	if parsed.Answer == "" {
 		if !concluded(parsed.Status) {
-			return validate.Finding{}, false
+			return finding.Finding{}, false
 		}
 
 		// An error, not a warning. A status of Concluded is a claim other
 		// documents link to, and a consumer that renders the verdict beside the
 		// link has nothing to render.
-		return validate.Finding{
+		return finding.Finding{
 			Code:     CodeConclusionNoAnswer,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     at,
 			Kind:     kindConclusion,
 			Detail: fmt.Sprintf(
@@ -135,12 +135,12 @@ func conclusionFinding(parsed *Doc, regions []docparse.Region) (validate.Finding
 	}
 
 	if parsed.Verdict != VerdictUnknown {
-		return validate.Finding{}, false
+		return finding.Finding{}, false
 	}
 
-	return validate.Finding{
+	return finding.Finding{
 		Code:     CodeConclusionVerdict,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     at,
 		Kind:     kindConclusion,
 		Detail: fmt.Sprintf(

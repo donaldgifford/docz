@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
@@ -35,58 +35,58 @@ func TestValidate_EveryCode(t *testing.T) {
 		name string
 		doc  string
 		code string
-		sev  validate.Severity
+		sev  finding.Severity
 	}{
-		{"parse", "no frontmatter\n", runbook.CodeParse, validate.Error},
+		{"parse", "no frontmatter\n", runbook.CodeParse, finding.Error},
 		{
 			"duplicate token", frontmatter + procedure("1", "1. a", "") + procedure("1", "1. b", ""),
-			runbook.CodeDuplicateToken, validate.Error,
+			runbook.CodeDuplicateToken, finding.Error,
 		},
 		{
 			"no title",
 			frontmatter + marked("procedure", "### Procedure 1: <!-- x -->", marked("steps", "#### Steps", "1. a")),
-			runbook.CodeNoTitle, validate.Warning,
+			runbook.CodeNoTitle, finding.Warning,
 		},
 		{
 			"no steps", frontmatter + procedure("1", "Nothing numbered.", ""),
-			runbook.CodeNoSteps, validate.Error,
+			runbook.CodeNoSteps, finding.Error,
 		},
-		{"step empty", frontmatter + procedure("1", "1.\n2. b", ""), runbook.CodeStepEmpty, validate.Error},
+		{"step empty", frontmatter + procedure("1", "1.\n2. b", ""), runbook.CodeStepEmpty, finding.Error},
 		{
 			"step unordered", frontmatter + procedure("1", "1. a\n- b", ""),
-			runbook.CodeStepUnordered, validate.Warning,
+			runbook.CodeStepUnordered, finding.Warning,
 		},
 		{
 			"no symptom", frontmatter + scenario("<!-- the symptom -->", "1. a"),
-			runbook.CodeNoSymptom, validate.Warning,
+			runbook.CodeNoSymptom, finding.Warning,
 		},
-		{"scenario no steps", frontmatter + scenario("s", "Prose."), runbook.CodeScenarioNoSteps, validate.Error},
-		{"no owner", frontmatter + overview("<!-- team -->"), runbook.CodeNoOwner, validate.Warning},
+		{"scenario no steps", frontmatter + scenario("s", "Prose."), runbook.CodeScenarioNoSteps, finding.Error},
+		{"no owner", frontmatter + overview("<!-- team -->"), runbook.CodeNoOwner, finding.Warning},
 		{
 			"bad date", frontmatter + verified("| 25/09/2026 | #1 | abcdef0 | @a |"),
-			runbook.CodeBadDate, validate.Error,
+			runbook.CodeBadDate, finding.Error,
 		},
-		{"bad pr", frontmatter + verified("| 2026-09-25 | 137 | abcdef0 | @a |"), runbook.CodeBadPR, validate.Warning},
+		{"bad pr", frontmatter + verified("| 2026-09-25 | 137 | abcdef0 | @a |"), runbook.CodeBadPR, finding.Warning},
 		{
 			"bad commit", frontmatter + verified("| 2026-09-25 | #1 | main | @a |"),
-			runbook.CodeBadCommit, validate.Error,
+			runbook.CodeBadCommit, finding.Error,
 		},
 		{
 			"no verifier", frontmatter + verified("| 2026-09-25 | #1 | abcdef0 |  |"),
-			runbook.CodeNoVerifier, validate.Error,
+			runbook.CodeNoVerifier, finding.Error,
 		},
 		{
 			"extra rows",
 			frontmatter + verified("| 2026-09-25 | #1 | abcdef0 | @a |\n| 2026-08-01 | #2 | abcdef1 | @b |"),
-			runbook.CodeExtraRows, validate.Warning,
+			runbook.CodeExtraRows, finding.Warning,
 		},
 		{
 			"active and never verified", activeFrontmatter + verified("|  |  |  |  |") + procedure("1", "1. a", ""),
-			runbook.CodeNotVerified, validate.Warning,
+			runbook.CodeNotVerified, finding.Warning,
 		},
 		{
 			"active with nothing to run", activeFrontmatter + verified("| 2026-09-25 | #1 | abcdef0 | @a |"),
-			runbook.CodeStatusNoProcedure, validate.Error,
+			runbook.CodeStatusNoProcedure, finding.Error,
 		},
 	}
 
@@ -96,7 +96,7 @@ func TestValidate_EveryCode(t *testing.T) {
 
 			got := runbook.Validate([]byte(tt.doc))
 
-			i := slices.IndexFunc(got, func(f validate.Finding) bool { return f.Code == tt.code })
+			i := slices.IndexFunc(got, func(f finding.Finding) bool { return f.Code == tt.code })
 			if i < 0 {
 				t.Fatalf("no %s in %v", tt.code, got)
 			}
@@ -148,7 +148,7 @@ func TestValidate_TheRenderedTemplateHasNoErrors(t *testing.T) {
 	t.Parallel()
 
 	for _, f := range runbook.Validate(renderedTemplate(t)) {
-		if f.Severity == validate.Error {
+		if f.Severity == finding.Error {
 			t.Errorf("the template reports an error: %+v", f)
 		}
 	}

@@ -18,8 +18,8 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 	"github.com/donaldgifford/docz/v3/pkg/wiki"
 )
 
@@ -55,7 +55,7 @@ func TestExternalConsumerResolvesASchema(t *testing.T) {
 		t.Fatalf("EmbeddedSchema(rfc) = %v, want nil", err)
 	}
 
-	schema := validate.SchemaFromMarkers(skeleton)
+	schema := check.SchemaFromMarkers(skeleton)
 
 	var found bool
 

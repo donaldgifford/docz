@@ -1,19 +1,11 @@
-// Package validate reports what is wrong with a docz document.
+// Package finding is the one shape every check reports in: a code, a
+// severity, a line, and a default wording.
 //
-// The generic checks live here: marker well-formedness, the regions a
-// schema requires, frontmatter, the content rules of the kind catalogue,
-// ToC freshness, and the file-level rules (DESIGN-0015 §4). Type-specific
-// checks live in the type packages, return this package's Finding, and see
-// a document through their own Parse — three tiers composed by the caller,
-// never dispatched by a registry (ADR-0002 Decision 4).
-//
-// Document never fails. A document with no frontmatter is a document with a
-// finding, not an error return: a validator that refused to look at a
-// broken document would be useless on exactly the documents that need it.
-//
-// The content rules call the sibling kinds package's readers, so a finding
-// and a parsed value can never disagree about what a region says.
-package validate
+// It holds no rule. The general rules are in the sibling check package,
+// docz's frontmatter rules in pkg/docz/validate, and each type's rules in
+// its type package; all of them return this package's Finding, so a caller
+// composes tiers by appending slices (ADR-0002 Decision 4, ADR-0006).
+package finding
 
 import (
 	"encoding/json"
@@ -84,29 +76,6 @@ func (s Severity) String() string {
 	}
 }
 
-// The two codes a caller must match by name rather than read.
-//
-// Every code is the contract (see Finding.Code), but these two are the only
-// ones a consumer branches on to *act*: they are exactly what `docz validate
-// --fix` repairs, so the migration pass selects on them. Constants rather
-// than literals at the call site, because a typo in one of these silently
-// turns the fix pass into a no-op — which is the kind of failure that looks
-// like "there was nothing to fix".
-//
-// The rest stay as literals in the check that emits them. They are read, not
-// matched, and a package-level constant for each would be a second catalogue
-// of codes to keep in step with the first.
-const (
-	// CodeRegionInferred reports a document read by inference rather than
-	// from its own markers (DESIGN-0015 §6). Its detail lists the kinds
-	// inference located, which are the kinds --fix would mark.
-	CodeRegionInferred = "region.inferred"
-
-	// CodeMarkerSpelling reports a marker docz read leniently but does not
-	// itself write. --fix rewrites it in place.
-	CodeMarkerSpelling = "marker.spelling"
-)
-
 // Finding is one thing wrong with a document.
 type Finding struct {
 	// Code is the stable identifier and the only part of a finding that is
@@ -138,14 +107,14 @@ func (f Finding) String() string {
 	return fmt.Sprintf("%s: %s: %s", f.Severity, f.Code, f.Detail)
 }
 
-// sortFindings puts findings in the order a reader walks a document: by
+// Sort puts findings in the order a reader walks a document: by
 // line, then by code so a line with several findings reads the same way
 // every run.
 //
 // Document-level findings (line 0) come first: they are about the document
 // as a whole, so they belong above the line-by-line list rather than
 // buried where a reader would take them for a finding about line 1.
-func sortFindings(findings []Finding) {
+func Sort(findings []Finding) {
 	sort.SliceStable(findings, func(i, j int) bool {
 		if findings[i].Line != findings[j].Line {
 			return findings[i].Line < findings[j].Line

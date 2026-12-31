@@ -1,4 +1,14 @@
-package docwrite
+// Package doccreate creates a docz document from a template.
+//
+// It is docz's own half of the write side (ADR-0006): it resolves and
+// renders docz's templates, numbers the document by docz's filename
+// convention, and writes it. The byte-level mutators that know nothing of
+// docz's types or templates (status, task state) are in
+// pkg/doczcore/docwrite.
+//
+// Create is NextNumber, Render, and a write. A consumer holding no checkout
+// calls NextNumber and Render itself and commits the bytes its own way.
+package doccreate
 
 import (
 	"fmt"

@@ -1,10 +1,11 @@
-package validate
+package check
 
 import (
 	"fmt"
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
@@ -30,7 +31,7 @@ type KindRule struct {
 	//
 	// region is the region's bytes, heading included, as kinds.RegionBytes
 	// cuts them. at is the span, for the line numbers a finding needs.
-	Check func(region []byte, at docparse.Region) []Finding
+	Check func(region []byte, at docparse.Region) []finding.Finding
 }
 
 // The kinds whose own content rules name them, so the catalogue key and the
@@ -134,17 +135,17 @@ var catalogue = map[string]KindRule{
 // checkReferences reports a top-level bullet with no markdown link. The
 // reader is kinds.References, which is why the finding names the same
 // bullet the parsed value would hold.
-func checkReferences(region []byte, at docparse.Region) []Finding {
-	var out []Finding
+func checkReferences(region []byte, at docparse.Region) []finding.Finding {
+	var out []finding.Finding
 
 	for _, ref := range kinds.References(region) {
 		if ref.URL != "" {
 			continue
 		}
 
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     "references.no-link",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Line:     at.Start + ref.Line,
 			Kind:     "references",
 			Detail:   fmt.Sprintf("reference has no link: %s", truncate(ref.Text)),
@@ -169,21 +170,21 @@ func checkReferences(region []byte, at docparse.Region) []Finding {
 // thing. What is left is the error worth catching: two questions numbered the
 // same, or a later question numbered lower than an earlier one, either of
 // which makes a reference like "Open Question 4" ambiguous.
-func checkOpenQuestions(region []byte, at docparse.Region) []Finding {
+func checkOpenQuestions(region []byte, at docparse.Region) []finding.Finding {
 	questions := kinds.OpenQuestions(region)
 	if len(questions) == 0 {
 		return unreadQuestions(region, at)
 	}
 
-	var out []Finding
+	var out []finding.Finding
 
 	prev := 0
 
 	for _, q := range questions {
 		if q.Number <= prev {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "open-questions.numbering",
-				Severity: Error,
+				Severity: finding.Error,
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
 				Detail: fmt.Sprintf("question is numbered %d, which does not follow %d",
@@ -194,9 +195,9 @@ func checkOpenQuestions(region []byte, at docparse.Region) []Finding {
 		prev = q.Number
 
 		if len(q.Options) == 0 {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "open-questions.no-options",
-				Severity: Warning,
+				Severity: finding.Warning,
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
 				Detail:   fmt.Sprintf("question %d has no lettered options", q.Number),
@@ -221,7 +222,7 @@ func checkOpenQuestions(region []byte, at docparse.Region) []Finding {
 // is what the section should say once they have moved elsewhere. Paragraphs
 // rather than lines, because a sentence wrapped at 80 columns is as many
 // lines as its author's editor made it.
-func unreadQuestions(region []byte, at docparse.Region) []Finding {
+func unreadQuestions(region []byte, at docparse.Region) []finding.Finding {
 	body := kinds.Body(region)
 	if body == "" {
 		return nil
@@ -229,10 +230,10 @@ func unreadQuestions(region []byte, at docparse.Region) []Finding {
 
 	const want = `a question is a heading like "### 1. Title" with lettered options under it`
 
-	finding := func(line int, detail string) []Finding {
-		return []Finding{{
+	unread := func(line int, detail string) []finding.Finding {
+		return []finding.Finding{{
 			Code:     "open-questions.unread",
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     line,
 			Kind:     kindOpenQuestions,
 			Detail:   detail,
@@ -244,7 +245,7 @@ func unreadQuestions(region []byte, at docparse.Region) []Finding {
 			continue
 		}
 
-		return finding(at.Start+h.Line, fmt.Sprintf(
+		return unread(at.Start+h.Line, fmt.Sprintf(
 			"no question was read: %s, and this section has %q",
 			want, "### "+truncate(h.Text)))
 	}
@@ -254,7 +255,7 @@ func unreadQuestions(region []byte, at docparse.Region) []Finding {
 			continue
 		}
 
-		return finding(at.Start+item.Line,
+		return unread(at.Start+item.Line,
 			"questions are written as a list, so none was read: "+want)
 	}
 
@@ -262,7 +263,7 @@ func unreadQuestions(region []byte, at docparse.Region) []Finding {
 		return nil
 	}
 
-	return finding(at.Start, "section has content and no question was read: "+want)
+	return unread(at.Start, "section has content and no question was read: "+want)
 }
 
 // questionLevel is the heading level kinds.OpenQuestions reads.
@@ -291,17 +292,17 @@ func paragraphs(body string) int {
 // prose, but they are not tasks: no consumer counts them, so a plan whose
 // work is written that way reports progress it does not have (INV-0010 Obs
 // 3, INV-0042).
-func checkTasks(region []byte, at docparse.Region) []Finding {
-	var out []Finding
+func checkTasks(region []byte, at docparse.Region) []finding.Finding {
+	var out []finding.Finding
 
 	checkboxes := make(map[int]bool)
 	for _, task := range docparse.TaskItems(region) {
 		checkboxes[task.Line] = true
 
 		if task.Indent > 0 {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "tasks.nested-checkbox",
-				Severity: Error,
+				Severity: finding.Error,
 				Line:     at.Start + task.Line,
 				Kind:     kindTasks,
 				Detail: fmt.Sprintf("nested checkbox is not a task: %s",
@@ -315,9 +316,9 @@ func checkTasks(region []byte, at docparse.Region) []Finding {
 			continue
 		}
 
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     "tasks.not-checkbox",
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     at.Start + item.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task list item is not a checkbox: %s", truncate(item.Text)),
@@ -341,15 +342,15 @@ func checkTasks(region []byte, at docparse.Region) []Finding {
 // dash bullets. The kind is documented as dash bullets, so a section written
 // as a numbered list is a procedure rather than a checklist anyone can tick
 // off.
-func checkCriteria(region []byte, at docparse.Region) []Finding {
+func checkCriteria(region []byte, at docparse.Region) []finding.Finding {
 	items := docparse.ListItems(region)
 	if len(items) == 0 || len(kinds.Criteria(region)) > 0 {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "content.not-bullets",
-		Severity: Warning,
+		Severity: finding.Warning,
 		Line:     at.Start + items[0].Line,
 		Kind:     "criteria",
 		Detail:   "criteria are dash bullets, and this section has none",
@@ -358,7 +359,7 @@ func checkCriteria(region []byte, at docparse.Region) []Finding {
 
 // checkItems reports a region the catalogue says is a list of statements
 // that holds prose instead.
-func checkItems(region []byte, at docparse.Region) []Finding {
+func checkItems(region []byte, at docparse.Region) []finding.Finding {
 	if len(kinds.Items(region)) > 0 || len(docparse.ListItems(region)) > 0 {
 		return nil
 	}
@@ -367,9 +368,9 @@ func checkItems(region []byte, at docparse.Region) []Finding {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "content.not-bullets",
-		Severity: Warning,
+		Severity: finding.Warning,
 		Line:     at.Start,
 		Detail:   "section is prose where the kind is a list of bullets",
 	}}
@@ -378,12 +379,12 @@ func checkItems(region []byte, at docparse.Region) []Finding {
 // checkOrderedList reports an investigation's approach written as a bullet
 // list. The steps are a sequence someone else has to replicate, and a bullet
 // list does not say what order to do them in.
-func checkOrderedList(region []byte, at docparse.Region) []Finding {
+func checkOrderedList(region []byte, at docparse.Region) []finding.Finding {
 	for _, item := range docparse.ListItems(region) {
 		if item.Indent == 0 && !item.Ordered && item.Text != "" {
-			return []Finding{{
+			return []finding.Finding{{
 				Code:     "content.not-ordered",
-				Severity: Warning,
+				Severity: finding.Warning,
 				Line:     at.Start + item.Line,
 				Detail:   "steps are a sequence and should be a numbered list",
 			}}
@@ -402,7 +403,7 @@ func checkOrderedList(region []byte, at docparse.Region) []Finding {
 // Bullets beside numbered steps are notes and pass, and a region with no
 // list at all is incomplete rather than malformed, as checkTable treats a
 // region with no table.
-func checkSteps(region []byte, at docparse.Region) []Finding {
+func checkSteps(region []byte, at docparse.Region) []finding.Finding {
 	items := docparse.ListItems(region)
 	if len(items) == 0 {
 		return nil
@@ -414,32 +415,32 @@ func checkSteps(region []byte, at docparse.Region) []Finding {
 		}
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "steps.not-ordered",
-		Severity: Error,
+		Severity: finding.Error,
 		Line:     at.Start + items[0].Line,
 		Kind:     "steps",
 		Detail:   "steps are a bullet list; number them so they can be followed and addressed",
 	}}
 }
 
-func checkRisksTable(region []byte, at docparse.Region) []Finding {
+func checkRisksTable(region []byte, at docparse.Region) []finding.Finding {
 	return checkTable(region, at, "risks", "risk", "mitigation")
 }
 
-func checkEnvironmentTable(region []byte, at docparse.Region) []Finding {
+func checkEnvironmentTable(region []byte, at docparse.Region) []finding.Finding {
 	return checkTable(region, at, "environment", "component")
 }
 
-func checkFileChangesTable(region []byte, at docparse.Region) []Finding {
+func checkFileChangesTable(region []byte, at docparse.Region) []finding.Finding {
 	return checkTable(region, at, "file-changes", "file", "action", "description")
 }
 
-func checkLastVerifiedTable(region []byte, at docparse.Region) []Finding {
+func checkLastVerifiedTable(region []byte, at docparse.Region) []finding.Finding {
 	return checkTable(region, at, "last-verified", "date", "pr", "commit", "verified by")
 }
 
-func checkEscalationTable(region []byte, at docparse.Region) []Finding {
+func checkEscalationTable(region []byte, at docparse.Region) []finding.Finding {
 	return checkTable(region, at, "escalation", "who", "when", "how")
 }
 
@@ -449,7 +450,7 @@ func checkEscalationTable(region []byte, at docparse.Region) []Finding {
 // Only the first table is examined. A region with two is ambiguous about
 // which one carries the data, and every reader in the module takes the
 // first, so the check has to agree with them.
-func checkTable(region []byte, at docparse.Region, kind string, columns ...string) []Finding {
+func checkTable(region []byte, at docparse.Region, kind string, columns ...string) []finding.Finding {
 	tables := docparse.Tables(region)
 	if len(tables) == 0 {
 		// Nothing there at all is incomplete, not malformed. Prose where a
@@ -458,9 +459,9 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 			return nil
 		}
 
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "content.no-table",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Line:     at.Start,
 			Kind:     kind,
 			Detail:   "section is prose where the kind is a table",
@@ -484,9 +485,9 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "content.table-columns",
-		Severity: Warning,
+		Severity: finding.Warning,
 		Line:     at.Start + tables[0].Line,
 		Kind:     kind,
 		Detail: fmt.Sprintf("table is missing the %s column(s)",

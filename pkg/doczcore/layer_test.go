@@ -6,25 +6,33 @@ import (
 	"testing"
 )
 
-// modulePath is the v2 module path. Spelled out rather than read from go.mod
+// modulePath is the v3 module path. Spelled out rather than read from go.mod
 // so a test that is about import paths does not depend on parsing one.
 const modulePath = "github.com/donaldgifford/docz/v3"
 
-// corePackages are the type-agnostic packages of the docz API. Listed rather
-// than globbed so adding a core package is a deliberate edit to this list,
-// which is where a reviewer will look to ask whether it belongs.
-// doctemplate and index joined the list in IMPL-0018 Phase 2, when they were
-// promoted out of internal/: both are type-agnostic, so both are bound by R2.
-// repo joined in Phase 3. R2 is scoped by directory rather than by layer —
-// "doczcore has no edge into any type package" — so repo being L3 does not
-// exempt it, and it is the package most likely to reach for pkg/impl by
-// accident. pkg/wiki is deliberately absent: it sits beside the type packages
-// at L3, not inside the core.
-var corePackages = []string{
-	"doczcore/docparse", "doczcore/docwrite", "doczcore/toc", "doczcore/kinds",
-	"doczcore/validate",
-	"docz/config", "docz/document", "docz/doctemplate", "docz/index", "docz/repo",
+// generalPackages are the packages of the general tree, pkg/doczcore: the
+// code that knows nothing of docz's document types, config, or frontmatter
+// (ADR-0006). Listed rather than globbed so adding one is a deliberate edit
+// to this list, which is where a reviewer will look to ask whether it
+// belongs.
+var generalPackages = []string{
+	"doczcore/docfile", "doczcore/finding", "doczcore/docparse", "doczcore/kinds",
+	"doczcore/check", "doczcore/toc", "doczcore/docwrite",
 }
+
+// doczPackages are docz's own packages below the type packages, pkg/docz.
+// repo is here although it is the repository tier: R2 is scoped by
+// directory rather than by layer, and repo is the package most likely to
+// reach for pkg/impl by accident. pkg/wiki is deliberately absent: it sits
+// beside the type packages, not below them.
+var doczPackages = []string{
+	"docz/config", "docz/document", "docz/doctemplate", "docz/index",
+	"docz/repo", "docz/validate", "docz/doccreate",
+}
+
+// corePackages are both trees together: everything the type packages stand
+// on, none of which may import one.
+var corePackages = append(append([]string{}, generalPackages...), doczPackages...)
 
 // listPackages returns every package under pkg/.
 //
@@ -60,8 +68,62 @@ func deps(t *testing.T, pkg string) []string {
 	return strings.Split(strings.TrimSpace(string(out)), "\n")
 }
 
-// TestLayerRules enforces R2: pkg/doczcore is type-agnostic, so no core
-// package may import a type package (ADR-0002 R2, DESIGN-0014 §1).
+// TestLayerRules_GeneralTreeImportsNothingOfDoczs enforces ADR-0006
+// Decision 4: a package under pkg/doczcore depends on the standard library
+// and on its siblings, and on nothing else in this module or outside it.
+//
+// This is what keeps the general tree usable by a tool that is not docz,
+// and movable: if it is ever wanted elsewhere, the move is a directory and
+// a module path. Test imports are excluded, as everywhere in this file: a
+// general package's test may pin itself against docz's embedded templates,
+// and kinds' and check's do.
+func TestLayerRules_GeneralTreeImportsNothingOfDoczs(t *testing.T) {
+	t.Parallel()
+
+	for _, name := range generalPackages {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			pkg := modulePath + "/pkg/" + name
+
+			for _, dep := range deps(t, pkg) {
+				first, _, _ := strings.Cut(dep, "/")
+				if !strings.Contains(first, ".") {
+					continue // the standard library
+				}
+
+				if !strings.HasPrefix(dep, modulePath+"/pkg/doczcore/") {
+					t.Errorf("%s imports %s; the general tree imports only itself and the standard library", pkg, dep)
+				}
+			}
+		})
+	}
+}
+
+// TestLayerRules_GeneralTreeDetectorWorks guards the rule above from
+// passing vacuously: pkg/docz/validate really does import both trees, so
+// the walk must find a pkg/docz dependency there.
+func TestLayerRules_GeneralTreeDetectorWorks(t *testing.T) {
+	t.Parallel()
+
+	found := false
+
+	for _, dep := range deps(t, modulePath+"/pkg/docz/validate") {
+		if strings.HasPrefix(dep, modulePath+"/pkg/docz/config") {
+			found = true
+
+			break
+		}
+	}
+
+	if !found {
+		t.Fatal("pkg/docz/validate does not appear to import pkg/docz/config; the walk is not seeing imports")
+	}
+}
+
+// TestLayerRules enforces R2: neither tree below the type packages knows
+// which types exist, so no core package may import a type package
+// (ADR-0002 R2, DESIGN-0014 §1).
 //
 // The rule is what makes a grammar a contract over region kinds rather than
 // over document types (R7). Break it and a repo's custom type stops getting

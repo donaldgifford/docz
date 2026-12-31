@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doccreate"
 )
 
 // CreateOptions is the input to Create.
@@ -29,7 +29,7 @@ type CreateOptions struct {
 	// configured status, which is what every template's default is.
 	Status string
 	// Now is the creation timestamp written as the document's date. The
-	// zero value means time.Now(), applied by docwrite.Render so the rule
+	// zero value means time.Now(), applied by doccreate.Render so the rule
 	// has one home.
 	Now time.Time
 	// Update runs the type's index refresh afterwards and reports it in
@@ -41,14 +41,14 @@ type CreateOptions struct {
 
 // CreateResult is the created document plus the refresh that followed it.
 //
-// The embedded docwrite.CreateResult is verbatim from the writer, so
+// The embedded doccreate.CreateResult is verbatim from the writer, so
 // FilePath is absolute under Repo.Root; RelPath shortens it for a consumer
 // that reports paths.
 type CreateResult struct {
 	// Type is the canonical type name the token resolved to.
 	Type string
 
-	docwrite.CreateResult
+	doccreate.CreateResult
 
 	// GenericTemplate is set when the type had no template of its own and
 	// the document was rendered from the embedded generic one (issue #92).
@@ -107,7 +107,7 @@ func (r *Repo) Create(ctx context.Context, opts CreateOptions) (CreateResult, er
 		return CreateResult{}, &ExistsError{Path: path}
 	}
 
-	written, err := docwrite.Create(&docOpts)
+	written, err := doccreate.Create(&docOpts)
 	if err != nil {
 		return CreateResult{}, fmt.Errorf("creating %s document: %w", typeName, err)
 	}
@@ -140,7 +140,7 @@ func (r *Repo) Create(ctx context.Context, opts CreateOptions) (CreateResult, er
 // type's explicit template path when it has one. An empty template path
 // stays empty, which is how docwrite asks doctemplate for the override
 // tier and then the embedded one.
-func (r *Repo) createOptions(typeName string, opts *CreateOptions) docwrite.CreateOptions {
+func (r *Repo) createOptions(typeName string, opts *CreateOptions) doccreate.CreateOptions {
 	typeCfg := r.Cfg.Types[typeName]
 
 	status := opts.Status
@@ -148,7 +148,7 @@ func (r *Repo) createOptions(typeName string, opts *CreateOptions) docwrite.Crea
 		status = typeCfg.Statuses[0]
 	}
 
-	return docwrite.CreateOptions{
+	return doccreate.CreateOptions{
 		Type:         config.DocType(typeName),
 		Title:        opts.Title,
 		Author:       opts.Author,
@@ -162,7 +162,7 @@ func (r *Repo) createOptions(typeName string, opts *CreateOptions) docwrite.Crea
 	}
 }
 
-// createPlannedPath returns the path docwrite.Create will write for opts, and
+// createPlannedPath returns the path doccreate.Create will write for opts, and
 // whether the template it renders is the generic fallback.
 //
 // Asking the writer's own two halves — NextNumber for the number, Render
@@ -171,15 +171,15 @@ func (r *Repo) createOptions(typeName string, opts *CreateOptions) docwrite.Crea
 // of step with the first. Render reads the template and is therefore the
 // step that fails when a custom type has none, which is worth failing at:
 // better before the directory is created than after.
-func createPlannedPath(opts *docwrite.CreateOptions) (path string, generic bool, err error) {
+func createPlannedPath(opts *doccreate.CreateOptions) (path string, generic bool, err error) {
 	dir := filepath.Join(opts.DocsDir, opts.TypeDir)
 
-	number, err := docwrite.NextNumber(dir, opts.IDWidth)
+	number, err := doccreate.NextNumber(dir, opts.IDWidth)
 	if err != nil {
 		return "", false, fmt.Errorf("numbering the next document in %s: %w", dir, err)
 	}
 
-	rendered, err := docwrite.Render(opts, number)
+	rendered, err := doccreate.Render(opts, number)
 	if err != nil {
 		return "", false, err
 	}

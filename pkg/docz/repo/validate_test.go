@@ -11,9 +11,10 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // Every helper here is prefixed vtest*, because three packages' worth of
@@ -190,7 +191,7 @@ func vtestEntry(t *testing.T, entries []DocFindings) DocFindings {
 }
 
 // vtestHasCode reports whether findings hold one with this code.
-func vtestHasCode(findings []validate.Finding, code string) bool {
+func vtestHasCode(findings []finding.Finding, code string) bool {
 	for _, f := range findings {
 		if f.Code == code {
 			return true
@@ -202,7 +203,7 @@ func vtestHasCode(findings []validate.Finding, code string) bool {
 
 // vtestCodes lists the codes in findings, for a failure message that says
 // what was there instead.
-func vtestCodes(findings []validate.Finding) string {
+func vtestCodes(findings []finding.Finding) string {
 	codes := make([]string, 0, len(findings))
 	for _, f := range findings {
 		codes = append(codes, f.String())
@@ -255,7 +256,7 @@ func TestValidate_CleanRepoReportsNoErrors(t *testing.T) {
 
 	for i := range report.Docs {
 		for _, f := range report.Docs[i].Findings {
-			if f.Severity == validate.Error {
+			if f.Severity == finding.Error {
 				t.Errorf("%s reports %s", report.Docs[i].Path, f)
 			}
 		}
@@ -263,7 +264,7 @@ func TestValidate_CleanRepoReportsNoErrors(t *testing.T) {
 
 	for i := range report.Templates {
 		for _, f := range report.Templates[i].Findings {
-			if f.Severity == validate.Error {
+			if f.Severity == finding.Error {
 				t.Errorf("the %s template reports %s", report.Templates[i].Type, f)
 			}
 		}
@@ -369,7 +370,7 @@ func TestValidate_UnmarkedDocumentIsInferred(t *testing.T) {
 	}
 
 	for _, f := range entry.Findings {
-		if f.Severity == validate.Error {
+		if f.Severity == finding.Error {
 			t.Errorf("an unmarked document reports the error %s", f)
 		}
 	}
@@ -426,7 +427,7 @@ func TestValidate_SchemaCacheResolvesEachNameOnce(t *testing.T) {
 
 		r := vtestRepo(t)
 		run := &validateRun{repo: r, schemas: make(map[string]cachedSchema)}
-		sentinel := validate.Schema{Regions: []validate.SchemaRegion{{Kind: "cached-only"}}}
+		sentinel := check.Schema{Regions: []check.SchemaRegion{{Kind: "cached-only"}}}
 
 		// Nothing on disk or embedded is named this, so a second lookup
 		// would fail. Getting the sentinel back is the cache answering.

@@ -1,4 +1,4 @@
-package validate
+package check
 
 import (
 	"sort"

@@ -6,8 +6,10 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // rfcType is a realistic TypeConfig to check frontmatter against, so the
@@ -35,7 +37,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 		body     string
 		opts     validate.Options
 		wantCode string // "" means the case must report nothing
-		wantSev  validate.Severity
+		wantSev  finding.Severity
 		notCodes []string // codes that must not appear alongside
 	}{
 		// file.*
@@ -43,13 +45,13 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			name:     "file.crlf: a lone carriage return",
 			body:     goodFrontmatter + "text\rmore\n",
 			wantCode: "file.crlf",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name:     "file.crlf: a lone carriage return in a CRLF file",
 			body:     strings.ReplaceAll(goodFrontmatter, "\n", "\r\n") + "text\rmore\r\n",
 			wantCode: "file.crlf",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "file.crlf: LF only passes",
@@ -64,14 +66,14 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body:     goodFrontmatter,
 			opts:     validate.Options{Filename: "notes.md"},
 			wantCode: "file.name",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name:     "file.name: the number disagrees with the id",
 			body:     goodFrontmatter,
 			opts:     validate.Options{Filename: "0007-a-title.md"},
 			wantCode: "file.name",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "file.name: the number agrees with the id",
@@ -84,7 +86,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			name:     "frontmatter.missing: no block at all",
 			body:     "# A title\n\ntext\n",
 			wantCode: "frontmatter.missing",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 			// One finding for one absence, not six.
 			notCodes: []string{
 				"frontmatter.id-prefix", "frontmatter.status",
@@ -96,21 +98,21 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body:     "---\nid: ADR-0001\nstatus: Draft\ncreated: 2026-09-20\ntitle: T\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "frontmatter.id-prefix",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name:     "frontmatter.id-number: the wrong width",
 			body:     "---\nid: RFC-01\nstatus: Draft\ncreated: 2026-09-20\ntitle: T\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "frontmatter.id-number",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name:     "frontmatter.status: a status the type does not allow",
 			body:     "---\nid: RFC-0001\nstatus: Shipped\ncreated: 2026-09-20\ntitle: T\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "frontmatter.status",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "frontmatter.status: folded, so a case difference is not a finding",
@@ -122,14 +124,14 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body:     "---\nid: RFC-0001\nstatus: Draft\ncreated: last Tuesday\ntitle: T\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "frontmatter.created",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name:     "frontmatter.title: an empty title",
 			body:     "---\nid: RFC-0001\nstatus: Draft\ncreated: 2026-09-20\ntitle: \"\"\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "frontmatter.title",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 
 		// schema.name
@@ -139,7 +141,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"schema: Impl Strict\n---\n",
 			opts:     validate.Options{Type: rfcType()},
 			wantCode: "schema.name",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "schema.name: a valid name",
@@ -153,20 +155,20 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			name:     "marker.stray-end: an end with no start",
 			body:     goodFrontmatter + "<!--docz:summary:end-->\n",
 			wantCode: "marker.stray-end",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name:     "marker.unclosed: a start never closed",
 			body:     goodFrontmatter + "<!--docz:summary:start-->\n## Summary\n",
 			wantCode: "marker.unclosed",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "marker.spelling: a lenient spelling is read and reported",
 			body: goodFrontmatter +
 				"<!-- docz : summary : start -->\n## Summary\n\ntext\n<!--docz:summary:end-->\n",
 			wantCode: "marker.spelling",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 			// Read, not skipped: no region is missing and no marker is stray.
 			notCodes: []string{"marker.stray-end", "marker.unclosed"},
 		},
@@ -174,7 +176,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			name:     "marker.in-fence: a marker shown in an example",
 			body:     goodFrontmatter + "```markdown\n<!--docz:summary:start-->\n```\n",
 			wantCode: "marker.in-fence",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 			notCodes: []string{"marker.unclosed"},
 		},
 
@@ -184,7 +186,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body:     goodFrontmatter + "## Summary\n\ntext\n",
 			opts:     validate.Options{Schema: schemaOf("summary")},
 			wantCode: "region.missing",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "region.duplicate-singleton: two summaries",
@@ -192,28 +194,28 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:summary:start-->\n## Summary\n\none\n<!--docz:summary:end-->\n" +
 				"<!--docz:summary:start-->\n## Summary\n\ntwo\n<!--docz:summary:end-->\n",
 			wantCode: "region.duplicate-singleton",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "region.wrong-parent: tasks outside a phase",
 			body: goodFrontmatter +
 				"<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] a\n<!--docz:tasks:end-->\n",
-			opts: validate.Options{Schema: validate.Schema{Regions: []validate.SchemaRegion{
+			opts: validate.Options{Schema: check.Schema{Regions: []check.SchemaRegion{
 				{Kind: "tasks", Parent: "phase"},
 			}}},
 			wantCode: "region.wrong-parent",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "region.wrong-parent: steps outside both of its parents",
 			body: goodFrontmatter +
 				"<!--docz:steps:start-->\n#### Steps\n\n1. a\n<!--docz:steps:end-->\n",
-			opts: validate.Options{Schema: validate.Schema{Regions: []validate.SchemaRegion{
+			opts: validate.Options{Schema: check.Schema{Regions: []check.SchemaRegion{
 				{Kind: "steps", Parent: "procedure"},
 				{Kind: "steps", Parent: "scenario"},
 			}}},
 			wantCode: "region.wrong-parent",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "region.wrong-parent: steps under either parent is in place",
@@ -224,7 +226,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:scenario:start-->\n### Scenario: x\n\n" +
 				"<!--docz:steps:start-->\n#### Steps\n\n1. a\n<!--docz:steps:end-->\n" +
 				"<!--docz:scenario:end-->\n",
-			opts: validate.Options{Schema: validate.Schema{Regions: []validate.SchemaRegion{
+			opts: validate.Options{Schema: check.Schema{Regions: []check.SchemaRegion{
 				{Kind: "procedure"},
 				{Kind: "scenario"},
 				{Kind: "steps", Parent: "procedure"},
@@ -239,7 +241,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				Headings: kinds.HeadingSpec{{Kind: "summary", Level: 2, Text: "summary"}},
 			},
 			wantCode: "region.inferred",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "region.inferred: not reported once the document is marked",
@@ -257,7 +259,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:references:start-->\n## References\n\n- ADR-0002, the decision\n" +
 				"<!--docz:references:end-->\n",
 			wantCode: "references.no-link",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "references.no-link: a bullet with a link",
@@ -274,7 +276,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"### 1. First?\n\n- a. Yes.\n\n### 1. Also first?\n\n- a. Yes.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.numbering",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "open-questions.numbering: a reversal",
@@ -283,7 +285,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"### 2. Second?\n\n- a. Yes.\n\n### 1. First?\n\n- a. Yes.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.numbering",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			// A gap is what a document has after it resolves questions and
@@ -313,7 +315,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:open-questions:start-->\n## Open Questions\n\n- Which clients do we support?\n- What is the baseline?\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.unread",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "open-questions.unread: a heading that is not numbered",
@@ -321,7 +323,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:open-questions:start-->\n## Open Questions\n\n### Q1. Which clients?\n\n- a. All of them.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.unread",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "open-questions.unread: paragraphs of prose",
@@ -329,7 +331,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:open-questions:start-->\n## Open Questions\n\nOne thing is unclear.\n\nAnother thing is unclear.\n\nSo is a third.\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.unread",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "open-questions.unread: a table of answers",
@@ -337,7 +339,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:open-questions:start-->\n## Open Questions\n\n| # | Question | Decision |\n| --- | --- | --- |\n| 1 | Which? | a |\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.unread",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			// The honest way to say there are none.
@@ -359,7 +361,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:open-questions:start-->\n## Open Questions\n\n### 1. First?\n\nprose\n" +
 				"<!--docz:open-questions:end-->\n",
 			wantCode: "open-questions.no-options",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "open-questions: numbered from one with options passes",
@@ -376,7 +378,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] a real task\n- a plain bullet\n" +
 				"<!--docz:tasks:end-->\n",
 			wantCode: "tasks.not-checkbox",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "tasks.nested-checkbox: a nested one is not a task",
@@ -384,7 +386,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:tasks:start-->\n#### Tasks\n\n- [ ] a real task\n  - [ ] nested\n" +
 				"<!--docz:tasks:end-->\n",
 			wantCode: "tasks.nested-checkbox",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "tasks: checkboxes at the top level pass",
@@ -399,7 +401,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			body:     goodFrontmatter + "## Summary\n\ntext\n",
 			opts:     validate.Options{Schema: schemaOf("toc")},
 			wantCode: "toc.missing",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 			// The specific finding supersedes the generic one.
 			notCodes: []string{"region.missing"},
 		},
@@ -410,7 +412,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"## Alpha\n\n## Beta\n\n## Gamma\n",
 			opts:     validate.Options{MinHeadings: 1},
 			wantCode: "toc.stale",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "toc: an empty region is not yet generated, not stale",
@@ -445,7 +447,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 			// The inference warning is the expected one. What must not
 			// appear is any complaint about the ToC or the summary region.
 			wantCode: "region.inferred",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 			notCodes: []string{"toc.missing", "toc.stale", "region.missing"},
 		},
 
@@ -456,7 +458,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:goals:start-->\n### Goals\n\nWe want the thing to work.\n" +
 				"<!--docz:goals:end-->\n",
 			wantCode: "content.not-bullets",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "content.not-bullets: an empty section is incomplete, not malformed",
@@ -469,7 +471,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:approach:start-->\n## Approach\n\n- do this\n- then that\n" +
 				"<!--docz:approach:end-->\n",
 			wantCode: "content.not-ordered",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "content.not-table: prose where the kind is a table",
@@ -477,7 +479,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:risks:start-->\n## Risks and Mitigations\n\nNothing much.\n" +
 				"<!--docz:risks:end-->\n",
 			wantCode: "content.no-table",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name: "content.table-columns: a table missing a column",
@@ -485,7 +487,7 @@ func TestDocument_CodeFamilies(t *testing.T) {
 				"<!--docz:risks:start-->\n## Risks and Mitigations\n\n" +
 				"| Risk | Impact |\n| ---- | ------ |\n| a | b |\n<!--docz:risks:end-->\n",
 			wantCode: "content.table-columns",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 	}
 
@@ -551,13 +553,13 @@ func TestDocument_CodeFamilies(t *testing.T) {
 }
 
 // schemaOf builds a schema requiring the given top-level kinds.
-func schemaOf(kindNames ...string) validate.Schema {
-	regions := make([]validate.SchemaRegion, 0, len(kindNames))
+func schemaOf(kindNames ...string) check.Schema {
+	regions := make([]check.SchemaRegion, 0, len(kindNames))
 	for _, kind := range kindNames {
-		regions = append(regions, validate.SchemaRegion{Kind: kind})
+		regions = append(regions, check.SchemaRegion{Kind: kind})
 	}
 
-	return validate.Schema{Regions: regions}
+	return check.Schema{Regions: regions}
 }
 
 // Findings come back in the order a reader walks the document, with the ones

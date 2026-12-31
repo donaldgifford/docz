@@ -1,12 +1,10 @@
-package validate
+package check
 
-import "bytes"
+import (
+	"bytes"
 
-// frontmatterLine is where a frontmatter finding points. Naming the line
-// the block opens on rather than the key's own line is deliberate: the
-// parsed value has no line, and pointing at the block is honest about that
-// while still taking a reader to the right place.
-const frontmatterLine = 1
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+)
 
 // checkFile reports the byte-level findings, the ones that are about the
 // file rather than the document in it.
@@ -21,15 +19,15 @@ const frontmatterLine = 1
 //
 // The code keeps its name, file.crlf, from when it covered CRLF too:
 // consumers filter on the code, and a CRLF file no longer gets it.
-func checkFile(content []byte) []Finding {
+func checkFile(content []byte) []finding.Finding {
 	i := bytes.IndexByte(content, '\r')
 	if i < 0 {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "file.crlf",
-		Severity: Error,
+		Severity: finding.Error,
 		Line:     bytes.Count(content[:i], []byte("\n")) + 1,
 		Detail: "file contains a bare carriage return, one that is not part " +
 			"of a CRLF line ending; status, task, and ToC updates would be " +

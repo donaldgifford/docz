@@ -7,8 +7,8 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this package reports (DESIGN-0015 §4). Constants because a
@@ -57,16 +57,16 @@ var adrIDPattern = regexp.MustCompile(`(?i)\bADR-\d+\b`)
 // A document Parse rejects yields exactly one finding. Every check below reads
 // a parsed Doc, so reporting more would mean guessing at a document the parser
 // could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   strings.TrimPrefix(err.Error(), "adr: "),
 		}}
 	}
@@ -77,7 +77,7 @@ func Validate(doc []byte) []validate.Finding {
 
 	// Three rules that report at most once each, and one that reports per
 	// open question.
-	out := make([]validate.Finding, 0, 3)
+	out := make([]finding.Finding, 0, 3)
 
 	out = append(out, emptyDecision(doc, &parsed, regions)...)
 	out = append(out, emptyConsequences(doc, &parsed, regions)...)
@@ -100,21 +100,21 @@ func Validate(doc []byte) []validate.Finding {
 // accepted with a question still drawn as open has either the wrong status or
 // an answer written where no consumer reads it. A proposed ADR may have as
 // many open questions as it likes.
-func openQuestionsPastAccepted(parsed *Doc) []validate.Finding {
+func openQuestionsPastAccepted(parsed *Doc) []finding.Finding {
 	if !strings.EqualFold(strings.TrimSpace(string(parsed.Status)), statusAccepted) {
 		return nil
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for _, question := range parsed.OpenQuestions {
 		if question.Resolved != nil {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -132,14 +132,14 @@ func openQuestionsPastAccepted(parsed *Doc) []validate.Finding {
 // an ADR is the record of a decision, so one the repo has accepted with an
 // empty Decision has recorded nothing a reader can act on. A proposed ADR with
 // an empty decision is a draft, which is exactly what a draft looks like.
-func emptyDecision(doc []byte, parsed *Doc, regions []docparse.Region) []validate.Finding {
+func emptyDecision(doc []byte, parsed *Doc, regions []docparse.Region) []finding.Finding {
 	if !strings.EqualFold(string(parsed.Status), statusAccepted) || parsed.Decision != "" {
 		return nil
 	}
 
-	return []validate.Finding{{
+	return []finding.Finding{{
 		Code:     CodeDecisionEmpty,
-		Severity: validate.Error,
+		Severity: finding.Error,
 		Line:     regionLine(doc, regions, kindDecision),
 		Kind:     kindDecision,
 		Detail: fmt.Sprintf("status is %q but the decision section is empty",
@@ -153,15 +153,15 @@ func emptyDecision(doc []byte, parsed *Doc, regions []docparse.Region) []validat
 // sees it, and a decision with nothing neutral to say about it is the normal
 // case — what is worth reporting is a document that has not said what the
 // decision costs anybody, in any of the three.
-func emptyConsequences(doc []byte, parsed *Doc, regions []docparse.Region) []validate.Finding {
+func emptyConsequences(doc []byte, parsed *Doc, regions []docparse.Region) []finding.Finding {
 	c := &parsed.Consequences
 	if len(c.Positive) > 0 || len(c.Negative) > 0 || len(c.Neutral) > 0 {
 		return nil
 	}
 
-	return []validate.Finding{{
+	return []finding.Finding{{
 		Code:     CodeConsequencesEmpty,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     regionLine(doc, regions, kindConsequences),
 		Kind:     kindConsequences,
 		Detail:   "no positive, negative, or neutral consequences are listed",
@@ -177,15 +177,15 @@ func emptyConsequences(doc []byte, parsed *Doc, regions []docparse.Region) []val
 // decision that replaced it short of reading every other ADR in the directory.
 func supersededWithoutReference(
 	doc []byte, parsed *Doc, regions []docparse.Region,
-) []validate.Finding {
+) []finding.Finding {
 	if !strings.EqualFold(string(parsed.Status), statusSuperseded) ||
 		namesAnotherADR(parsed) {
 		return nil
 	}
 
-	return []validate.Finding{{
+	return []finding.Finding{{
 		Code:     CodeSupersededNoReference,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     regionLine(doc, regions, kindReferences),
 		Kind:     kindReferences,
 		Detail:   "status is Superseded but nothing in the document names another ADR",

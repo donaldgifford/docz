@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doccreate"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
@@ -137,7 +138,7 @@ func TestExternalConsumerWritesBackThroughLineFacts(t *testing.T) {
 func TestExternalConsumerCreatesFromEmbeddedTemplate(t *testing.T) {
 	docsDir := filepath.Join(t.TempDir(), "docs")
 
-	res, err := docwrite.Create(&docwrite.CreateOptions{
+	res, err := doccreate.Create(&doccreate.CreateOptions{
 		Type:      config.DocType("rfc"),
 		Title:     "Consumer Proof",
 		Author:    "Jane Dev",

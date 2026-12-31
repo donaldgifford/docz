@@ -1,37 +1,42 @@
-package validate
+// Package check reports what is wrong with the regions of a marked-up
+// markdown document.
+//
+// These are the general rules: marker well-formedness, the regions a schema
+// requires, the content rules of the kind catalogue, ToC freshness, and the
+// file-level rules (DESIGN-0015 §4). Nothing here knows docz's frontmatter,
+// its config, or a document type: docz's frontmatter rules are in
+// pkg/docz/validate, which calls this package and adds them, and the
+// type-specific checks are in the type packages (ADR-0006). Every tier
+// returns finding.Finding and the caller composes them.
+//
+// Document never fails. A document it cannot make sense of is a document
+// with findings, not an error return.
+//
+// The content rules call the sibling kinds package's readers, so a finding
+// and a parsed value can never disagree about what a region says.
+package check
 
 import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
 
 // Options is what a caller tells Document about the document it is
 // validating. Every field is optional, and an empty Options still yields a
-// useful run: marker well-formedness, frontmatter shape, and the content
-// rules of whatever kinds the document happens to carry.
+// useful run: marker well-formedness and the content rules of whatever
+// kinds the document happens to carry.
 type Options struct {
 	// Schema is the set of regions the document must have, resolved by the
 	// caller from the name in its frontmatter (DESIGN-0015 §3). The zero
 	// Schema requires nothing, which makes the run well-formedness only —
 	// what a document whose schema name resolves nowhere gets.
 	Schema Schema
-
-	// Type carries the statuses, id prefix, and id width to check
-	// frontmatter against. A zero TypeConfig skips each check it would
-	// have driven rather than inventing a default: docz cannot know what a
-	// repo's statuses are.
-	Type config.TypeConfig
-
-	// Filename is the document's path, for the filename checks. Empty skips
-	// them, which is what docz-api's no-checkout path needs: it has the
-	// bytes and no file.
-	Filename string
 
 	// Headings enables inference for a document that carries no markers
 	// (DESIGN-0015 §6). Empty disables it, and every unmarked section is
@@ -44,12 +49,12 @@ type Options struct {
 	MinHeadings int
 }
 
-// Document runs every generic check and returns the findings in document
+// Document runs every general check and returns the findings in document
 // order, with the ones about the document as a whole first.
 //
-// It never fails. A document with no frontmatter is a document with a
-// finding, not an error return: a validator that refused to look at a broken
-// document would be useless on exactly the documents that need it most.
+// It never fails, and it does not read frontmatter: a caller with
+// frontmatter rules runs them beside this and sorts the two together with
+// finding.Sort, as pkg/docz/validate does.
 //
 // Regions come from the document's markers when it has any. When it has none
 // and Options.Headings is set, they are inferred from its headings, one
@@ -63,15 +68,10 @@ type Options struct {
 // any check runs, so a document checked out by Git for Windows gets the
 // findings of the one git stores, on the same lines (DESIGN-0030 part 1).
 // A carriage return that ends no line is file.crlf.
-//
-// §4); the internal helpers below take a pointer.
-//
-//nolint:gocritic // Options by value is the published signature (DESIGN-0015
-func Document(content []byte, opts Options) []Finding {
+func Document(content []byte, opts Options) []finding.Finding {
 	content = docfile.NormalizeLineEndings(content)
 
 	findings := checkFile(content)
-	findings = append(findings, checkFrontmatter(content, &opts)...)
 	findings = append(findings, checkMarkers(content)...)
 
 	regions, inferred := resolveRegions(content, &opts)
@@ -83,7 +83,7 @@ func Document(content []byte, opts Options) []Finding {
 	findings = append(findings, checkContent(content, regions)...)
 	findings = append(findings, checkToC(content, &opts)...)
 
-	sortFindings(findings)
+	finding.Sort(findings)
 
 	return findings
 }
@@ -113,7 +113,7 @@ func resolveRegions(content []byte, opts *Options) (regions []docparse.Region, i
 // Only a document that already has a ToC region is checked for staleness. A
 // repo that does not use them is not doing anything wrong, which is why
 // toc.missing fires only when the schema asks for one.
-func checkToC(content []byte, opts *Options) []Finding {
+func checkToC(content []byte, opts *Options) []finding.Finding {
 	var region docparse.Region
 
 	// The document's own markers, not the region list the caller's other
@@ -134,9 +134,9 @@ func checkToC(content []byte, opts *Options) []Finding {
 			return nil
 		}
 
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "toc.missing",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Kind:     docparse.TocKind,
 			Detail:   "the schema requires a table of contents and the document has no marker pair",
 		}}
@@ -157,9 +157,9 @@ func checkToC(content []byte, opts *Options) []Finding {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "toc.stale",
-		Severity: Warning,
+		Severity: finding.Warning,
 		Line:     region.Start,
 		Kind:     docparse.TocKind,
 		Detail: fmt.Sprintf("table of contents is out of date; %s",

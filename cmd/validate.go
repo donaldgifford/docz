@@ -15,7 +15,8 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/design"
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/impl"
 	"github.com/donaldgifford/docz/v3/pkg/investigation"
 	"github.com/donaldgifford/docz/v3/pkg/rfc"
@@ -343,7 +344,7 @@ func fixableTypes(report *repo.ValidateReport) []string {
 		doc := &report.Docs[i]
 
 		for _, f := range doc.Findings {
-			if f.Code != validate.CodeRegionInferred && f.Code != validate.CodeMarkerSpelling {
+			if f.Code != check.CodeRegionInferred && f.Code != check.CodeMarkerSpelling {
 				continue
 			}
 
@@ -402,12 +403,12 @@ func applyTypeTier(report *repo.ValidateReport) {
 	for i := range report.Docs {
 		doc := &report.Docs[i]
 
-		check := typeValidator(doc.Schema, doc.Type)
-		if check == nil {
+		typeCheck := typeValidator(doc.Schema, doc.Type)
+		if typeCheck == nil {
 			continue
 		}
 
-		doc.Findings = append(doc.Findings, check(doc.Content)...)
+		doc.Findings = append(doc.Findings, typeCheck(doc.Content)...)
 
 		sortFindings(doc.Findings)
 	}
@@ -429,7 +430,7 @@ func applyTypeTier(report *repo.ValidateReport) {
 // imported, which is exactly the dispatch ADR-0002 Decision 4 rules out; an
 // explicit switch means the set of built-in types is visible in one place and
 // the linker can see every package the CLI depends on.
-func typeValidator(schema, typeName string) func([]byte) []validate.Finding {
+func typeValidator(schema, typeName string) func([]byte) []finding.Finding {
 	name := schema
 	if name == "" {
 		name = typeName
@@ -459,7 +460,7 @@ func typeValidator(schema, typeName string) func([]byte) []validate.Finding {
 // The same rule validate applies within its own tier, applied again here
 // because two tiers cannot merge-sort without agreeing on a tie-break neither
 // of them owns — so the caller that holds both does it (repo.DocFindings).
-func sortFindings(findings []validate.Finding) {
+func sortFindings(findings []finding.Finding) {
 	sort.SliceStable(findings, func(i, j int) bool {
 		if findings[i].Line != findings[j].Line {
 			return findings[i].Line < findings[j].Line
@@ -483,9 +484,9 @@ func retally(report *repo.ValidateReport) {
 		for i := range group {
 			for _, f := range group[i].Findings {
 				switch f.Severity {
-				case validate.Error:
+				case finding.Error:
 					report.Errors++
-				case validate.Warning:
+				case finding.Warning:
 					report.Warnings++
 				}
 			}

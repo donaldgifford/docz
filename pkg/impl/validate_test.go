@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -185,7 +185,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, tt.code)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 

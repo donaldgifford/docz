@@ -3,8 +3,9 @@ package validate_test
 import (
 	"testing"
 
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // FuzzDocument pins the contract that makes Document usable in a CI gate: it
@@ -35,23 +36,23 @@ func FuzzDocument(f *testing.F) {
 	}
 
 	f.Fuzz(func(t *testing.T, content []byte) {
-		for _, finding := range validate.Document(content, opts) {
-			if finding.Code == "" {
+		for _, got := range validate.Document(content, opts) {
+			if got.Code == "" {
 				t.Fatal("a finding with no code: the code is the contract")
 			}
 
-			if finding.Detail == "" {
-				t.Fatalf("%s has no detail", finding.Code)
+			if got.Detail == "" {
+				t.Fatalf("%s has no detail", got.Code)
 			}
 
-			if finding.Severity != validate.Error && finding.Severity != validate.Warning {
-				t.Fatalf("%s has severity %d", finding.Code, finding.Severity)
+			if got.Severity != finding.Error && got.Severity != finding.Warning {
+				t.Fatalf("%s has severity %d", got.Code, got.Severity)
 			}
 
 			// A line a consumer cannot point at is worse than no line: 0
 			// means the whole document, and anything past the end is a bug.
-			if finding.Line < 0 {
-				t.Fatalf("%s reports line %d", finding.Code, finding.Line)
+			if got.Line < 0 {
+				t.Fatalf("%s reports line %d", got.Code, got.Line)
 			}
 		}
 	})

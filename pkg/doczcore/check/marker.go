@@ -1,4 +1,4 @@
-package validate
+package check
 
 import (
 	"fmt"
@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // markerShaped matches a marker line without caring whether the walker
@@ -24,8 +25,8 @@ var markerShaped = regexp.MustCompile(
 // used to make docz skip the file and say nothing, so the file silently
 // stopped being maintained. Reading it and saying so is strictly better
 // than either refusing it or ignoring the difference.
-func checkMarkers(content []byte) []Finding {
-	var out []Finding
+func checkMarkers(content []byte) []finding.Finding {
+	var out []finding.Finding
 
 	open := make(map[string][]int)
 
@@ -33,9 +34,9 @@ func checkMarkers(content []byte) []Finding {
 
 	for _, m := range docparse.Markers(content) {
 		if !m.Canonical {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     CodeMarkerSpelling,
-				Severity: Warning,
+				Severity: finding.Warning,
 				Line:     m.Line,
 				Kind:     m.Kind,
 				Detail: fmt.Sprintf("marker is not in the canonical spelling; docz writes %s",
@@ -52,9 +53,9 @@ func checkMarkers(content []byte) []Finding {
 
 		lines := open[m.Kind]
 		if len(lines) == 0 {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "marker.stray-end",
-				Severity: Error,
+				Severity: finding.Error,
 				Line:     m.Line,
 				Kind:     m.Kind,
 				Detail:   fmt.Sprintf("end marker for %q has no start", m.Kind),
@@ -75,9 +76,9 @@ func checkMarkers(content []byte) []Finding {
 
 	for kind, lines := range open {
 		for _, line := range lines {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "marker.unclosed",
-				Severity: Error,
+				Severity: finding.Error,
 				Line:     line,
 				Kind:     kind,
 				Detail:   fmt.Sprintf("start marker for %q is never closed", kind),
@@ -116,7 +117,7 @@ func canonicalSpelling(m docparse.Marker) string {
 // right to read them as text — a document must be able to show what a marker
 // looks like — so this is a warning whose only job is to catch the other
 // reading, an author who fenced a region by accident.
-func checkMarkersInFences(content []byte) []Finding {
+func checkMarkersInFences(content []byte) []finding.Finding {
 	inFence := false
 
 	count, first := 0, 0
@@ -147,9 +148,9 @@ func checkMarkersInFences(content []byte) []Finding {
 			count)
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "marker.in-fence",
-		Severity: Warning,
+		Severity: finding.Warning,
 		Line:     first,
 		Detail:   detail,
 	}}

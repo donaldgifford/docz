@@ -14,8 +14,8 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/design"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 var update = flag.Bool("update", false, "regenerate the migrated fixtures and golden fact files")
@@ -775,7 +775,7 @@ func TestCorpusFindingsAreEarned(t *testing.T) {
 	}
 }
 
-func checkFinding(t *testing.T, doc []byte, parsed *design.Doc, f validate.Finding) {
+func checkFinding(t *testing.T, doc []byte, parsed *design.Doc, f finding.Finding) {
 	t.Helper()
 
 	switch f.Code {
@@ -805,7 +805,7 @@ func checkFinding(t *testing.T, doc []byte, parsed *design.Doc, f validate.Findi
 // checkStatusOpenQuestion re-derives the status rule: the status means the
 // thinking is over, and an unresolved question sits at the line the finding
 // names.
-func checkStatusOpenQuestion(t *testing.T, parsed *design.Doc, f validate.Finding) {
+func checkStatusOpenQuestion(t *testing.T, parsed *design.Doc, f finding.Finding) {
 	t.Helper()
 
 	status := strings.ToLower(string(parsed.Status))
@@ -831,7 +831,7 @@ func checkStatusOpenQuestion(t *testing.T, parsed *design.Doc, f validate.Findin
 // a resolved question the table has no row for, or a row the questions do not
 // ask. Either way the region has to be present, because a design with no table
 // is written correctly and must report nothing.
-func checkDecisionsMismatch(t *testing.T, doc []byte, parsed *design.Doc, f validate.Finding) {
+func checkDecisionsMismatch(t *testing.T, doc []byte, parsed *design.Doc, f finding.Finding) {
 	t.Helper()
 
 	if !hasRegion(doc, kindDecisions) {

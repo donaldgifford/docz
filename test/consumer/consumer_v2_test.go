@@ -18,10 +18,12 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/adr"
 	"github.com/donaldgifford/docz/v3/pkg/design"
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 	"github.com/donaldgifford/docz/v3/pkg/impl"
 	"github.com/donaldgifford/docz/v3/pkg/investigation"
 	"github.com/donaldgifford/docz/v3/pkg/rfc"
@@ -646,7 +648,7 @@ func TestExternalConsumerReadsOpenQuestions(t *testing.T) {
 // the schema comes from a skeleton's markers, so a repo that adds a section
 // to its own skeleton gets it required without docz shipping a new release.
 func TestExternalConsumerValidatesAgainstSkeletonSchema(t *testing.T) {
-	schema := validate.SchemaFromMarkers([]byte(rfcSkeleton))
+	schema := check.SchemaFromMarkers([]byte(rfcSkeleton))
 	if len(schema.Regions) != 8 {
 		t.Fatalf("len(schema.Regions) = %d, want 8", len(schema.Regions))
 	}
@@ -694,7 +696,7 @@ func TestExternalConsumerValidatesAgainstSkeletonSchema(t *testing.T) {
 		if f.Code == "" {
 			t.Errorf("finding with no code: %+v", f)
 		}
-		if f.Severity != validate.Error && f.Severity != validate.Warning {
+		if f.Severity != finding.Error && f.Severity != finding.Warning {
 			t.Errorf("finding %q has severity %v, want Error or Warning", f.Code, f.Severity)
 		}
 	}
@@ -706,7 +708,7 @@ func TestExternalConsumerValidatesAgainstSkeletonSchema(t *testing.T) {
 // regions were inferred.
 func TestExternalConsumerValidatesByInference(t *testing.T) {
 	findings := validate.Document([]byte(adrFixture), validate.Options{
-		Schema:   validate.SchemaFromMarkers([]byte(rfcSkeleton)),
+		Schema:   check.SchemaFromMarkers([]byte(rfcSkeleton)),
 		Headings: adr.Headings(),
 	})
 
@@ -831,7 +833,7 @@ func diffLines(before, after string) int {
 
 // codeSet collapses findings to the set of codes they carry, for an
 // assertion about what was and was not reported.
-func codeSet(findings []validate.Finding) map[string]int {
+func codeSet(findings []finding.Finding) map[string]int {
 	out := make(map[string]int, len(findings))
 	for _, f := range findings {
 		out[f.Code]++
@@ -842,7 +844,7 @@ func codeSet(findings []validate.Finding) map[string]int {
 
 // hasFinding reports whether findings holds one with this code about this
 // kind.
-func hasFinding(findings []validate.Finding, code, kind string) bool {
+func hasFinding(findings []finding.Finding, code, kind string) bool {
 	for _, f := range findings {
 		if f.Code == code && f.Kind == kind {
 			return true

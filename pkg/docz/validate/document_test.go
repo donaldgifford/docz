@@ -9,8 +9,10 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // optionsFor builds the Options a caller assembles for a built-in type: the
@@ -30,7 +32,7 @@ func optionsFor(t *testing.T, name, filename string) validate.Options {
 	}
 
 	return validate.Options{
-		Schema:      validate.SchemaFromMarkers(skeleton),
+		Schema:      check.SchemaFromMarkers(skeleton),
 		Type:        config.DefaultConfig().Types[name],
 		Filename:    filename,
 		Headings:    kinds.SpecFromTemplate([]byte(marked)),
@@ -187,7 +189,7 @@ func TestDocument_OverTheCorpus(t *testing.T) {
 			for _, f := range got {
 				codes[f.Code]++
 
-				if f.Severity == validate.Error {
+				if f.Severity == finding.Error {
 					t.Errorf("%s reports an error: %s", filepath.Base(paths[0]), f)
 				}
 			}

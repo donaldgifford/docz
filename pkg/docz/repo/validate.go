@@ -13,11 +13,13 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this tier emits itself. Every other finding in a report comes
@@ -115,7 +117,7 @@ type DocFindings struct {
 	// this tier's own appended after. A consumer that wants them strictly by
 	// line sorts them, because two tiers cannot merge-sort without agreeing
 	// on a tie-break neither of them owns.
-	Findings []validate.Finding `json:"findings,omitempty"`
+	Findings []finding.Finding `json:"findings,omitempty"`
 }
 
 // IndexDrift reports a type whose README index table is not what a fresh
@@ -239,7 +241,7 @@ type DocumentReport struct {
 	// Findings are the generic tier's and this tier's, as in DocFindings.
 	// The per-type tier is the caller's to compose over Content, as with
 	// Validate.
-	Findings []validate.Finding
+	Findings []finding.Finding
 }
 
 // ValidateDocument validates one document without reading any other.
@@ -382,7 +384,7 @@ type validateRun struct {
 // every document names the same missing skeleton should pay for one lookup,
 // not one per document.
 type cachedSchema struct {
-	schema validate.Schema
+	schema check.Schema
 	err    error
 }
 
@@ -414,7 +416,7 @@ type typeContext struct {
 	// third resolution tier of DESIGN-0015 §3, for a custom type that has
 	// not scaffolded a schema file. Derived once here so schemaFor's fallback
 	// costs nothing per document.
-	fromTemplate validate.Schema
+	fromTemplate check.Schema
 }
 
 // typeContext resolves one type's template and everything derived from it.
@@ -438,7 +440,7 @@ func (v *validateRun) typeContext(typeName string) *typeContext {
 
 	tc.tmplPath = v.templatePath(tc)
 	tc.spec = tc.inferenceSpec()
-	tc.fromTemplate = validate.SchemaFromMarkers([]byte(tc.tmpl))
+	tc.fromTemplate = check.SchemaFromMarkers([]byte(tc.tmpl))
 
 	return tc
 }
@@ -492,9 +494,9 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 	entry := DocFindings{Type: tc.name, Path: tc.tmplPath}
 
 	if tc.tmplErr != nil {
-		entry.Findings = []validate.Finding{{
+		entry.Findings = []finding.Finding{{
 			Code:     CodeTemplateUnresolved,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   tc.tmplErr.Error(),
 		}}
 
@@ -511,9 +513,9 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 
 	rendered, filename, err := tc.render()
 	if err != nil {
-		entry.Findings = append(entry.Findings, validate.Finding{
+		entry.Findings = append(entry.Findings, finding.Finding{
 			Code:     CodeTemplateRender,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   err.Error(),
 		})
 
@@ -595,7 +597,7 @@ func (v *validateRun) checkDoc(tc *typeContext, dir string, doc *document.DocEnt
 // It says nothing at all when the repo has turned the ToC off, because then
 // `docz update` will not fill the pair and "run docz update" would be advice
 // that does not work.
-func (v *validateRun) tocDrift(content []byte, reported []validate.Finding) []validate.Finding {
+func (v *validateRun) tocDrift(content []byte, reported []finding.Finding) []finding.Finding {
 	if !v.repo.Cfg.TOC.Enabled {
 		return nil
 	}
@@ -613,9 +615,9 @@ func (v *validateRun) tocDrift(content []byte, reported []validate.Finding) []va
 		return nil
 	}
 
-	return []validate.Finding{{
+	return []finding.Finding{{
 		Code:     CodeToCStale,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     tocStartLine(content),
 		Kind:     docparse.TocKind,
 		Detail:   "table of contents is out of date; run docz update to regenerate it",
@@ -715,7 +717,7 @@ func indexDrifted(readme string, outcome *index.UpdateOutcome) (bool, error) {
 // type, and caching it under the bare name would hand it to a different type
 // that happened to name it, making the answer depend on which type was
 // validated first.
-func (v *validateRun) schemaFor(name string, tc *typeContext) (validate.Schema, error) {
+func (v *validateRun) schemaFor(name string, tc *typeContext) (check.Schema, error) {
 	hit, ok := v.schemas[name]
 	if !ok {
 		hit = v.resolveByName(name)
@@ -738,7 +740,7 @@ func (v *validateRun) schemaFor(name string, tc *typeContext) (validate.Schema, 
 		return tc.fromTemplate, nil
 	}
 
-	return validate.Schema{}, hit.err
+	return check.Schema{}, hit.err
 }
 
 // genericSchema is the embedded default skeleton, cached under a key no
@@ -747,7 +749,7 @@ func (v *validateRun) schemaFor(name string, tc *typeContext) (validate.Schema, 
 // Embedded rather than resolved by name: a repository's own
 // templates/schema/default.md is a skeleton for documents that name it, not
 // a replacement for the generic template's contract.
-func (v *validateRun) genericSchema() (validate.Schema, error) {
+func (v *validateRun) genericSchema() (check.Schema, error) {
 	const key = " generic"
 
 	hit, ok := v.schemas[key]
@@ -755,7 +757,7 @@ func (v *validateRun) genericSchema() (validate.Schema, error) {
 		skeleton, err := doctemplate.EmbeddedSchema(doctemplate.DefaultTemplateName)
 		hit = cachedSchema{err: err}
 		if err == nil {
-			hit.schema = validate.SchemaFromMarkers(skeleton)
+			hit.schema = check.SchemaFromMarkers(skeleton)
 		}
 
 		v.schemas[key] = hit
@@ -772,16 +774,16 @@ func (v *validateRun) resolveByName(name string) cachedSchema {
 		return cachedSchema{err: err}
 	}
 
-	return cachedSchema{schema: validate.SchemaFromMarkers(skeleton)}
+	return cachedSchema{schema: check.SchemaFromMarkers(skeleton)}
 }
 
 // schemaUnresolvedFinding is the finding for a schema name that resolves
 // nowhere. Line 1 puts it on the frontmatter block the name came from, where
 // the other frontmatter findings point.
-func schemaUnresolvedFinding(name string, err error) validate.Finding {
-	return validate.Finding{
+func schemaUnresolvedFinding(name string, err error) finding.Finding {
+	return finding.Finding{
 		Code:     CodeSchemaUnresolved,
-		Severity: validate.Error,
+		Severity: finding.Error,
 		Line:     1,
 		Detail:   fmt.Sprintf("schema %q resolves to no skeleton: %v", name, err),
 	}
@@ -895,9 +897,9 @@ func tally(report *ValidateReport) {
 		for i := range group {
 			for _, f := range group[i].Findings {
 				switch f.Severity {
-				case validate.Error:
+				case finding.Error:
 					report.Errors++
-				case validate.Warning:
+				case finding.Warning:
 					report.Warnings++
 				}
 			}

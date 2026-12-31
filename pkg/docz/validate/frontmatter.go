@@ -12,11 +12,18 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // codeIDPrefix is the one code covering every way an id can be wrong in its
 // prefix half: absent, unparseable, or not the type's. They are one fix for
 // an author, so they are one code.
+// frontmatterLine is where a frontmatter finding points. Naming the line
+// the block opens on rather than the key's own line is deliberate: the
+// parsed value has no line, and pointing at the block is honest about that
+// while still taking a reader to the right place.
+const frontmatterLine = 1
+
 const codeIDPrefix = "frontmatter.id-prefix"
 
 var (
@@ -32,17 +39,17 @@ var (
 // A document with no frontmatter gets one finding and no others from this
 // group: every later check would report the same absence again, and a list
 // of six findings that are all one problem is worse than one.
-func checkFrontmatter(content []byte, opts *Options) []Finding {
+func checkFrontmatter(content []byte, opts *Options) []finding.Finding {
 	fm, err := document.ParseFrontmatter(content)
 	if err != nil {
-		severity := Error
+		severity := finding.Error
 
 		detail := err.Error()
 		if errors.Is(err, docfile.ErrNoFrontmatter) {
 			detail = "document has no YAML frontmatter block"
 		}
 
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "frontmatter.missing",
 			Severity: severity,
 			Line:     1,
@@ -66,11 +73,11 @@ func checkFrontmatter(content []byte, opts *Options) []Finding {
 // checkID reports an id whose prefix or number does not match the type's
 // configuration. Both are errors: the id is how every other tool in the
 // fleet addresses the document, and `docz status set` resolves by it.
-func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
+func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding {
 	if fm.ID == "" {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     codeIDPrefix,
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     frontmatterLine,
 			Detail:   "document has no id",
 		}}
@@ -78,22 +85,22 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
 
 	m := idPattern.FindStringSubmatch(fm.ID)
 	if m == nil {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     codeIDPrefix,
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     frontmatterLine,
 			Detail:   fmt.Sprintf("id %q is not a prefix and a number", fm.ID),
 		}}
 	}
 
-	var out []Finding
+	var out []finding.Finding
 
 	// Folded, because the prefix is a display choice: a repo that configures
 	// "rfc" and writes "RFC-0001" has not made a mistake.
 	if typ.IDPrefix != "" && !strings.EqualFold(m[1], typ.IDPrefix) {
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     codeIDPrefix,
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("id prefix is %q, but this type uses %q",
 				m[1], typ.IDPrefix),
@@ -101,9 +108,9 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
 	}
 
 	if typ.IDWidth > 0 && len(m[2]) != typ.IDWidth {
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     "frontmatter.id-number",
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("id number %q is %d digits, but this type uses %d",
 				m[2], len(m[2]), typ.IDWidth),
@@ -118,15 +125,15 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
 // An empty status list means the type has not said what its statuses are,
 // so nothing can be wrong. Comparison is folded, since a status is prose
 // the author types.
-func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
+func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding {
 	if len(typ.Statuses) == 0 {
 		return nil
 	}
 
 	if fm.Status == "" {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "frontmatter.status",
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("document has no status; this type allows %s",
 				strings.Join(typ.Statuses, ", ")),
@@ -139,9 +146,9 @@ func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
 		}
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "frontmatter.status",
-		Severity: Error,
+		Severity: finding.Error,
 		Line:     frontmatterLine,
 		Detail: fmt.Sprintf("status %q is not one of %s",
 			fm.Status, strings.Join(typ.Statuses, ", ")),
@@ -151,20 +158,20 @@ func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []Finding {
 // checkCreated reports a created date that is absent or not ISO. A warning:
 // the date is metadata a reader uses to order documents, and getting it
 // wrong costs nothing that cannot be fixed later.
-func checkCreated(fm *document.Frontmatter) []Finding {
+func checkCreated(fm *document.Frontmatter) []finding.Finding {
 	if fm.Created == "" {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "frontmatter.created",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Line:     frontmatterLine,
 			Detail:   "document has no created date",
 		}}
 	}
 
 	if _, err := time.Parse(time.DateOnly, strings.Trim(fm.Created, `"'`)); err != nil {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "frontmatter.created",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Line:     frontmatterLine,
 			Detail:   fmt.Sprintf("created date %q is not YYYY-MM-DD", fm.Created),
 		}}
@@ -175,11 +182,11 @@ func checkCreated(fm *document.Frontmatter) []Finding {
 
 // checkTitle reports an empty title, or one still holding the template's
 // placeholder.
-func checkTitle(fm *document.Frontmatter) []Finding {
+func checkTitle(fm *document.Frontmatter) []finding.Finding {
 	if strings.TrimSpace(fm.Title) == "" {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "frontmatter.title",
-			Severity: Warning,
+			Severity: finding.Warning,
 			Line:     frontmatterLine,
 			Detail:   "document has no title",
 		}}
@@ -195,14 +202,14 @@ func checkTitle(fm *document.Frontmatter) []Finding {
 // This is Document's schema.* finding. The sibling schema.unresolved
 // belongs to the tier that resolves names to files, since Document only
 // ever sees a Schema that has already been resolved.
-func checkSchemaName(fm *document.Frontmatter) []Finding {
+func checkSchemaName(fm *document.Frontmatter) []finding.Finding {
 	if fm.Schema == "" || schemaNamePattern.MatchString(fm.Schema) {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "schema.name",
-		Severity: Error,
+		Severity: finding.Error,
 		Line:     frontmatterLine,
 		Detail: fmt.Sprintf("schema name %q is not lower-case letters, digits, hyphens, and underscores",
 			fm.Schema),
@@ -216,13 +223,13 @@ func checkSchemaName(fm *document.Frontmatter) []Finding {
 // README index links by filename and `docz status set` resolves by id, so a
 // document where they differ is reachable two ways that do not lead to the
 // same place.
-func checkFilename(fm *document.Frontmatter, path string) []Finding {
+func checkFilename(fm *document.Frontmatter, path string) []finding.Finding {
 	name := filepath.Base(path)
 
 	if !document.IsDoczFile(name) {
-		return []Finding{{
+		return []finding.Finding{{
 			Code:     "file.name",
-			Severity: Error,
+			Severity: finding.Error,
 			Detail: fmt.Sprintf("filename %q is not a docz filename (0001-some-slug.md)",
 				name),
 		}}
@@ -245,9 +252,9 @@ func checkFilename(fm *document.Frontmatter, path string) []Finding {
 		return nil
 	}
 
-	return []Finding{{
+	return []finding.Finding{{
 		Code:     "file.name",
-		Severity: Error,
+		Severity: finding.Error,
 		Detail: fmt.Sprintf("filename says document %d but the id says %d",
 			fromName, fromID),
 	}}

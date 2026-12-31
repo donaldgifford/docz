@@ -4,7 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // marked wraps a body in a kind's markers, heading first.
@@ -27,7 +28,7 @@ func TestRunbookKinds(t *testing.T) {
 		name     string
 		body     string
 		wantCode string // "" means no finding at all
-		wantSev  validate.Severity
+		wantSev  finding.Severity
 	}{
 		// last-verified.
 		{
@@ -45,13 +46,13 @@ func TestRunbookKinds(t *testing.T) {
 			body: marked("last-verified", lastVerified,
 				"| Date | PR | Commit |\n| ---- | -- | ------ |\n| a | b | c |"),
 			wantCode: "content.table-columns",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name:     "last-verified: prose where the table belongs",
 			body:     marked("last-verified", lastVerified, "Ran it last week."),
 			wantCode: "content.no-table",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 
 		// escalation.
@@ -65,7 +66,7 @@ func TestRunbookKinds(t *testing.T) {
 			body: marked("escalation", "## Escalation",
 				"| Who | When |\n| --- | ---- |\n| a | b |"),
 			wantCode: "content.table-columns",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 
 		// The list kinds.
@@ -77,19 +78,19 @@ func TestRunbookKinds(t *testing.T) {
 			name:     "when: prose where the bullets belong",
 			body:     marked("when", "## When to Use", "Whenever something breaks."),
 			wantCode: "content.not-bullets",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name:     "prerequisites: prose where the bullets belong",
 			body:     marked("prerequisites", "## Prerequisites", "You need access."),
 			wantCode: "content.not-bullets",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 		{
 			name:     "verification: prose where the bullets belong",
 			body:     marked("verification", "#### Verification", "It works."),
 			wantCode: "content.not-bullets",
-			wantSev:  validate.Warning,
+			wantSev:  finding.Warning,
 		},
 
 		// The kinds with no content rule.
@@ -115,7 +116,7 @@ func TestRunbookKinds(t *testing.T) {
 			name:     "steps: a bullet list",
 			body:     steps("- one\n- two"),
 			wantCode: "steps.not-ordered",
-			wantSev:  validate.Error,
+			wantSev:  finding.Error,
 		},
 		{
 			name: "steps: bullets beside numbered steps are notes",
@@ -145,7 +146,7 @@ func TestRunbookKinds(t *testing.T) {
 				return
 			}
 
-			i := slices.IndexFunc(got, func(f validate.Finding) bool { return f.Code == tt.wantCode })
+			i := slices.IndexFunc(got, func(f finding.Finding) bool { return f.Code == tt.wantCode })
 			if i < 0 {
 				t.Fatalf("no %s finding in %v", tt.wantCode, got)
 			}
@@ -184,7 +185,7 @@ func TestRunbookKinds_StepsAreSingletonPerParent(t *testing.T) {
 	}
 }
 
-func codesOf(findings []validate.Finding) []string {
+func codesOf(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)

@@ -7,8 +7,8 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this package reports (DESIGN-0014 §2.9). Constants because a
@@ -59,16 +59,16 @@ const (
 // A document Parse rejects yields exactly one finding. Every check below reads
 // a parsed Doc, so reporting more would mean guessing at a document the parser
 // could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Detail:   strings.TrimPrefix(err.Error(), "design: "),
 		}}
 	}
@@ -102,15 +102,15 @@ func Validate(doc []byte) []validate.Finding {
 // Only when the region is present. An absent one is the generic tier's
 // region.missing, and saying the same thing twice in two vocabularies teaches
 // a reader to skim both.
-func emptyGoals(doc []byte, regions []docparse.Region, parsed *Doc) []validate.Finding {
+func emptyGoals(doc []byte, regions []docparse.Region, parsed *Doc) []finding.Finding {
 	r, ok := regionOf(regions, kindGoals)
 	if !ok || len(parsed.Goals) > 0 {
 		return nil
 	}
 
-	return []validate.Finding{{
+	return []finding.Finding{{
 		Code:     CodeGoalsEmpty,
-		Severity: validate.Warning,
+		Severity: finding.Warning,
 		Line:     headingLine(doc, r),
 		Kind:     kindGoals,
 		Detail:   "the goals section has no goals in it",
@@ -127,21 +127,21 @@ func emptyGoals(doc []byte, regions []docparse.Region, parsed *Doc) []validate.F
 // One finding per question rather than one for the document. A reader fixing
 // this has to go to each question, and a single finding at the status line
 // would name none of them.
-func unresolvedPastApproval(parsed *Doc) []validate.Finding {
+func unresolvedPastApproval(parsed *Doc) []finding.Finding {
 	if !settled(parsed.Status) {
 		return nil
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for _, q := range parsed.OpenQuestions {
 		if q.Resolved != nil {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     q.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf("open question %d is unresolved but the status is %q",
@@ -179,7 +179,7 @@ func settled(status config.Status) bool {
 // that is out of date. A row whose number column is absent or not a number
 // comes back as 0, which no question can be, so such a row is reported as
 // matching nothing rather than quietly attached to the first question.
-func decisionMismatches(regions []docparse.Region, parsed *Doc) []validate.Finding {
+func decisionMismatches(regions []docparse.Region, parsed *Doc) []finding.Finding {
 	if _, ok := regionOf(regions, kindDecisions); !ok {
 		return nil
 	}
@@ -197,7 +197,7 @@ func decisionMismatches(regions []docparse.Region, parsed *Doc) []validate.Findi
 		asked[q.Number] = true
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	// A question that is still open is not expected in the table yet, so only
 	// the resolved ones are checked this way.
@@ -206,9 +206,9 @@ func decisionMismatches(regions []docparse.Region, parsed *Doc) []validate.Findi
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeDecisionsMismatch,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     q.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -221,9 +221,9 @@ func decisionMismatches(regions []docparse.Region, parsed *Doc) []validate.Findi
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeDecisionsMismatch,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     d.Line,
 			Kind:     kindDecisions,
 			Detail:   unmatchedRow(d.Number),

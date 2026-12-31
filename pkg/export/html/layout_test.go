@@ -32,7 +32,7 @@ var placedByParent = map[string]bool{
 func catalogueKinds(t *testing.T) []string {
 	t.Helper()
 
-	dir := filepath.Join("..", "..", "doczcore", "validate")
+	dir := filepath.Join("..", "..", "doczcore", "check")
 
 	src, err := os.ReadFile(filepath.Join(dir, "kindrule.go"))
 	if err != nil {

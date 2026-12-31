@@ -1,4 +1,4 @@
-package validate_test
+package check_test
 
 import (
 	"fmt"
@@ -8,7 +8,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 )
 
 // TestSchemaFromMarkers_DerivesTheSameSchemaAsItsTemplate is why the schema
@@ -41,8 +41,8 @@ func TestSchemaFromMarkers_DerivesTheSameSchemaAsItsTemplate(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			fromTemplate := formatSchema(validate.SchemaFromMarkers([]byte(body)))
-			fromSkeleton := formatSchema(validate.SchemaFromMarkers(skeleton))
+			fromTemplate := formatSchema(check.SchemaFromMarkers([]byte(body)))
+			fromSkeleton := formatSchema(check.SchemaFromMarkers(skeleton))
 
 			if fromTemplate != fromSkeleton {
 				t.Errorf("the %s template and its schema disagree\n--- template ---\n%s\n--- schema ---\n%s",
@@ -52,7 +52,7 @@ func TestSchemaFromMarkers_DerivesTheSameSchemaAsItsTemplate(t *testing.T) {
 	}
 }
 
-func formatSchema(s validate.Schema) string {
+func formatSchema(s check.Schema) string {
 	lines := make([]string, 0, len(s.Regions))
 	for _, r := range s.Regions {
 		lines = append(lines, fmt.Sprintf("%s under %q", r.Kind, r.Parent))
@@ -130,7 +130,7 @@ func TestSchemaFromMarkers_BakedInSkeletons(t *testing.T) {
 
 			sort.Strings(tt.want)
 
-			if got := formatSchema(validate.SchemaFromMarkers(skeleton)); got !=
+			if got := formatSchema(check.SchemaFromMarkers(skeleton)); got !=
 				strings.Join(tt.want, "\n") {
 				t.Errorf("schema/%s.md\n--- got ---\n%s\n--- want ---\n%s",
 					tt.name, got, strings.Join(tt.want, "\n"))
@@ -151,7 +151,7 @@ func TestSchemaFromMarkers_GenericSkeleton(t *testing.T) {
 	}
 
 	want := "references under \"\"\ntoc under \"\""
-	if got := formatSchema(validate.SchemaFromMarkers(skeleton)); got != want {
+	if got := formatSchema(check.SchemaFromMarkers(skeleton)); got != want {
 		t.Errorf("schema/default.md = %q, want %q", got, want)
 	}
 }
@@ -162,10 +162,10 @@ func TestSchemaFromMarkers_GenericSkeleton(t *testing.T) {
 func TestSchemaFromMarkers_OrderIndependent(t *testing.T) {
 	t.Parallel()
 
-	first := validate.SchemaFromMarkers([]byte(
+	first := check.SchemaFromMarkers([]byte(
 		"<!--docz:summary:start-->\n<!--docz:summary:end-->\n" +
 			"<!--docz:references:start-->\n<!--docz:references:end-->\n"))
-	second := validate.SchemaFromMarkers([]byte(
+	second := check.SchemaFromMarkers([]byte(
 		"<!--docz:references:start-->\n<!--docz:references:end-->\n" +
 			"<!--docz:summary:start-->\n<!--docz:summary:end-->\n"))
 
@@ -183,7 +183,7 @@ func TestDocument_EmptySchemaIsWellFormednessOnly(t *testing.T) {
 	doc := []byte("---\nid: RFC-0001\ntitle: T\nstatus: Draft\ncreated: 2026-09-20\n---\n\n" +
 		"# T\n\n<!--docz:summary:start-->\n## Summary\n\ntext\n")
 
-	got := validate.Document(doc, validate.Options{})
+	got := check.Document(doc, check.Options{})
 
 	codes := make([]string, 0, len(got))
 	for _, f := range got {

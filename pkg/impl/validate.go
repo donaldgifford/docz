@@ -7,8 +7,8 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // The codes this package reports (DESIGN-0015 §4). Constants because a
@@ -56,19 +56,19 @@ const statusCompleted = "completed"
 // A document Parse rejects yields exactly one finding. Every check below
 // reads a parsed Doc, so reporting more would mean guessing at a document the
 // parser could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {
-		return []validate.Finding{parseFinding(err)}
+		return []finding.Finding{parseFinding(err)}
 	}
 
 	lines := strings.Split(strings.TrimSuffix(string(doc), "\n"), "\n")
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	out = append(out, unreadablePhases(doc, &parsed)...)
 
@@ -89,21 +89,21 @@ func Validate(doc []byte) []validate.Finding {
 // either the status or the question is wrong. A question answered somewhere
 // else in the document is still open here, because the resolution blockquote
 // is the only place a consumer reads the answer from.
-func openQuestionsPastCompleted(parsed *Doc) []validate.Finding {
+func openQuestionsPastCompleted(parsed *Doc) []finding.Finding {
 	if !strings.EqualFold(strings.TrimSpace(string(parsed.Status)), statusCompleted) {
 		return nil
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for _, question := range parsed.OpenQuestions {
 		if question.Resolved != nil {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -117,7 +117,7 @@ func openQuestionsPastCompleted(parsed *Doc) []validate.Finding {
 
 // parseFinding turns a Parse error into the one finding a rejected document
 // gets.
-func parseFinding(err error) validate.Finding {
+func parseFinding(err error) finding.Finding {
 	var dup *DuplicatePhaseError
 	if errors.As(err, &dup) {
 		line := 0
@@ -127,9 +127,9 @@ func parseFinding(err error) validate.Finding {
 			line = dup.Lines[1]
 		}
 
-		return validate.Finding{
+		return finding.Finding{
 			Code:     CodeDuplicateToken,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     line,
 			Kind:     kindPhase,
 			Detail: fmt.Sprintf("phase token %q is claimed twice, so its task IDs are ambiguous",
@@ -137,9 +137,9 @@ func parseFinding(err error) validate.Finding {
 		}
 	}
 
-	return validate.Finding{
+	return finding.Finding{
 		Code:     CodeParse,
-		Severity: validate.Error,
+		Severity: finding.Error,
 		Detail:   strings.TrimPrefix(err.Error(), "impl: "),
 	}
 }
@@ -151,10 +151,10 @@ func parseFinding(err error) validate.Finding {
 // regions the document has and the phases Parse returned. Resolving the
 // regions a second time is the same call Parse makes, so the two agree about
 // what a phase region is.
-func unreadablePhases(doc []byte, parsed *Doc) []validate.Finding {
+func unreadablePhases(doc []byte, parsed *Doc) []finding.Finding {
 	regions, _ := kinds.ResolveRegions(doc, headings)
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for i := range regions {
 		r := regions[i]
@@ -166,9 +166,9 @@ func unreadablePhases(doc []byte, parsed *Doc) []validate.Finding {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeNoHeading,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     r.Start,
 			Kind:     kindPhase,
 			Detail: "phase region has no heading matching " +
@@ -199,17 +199,17 @@ func becameAPhase(doc []byte, r docparse.Region, parsed *Doc) bool {
 }
 
 // phaseFindings reports the rules that read one parsed phase.
-func phaseFindings(phase *Phase, lines []string) []validate.Finding {
-	var out []validate.Finding
+func phaseFindings(phase *Phase, lines []string) []finding.Finding {
+	var out []finding.Finding
 
 	if phase.Title == "" {
 		// A warning, not an error: the template's own placeholder is a
 		// comment, so a freshly created document has three of these and is
 		// not broken. It is still worth saying, because a phase with no title
 		// reads as "Phase 2" in every list a consumer renders.
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeNoTitle,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     phase.Line,
 			Kind:     kindPhase,
 			Detail:   fmt.Sprintf("phase %s has no title", phase.Token),
@@ -220,9 +220,9 @@ func phaseFindings(phase *Phase, lines []string) []validate.Finding {
 		// An error: a phase is its tasks. One with none gives a consumer
 		// nothing to count and a tool running the plan nothing to do, and the
 		// template's own phases each ship with one (INV-0042).
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeNoTasks,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     phase.Line,
 			Kind:     kindPhase,
 			Detail:   fmt.Sprintf("phase %s has no tasks", phase.Token),
@@ -237,13 +237,13 @@ func phaseFindings(phase *Phase, lines []string) []validate.Finding {
 }
 
 // taskFindings reports the rules that read one task.
-func taskFindings(task *Task, lines []string) []validate.Finding {
-	var out []validate.Finding
+func taskFindings(task *Task, lines []string) []finding.Finding {
+	var out []finding.Finding
 
 	if task.Text == "" {
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeTaskEmpty,
-			Severity: validate.Error,
+			Severity: finding.Error,
 			Line:     task.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task %s has no text", task.ID),
@@ -253,9 +253,9 @@ func taskFindings(task *Task, lines []string) []validate.Finding {
 	// A verify line naming no command is worse than none: it reads as covered
 	// while leaving nobody able to run it.
 	if task.Verify == "" && hasVerifyLine(task, lines) {
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeVerifyNoCommand,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     task.Line,
 			Kind:     kindTasks,
 			Detail: fmt.Sprintf("task %s has a verify line with no command in backticks",
@@ -266,9 +266,9 @@ func taskFindings(task *Task, lines []string) []validate.Finding {
 	if task.Skipped != nil && task.Skipped.Note == "" {
 		// Skipping work is a decision, and a decision with no reason cannot be
 		// reviewed later. This is the one place the package asks for prose.
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeSkippedNoNote,
-			Severity: validate.Warning,
+			Severity: finding.Warning,
 			Line:     task.Skipped.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task %s is skipped with no reason given", task.ID),

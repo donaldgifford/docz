@@ -1,4 +1,4 @@
-package validate
+package check
 
 import (
 	"fmt"
@@ -8,13 +8,14 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // checkRegions reports the region-level findings: a kind the schema
 // requires and the document does not have, a second region of a singleton
 // kind under one parent, and a region at the wrong depth.
-func checkRegions(regions []docparse.Region, schema Schema) []Finding {
+func checkRegions(regions []docparse.Region, schema Schema) []finding.Finding {
 	present := make(map[SchemaRegion][]docparse.Region, len(regions))
 
 	for i, r := range regions {
@@ -36,8 +37,8 @@ func checkRegions(regions []docparse.Region, schema Schema) []Finding {
 // region.missing as well would give one absence two findings at two
 // severities, and the specific one is the one that tells an author which
 // command fixes it.
-func checkMissing(present map[SchemaRegion][]docparse.Region, schema Schema) []Finding {
-	var out []Finding
+func checkMissing(present map[SchemaRegion][]docparse.Region, schema Schema) []finding.Finding {
+	var out []finding.Finding
 
 	for _, want := range schema.Regions {
 		if len(present[want]) > 0 {
@@ -48,9 +49,9 @@ func checkMissing(present map[SchemaRegion][]docparse.Region, schema Schema) []F
 			continue
 		}
 
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     "region.missing",
-			Severity: Error,
+			Severity: finding.Error,
 			Kind:     want.Kind,
 			Detail:   missingDetail(want),
 		})
@@ -79,7 +80,7 @@ func missingDetail(want SchemaRegion) string {
 //
 // The finding points at the duplicate rather than the original, since the
 // original is the one the readers will use.
-func checkSingletons(regions []docparse.Region) []Finding {
+func checkSingletons(regions []docparse.Region) []finding.Finding {
 	type scope struct {
 		kind        string
 		parentStart int
@@ -87,7 +88,7 @@ func checkSingletons(regions []docparse.Region) []Finding {
 
 	seen := make(map[scope]int, len(regions))
 
-	var out []Finding
+	var out []finding.Finding
 
 	for i, r := range regions {
 		if !catalogue[r.Kind].Singleton {
@@ -103,9 +104,9 @@ func checkSingletons(regions []docparse.Region) []Finding {
 			continue
 		}
 
-		out = append(out, Finding{
+		out = append(out, finding.Finding{
 			Code:     "region.duplicate-singleton",
-			Severity: Error,
+			Severity: finding.Error,
 			Line:     r.Start,
 			Kind:     r.Kind,
 			Detail: fmt.Sprintf("a document holds one %q region%s; the first is at line %d",
@@ -113,7 +114,7 @@ func checkSingletons(regions []docparse.Region) []Finding {
 		})
 	}
 
-	sortFindings(out)
+	finding.Sort(out)
 
 	return out
 }
@@ -147,13 +148,13 @@ func parentStart(regions []docparse.Region, i int) int {
 // A kind may belong under more than one parent — a runbook's steps sit in a
 // procedure and in a scenario — so a region is in the right place when the
 // schema lists its kind under the parent it was found in.
-func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []Finding {
+func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []finding.Finding {
 	wantParents := make(map[string][]string, len(schema.Regions))
 	for _, want := range schema.Regions {
 		wantParents[want.Kind] = append(wantParents[want.Kind], want.Parent)
 	}
 
-	var out []Finding
+	var out []finding.Finding
 
 	for entry, found := range present {
 		wants, known := wantParents[entry.Kind]
@@ -162,9 +163,9 @@ func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []F
 		}
 
 		for _, r := range found {
-			out = append(out, Finding{
+			out = append(out, finding.Finding{
 				Code:     "region.wrong-parent",
-				Severity: Error,
+				Severity: finding.Error,
 				Line:     r.Start,
 				Kind:     entry.Kind,
 				Detail: fmt.Sprintf("%q belongs%s, but this one is%s",
@@ -173,7 +174,7 @@ func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []F
 		}
 	}
 
-	sortFindings(out)
+	finding.Sort(out)
 
 	return out
 }
@@ -207,8 +208,8 @@ func inside(parent string) string {
 // An unclosed region is skipped. Its span is whatever the walker could
 // salvage, so any content finding over it would be about text the author
 // did not put there; the marker.unclosed error already says what to fix.
-func checkContent(content []byte, regions []docparse.Region) []Finding {
-	var out []Finding
+func checkContent(content []byte, regions []docparse.Region) []finding.Finding {
+	var out []finding.Finding
 
 	for _, r := range regions {
 		rule, known := catalogue[r.Kind]
@@ -234,7 +235,7 @@ func checkContent(content []byte, regions []docparse.Region) []Finding {
 // not, the heading that was looked for. That second half is the useful one:
 // "docz looked for a level-2 heading called Scope" is a fix an author can
 // act on, where "a region is missing" is not.
-func inferredFinding(regions []docparse.Region, schema Schema, spec kinds.HeadingSpec) Finding {
+func inferredFinding(regions []docparse.Region, schema Schema, spec kinds.HeadingSpec) finding.Finding {
 	found := make(map[string]bool, len(regions))
 
 	names := make([]string, 0, len(regions))
@@ -272,7 +273,7 @@ func inferredFinding(regions []docparse.Region, schema Schema, spec kinds.Headin
 		detail += "; not found, looked for " + strings.Join(looked, ", ")
 	}
 
-	return Finding{Code: CodeRegionInferred, Severity: Warning, Detail: detail}
+	return finding.Finding{Code: CodeRegionInferred, Severity: finding.Warning, Detail: detail}
 }
 
 // headingFor describes the heading a spec rule looks for, so a finding can

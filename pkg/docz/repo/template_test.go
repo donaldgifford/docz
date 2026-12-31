@@ -11,8 +11,10 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // templateTestCustomType is a type with nothing embedded for it, which is what
@@ -327,13 +329,13 @@ func templateTestAssertPairValidates(t *testing.T, r *repo.Repo, tmpl, skeleton 
 	}
 
 	findings := validate.Document([]byte(body), validate.Options{
-		Schema:      validate.SchemaFromMarkers(skeleton),
+		Schema:      check.SchemaFromMarkers(skeleton),
 		Type:        typ,
 		MinHeadings: r.Cfg.TOC.MinHeadings,
 	})
 
 	for i := range findings {
-		if findings[i].Severity == validate.Error {
+		if findings[i].Severity == finding.Error {
 			t.Errorf("scaffolded pair produces an error finding: %s", findings[i])
 		}
 	}

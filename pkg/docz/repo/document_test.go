@@ -8,8 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // documentUnmarked is a design document with real sections and no markers,
@@ -98,8 +99,8 @@ func TestValidateDocument(t *testing.T) {
 			}
 		}
 
-		if !documentHasCode(got.Findings, validate.CodeRegionInferred) {
-			t.Errorf("ValidateDocument().Findings = %v, want %s", got.Findings, validate.CodeRegionInferred)
+		if !documentHasCode(got.Findings, check.CodeRegionInferred) {
+			t.Errorf("ValidateDocument().Findings = %v, want %s", got.Findings, check.CodeRegionInferred)
 		}
 	})
 
@@ -256,7 +257,7 @@ func TestInsertRegionsIn(t *testing.T) {
 	}
 }
 
-func documentHasCode(findings []validate.Finding, code string) bool {
+func documentHasCode(findings []finding.Finding, code string) bool {
 	for _, f := range findings {
 		if f.Code == code {
 			return true
