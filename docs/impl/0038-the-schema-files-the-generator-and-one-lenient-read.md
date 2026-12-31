@@ -419,9 +419,18 @@ says.
   and `decisions` need not read. `field.unread` is reported only where
   no type rule already says the label is missing, which leaves an
   investigation's conclusion at an unfinished status.
-- [ ] Run the new unread rules over this repository and the parity
+- [x] Run the new unread rules over this repository and the parity
   fixtures and record the counts in this document before deciding any
-  severity.
+  severity. Counted 2026-12-31 with the build of this branch.
+  `checklist.unread`, `ordered.unread`, and `field.unread` are each
+  reported 0 times over this repository's 124 documents and 0 times
+  over the seven fixture repositories under `test/parity/fixtures`. The
+  type packages' corpora report one: `field.unread` for
+  `pkg/investigation/testdata/docz-inv-0006`, an Open investigation
+  whose conclusion is prose. For comparison, the three unread rules
+  that existed report, over this repository: `content.not-bullets` 1,
+  `content.no-table` 1, `open-questions.unread` 0. All three new rules
+  stay warnings.
 - [ ] Document both commands in the README and in `cmd/CLAUDE.md`.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.3` with `just release` from
