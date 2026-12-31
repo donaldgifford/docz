@@ -15,6 +15,7 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
+	"github.com/donaldgifford/docz/v3/internal/docfindings"
 	"github.com/donaldgifford/docz/v3/internal/queue"
 	"github.com/donaldgifford/docz/v3/internal/search"
 	"github.com/donaldgifford/docz/v3/internal/store"
@@ -113,6 +114,8 @@ func (s *Service) Run(
 	if err != nil {
 		return res, fmt.Errorf("documents for %s/%s: %w", owner, name, err)
 	}
+	logDocumentErrors(ctx, slog.Default(), owner+"/"+name, &cfg, documents)
+
 	apiLanding, apiDocs := apiFields(&cfg)
 
 	in := &store.ReconcileInput{
@@ -345,6 +348,30 @@ func buildDocTypes(cfg *doczcfg.Config) ([]store.DocTypeInput, error) {
 		types = append(types, dt)
 	}
 	return types, nil
+}
+
+// logDocumentErrors checks each document as docz validate would, against
+// the repository's own configuration, and writes one line for each that
+// has errors (IMPL-0038 Phase 4). An error never keeps a document out: it
+// is stored and served, and the layout endpoint lists the same findings.
+//
+// The line holds the repository, the document's path, the count, and the
+// codes, and nothing the document says: a finding's detail quotes the
+// document, and a log is read by people who may not read the repository.
+func logDocumentErrors(
+	ctx context.Context, logger *slog.Logger, repo string, cfg *doczcfg.Config, docs []store.DocumentInput,
+) {
+	for i := range docs {
+		doc := &docs[i]
+
+		found := docfindings.Errors(docfindings.Check(cfg, doc.Type, doc.Path, []byte(doc.RawMD)))
+		if len(found) == 0 {
+			continue
+		}
+
+		logger.WarnContext(ctx, "document has errors",
+			"repo", repo, "path", doc.Path, "errors", len(found), "codes", docfindings.Codes(found))
+	}
 }
 
 // buildDocuments maps fetched blobs to store.DocumentInput values. A blob is
