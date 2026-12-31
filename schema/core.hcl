@@ -1,0 +1,246 @@
+# The rules that belong to no document type. tools/schemagen reads this
+# directory and writes the catalogue, the code constants, and the page of
+# codes; run `just gen-schema` after an edit.
+
+core {
+  go_package = "pkg/doczcore/finding"
+  page       = "docs/reference/codes.md"
+
+  rule "content.no-table" {
+    severity = "warning"
+    since    = 1
+    summary  = "A section whose kind is a table is written as prose."
+    fix      = "Write the section as a table with the template's columns."
+  }
+
+  rule "content.not-bullets" {
+    severity = "warning"
+    since    = 1
+    summary  = "A section whose kind is a list of bullets has content and no bullet."
+    fix      = "Write each entry as a dash bullet."
+  }
+
+  rule "content.not-ordered" {
+    severity = "warning"
+    since    = 1
+    summary  = "A section that is a sequence has a bullet where a numbered item belongs."
+    fix      = "Number the list so the order can be followed."
+  }
+
+  rule "content.table-columns" {
+    severity = "warning"
+    since    = 1
+    summary  = "A table is missing a column its kind reads."
+    fix      = "Add the missing column to the header row, as the template has it."
+  }
+
+  rule "file.crlf" {
+    severity = "error"
+    since    = 1
+    summary  = "The file holds a bare carriage return, one that is not part of a CRLF line ending."
+    fix      = "Convert the file's line endings to LF or CRLF throughout."
+  }
+
+  rule "file.name" {
+    severity = "error"
+    since    = 1
+    summary  = "The filename is not a docz filename, or its number is not the id's number."
+    fix      = "Rename the file to its id's number and a slug, like 0001-some-slug.md."
+  }
+
+  rule "frontmatter.created" {
+    severity = "warning"
+    since    = 1
+    summary  = "The created date is absent or is not YYYY-MM-DD."
+    fix      = "Set created to the date the document was written, as YYYY-MM-DD."
+  }
+
+  rule "frontmatter.id-number" {
+    severity = "error"
+    since    = 1
+    summary  = "The id's number is not as many digits as the type uses."
+    fix      = "Pad the id's number to the type's width, as in RFC-0001."
+  }
+
+  rule "frontmatter.id-prefix" {
+    severity = "error"
+    since    = 1
+    summary  = "The id is absent, is not a prefix and a number, or has another type's prefix."
+    fix      = "Set id to the type's prefix, a hyphen, and the document's number."
+  }
+
+  rule "frontmatter.missing" {
+    severity = "error"
+    since    = 1
+    summary  = "The document has no YAML frontmatter block, or the block does not parse."
+    fix      = "Open the file with a frontmatter block between two --- lines, as the template has it."
+  }
+
+  rule "frontmatter.status" {
+    severity = "error"
+    since    = 1
+    summary  = "The status is absent or is not one the type allows."
+    fix      = "Set status to one of the type's statuses, or run docz status set."
+  }
+
+  rule "frontmatter.title" {
+    severity = "warning"
+    since    = 1
+    summary  = "The title is empty or still holds the template's placeholder."
+    fix      = "Set title to the document's own title."
+  }
+
+  rule "index.drift" {
+    severity = "warning"
+    since    = 1
+    summary  = "A generated index table does not match the documents beside it."
+    fix      = "Run docz update to regenerate the table."
+  }
+
+  rule "marker.in-fence" {
+    severity = "warning"
+    since    = 1
+    summary  = "A marker-shaped line sits inside a fenced block, where it is text and opens no region."
+    fix      = "Move the marker out of the fence, or leave it if it is an example."
+  }
+
+  rule "marker.spelling" {
+    severity = "warning"
+    since    = 1
+    summary  = "A marker was read but is not spelled the way docz writes it."
+    fix      = "Run docz validate --fix, which rewrites the marker in place."
+  }
+
+  rule "marker.stray-end" {
+    severity = "error"
+    since    = 1
+    summary  = "An end marker has no start marker before it."
+    fix      = "Add the start marker above the section, or remove the end marker."
+  }
+
+  rule "marker.unclosed" {
+    severity = "error"
+    since    = 1
+    summary  = "A start marker is never closed."
+    fix      = "Add the matching end marker below the section."
+  }
+
+  rule "open-questions.no-options" {
+    severity = "warning"
+    since    = 1
+    summary  = "A question has no lettered options under it."
+    fix      = "List the options under the question as - a., - b., and so on."
+  }
+
+  rule "open-questions.numbering" {
+    severity = "error"
+    since    = 1
+    summary  = "A question's number does not follow the one before it."
+    fix      = "Renumber the questions in order from 1."
+  }
+
+  rule "open-questions.unread" {
+    severity = "error"
+    since    = 1
+    summary  = "The open-questions section has content and no question could be read from it."
+    fix      = "Write each question as a heading like \"### 1. Title\" with lettered options under it."
+  }
+
+  rule "references.no-link" {
+    severity = "warning"
+    since    = 1
+    summary  = "A reference has no link."
+    fix      = "Give the reference a markdown link to what it names."
+  }
+
+  rule "region.duplicate-singleton" {
+    severity = "error"
+    since    = 1
+    summary  = "A region that a document or its parent holds once appears again."
+    fix      = "Merge the two sections into one, or remove the second pair of markers."
+  }
+
+  rule "region.inferred" {
+    severity = "warning"
+    since    = 1
+    summary  = "The document has no markers, so its regions were found from its headings."
+    fix      = "Run docz validate --fix to write the markers."
+  }
+
+  rule "region.missing" {
+    severity = "error"
+    since    = 1
+    summary  = "A region the schema requires is not in the document."
+    fix      = "Add the section with its heading and markers, where the template has it."
+  }
+
+  rule "region.wrong-parent" {
+    severity = "error"
+    since    = 1
+    summary  = "A region sits outside the region its kind belongs in."
+    fix      = "Move the section, with its markers, inside its parent's markers."
+  }
+
+  rule "schema.name" {
+    severity = "error"
+    since    = 1
+    summary  = "The frontmatter's schema name is not lower-case letters, digits, hyphens, and underscores."
+    fix      = "Rename the schema to those characters only."
+  }
+
+  rule "schema.unresolved" {
+    severity = "error"
+    since    = 1
+    summary  = "The frontmatter's schema name resolves to no skeleton."
+    fix      = "Name a schema that exists under the templates directory, or remove the key."
+  }
+
+  rule "steps.not-ordered" {
+    severity = "error"
+    since    = 1
+    summary  = "A steps section is a bullet list with no numbered item."
+    fix      = "Number the steps so they can be followed and addressed."
+  }
+
+  rule "tasks.nested-checkbox" {
+    severity = "error"
+    since    = 1
+    summary  = "A checkbox is indented under another item, where it is not read as a task."
+    fix      = "Move the checkbox to the top level of the task list, or make it plain text."
+  }
+
+  rule "tasks.not-checkbox" {
+    severity = "error"
+    since    = 1
+    summary  = "A task list item is not a checkbox."
+    fix      = "Write the item as - [ ] followed by the task."
+  }
+
+  rule "template.render" {
+    severity = "error"
+    since    = 1
+    summary  = "A type's template is not valid text/template, or asks for data docz does not supply."
+    fix      = "Fix the template's actions; docz template show prints the embedded one."
+  }
+
+  rule "template.unresolved" {
+    severity = "error"
+    since    = 1
+    summary  = "A type's template resolves nowhere: no configured path, no file under the templates directory, and no embedded default."
+    fix      = "Add the template file, or point the type's template key at one."
+  }
+
+  rule "toc.missing" {
+    severity = "warning"
+    since    = 1
+    summary  = "The schema requires a table of contents and the document has no marker pair for one."
+    fix      = "Add the toc marker pair below the title and run docz update."
+  }
+
+  rule "toc.stale" {
+    severity = "warning"
+    since    = 1
+    summary  = "The table of contents does not match the document's headings."
+    fix      = "Run docz update to regenerate it."
+  }
+}
