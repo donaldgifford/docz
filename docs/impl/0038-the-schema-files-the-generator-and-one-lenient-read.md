@@ -268,9 +268,11 @@ behaves differently when this phase ends.
   struct, `Codes()`, `LookupCode(code)`, and `SeverityOf(code)`, written
   to `pkg/doczcore/finding/catalogue_gen.go`. Type codes are in it as
   data, so the core still imports no type package.
-- [ ] Generate the code constants: a `codes_gen.go` in each type package
-  replacing its hand-written `Code*` block, and one for the core's codes,
-  which are string literals today (Open Question 3).
+- [x] Generate the code constants: a `codes_gen.go` in each type package
+  replacing its hand-written `Code*` block, and one for the core's codes
+  in `pkg/doczcore/finding`, which were string literals (Open Question
+  3). A name is the code's words, so six `impl` and eleven `runbook`
+  constants rename; `docs/migrating-to-v3.md` lists them.
 - [ ] Take each finding's severity from the catalogue at the emit site, in
   place of the literal beside it (Open Question 2).
 - [ ] Generate one file, `docs/reference/codes.md`, with a section per

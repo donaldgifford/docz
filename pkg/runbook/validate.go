@@ -12,38 +12,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0019 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for, other
-	// than for a duplicate token, which has a code of its own. Every other
-	// check reads a parsed Doc, so a rejected document gets this one finding
-	// and nothing else.
-	CodeParse = "runbook.parse"
-
-	// A procedure token is a heading's "Procedure 2B:", not a secret; gosec
-	// matches the word.
-	CodeDuplicateToken = "runbook.procedure.duplicate-token" //nolint:gosec // not a credential
-	CodeNoTitle        = "runbook.procedure.no-title"
-	CodeNoSteps        = "runbook.procedure.no-steps"
-
-	CodeStepEmpty     = "runbook.step.empty"
-	CodeStepUnordered = "runbook.step.unordered"
-
-	CodeNoSymptom         = "runbook.scenario.no-symptom"
-	CodeScenarioNoSteps   = "runbook.scenario.no-steps"
-	CodeNoOwner           = "runbook.overview.no-owner"
-	CodeStatusNoProcedure = "runbook.status.no-procedure"
-
-	CodeBadDate     = "runbook.last-verified.bad-date"
-	CodeBadPR       = "runbook.last-verified.bad-pr"
-	CodeBadCommit   = "runbook.last-verified.bad-commit"
-	CodeNoVerifier  = "runbook.last-verified.no-verifier"
-	CodeExtraRows   = "runbook.last-verified.extra-rows"
-	CodeNotVerified = "runbook.last-verified.missing"
-)
-
 // statusActive is the status that says a runbook is in use, which is what
 // the two status rules key on. Compared folded, as statuses are everywhere.
 const statusActive = "Active"
@@ -115,7 +83,7 @@ func parseFinding(err error) finding.Finding {
 		}
 
 		return finding.Finding{
-			Code:     CodeDuplicateToken,
+			Code:     CodeProcedureDuplicateToken,
 			Severity: finding.Error,
 			Line:     line,
 			Kind:     kindProcedure,
@@ -141,7 +109,7 @@ func overviewFindings(parsed *Doc, regions []docparse.Region) []finding.Finding 
 	}
 
 	return []finding.Finding{{
-		Code:     CodeNoOwner,
+		Code:     CodeOverviewNoOwner,
 		Severity: finding.Warning,
 		Line:     at.Start,
 		Kind:     kindOverview,
@@ -157,7 +125,7 @@ func lastVerifiedFindings(doc []byte, parsed *Doc, regions []docparse.Region) []
 	if at, ok := firstRegion(regions, kindLastVerified); ok {
 		if rows := dataRows(kinds.RegionBytes(doc, at)); rows > 1 {
 			out = append(out, finding.Finding{
-				Code:     CodeExtraRows,
+				Code:     CodeLastVerifiedExtraRows,
 				Severity: finding.Warning,
 				Line:     at.Start,
 				Kind:     kindLastVerified,
@@ -179,22 +147,22 @@ func lastVerifiedFindings(doc []byte, parsed *Doc, regions []docparse.Region) []
 	}
 
 	if v.Date != "" && !isoDate.MatchString(v.Date) {
-		cellFinding(CodeBadDate, finding.Error,
+		cellFinding(CodeLastVerifiedBadDate, finding.Error,
 			fmt.Sprintf("date %q is not YYYY-MM-DD", v.Date))
 	}
 
 	if v.PR != "" && !prRef.MatchString(v.PR) {
-		cellFinding(CodeBadPR, finding.Warning,
+		cellFinding(CodeLastVerifiedBadPr, finding.Warning,
 			fmt.Sprintf("PR %q is neither #N nor a URL", v.PR))
 	}
 
 	if v.Commit != "" && !commitSHA.MatchString(v.Commit) {
-		cellFinding(CodeBadCommit, finding.Error,
+		cellFinding(CodeLastVerifiedBadCommit, finding.Error,
 			fmt.Sprintf("commit %q is not 7 to 40 hex characters", v.Commit))
 	}
 
 	if v.Date != "" && len(v.VerifiedBy) == 0 {
-		cellFinding(CodeNoVerifier, finding.Error,
+		cellFinding(CodeLastVerifiedNoVerifier, finding.Error,
 			"the row has a date but names nobody who ran it")
 	}
 
@@ -222,7 +190,7 @@ func statusFindings(parsed *Doc) []finding.Finding {
 
 	if parsed.LastVerified == nil {
 		out = append(out, finding.Finding{
-			Code:     CodeNotVerified,
+			Code:     CodeLastVerifiedMissing,
 			Severity: finding.Warning,
 			Kind:     kindLastVerified,
 			Detail:   "the runbook is Active but its Last Verified row is empty",
@@ -248,7 +216,7 @@ func procedureFindings(p *Procedure, lines []string) []finding.Finding {
 		// A warning: the template's own placeholder is a comment, so a fresh
 		// document has one and is not broken.
 		out = append(out, finding.Finding{
-			Code:     CodeNoTitle,
+			Code:     CodeProcedureNoTitle,
 			Severity: finding.Warning,
 			Line:     p.Line,
 			Kind:     kindProcedure,
@@ -258,7 +226,7 @@ func procedureFindings(p *Procedure, lines []string) []finding.Finding {
 
 	if len(p.Steps) == 0 {
 		out = append(out, finding.Finding{
-			Code:     CodeNoSteps,
+			Code:     CodeProcedureNoSteps,
 			Severity: finding.Error,
 			Line:     p.Line,
 			Kind:     kindProcedure,
@@ -278,7 +246,7 @@ func scenarioFindings(s *Scenario, lines []string) []finding.Finding {
 
 	if s.Symptom == "" {
 		out = append(out, finding.Finding{
-			Code:     CodeNoSymptom,
+			Code:     CodeScenarioNoSymptom,
 			Severity: finding.Warning,
 			Line:     s.Line,
 			Kind:     kindScenario,

@@ -16,6 +16,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // vtestADRClean is an ADR carrying every region its schema requires, with
@@ -407,8 +408,8 @@ func TestValidate_IndexDriftIsReported(t *testing.T) {
 		t.Fatalf("validate = %v, want nil: drift alone must not fail a default run", err)
 	}
 
-	if !vtestCodes(out.String())[codeIndexDrift] {
-		t.Fatalf("want %s in the output:\n%s", codeIndexDrift, out.String())
+	if !vtestCodes(out.String())[finding.CodeIndexDrift] {
+		t.Fatalf("want %s in the output:\n%s", finding.CodeIndexDrift, out.String())
 	}
 
 	r2, _, root2 := vtestRunner(t, vtestADRClean)

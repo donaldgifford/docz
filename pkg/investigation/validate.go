@@ -11,32 +11,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0015 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-//
-// The prefix is "inv." and not "investigation.", even though the package is
-// named for the type in full. DESIGN-0015 §4 names the codes with the type's
-// alias, which is what the CLI's --type flag and a consumer's filter both
-// spell, and the two are deliberately different: a code is a user-facing
-// identifier, an import path is not. This is not an oversight to be tidied up.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and a rejection has no rule of its own, so it gets
-	// this. The generic tier reports the same document's underlying problem in
-	// its own family — no frontmatter is frontmatter.missing there — and this
-	// says only that the typed model is unavailable, which is why every other
-	// check is silent for it.
-	CodeParse = "inv.parse"
-
-	CodeContextNoTrigger   = "inv.context.no-trigger"
-	CodeConclusionNoAnswer = "inv.conclusion.no-answer"
-	CodeConclusionVerdict  = "inv.conclusion.verdict"
-)
-
 // Validate reports the findings only the typed model can see.
 //
 // It is the type tier of DESIGN-0015 §4, not the whole of validation: the

@@ -35,7 +35,7 @@ func checkMarkers(content []byte) []finding.Finding {
 	for _, m := range docparse.Markers(content) {
 		if !m.Canonical {
 			out = append(out, finding.Finding{
-				Code:     CodeMarkerSpelling,
+				Code:     finding.CodeMarkerSpelling,
 				Severity: finding.Warning,
 				Line:     m.Line,
 				Kind:     m.Kind,
@@ -54,7 +54,7 @@ func checkMarkers(content []byte) []finding.Finding {
 		lines := open[m.Kind]
 		if len(lines) == 0 {
 			out = append(out, finding.Finding{
-				Code:     "marker.stray-end",
+				Code:     finding.CodeMarkerStrayEnd,
 				Severity: finding.Error,
 				Line:     m.Line,
 				Kind:     m.Kind,
@@ -77,7 +77,7 @@ func checkMarkers(content []byte) []finding.Finding {
 	for kind, lines := range open {
 		for _, line := range lines {
 			out = append(out, finding.Finding{
-				Code:     "marker.unclosed",
+				Code:     finding.CodeMarkerUnclosed,
 				Severity: finding.Error,
 				Line:     line,
 				Kind:     kind,
@@ -149,7 +149,7 @@ func checkMarkersInFences(content []byte) []finding.Finding {
 	}
 
 	return []finding.Finding{{
-		Code:     "marker.in-fence",
+		Code:     finding.CodeMarkerInFence,
 		Severity: finding.Warning,
 		Line:     first,
 		Detail:   detail,

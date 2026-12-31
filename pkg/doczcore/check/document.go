@@ -135,7 +135,7 @@ func checkToC(content []byte, opts *Options) []finding.Finding {
 		}
 
 		return []finding.Finding{{
-			Code:     "toc.missing",
+			Code:     finding.CodeTocMissing,
 			Severity: finding.Warning,
 			Kind:     docparse.TocKind,
 			Detail:   "the schema requires a table of contents and the document has no marker pair",
@@ -158,7 +158,7 @@ func checkToC(content []byte, opts *Options) []finding.Finding {
 	}
 
 	return []finding.Finding{{
-		Code:     "toc.stale",
+		Code:     finding.CodeTocStale,
 		Severity: finding.Warning,
 		Line:     region.Start,
 		Kind:     docparse.TocKind,

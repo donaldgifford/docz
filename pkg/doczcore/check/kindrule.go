@@ -144,7 +144,7 @@ func checkReferences(region []byte, at docparse.Region) []finding.Finding {
 		}
 
 		out = append(out, finding.Finding{
-			Code:     "references.no-link",
+			Code:     finding.CodeReferencesNoLink,
 			Severity: finding.Warning,
 			Line:     at.Start + ref.Line,
 			Kind:     "references",
@@ -183,7 +183,7 @@ func checkOpenQuestions(region []byte, at docparse.Region) []finding.Finding {
 	for _, q := range questions {
 		if q.Number <= prev {
 			out = append(out, finding.Finding{
-				Code:     "open-questions.numbering",
+				Code:     finding.CodeOpenQuestionsNumbering,
 				Severity: finding.Error,
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
@@ -196,7 +196,7 @@ func checkOpenQuestions(region []byte, at docparse.Region) []finding.Finding {
 
 		if len(q.Options) == 0 {
 			out = append(out, finding.Finding{
-				Code:     "open-questions.no-options",
+				Code:     finding.CodeOpenQuestionsNoOptions,
 				Severity: finding.Warning,
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
@@ -232,7 +232,7 @@ func unreadQuestions(region []byte, at docparse.Region) []finding.Finding {
 
 	unread := func(line int, detail string) []finding.Finding {
 		return []finding.Finding{{
-			Code:     "open-questions.unread",
+			Code:     finding.CodeOpenQuestionsUnread,
 			Severity: finding.Error,
 			Line:     line,
 			Kind:     kindOpenQuestions,
@@ -301,7 +301,7 @@ func checkTasks(region []byte, at docparse.Region) []finding.Finding {
 
 		if task.Indent > 0 {
 			out = append(out, finding.Finding{
-				Code:     "tasks.nested-checkbox",
+				Code:     finding.CodeTasksNestedCheckbox,
 				Severity: finding.Error,
 				Line:     at.Start + task.Line,
 				Kind:     kindTasks,
@@ -317,7 +317,7 @@ func checkTasks(region []byte, at docparse.Region) []finding.Finding {
 		}
 
 		out = append(out, finding.Finding{
-			Code:     "tasks.not-checkbox",
+			Code:     finding.CodeTasksNotCheckbox,
 			Severity: finding.Error,
 			Line:     at.Start + item.Line,
 			Kind:     kindTasks,
@@ -349,7 +349,7 @@ func checkCriteria(region []byte, at docparse.Region) []finding.Finding {
 	}
 
 	return []finding.Finding{{
-		Code:     "content.not-bullets",
+		Code:     finding.CodeContentNotBullets,
 		Severity: finding.Warning,
 		Line:     at.Start + items[0].Line,
 		Kind:     "criteria",
@@ -369,7 +369,7 @@ func checkItems(region []byte, at docparse.Region) []finding.Finding {
 	}
 
 	return []finding.Finding{{
-		Code:     "content.not-bullets",
+		Code:     finding.CodeContentNotBullets,
 		Severity: finding.Warning,
 		Line:     at.Start,
 		Detail:   "section is prose where the kind is a list of bullets",
@@ -383,7 +383,7 @@ func checkOrderedList(region []byte, at docparse.Region) []finding.Finding {
 	for _, item := range docparse.ListItems(region) {
 		if item.Indent == 0 && !item.Ordered && item.Text != "" {
 			return []finding.Finding{{
-				Code:     "content.not-ordered",
+				Code:     finding.CodeContentNotOrdered,
 				Severity: finding.Warning,
 				Line:     at.Start + item.Line,
 				Detail:   "steps are a sequence and should be a numbered list",
@@ -416,7 +416,7 @@ func checkSteps(region []byte, at docparse.Region) []finding.Finding {
 	}
 
 	return []finding.Finding{{
-		Code:     "steps.not-ordered",
+		Code:     finding.CodeStepsNotOrdered,
 		Severity: finding.Error,
 		Line:     at.Start + items[0].Line,
 		Kind:     "steps",
@@ -460,7 +460,7 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 		}
 
 		return []finding.Finding{{
-			Code:     "content.no-table",
+			Code:     finding.CodeContentNoTable,
 			Severity: finding.Warning,
 			Line:     at.Start,
 			Kind:     kind,
@@ -486,7 +486,7 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 	}
 
 	return []finding.Finding{{
-		Code:     "content.table-columns",
+		Code:     finding.CodeContentTableColumns,
 		Severity: finding.Warning,
 		Line:     at.Start + tables[0].Line,
 		Kind:     kind,

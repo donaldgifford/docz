@@ -40,16 +40,16 @@ func TestValidate_EveryCode(t *testing.T) {
 		{"parse", "no frontmatter\n", runbook.CodeParse, finding.Error},
 		{
 			"duplicate token", frontmatter + procedure("1", "1. a", "") + procedure("1", "1. b", ""),
-			runbook.CodeDuplicateToken, finding.Error,
+			runbook.CodeProcedureDuplicateToken, finding.Error,
 		},
 		{
 			"no title",
 			frontmatter + marked("procedure", "### Procedure 1: <!-- x -->", marked("steps", "#### Steps", "1. a")),
-			runbook.CodeNoTitle, finding.Warning,
+			runbook.CodeProcedureNoTitle, finding.Warning,
 		},
 		{
 			"no steps", frontmatter + procedure("1", "Nothing numbered.", ""),
-			runbook.CodeNoSteps, finding.Error,
+			runbook.CodeProcedureNoSteps, finding.Error,
 		},
 		{"step empty", frontmatter + procedure("1", "1.\n2. b", ""), runbook.CodeStepEmpty, finding.Error},
 		{
@@ -58,31 +58,31 @@ func TestValidate_EveryCode(t *testing.T) {
 		},
 		{
 			"no symptom", frontmatter + scenario("<!-- the symptom -->", "1. a"),
-			runbook.CodeNoSymptom, finding.Warning,
+			runbook.CodeScenarioNoSymptom, finding.Warning,
 		},
 		{"scenario no steps", frontmatter + scenario("s", "Prose."), runbook.CodeScenarioNoSteps, finding.Error},
-		{"no owner", frontmatter + overview("<!-- team -->"), runbook.CodeNoOwner, finding.Warning},
+		{"no owner", frontmatter + overview("<!-- team -->"), runbook.CodeOverviewNoOwner, finding.Warning},
 		{
 			"bad date", frontmatter + verified("| 25/09/2026 | #1 | abcdef0 | @a |"),
-			runbook.CodeBadDate, finding.Error,
+			runbook.CodeLastVerifiedBadDate, finding.Error,
 		},
-		{"bad pr", frontmatter + verified("| 2026-09-25 | 137 | abcdef0 | @a |"), runbook.CodeBadPR, finding.Warning},
+		{"bad pr", frontmatter + verified("| 2026-09-25 | 137 | abcdef0 | @a |"), runbook.CodeLastVerifiedBadPr, finding.Warning},
 		{
 			"bad commit", frontmatter + verified("| 2026-09-25 | #1 | main | @a |"),
-			runbook.CodeBadCommit, finding.Error,
+			runbook.CodeLastVerifiedBadCommit, finding.Error,
 		},
 		{
 			"no verifier", frontmatter + verified("| 2026-09-25 | #1 | abcdef0 |  |"),
-			runbook.CodeNoVerifier, finding.Error,
+			runbook.CodeLastVerifiedNoVerifier, finding.Error,
 		},
 		{
 			"extra rows",
 			frontmatter + verified("| 2026-09-25 | #1 | abcdef0 | @a |\n| 2026-08-01 | #2 | abcdef1 | @b |"),
-			runbook.CodeExtraRows, finding.Warning,
+			runbook.CodeLastVerifiedExtraRows, finding.Warning,
 		},
 		{
 			"active and never verified", activeFrontmatter + verified("|  |  |  |  |") + procedure("1", "1. a", ""),
-			runbook.CodeNotVerified, finding.Warning,
+			runbook.CodeLastVerifiedMissing, finding.Warning,
 		},
 		{
 			"active with nothing to run", activeFrontmatter + verified("| 2026-09-25 | #1 | abcdef0 | @a |"),

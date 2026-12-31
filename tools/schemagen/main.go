@@ -82,6 +82,7 @@ func Generate(schema *Schema) (Files, error) {
 // the set; none reads what another wrote.
 var generators = []func(*Schema, Files) error{
 	genCatalogue,
+	genCodes,
 }
 
 // File and directory modes for what the generator writes.

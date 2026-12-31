@@ -22,35 +22,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
 
-// The codes this tier emits itself. Every other finding in a report comes
-// from validate.Document, which owns its own families (DESIGN-0015 §4);
-// these are the ones only a tier holding a filesystem can see.
-const (
-	// CodeSchemaUnresolved reports a document whose schema name resolves to
-	// no skeleton. It belongs here rather than in validate because
-	// validate.Document only ever sees a Schema that is already resolved —
-	// it never touches a filesystem, so it cannot know the name pointed at
-	// nothing (DESIGN-0015 §3).
-	CodeSchemaUnresolved = "schema.unresolved"
-
-	// CodeTemplateUnresolved reports a type whose template resolves nowhere:
-	// no path in its config, no file under docs/templates, and no embedded
-	// default (issue #92). It is a finding rather than an error return
-	// because one broken custom type must not stop a repository-wide run.
-	CodeTemplateUnresolved = "template.unresolved"
-
-	// CodeTemplateRender reports a template that is not valid text/template,
-	// or whose actions ask for data docz does not supply. The template check
-	// has to render before it can read, so this is where that failure lands.
-	CodeTemplateRender = "template.render"
-
-	// CodeToCStale is validate's own code, re-emitted by this tier for the
-	// drift only a regeneration can see. Same code deliberately: an author
-	// fixes both the same way, and a consumer filtering on codes should not
-	// have to learn a second spelling for one problem.
-	CodeToCStale = "toc.stale"
-)
-
 // The metadata the template check renders a template with. Fixed values
 // rather than today's date and the caller's name, so two runs over an
 // unchanged repository produce the same report.
@@ -94,7 +65,7 @@ type DocFindings struct {
 
 	// Schema is the name the document's schema resolved under: its
 	// frontmatter schema field, or its type name when that field is empty.
-	// Empty means the name resolved nowhere, CodeSchemaUnresolved is in
+	// Empty means the name resolved nowhere, finding.CodeSchemaUnresolved is in
 	// Findings, and validation ran against an empty schema — which is
 	// well-formedness only, and deliberately still useful.
 	Schema string `json:"schema"`
@@ -495,7 +466,7 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 
 	if tc.tmplErr != nil {
 		entry.Findings = []finding.Finding{{
-			Code:     CodeTemplateUnresolved,
+			Code:     finding.CodeTemplateUnresolved,
 			Severity: finding.Error,
 			Detail:   tc.tmplErr.Error(),
 		}}
@@ -514,7 +485,7 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 	rendered, filename, err := tc.render()
 	if err != nil {
 		entry.Findings = append(entry.Findings, finding.Finding{
-			Code:     CodeTemplateRender,
+			Code:     finding.CodeTemplateRender,
 			Severity: finding.Error,
 			Detail:   err.Error(),
 		})
@@ -603,7 +574,7 @@ func (v *validateRun) tocDrift(content []byte, reported []finding.Finding) []fin
 	}
 
 	for _, f := range reported {
-		if f.Code == CodeToCStale {
+		if f.Code == finding.CodeTocStale {
 			return nil
 		}
 	}
@@ -616,7 +587,7 @@ func (v *validateRun) tocDrift(content []byte, reported []finding.Finding) []fin
 	}
 
 	return []finding.Finding{{
-		Code:     CodeToCStale,
+		Code:     finding.CodeTocStale,
 		Severity: finding.Warning,
 		Line:     tocStartLine(content),
 		Kind:     docparse.TocKind,
@@ -782,7 +753,7 @@ func (v *validateRun) resolveByName(name string) cachedSchema {
 // the other frontmatter findings point.
 func schemaUnresolvedFinding(name string, err error) finding.Finding {
 	return finding.Finding{
-		Code:     CodeSchemaUnresolved,
+		Code:     finding.CodeSchemaUnresolved,
 		Severity: finding.Error,
 		Line:     1,
 		Detail:   fmt.Sprintf("schema %q resolves to no skeleton: %v", name, err),

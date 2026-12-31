@@ -82,7 +82,7 @@ func TestDocument(t *testing.T) {
 				Schema:   schemaOf("summary"),
 				Headings: kinds.HeadingSpec{{Kind: "summary", Level: 2, Text: "summary"}},
 			},
-			wantCode: check.CodeRegionInferred,
+			wantCode: finding.CodeRegionInferred,
 			wantSev:  finding.Warning,
 		},
 		{

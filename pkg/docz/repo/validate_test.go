@@ -397,8 +397,8 @@ func TestValidate_UnresolvedSchema(t *testing.T) {
 
 	entry := vtestEntry(t, report.Docs)
 
-	if !vtestHasCode(entry.Findings, CodeSchemaUnresolved) {
-		t.Errorf("no %s finding; got:\n  %s", CodeSchemaUnresolved, vtestCodes(entry.Findings))
+	if !vtestHasCode(entry.Findings, finding.CodeSchemaUnresolved) {
+		t.Errorf("no %s finding; got:\n  %s", finding.CodeSchemaUnresolved, vtestCodes(entry.Findings))
 	}
 
 	if entry.Schema != "" {
@@ -496,7 +496,7 @@ func TestValidate_SchemaCacheResolvesEachNameOnce(t *testing.T) {
 				t.Errorf("Docs[%d].Schema = %q, want %q", i, report.Docs[i].Schema, "house")
 			}
 
-			if vtestHasCode(report.Docs[i].Findings, CodeSchemaUnresolved) {
+			if vtestHasCode(report.Docs[i].Findings, finding.CodeSchemaUnresolved) {
 				t.Errorf("Docs[%d] reports the repo's own schema unresolved:\n  %s",
 					i, vtestCodes(report.Docs[i].Findings))
 			}
@@ -530,21 +530,21 @@ func TestValidate_ToCDrift(t *testing.T) {
 		}
 
 		entry := vtestEntry(t, report.Docs)
-		if !vtestHasCode(entry.Findings, CodeToCStale) {
-			t.Errorf("no %s finding; got:\n  %s", CodeToCStale, vtestCodes(entry.Findings))
+		if !vtestHasCode(entry.Findings, finding.CodeTocStale) {
+			t.Errorf("no %s finding; got:\n  %s", finding.CodeTocStale, vtestCodes(entry.Findings))
 		}
 
 		// Once, not once per tier.
 		count := 0
 
 		for _, f := range entry.Findings {
-			if f.Code == CodeToCStale {
+			if f.Code == finding.CodeTocStale {
 				count++
 			}
 		}
 
 		if count != 1 {
-			t.Errorf("%s reported %d times, want 1", CodeToCStale, count)
+			t.Errorf("%s reported %d times, want 1", finding.CodeTocStale, count)
 		}
 	})
 
@@ -561,8 +561,8 @@ func TestValidate_ToCDrift(t *testing.T) {
 		}
 
 		entry := vtestEntry(t, report.Docs)
-		if vtestHasCode(entry.Findings, CodeToCStale) {
-			t.Errorf("a freshly updated document reports %s:\n  %s", CodeToCStale, vtestCodes(entry.Findings))
+		if vtestHasCode(entry.Findings, finding.CodeTocStale) {
+			t.Errorf("a freshly updated document reports %s:\n  %s", finding.CodeTocStale, vtestCodes(entry.Findings))
 		}
 	})
 
@@ -578,7 +578,7 @@ func TestValidate_ToCDrift(t *testing.T) {
 		}
 
 		entry := vtestEntry(t, report.Docs)
-		if !vtestHasCode(entry.Findings, CodeToCStale) {
+		if !vtestHasCode(entry.Findings, finding.CodeTocStale) {
 			t.Errorf("an unfilled ToC pair reports nothing; got:\n  %s", vtestCodes(entry.Findings))
 		}
 	})
@@ -596,7 +596,7 @@ func TestValidate_ToCDrift(t *testing.T) {
 		}
 
 		entry := vtestEntry(t, report.Docs)
-		if vtestHasCode(entry.Findings, CodeToCStale) {
+		if vtestHasCode(entry.Findings, finding.CodeTocStale) {
 			t.Errorf("a repo with the ToC off is told to run docz update:\n  %s", vtestCodes(entry.Findings))
 		}
 	})
@@ -755,11 +755,11 @@ func TestValidate_TemplateThatResolvesNowhere(t *testing.T) {
 		t.Fatalf("Templates has %d entries, want 2 — the run stopped at the broken type", len(report.Templates))
 	}
 
-	if !vtestHasCode(report.Templates[0].Findings, CodeTemplateUnresolved) {
-		t.Errorf("no %s finding; got:\n  %s", CodeTemplateUnresolved, vtestCodes(report.Templates[0].Findings))
+	if !vtestHasCode(report.Templates[0].Findings, finding.CodeTemplateUnresolved) {
+		t.Errorf("no %s finding; got:\n  %s", finding.CodeTemplateUnresolved, vtestCodes(report.Templates[0].Findings))
 	}
 
-	if vtestHasCode(report.Templates[1].Findings, CodeTemplateUnresolved) {
+	if vtestHasCode(report.Templates[1].Findings, finding.CodeTemplateUnresolved) {
 		t.Errorf("the adr template did not resolve either:\n  %s", vtestCodes(report.Templates[1].Findings))
 	}
 }
@@ -794,7 +794,7 @@ func TestValidate_GenericFallbackType(t *testing.T) {
 	}
 
 	for _, entry := range append(report.Templates, report.Docs...) {
-		for _, code := range []string{CodeTemplateUnresolved, CodeSchemaUnresolved} {
+		for _, code := range []string{finding.CodeTemplateUnresolved, finding.CodeSchemaUnresolved} {
 			if vtestHasCode(entry.Findings, code) {
 				t.Errorf("%s reports %s:\n  %s", entry.Path, code, vtestCodes(entry.Findings))
 			}
@@ -835,7 +835,7 @@ func TestValidate_CustomTypeSchemaFromItsTemplate(t *testing.T) {
 		t.Errorf("Schema = %q, want the type's own name", entry.Schema)
 	}
 
-	if vtestHasCode(entry.Findings, CodeSchemaUnresolved) {
+	if vtestHasCode(entry.Findings, finding.CodeSchemaUnresolved) {
 		t.Errorf("a custom type with a marked template has no schema:\n  %s", vtestCodes(entry.Findings))
 	}
 }

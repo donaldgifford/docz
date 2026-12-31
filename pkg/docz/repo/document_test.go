@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
@@ -99,8 +98,8 @@ func TestValidateDocument(t *testing.T) {
 			}
 		}
 
-		if !documentHasCode(got.Findings, check.CodeRegionInferred) {
-			t.Errorf("ValidateDocument().Findings = %v, want %s", got.Findings, check.CodeRegionInferred)
+		if !documentHasCode(got.Findings, finding.CodeRegionInferred) {
+			t.Errorf("ValidateDocument().Findings = %v, want %s", got.Findings, finding.CodeRegionInferred)
 		}
 	})
 

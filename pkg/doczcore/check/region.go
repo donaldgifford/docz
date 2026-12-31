@@ -50,7 +50,7 @@ func checkMissing(present map[SchemaRegion][]docparse.Region, schema Schema) []f
 		}
 
 		out = append(out, finding.Finding{
-			Code:     "region.missing",
+			Code:     finding.CodeRegionMissing,
 			Severity: finding.Error,
 			Kind:     want.Kind,
 			Detail:   missingDetail(want),
@@ -105,7 +105,7 @@ func checkSingletons(regions []docparse.Region) []finding.Finding {
 		}
 
 		out = append(out, finding.Finding{
-			Code:     "region.duplicate-singleton",
+			Code:     finding.CodeRegionDuplicateSingleton,
 			Severity: finding.Error,
 			Line:     r.Start,
 			Kind:     r.Kind,
@@ -164,7 +164,7 @@ func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []f
 
 		for _, r := range found {
 			out = append(out, finding.Finding{
-				Code:     "region.wrong-parent",
+				Code:     finding.CodeRegionWrongParent,
 				Severity: finding.Error,
 				Line:     r.Start,
 				Kind:     entry.Kind,
@@ -273,7 +273,7 @@ func inferredFinding(regions []docparse.Region, schema Schema, spec kinds.Headin
 		detail += "; not found, looked for " + strings.Join(looked, ", ")
 	}
 
-	return finding.Finding{Code: CodeRegionInferred, Severity: finding.Warning, Detail: detail}
+	return finding.Finding{Code: finding.CodeRegionInferred, Severity: finding.Warning, Detail: detail}
 }
 
 // headingFor describes the heading a spec rule looks for, so a finding can

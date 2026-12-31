@@ -82,3 +82,35 @@ func TestRun_CheckThenWrite(t *testing.T) {
 		t.Fatalf("check after a write: %v\n%s", err, out.String())
 	}
 }
+
+func TestConstName(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct{ code, prefix, want string }{
+		{"region.missing", "", "CodeRegionMissing"},
+		{"region.duplicate-singleton", "", "CodeRegionDuplicateSingleton"},
+		{"impl.phase.no-tasks", "impl", "CodePhaseNoTasks"},
+		{"inv.parse", "inv", "CodeParse"},
+		{"implicit.rule", "impl", "CodeImplicitRule"},
+	} {
+		if got := constName(tc.code, tc.prefix); got != tc.want {
+			t.Errorf("constName(%q, %q) = %s, want %s", tc.code, tc.prefix, got, tc.want)
+		}
+	}
+}
+
+// TestGenerate_RefusesTwoCodesWithOneName holds the generator to an error
+// for two codes whose constants would collide, which the Go compiler would
+// otherwise report against a generated file.
+func TestGenerate_RefusesTwoCodesWithOneName(t *testing.T) {
+	t.Parallel()
+
+	schema := Schema{Core: &Core{Package: "pkg/finding", Rules: []Rule{
+		{Code: "a.b-c", Severity: severityError, Since: 1, Summary: "s", Fix: "f"},
+		{Code: "a.b.c", Severity: severityError, Since: 1, Summary: "s", Fix: "f"},
+	}}}
+
+	if _, err := Generate(&schema); err == nil {
+		t.Fatal("two codes with one constant name generated")
+	}
+}

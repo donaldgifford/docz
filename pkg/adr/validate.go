@@ -11,27 +11,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0015 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and the two rejections — no frontmatter, a lone
-	// carriage return — have no rule of their own, so they get this. The generic tier
-	// reports the same document's underlying problem in its own family, and
-	// this says only that the typed model is unavailable, which is why every
-	// other check is silent for it.
-	CodeParse = "adr.parse"
-
-	CodeDecisionEmpty         = "adr.decision.empty"
-	CodeConsequencesEmpty     = "adr.consequences.empty"
-	CodeSupersededNoReference = "adr.superseded.no-reference"
-	CodeStatusOpenQuestion    = "adr.status.open-question"
-)
-
 // The two statuses the rules read, folded. A repo configures its own status
 // list and may capitalise these however it likes, so nothing compares them
 // literally.

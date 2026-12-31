@@ -115,6 +115,53 @@ JSON.
   and `docwrite.ErrUnsupportedLineEndings` were the same value under two
   names; `docfile.ErrUnsupportedLineEndings` is that value.
 
+### Code constants
+
+From `v3.0.0-beta.2` every code constant is generated from the schema
+files under `schema/`, and its name is the code's own words: `Code`, then
+each word of the code, with a type's prefix left out of its own package.
+The code strings do not change, so a consumer that matches on the string
+needs no edit.
+
+The core's codes are constants in `pkg/doczcore/finding`, where they were
+string literals or constants spread over three packages:
+
+| v2 | v3 |
+| --- | --- |
+| `validate.CodeRegionInferred` | `finding.CodeRegionInferred` |
+| `validate.CodeMarkerSpelling` | `finding.CodeMarkerSpelling` |
+| `repo.CodeSchemaUnresolved` | `finding.CodeSchemaUnresolved` |
+| `repo.CodeTemplateUnresolved` | `finding.CodeTemplateUnresolved` |
+| `repo.CodeTemplateRender` | `finding.CodeTemplateRender` |
+| `repo.CodeToCStale` | `finding.CodeTocStale` |
+
+`pkg/rfc`, `pkg/adr`, `pkg/design`, and `pkg/investigation` keep every
+name. Two packages rename:
+
+| Package | v2 | v3 |
+| --- | --- | --- |
+| `impl` | `CodeDuplicateToken` | `CodePhaseDuplicateToken` |
+| `impl` | `CodeNoHeading` | `CodePhaseNoHeading` |
+| `impl` | `CodeNoTasks` | `CodePhaseNoTasks` |
+| `impl` | `CodeNoTitle` | `CodePhaseNoTitle` |
+| `impl` | `CodeVerifyNoCommand` | `CodeTaskVerifyNoCommand` |
+| `impl` | `CodeSkippedNoNote` | `CodeTaskSkippedNoNote` |
+| `runbook` | `CodeDuplicateToken` | `CodeProcedureDuplicateToken` |
+| `runbook` | `CodeNoTitle` | `CodeProcedureNoTitle` |
+| `runbook` | `CodeNoSteps` | `CodeProcedureNoSteps` |
+| `runbook` | `CodeNoSymptom` | `CodeScenarioNoSymptom` |
+| `runbook` | `CodeNoOwner` | `CodeOverviewNoOwner` |
+| `runbook` | `CodeBadDate` | `CodeLastVerifiedBadDate` |
+| `runbook` | `CodeBadPR` | `CodeLastVerifiedBadPr` |
+| `runbook` | `CodeBadCommit` | `CodeLastVerifiedBadCommit` |
+| `runbook` | `CodeNoVerifier` | `CodeLastVerifiedNoVerifier` |
+| `runbook` | `CodeExtraRows` | `CodeLastVerifiedExtraRows` |
+| `runbook` | `CodeNotVerified` | `CodeLastVerifiedMissing` |
+
+`finding.Codes()` lists every code with its severity, the schema version
+it arrived in, a summary, and a fix; `finding.LookupCode(code)` returns one
+entry and `finding.SeverityOf(code)` its severity.
+
 ### Telemetry names
 
 docz-api's OpenTelemetry tracer names carry the module path, so each is now

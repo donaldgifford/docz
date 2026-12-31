@@ -10,27 +10,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0015 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and this package rejects only bytes it cannot read
-	// at all, so there is one code for both reasons. The generic tier reports
-	// the same document's underlying problem in its own family — no
-	// frontmatter is frontmatter.missing there — and this says only that the
-	// typed model is unavailable, which is why every other check is silent
-	// for it.
-	CodeParse = "rfc.parse"
-
-	CodeAlternativesEmpty  = "rfc.alternatives.empty"
-	CodeRisksNoMitigation  = "rfc.risks.no-mitigation"
-	CodeStatusOpenQuestion = "rfc.status.open-question"
-)
-
 // statusAccepted is the status that makes an unresolved open question a
 // contradiction. Compared folded, because a repo configures its own spelling
 // of the word and "accepted" and "Accepted" mean the same thing.

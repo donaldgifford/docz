@@ -11,34 +11,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0015 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and a rejection that is not a duplicate token has no
-	// rule of its own, so it gets this. The generic tier reports the same
-	// document's underlying problem in its own family — no frontmatter is
-	// frontmatter.missing there — and this says only that the typed model is
-	// unavailable, which is why every other check is silent for it.
-	CodeParse = "impl.parse"
-
-	// A phase token is a heading's "Phase 2B:", not a secret; gosec matches
-	// the word.
-	CodeDuplicateToken  = "impl.phase.duplicate-token" //nolint:gosec // not a credential
-	CodeNoHeading       = "impl.phase.no-heading"
-	CodeNoTasks         = "impl.phase.no-tasks"
-	CodeNoTitle         = "impl.phase.no-title"
-	CodeTaskEmpty       = "impl.task.empty"
-	CodeVerifyNoCommand = "impl.task.verify-no-command"
-	CodeSkippedNoNote   = "impl.task.skipped-no-note"
-
-	CodeStatusOpenQuestion = "impl.status.open-question"
-)
-
 // statusCompleted is the one status a rule reads, folded: a repo may
 // capitalise its statuses however it likes.
 const statusCompleted = "completed"
@@ -128,7 +100,7 @@ func parseFinding(err error) finding.Finding {
 		}
 
 		return finding.Finding{
-			Code:     CodeDuplicateToken,
+			Code:     CodePhaseDuplicateToken,
 			Severity: finding.Error,
 			Line:     line,
 			Kind:     kindPhase,
@@ -167,7 +139,7 @@ func unreadablePhases(doc []byte, parsed *Doc) []finding.Finding {
 		}
 
 		out = append(out, finding.Finding{
-			Code:     CodeNoHeading,
+			Code:     CodePhaseNoHeading,
 			Severity: finding.Error,
 			Line:     r.Start,
 			Kind:     kindPhase,
@@ -208,7 +180,7 @@ func phaseFindings(phase *Phase, lines []string) []finding.Finding {
 		// not broken. It is still worth saying, because a phase with no title
 		// reads as "Phase 2" in every list a consumer renders.
 		out = append(out, finding.Finding{
-			Code:     CodeNoTitle,
+			Code:     CodePhaseNoTitle,
 			Severity: finding.Warning,
 			Line:     phase.Line,
 			Kind:     kindPhase,
@@ -221,7 +193,7 @@ func phaseFindings(phase *Phase, lines []string) []finding.Finding {
 		// nothing to count and a tool running the plan nothing to do, and the
 		// template's own phases each ship with one (INV-0042).
 		out = append(out, finding.Finding{
-			Code:     CodeNoTasks,
+			Code:     CodePhaseNoTasks,
 			Severity: finding.Error,
 			Line:     phase.Line,
 			Kind:     kindPhase,
@@ -254,7 +226,7 @@ func taskFindings(task *Task, lines []string) []finding.Finding {
 	// while leaving nobody able to run it.
 	if task.Verify == "" && hasVerifyLine(task, lines) {
 		out = append(out, finding.Finding{
-			Code:     CodeVerifyNoCommand,
+			Code:     CodeTaskVerifyNoCommand,
 			Severity: finding.Warning,
 			Line:     task.Line,
 			Kind:     kindTasks,
@@ -267,7 +239,7 @@ func taskFindings(task *Task, lines []string) []finding.Finding {
 		// Skipping work is a decision, and a decision with no reason cannot be
 		// reviewed later. This is the one place the package asks for prose.
 		out = append(out, finding.Finding{
-			Code:     CodeSkippedNoNote,
+			Code:     CodeTaskSkippedNoNote,
 			Severity: finding.Warning,
 			Line:     task.Skipped.Line,
 			Kind:     kindTasks,

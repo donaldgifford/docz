@@ -15,23 +15,12 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/design"
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 	"github.com/donaldgifford/docz/v3/pkg/impl"
 	"github.com/donaldgifford/docz/v3/pkg/investigation"
 	"github.com/donaldgifford/docz/v3/pkg/rfc"
 	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
-
-// codeIndexDrift is the code `docz validate` prints for a drifted README
-// index.
-//
-// The library reports index drift as an IndexDrift rather than a Finding,
-// because the table is generated and the fix is `docz update` rather than an
-// edit (DESIGN-0015 §4). The CLI still prints it in the finding line format:
-// a user skimming output wants one shape, and a code is what they would
-// filter on either way.
-const codeIndexDrift = "index.drift"
 
 // errValidateFailed marks a run that found something at or above the
 // caller's threshold. Its own text is never shown — the summary message
@@ -344,7 +333,7 @@ func fixableTypes(report *repo.ValidateReport) []string {
 		doc := &report.Docs[i]
 
 		for _, f := range doc.Findings {
-			if f.Code != check.CodeRegionInferred && f.Code != check.CodeMarkerSpelling {
+			if f.Code != finding.CodeRegionInferred && f.Code != finding.CodeMarkerSpelling {
 				continue
 			}
 
@@ -524,8 +513,13 @@ func (r *Runner) printValidateText(report *repo.ValidateReport) error {
 		}
 	}
 
+	// The library reports index drift as an IndexDrift rather than a Finding,
+	// because the table is generated and the fix is `docz update` rather than
+	// an edit (DESIGN-0015 §4). It is still printed in the finding line
+	// format: a user skimming output wants one shape, and a code is what
+	// they would filter on either way.
 	for _, drift := range report.Index {
-		if _, err := fmt.Fprintf(r.Out, "%s:0 %s %s\n", drift.Path, codeIndexDrift,
+		if _, err := fmt.Fprintf(r.Out, "%s:0 %s %s\n", drift.Path, finding.CodeIndexDrift,
 			"index table is out of date; run docz update to regenerate it"); err != nil {
 			return err
 		}

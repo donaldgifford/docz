@@ -11,33 +11,6 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
-// The codes this package reports (DESIGN-0014 §2.9). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the three rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and a rejection has no rule of its own, so it gets
-	// this. The generic tier reports the same document's underlying problem in
-	// its own family — no frontmatter is frontmatter.missing there — and this
-	// says only that the typed model is unavailable, which is why every other
-	// check is silent for it.
-	CodeParse = "design.parse"
-
-	// CodeGoalsEmpty reports a goals region with no items in it.
-	CodeGoalsEmpty = "design.goals.empty"
-
-	// CodeStatusOpenQuestion reports a question still open at a status that
-	// says the design is settled.
-	CodeStatusOpenQuestion = "design.status.open-question"
-
-	// CodeDecisionsMismatch reports a resolved question with no decisions row,
-	// or a decisions row with no question.
-	CodeDecisionsMismatch = "design.decisions.mismatch"
-)
-
 // The two statuses that mean the thinking is over. Compared folded against
 // these names rather than looked up in config, because the rule is about what
 // the words mean: a repo that renames its statuses has renamed the rule.
