@@ -13,15 +13,10 @@ import (
 	"github.com/spf13/cobra"
 
 	clischema "github.com/donaldgifford/docz/v3/api/cli"
-	"github.com/donaldgifford/docz/v3/pkg/adr"
-	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/doccheck"
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
-	"github.com/donaldgifford/docz/v3/pkg/impl"
-	"github.com/donaldgifford/docz/v3/pkg/investigation"
-	"github.com/donaldgifford/docz/v3/pkg/rfc"
-	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 // errValidateFailed marks a run that found something at or above the
@@ -437,55 +432,30 @@ func applyTypeTier(report *repo.ValidateReport) {
 	for i := range report.Docs {
 		doc := &report.Docs[i]
 
-		typeCheck := typeValidator(doc.Schema, doc.Type)
-		if typeCheck == nil {
+		// The schema the document validated against, falling back to its
+		// type name, because the schema is what the document said it was:
+		// a custom `spike` type whose documents declare `schema:
+		// investigation` gets the investigation rules (ADR-0002 R7).
+		name := doc.Schema
+		if name == "" {
+			name = doc.Type
+		}
+
+		// pkg/doccheck holds the switch from that name to a type package,
+		// generated from the schema files. The generic tier already ran, in
+		// repo.Validate against the schema it resolved, so only the type's
+		// own findings are asked for; a custom type has none.
+		if !doccheck.Known(name) {
 			continue
 		}
 
-		doc.Findings = append(doc.Findings, typeCheck(doc.Content)...)
+		doc.Findings = append(doc.Findings,
+			doccheck.Check(name, doc.Content, doccheck.Options{TypeTierOnly: true})...)
 
 		sortFindings(doc.Findings)
 	}
 
 	retally(report)
-}
-
-// typeValidator returns the per-type checker for a document, or nil when no
-// type package claims it.
-//
-// The switch is on the schema the document validated against, falling back to
-// its type name, because the schema is what the document said it was: a
-// custom `spike` type whose documents declare `schema: investigation` gets
-// the investigation rules, which is the whole reason the grammar is over
-// region kinds rather than type names (ADR-0002 R7).
-//
-// Nil for anything else, and that is the normal case for a custom type. A
-// registry keyed by name would let a type package be reached without being
-// imported, which is exactly the dispatch ADR-0002 Decision 4 rules out; an
-// explicit switch means the set of built-in types is visible in one place and
-// the linker can see every package the CLI depends on.
-func typeValidator(schema, typeName string) func([]byte) []finding.Finding {
-	name := schema
-	if name == "" {
-		name = typeName
-	}
-
-	switch name {
-	case "rfc":
-		return rfc.Validate
-	case "adr":
-		return adr.Validate
-	case "design":
-		return design.Validate
-	case "impl":
-		return impl.Validate
-	case "investigation":
-		return investigation.Validate
-	case "runbook":
-		return runbook.Validate
-	default:
-		return nil
-	}
 }
 
 // sortFindings puts a document's findings in the order a reader walks it: by

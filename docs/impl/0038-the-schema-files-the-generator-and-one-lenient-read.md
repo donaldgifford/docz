@@ -599,7 +599,7 @@ call, and the server starts looking at what it ingests.
 - [x] Add `pkg/doccheck` (Open Question 7) with one function from a
   schema or type name, content, and options to every finding. Its switch
   is generated from the list of schema files.
-- [ ] Replace `typeValidator` and `applyTypeTier` in `cmd/validate.go`
+- [x] Replace `typeValidator` and `applyTypeTier` in `cmd/validate.go`
   with that call. `cmd/validate_test.go` passes unedited.
 - [ ] Extend the layer test: `pkg/doccheck`, `pkg/layout`, `pkg/export`,
   and `cmd/` are the only importers of a type package.
