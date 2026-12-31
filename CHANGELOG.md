@@ -5,12 +5,27 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Features
+
+- *(schemagen)* Add the generator's loader and schema model over hclkit
+- *(schemagen)* Take the schema directory and the output root as arguments
+- *(schema)* Write the core rules as schema/core.hcl
+- *(schema)* Write the six type schema files with statuses and rules
+- *(schemagen)* Generate the code catalogue into the finding package
+- *(schemagen)* [**breaking**] Generate every package's code constants from the schema
+- *(schemagen)* Generate docs/reference/codes.md, a section per code
+
+### Bug Fixes
+
+- *(schemagen)* Mark the report line's unchecked write as every command's is
+
 ### Refactor
 
 - [**breaking**] Move the module path to github.com/donaldgifford/docz/v3
 - [**breaking**] Move docz's own packages to pkg/docz
 - [**breaking**] Add pkg/doczcore/docfile for what readers and writers share
 - [**breaking**] Split validate and docwrite between the two trees
+- *(validate)* Take each finding's severity from the catalogue
 
 ### Documentation
 
@@ -26,16 +41,27 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Bring the READMEs and CLAUDE.md files to the v3 layout
 - *(adr)* Note in ADR-0001 and ADR-0002 that ADR-0006 ends the freeze
 - *(impl)* Record Phase 0's checks and defer the merge and the tag
+- *(impl)* Tick the schema file tasks of IMPL-0038 Phase 1
+- *(wiki)* Add the finding codes page to the nav under Reference
+- *(claude)* Record the schema files, the generator, and the catalogue
+- *(impl)* Record Phase 1's checks and defer the merge and the tag
 
 ### Testing
 
 - *(check)* Give the general rules their own tests and hold the split
 - *(consumer)* Name the consumer module's files for the v3 layout
+- *(schemagen)* Hold the rule validator to every problem and its position
+- *(layer)* Name hclkit, hcl, and go-cty as refused under pkg/
+- *(catalogue)* Hold the code catalogue closed both ways
 
 ### Miscellaneous Tasks
 
 - *(publish)* Fail when a chart push fails
 - *(chart)* Bump charts/docz to 2.0.0-beta.1 for 3.0.0-beta.1
+- *(just)* Add gen-schema and gen-schema-check
+- *(just)* Add schema-fmt and schema-lint over hclkit's CLI
+- Run the schema checks in just ci and on every pull request
+- *(chart)* Bump charts/docz to 2.0.0-beta.2 for v3.0.0-beta.2
 
 ## [2.11.0] - 2026-12-30
 
