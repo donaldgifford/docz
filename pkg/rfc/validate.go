@@ -33,6 +33,14 @@ func Validate(doc []byte) []finding.Finding {
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
+
+	return typeFindings(doc, &parsed, err)
+}
+
+// typeFindings is Validate over a document already parsed, so Read, which
+// returns the parsed Doc as well, parses once. doc is in LF, parsed is what
+// Parse made of it, and err is what Parse returned.
+func typeFindings(doc []byte, parsed *Doc, err error) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
@@ -45,9 +53,9 @@ func Validate(doc []byte) []finding.Finding {
 	// and the order a reader walks them. Built from the first rule's return
 	// rather than from an empty slice, so a clean document reports nil rather
 	// than an allocated nothing — the same shape pkg/impl returns.
-	out := emptyAlternatives(doc, &parsed)
-	out = append(out, unmitigatedRisks(&parsed)...)
-	out = append(out, openQuestionsPastAccepted(&parsed)...)
+	out := emptyAlternatives(doc, parsed)
+	out = append(out, unmitigatedRisks(parsed)...)
+	out = append(out, openQuestionsPastAccepted(parsed)...)
 
 	return out
 }

@@ -586,15 +586,15 @@ call, and the server starts looking at what it ingests.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add `Read(content []byte, opts ReadOptions) (Doc, []Finding)` to
+- [x] Add `Read(content []byte, opts ReadOptions) (Doc, []Finding)` to
   each of the six type packages. It parses once and returns the generic
   and type findings together, sorted as `cmd/validate.go` sorts them.
-- [ ] `ReadOptions` carries the schema, the type's config, the filename,
+- [x] `ReadOptions` carries the schema, the type's config, the filename,
   and the ToC threshold. A zero value reads against the built-in
   schema.
-- [ ] Make each package's `Validate` a thin call over the same parsed
+- [x] Make each package's `Validate` a thin call over the same parsed
   document, so nothing parses twice.
-- [ ] A document `Parse` rejects comes back as a zero `Doc` and the
+- [x] A document `Parse` rejects comes back as a zero `Doc` and the
   findings that say why.
 - [ ] Add `pkg/doccheck` (Open Question 7) with one function from a
   schema or type name, content, and options to every finding. Its switch

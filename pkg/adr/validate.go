@@ -42,6 +42,14 @@ func Validate(doc []byte) []finding.Finding {
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
+
+	return typeFindings(doc, &parsed, err)
+}
+
+// typeFindings is Validate over a document already parsed, so Read, which
+// returns the parsed Doc as well, parses once. doc is in LF, parsed is what
+// Parse made of it, and err is what Parse returned.
+func typeFindings(doc []byte, parsed *Doc, err error) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
@@ -58,10 +66,10 @@ func Validate(doc []byte) []finding.Finding {
 	// open question.
 	out := make([]finding.Finding, 0, 3)
 
-	out = append(out, emptyDecision(doc, &parsed, regions)...)
-	out = append(out, emptyConsequences(doc, &parsed, regions)...)
-	out = append(out, supersededWithoutReference(doc, &parsed, regions)...)
-	out = append(out, openQuestionsPastAccepted(&parsed)...)
+	out = append(out, emptyDecision(doc, parsed, regions)...)
+	out = append(out, emptyConsequences(doc, parsed, regions)...)
+	out = append(out, supersededWithoutReference(doc, parsed, regions)...)
+	out = append(out, openQuestionsPastAccepted(parsed)...)
 
 	// A correct document reports nil rather than an empty slice, the way every
 	// reader in kinds does: a caller that marshals the result gets no findings

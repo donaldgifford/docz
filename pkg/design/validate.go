@@ -38,6 +38,14 @@ func Validate(doc []byte) []finding.Finding {
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
+
+	return typeFindings(doc, &parsed, err)
+}
+
+// typeFindings is Validate over a document already parsed, so Read, which
+// returns the parsed Doc as well, parses once. doc is in LF, parsed is what
+// Parse made of it, and err is what Parse returned.
+func typeFindings(doc []byte, parsed *Doc, err error) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
@@ -58,9 +66,9 @@ func Validate(doc []byte) []finding.Finding {
 	// slice. A consumer that ranges cannot tell the two apart, but one that
 	// compares against nil can, and "no findings" is the answer it is asking
 	// for.
-	out := emptyGoals(doc, regions, &parsed)
-	out = append(out, unresolvedPastApproval(&parsed)...)
-	out = append(out, decisionMismatches(regions, &parsed)...)
+	out := emptyGoals(doc, regions, parsed)
+	out = append(out, unresolvedPastApproval(parsed)...)
+	out = append(out, decisionMismatches(regions, parsed)...)
 
 	return out
 }

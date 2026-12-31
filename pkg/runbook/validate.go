@@ -46,6 +46,14 @@ func Validate(doc []byte) []finding.Finding {
 	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
+
+	return typeFindings(doc, &parsed, err)
+}
+
+// typeFindings is Validate over a document already parsed, so Read, which
+// returns the parsed Doc as well, parses once. doc is in LF, parsed is what
+// Parse made of it, and err is what Parse returned.
+func typeFindings(doc []byte, parsed *Doc, err error) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{parseFinding(err)}
 	}
@@ -55,9 +63,9 @@ func Validate(doc []byte) []finding.Finding {
 
 	var out []finding.Finding
 
-	out = append(out, overviewFindings(&parsed, regions)...)
-	out = append(out, lastVerifiedFindings(doc, &parsed, regions)...)
-	out = append(out, statusFindings(&parsed)...)
+	out = append(out, overviewFindings(parsed, regions)...)
+	out = append(out, lastVerifiedFindings(doc, parsed, regions)...)
+	out = append(out, statusFindings(parsed)...)
 
 	for i := range parsed.Procedures {
 		out = append(out, procedureFindings(&parsed.Procedures[i], lines)...)
