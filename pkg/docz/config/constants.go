@@ -1,13 +1,5 @@
 package config
 
-import "os"
-
-// File and directory permissions used when docz writes to disk.
-const (
-	FileMode os.FileMode = 0o644
-	DirMode  os.FileMode = 0o750
-)
-
 // Well-known filenames and directory names used by docz.
 const (
 	ConfigFileName = ".docz.yaml"

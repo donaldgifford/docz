@@ -21,6 +21,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // Frontmatter holds the YAML frontmatter metadata from a document file.
@@ -47,26 +48,6 @@ type Frontmatter struct {
 	Schema string `yaml:"schema,omitempty"`
 }
 
-// ErrNoFrontmatter is returned when a file has no YAML frontmatter delimiters.
-var ErrNoFrontmatter = errors.New("no YAML frontmatter found")
-
-// ErrUnsupportedLineEndings reports a document that holds a carriage return
-// which is not part of a CRLF line ending.
-//
-// docz reads CRLF and works in LF (DESIGN-0030 part 1, amending DESIGN-0005
-// Decision 7): every entry point converts CRLF with [NormalizeLineEndings]
-// first, every line number in the module counts by LF, and every writer
-// returns LF. What is left to refuse is a lone CR, which neither docz nor
-// git reads as the end of a line, and which a line-based splice would
-// carry into the middle of one.
-//
-// It lives here, at the facts layer, because the failure is a fact about
-// bytes rather than about writing them. docwrite.ErrUnsupportedLineEndings
-// is this error, so a caller matching either with errors.Is matches both;
-// a type package's Parse can reject CR without importing the write side,
-// which rule R2 keeps it away from.
-var ErrUnsupportedLineEndings = errors.New("unsupported line endings (want LF)")
-
 // ParseFrontmatter extracts and parses YAML frontmatter from file content.
 // Frontmatter must be delimited by "---" lines at the start of the file.
 func ParseFrontmatter(content []byte) (Frontmatter, error) {
@@ -74,7 +55,7 @@ func ParseFrontmatter(content []byte) (Frontmatter, error) {
 
 	content = bytes.TrimLeft(content, "\n\r")
 	if !bytes.HasPrefix(content, []byte("---")) {
-		return fm, ErrNoFrontmatter
+		return fm, docfile.ErrNoFrontmatter
 	}
 
 	// Find the closing delimiter. The opening `---` must be followed by
@@ -90,7 +71,7 @@ func ParseFrontmatter(content []byte) (Frontmatter, error) {
 	case len(rest) >= 1 && rest[0] == '\n':
 		rest = rest[1:]
 	default:
-		return fm, ErrNoFrontmatter
+		return fm, docfile.ErrNoFrontmatter
 	}
 
 	yamlBlock, _, found := bytes.Cut(rest, []byte("\n---"))
@@ -109,17 +90,17 @@ func ParseFrontmatter(content []byte) (Frontmatter, error) {
 // want the body (e.g. ScanDocuments) get both in one call.
 //
 // The content is the file's with CRLF line endings converted to LF
-// ([NormalizeLineEndings]), so a file checked out by Git for Windows comes
+// ([docfile.NormalizeLineEndings]), so a file checked out by Git for Windows comes
 // back as the bytes git stores and every caller below works in LF
 // (DESIGN-0030 part 1). An LF file comes back byte for byte.
 //
 // Contract:
 //   - Returns (fm, content, nil) when the file is readable and contains
 //     valid frontmatter.
-//   - Returns (zero Frontmatter, content, ErrNoFrontmatter) when the
+//   - Returns (zero Frontmatter, content, docfile.ErrNoFrontmatter) when the
 //     file is readable but has no frontmatter delimiters. Callers that
 //     can derive metadata another way (filename, first H1) should use
-//     errors.Is(err, ErrNoFrontmatter) and fall back; this is not a
+//     errors.Is(err, docfile.ErrNoFrontmatter) and fall back; this is not a
 //     fatal failure.
 //   - All other returns are fatal read or parse errors.
 func LoadFrontmatter(path string) (Frontmatter, []byte, error) {
@@ -128,7 +109,7 @@ func LoadFrontmatter(path string) (Frontmatter, []byte, error) {
 		return Frontmatter{}, nil, fmt.Errorf("reading %s: %w", path, err)
 	}
 
-	content = NormalizeLineEndings(content)
+	content = docfile.NormalizeLineEndings(content)
 
 	fm, err := ParseFrontmatter(content)
 	if err != nil {

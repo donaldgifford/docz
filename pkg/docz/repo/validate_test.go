@@ -11,6 +11,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
@@ -77,11 +78,11 @@ func vtestWrite(t *testing.T, r *Repo, rel string, content []byte) {
 
 	path := r.Path(rel)
 
-	if err := os.MkdirAll(filepath.Dir(path), config.DirMode); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), docfile.DirMode); err != nil {
 		t.Fatalf("MkdirAll: %v", err)
 	}
 
-	if err := os.WriteFile(path, content, config.FileMode); err != nil {
+	if err := os.WriteFile(path, content, docfile.FileMode); err != nil {
 		t.Fatalf("WriteFile %s: %v", path, err)
 	}
 }
@@ -122,7 +123,7 @@ func vtestUpdate(t *testing.T, r *Repo, types ...string) {
 			}
 
 			path := filepath.Join(dir, docs[i].Filename)
-			if err := os.WriteFile(path, []byte(result.Updated), config.FileMode); err != nil {
+			if err := os.WriteFile(path, []byte(result.Updated), docfile.FileMode); err != nil {
 				t.Fatalf("WriteFile %s: %v", path, err)
 			}
 		}

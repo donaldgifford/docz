@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // coreWriteDoc writes a minimal document with the given id into a type
@@ -17,14 +18,14 @@ func coreWriteDoc(t *testing.T, r *Repo, typeName, filename, id, title string) {
 	t.Helper()
 
 	dir := r.TypeDir(typeName)
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 
 	body := fmt.Sprintf("---\nid: %s\ntitle: %q\nstatus: Draft\nauthor: T\ncreated: 2026-09-20\n---\n\n# %s\n",
 		id, title, title)
 
-	if err := os.WriteFile(filepath.Join(dir, filename), []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, filename), []byte(body), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 }

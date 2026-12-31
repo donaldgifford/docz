@@ -13,12 +13,12 @@
 //
 // Line endings are CRLF in, LF out (DESIGN-0030 part 1). Every entry point
 // that takes a document converts CRLF to LF first with
-// document.NormalizeLineEndings, works in LF, and returns LF, so a file
+// docfile.NormalizeLineEndings, works in LF, and returns LF, so a file
 // checked out by Git for Windows is written back in LF the first time docz
 // has a reason to write it, and never otherwise. Create renders LF from a
 // CRLF template override for the same reason. A carriage return that ends
 // no line is not converted: the mutators refuse it with
-// ErrUnsupportedLineEndings, because a line-based splice would carry it
+// docfile.ErrUnsupportedLineEndings, because a line-based splice would carry it
 // into the middle of a line.
 //
 // The package depends on its read-side siblings — document for

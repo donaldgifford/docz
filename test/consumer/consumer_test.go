@@ -9,6 +9,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // doczYAML declares one built-in type (rfc) and one custom type (frameworks,
@@ -121,7 +122,7 @@ func TestExternalConsumerParsesFrontmatterFromBytes(t *testing.T) {
 		t.Errorf("ParseFrontmatter Status = %q, want %q", fm.Status, "Active")
 	}
 
-	if _, err := document.ParseFrontmatter([]byte("no frontmatter here\n")); !errors.Is(err, document.ErrNoFrontmatter) {
+	if _, err := document.ParseFrontmatter([]byte("no frontmatter here\n")); !errors.Is(err, docfile.ErrNoFrontmatter) {
 		t.Errorf("ParseFrontmatter(no frontmatter) err = %v, want ErrNoFrontmatter", err)
 	}
 }

@@ -16,8 +16,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -171,7 +171,7 @@ func hasTrailingPair(header string) bool {
 // pair relies on.
 //
 // An existing README's CRLF line endings are converted to LF first
-// (document.NormalizeLineEndings), so the body is LF throughout and equals
+// (docfile.NormalizeLineEndings), so the body is LF throughout and equals
 // what the LF README would have given, byte for byte (DESIGN-0030 part 1).
 // The table is LF, and splicing it into a CRLF README as it stood left a file
 // with both endings. The input is not modified.
@@ -189,7 +189,7 @@ func Splice(existing []byte, header, table string) ([]byte, UpdateAction) {
 		return body, ActionCreated
 	}
 
-	body, ok := spliceRegion(document.NormalizeLineEndings(existing), table)
+	body, ok := spliceRegion(docfile.NormalizeLineEndings(existing), table)
 	if !ok {
 		return nil, ActionNoMarkers
 	}
@@ -258,12 +258,12 @@ func UpdateReadme(readmePath, header, tableContent string) (UpdateOutcome, error
 
 	if action == ActionCreated {
 		dir := filepath.Dir(readmePath)
-		if err := os.MkdirAll(dir, config.DirMode); err != nil {
+		if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 			return UpdateOutcome{}, fmt.Errorf("creating directory %s: %w", dir, err)
 		}
 	}
 
-	if err := os.WriteFile(readmePath, body, config.FileMode); err != nil {
+	if err := os.WriteFile(readmePath, body, docfile.FileMode); err != nil {
 		return UpdateOutcome{}, fmt.Errorf("writing %s: %w", readmePath, err)
 	}
 

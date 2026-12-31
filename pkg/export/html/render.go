@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/layout"
@@ -93,13 +94,13 @@ type Page struct {
 }
 
 // ErrNoFrontmatter reports a document with no frontmatter block, which
-// gives a page no id and no title. It wraps document.ErrNoFrontmatter.
-var ErrNoFrontmatter = fmt.Errorf("html: %w", document.ErrNoFrontmatter)
+// gives a page no id and no title. It wraps docfile.ErrNoFrontmatter.
+var ErrNoFrontmatter = fmt.Errorf("html: %w", docfile.ErrNoFrontmatter)
 
 // ErrLineEndings reports a document holding a carriage return that is not
 // part of a CRLF line ending. CRLF itself is read as LF (DESIGN-0030 part 1).
-// It wraps document.ErrUnsupportedLineEndings.
-var ErrLineEndings = fmt.Errorf("html: %w", document.ErrUnsupportedLineEndings)
+// It wraps docfile.ErrUnsupportedLineEndings.
+var ErrLineEndings = fmt.Errorf("html: %w", docfile.ErrUnsupportedLineEndings)
 
 // Render converts one docz document to a standalone HTML page.
 //
@@ -114,13 +115,13 @@ var ErrLineEndings = fmt.Errorf("html: %w", document.ErrUnsupportedLineEndings)
 //
 //nolint:gocritic // RenderOptions by value is the API (DESIGN-0025); copied once per page.
 func Render(src []byte, opts RenderOptions) (Page, error) {
-	src = document.NormalizeLineEndings(src)
+	src = docfile.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
 		return Page{}, ErrLineEndings
 	}
 
 	fm, err := document.ParseFrontmatter(src)
-	if errors.Is(err, document.ErrNoFrontmatter) {
+	if errors.Is(err, docfile.ErrNoFrontmatter) {
 		return Page{}, ErrNoFrontmatter
 	}
 	if err != nil {

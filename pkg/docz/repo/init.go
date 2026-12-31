@@ -9,6 +9,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // InitOptions is what a caller can vary about scaffolding a repository.
@@ -163,7 +164,7 @@ func (r *Repo) initConfig(ctx context.Context) (InitFile, error) {
 // MkdirAll on a directory that is already there does nothing.
 func (r *Repo) initType(ctx context.Context, typeName string, force bool) (InitFile, error) {
 	dir := r.TypeDir(typeName)
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		return InitFile{}, &WriteError{Path: r.RelPath(dir), Err: err}
 	}
 
@@ -230,12 +231,12 @@ func (r *Repo) writeAndFire(ctx context.Context, path string, body []byte, kind 
 	rel := r.RelPath(path)
 
 	if dir := filepath.Dir(path); dir != "" {
-		if err := os.MkdirAll(dir, config.DirMode); err != nil {
+		if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 			return &WriteError{Path: rel, Err: err}
 		}
 	}
 
-	if err := os.WriteFile(path, body, config.FileMode); err != nil {
+	if err := os.WriteFile(path, body, docfile.FileMode); err != nil {
 		return &WriteError{Path: rel, Err: err}
 	}
 

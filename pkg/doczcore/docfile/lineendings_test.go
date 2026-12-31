@@ -1,10 +1,10 @@
-package document_test
+package docfile_test
 
 import (
 	"bytes"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 func TestNormalizeLineEndings(t *testing.T) {
@@ -33,7 +33,7 @@ func TestNormalizeLineEndings(t *testing.T) {
 			t.Parallel()
 
 			in := []byte(tt.in)
-			got := document.NormalizeLineEndings(in)
+			got := docfile.NormalizeLineEndings(in)
 
 			if string(got) != tt.want {
 				t.Errorf("NormalizeLineEndings(%q) = %q, want %q", tt.in, got, tt.want)
@@ -51,7 +51,7 @@ func TestNormalizeLineEndings(t *testing.T) {
 func TestNormalizeLineEndings_NilInput(t *testing.T) {
 	t.Parallel()
 
-	if got := document.NormalizeLineEndings(nil); got != nil {
+	if got := docfile.NormalizeLineEndings(nil); got != nil {
 		t.Errorf("NormalizeLineEndings(nil) = %q, want nil", got)
 	}
 }
@@ -63,7 +63,7 @@ func TestNormalizeLineEndings_LFReturnsInput(t *testing.T) {
 	t.Parallel()
 
 	in := []byte("---\nid: RFC-0001\n---\n\n# Title\n")
-	got := document.NormalizeLineEndings(in)
+	got := docfile.NormalizeLineEndings(in)
 
 	if len(got) != len(in) || &got[0] != &in[0] {
 		t.Error("NormalizeLineEndings(LF input) returned a different slice, want the input itself")
@@ -79,7 +79,7 @@ func FuzzNormalizeLineEndings(f *testing.F) {
 
 	f.Fuzz(func(t *testing.T, in []byte) {
 		orig := bytes.Clone(in)
-		got := document.NormalizeLineEndings(in)
+		got := docfile.NormalizeLineEndings(in)
 
 		if !bytes.Equal(in, orig) {
 			t.Fatalf("input modified: %q, was %q", in, orig)

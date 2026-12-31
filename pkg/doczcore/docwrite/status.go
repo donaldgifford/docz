@@ -7,8 +7,7 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // ErrStatusFieldMissing is returned by SetStatus when a file has valid
@@ -17,19 +16,6 @@ import (
 // flow mapping/sequence, anchor, or alias) that the byte-level mutator
 // deliberately refuses to rewrite.
 var ErrStatusFieldMissing = errors.New("no status field in frontmatter")
-
-// ErrUnsupportedLineEndings is returned by SetStatus and CheckTask when
-// a file holds a carriage return that is not part of a CRLF line ending.
-// CRLF is read: the mutators convert it to LF first and return the whole
-// document in LF (DESIGN-0030 part 1, amending DESIGN-0005 Decision 7). A
-// lone CR is not a line ending docz or git understands, and a line-based
-// splice would carry it into the middle of a line, so it is refused.
-//
-// It is document.ErrUnsupportedLineEndings, not a second sentinel for the
-// same failure: the refusal is a fact about the bytes, so it belongs at
-// the facts layer where a reader can use it too. Matching either with
-// errors.Is matches both, and the message is unchanged.
-var ErrUnsupportedLineEndings = document.ErrUnsupportedLineEndings
 
 // statusKeyRE matches a frontmatter status line anchored at column 0,
 // consuming the `status:` key and the spacing that precedes the value.
@@ -52,7 +38,7 @@ var statusKeyRE = regexp.MustCompile(`^status:[ \t]*`)
 //   - ErrNoFrontmatter if path has no leading --- block.
 //   - ErrStatusFieldMissing if the block exists but has no usable
 //     status: key.
-//   - ErrUnsupportedLineEndings if the file holds a lone CR.
+//   - docfile.ErrUnsupportedLineEndings if the file holds a lone CR.
 //   - os.ReadFile / os.WriteFile errors, wrapped with path.
 //
 // A CRLF file is written back in LF: the value changes, and every line
@@ -75,7 +61,7 @@ func SetStatus(path, newStatus string) (oldStatus string, err error) {
 		return "", fmt.Errorf("%s: %w", path, err)
 	}
 
-	if err := os.WriteFile(path, out, config.FileMode); err != nil {
+	if err := os.WriteFile(path, out, docfile.FileMode); err != nil {
 		return "", fmt.Errorf("%s: %w", path, err)
 	}
 
@@ -91,7 +77,7 @@ func SetStatus(path, newStatus string) (oldStatus string, err error) {
 // guarantee in SetStatus's documentation is this function's, since it is the
 // one that does the splicing.
 //
-// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// CRLF line endings are converted to LF first (docfile.NormalizeLineEndings),
 // so the result is the whole document in LF and equals what the LF document
 // would have given, byte for byte.
 //
@@ -101,9 +87,9 @@ func SetStatus(path, newStatus string) (oldStatus string, err error) {
 func SetStatusBytes(doc []byte, newStatus string) (out []byte, oldStatus string, err error) {
 	// CRLF in, LF out. A CR left after that ends no line, and the line scan
 	// below would splice around it, so it is refused.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return nil, "", ErrUnsupportedLineEndings
+		return nil, "", docfile.ErrUnsupportedLineEndings
 	}
 
 	start, end, oldStatus, err := findStatusValue(doc)
@@ -127,7 +113,7 @@ func SetStatusBytes(doc []byte, newStatus string) (out []byte, oldStatus string,
 func findStatusValue(content []byte) (start, end int, value string, err error) {
 	blockStart, blockEnd, ok := frontmatterBounds(content)
 	if !ok {
-		return 0, 0, "", document.ErrNoFrontmatter
+		return 0, 0, "", docfile.ErrNoFrontmatter
 	}
 
 	block := content[blockStart:blockEnd]

@@ -8,7 +8,7 @@ import (
 
 // ErrNoVersions is returned by ParseChangelog when the input contains no
 // version headings — the file is not a changelog, or has no releases yet.
-// Callers decide skip versus fail, mirroring ErrNoFrontmatter.
+// Callers decide skip versus fail, mirroring docfile.ErrNoFrontmatter.
 //
 // On this error the input itself is the preamble; callers that want to
 // render it already hold the bytes.

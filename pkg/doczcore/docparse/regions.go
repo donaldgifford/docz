@@ -121,7 +121,7 @@ var (
 // given, and a reader that silently saw no markers would report the file as
 // unstructured instead. docz itself no longer hands it a CRLF document:
 // every entry point above converts CRLF to LF first with
-// document.NormalizeLineEndings (DESIGN-0030 part 1), and what the write
+// docfile.NormalizeLineEndings (DESIGN-0030 part 1), and what the write
 // side still refuses with ErrUnsupportedLineEndings is a carriage return
 // that ends no line.
 func Markers(content []byte) []Marker {

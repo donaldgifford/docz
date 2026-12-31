@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // vtestADRClean is an ADR carrying every region its schema requires, with
@@ -127,7 +128,7 @@ func vtestRunner(t *testing.T, doc string) (*Runner, *bytes.Buffer, string) {
 	root := t.TempDir()
 
 	adrDir := filepath.Join(root, "docs", "adr")
-	if err := os.MkdirAll(adrDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(adrDir, docfile.DirMode); err != nil {
 		t.Fatalf("mkdir %s: %v", adrDir, err)
 	}
 
@@ -188,7 +189,7 @@ func vtestEmptyConsequences() string {
 func vtestWrite(t *testing.T, path, body string) {
 	t.Helper()
 
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", path, err)
 	}
 }
@@ -813,7 +814,7 @@ func TestValidate_JSONBeforeAndAfter(t *testing.T) {
 				strings.Replace(tc.name, "before", "after", 1)+".json")
 
 			if *updateExportGoldens {
-				if err := os.WriteFile(afterPath, out.Bytes(), config.FileMode); err != nil {
+				if err := os.WriteFile(afterPath, out.Bytes(), docfile.FileMode); err != nil {
 					t.Fatal(err)
 				}
 			}

@@ -216,8 +216,10 @@ func (f fixtureSpec) cases() []caseSpec {
 		{name: "wiki-update", args: []string{"wiki", "update"}, setup: [][]string{
 			{"wiki", "init"},
 		}},
-		{name: "wiki-update-dry-run", args: []string{"wiki", "update", "--dry-run"},
-			setup: [][]string{{"wiki", "init"}}},
+		{
+			name: "wiki-update-dry-run", args: []string{"wiki", "update", "--dry-run"},
+			setup: [][]string{{"wiki", "init"}},
+		},
 	}
 
 	if f.altType != "" {

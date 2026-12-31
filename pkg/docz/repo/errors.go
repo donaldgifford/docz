@@ -99,7 +99,7 @@ func (*UnknownTypeError) Unwrap() error { return config.ErrUnknownType }
 // WriteError reports a filesystem failure, naming the path it happened to.
 //
 // The wrapped error is whatever the writer returned, so a caller can still
-// reach fs.ErrPermission or docwrite.ErrUnsupportedLineEndings through
+// reach fs.ErrPermission or docfile.ErrUnsupportedLineEndings through
 // errors.Is while getting the path from the struct.
 type WriteError struct {
 	// Path is the file the failure happened to: repo-relative,

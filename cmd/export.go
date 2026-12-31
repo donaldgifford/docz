@@ -17,6 +17,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
@@ -314,7 +315,7 @@ func (*Runner) writeExportOut(dir string, report *confluence.Report) error {
 		return nil
 	}
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		return fmt.Errorf("creating %s: %w", dir, err)
 	}
 
@@ -330,7 +331,7 @@ func (*Runner) writeExportOut(dir string, report *confluence.Report) error {
 		}
 
 		file := filepath.Join(dir, name+".xhtml")
-		if err := os.WriteFile(file, p.Body, config.FileMode); err != nil {
+		if err := os.WriteFile(file, p.Body, docfile.FileMode); err != nil {
 			return fmt.Errorf("writing %s: %w", file, err)
 		}
 	}

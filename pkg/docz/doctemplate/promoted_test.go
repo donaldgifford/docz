@@ -10,6 +10,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // The surface this package gained on promotion (IMPL-0018 Phase 2,
@@ -50,12 +51,12 @@ func TestResolve_LocalOverrideBeatsTheMissError(t *testing.T) {
 	docsDir := t.TempDir()
 	dir := filepath.Join(docsDir, config.TemplatesDir)
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 
 	body := "# {{ .Prefix }}-{{ .Number }}: {{ .Title }}\n"
-	if err := os.WriteFile(filepath.Join(dir, "frameworks.md"), []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "frameworks.md"), []byte(body), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

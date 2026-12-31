@@ -9,7 +9,7 @@ import (
 	"bytes"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -133,7 +133,7 @@ type UpdateResult struct {
 // directly instead of walking the same content again — see IMPL-0007
 // Phase 4 / Decisions §5.
 //
-// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// CRLF line endings are converted to LF first (docfile.NormalizeLineEndings),
 // so Updated is the whole document in LF and equals what the LF document
 // would have given, byte for byte (DESIGN-0030 part 1). The generated entries
 // are LF, and splicing them into a CRLF document as it stood left a file with
@@ -141,7 +141,7 @@ type UpdateResult struct {
 // Updated with the normalised input, as UpdateFiles does: against the raw
 // CRLF bytes every document would look changed.
 func UpdateToC(content string, minHeadings int) UpdateResult {
-	b := document.NormalizeLineEndings([]byte(content))
+	b := docfile.NormalizeLineEndings([]byte(content))
 
 	region, ok := tocRegion(b)
 	if !ok {

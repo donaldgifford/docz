@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // The schema resolution tiers (IMPL-0018 Phase 2, DESIGN-0015 §3):
@@ -23,12 +24,12 @@ func writeSchema(t *testing.T, name, body string) string {
 	docsDir := t.TempDir()
 	dir := filepath.Join(docsDir, config.TemplatesDir, schemaDir)
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 
 	path := filepath.Join(dir, name+".md")
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

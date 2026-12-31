@@ -11,6 +11,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
@@ -41,11 +42,11 @@ func templateTestRepo(t *testing.T) (*repo.Repo, string) {
 func templateTestWrite(t *testing.T, path, body string) {
 	t.Helper()
 
-	if err := os.MkdirAll(filepath.Dir(path), config.DirMode); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), docfile.DirMode); err != nil {
 		t.Fatalf("mkdir for %s: %v", path, err)
 	}
 
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", path, err)
 	}
 }

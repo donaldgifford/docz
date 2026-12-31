@@ -65,7 +65,7 @@ type StatusResult struct {
 // reaches the same result by the same path and stops at the same place.
 //
 // A write failure is a WriteError naming the document. The underlying error
-// is wrapped, so errors.Is still finds docwrite.ErrUnsupportedLineEndings or
+// is wrapped, so errors.Is still finds docfile.ErrUnsupportedLineEndings or
 // docwrite.ErrStatusFieldMissing through it and a caller can keep mapping
 // those to their own exit codes.
 func (r *Repo) SetStatus(

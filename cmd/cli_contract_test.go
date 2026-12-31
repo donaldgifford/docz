@@ -12,7 +12,7 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 
 	clischema "github.com/donaldgifford/docz/v3/api/cli"
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // contractDir holds one committed output per governed command, captured
@@ -81,11 +81,11 @@ func contractCheck(t *testing.T, sch *jsonschema.Schema, fixture string, output 
 	}
 
 	if *updateExportGoldens {
-		if err := os.MkdirAll(contractDir, config.DirMode); err != nil {
+		if err := os.MkdirAll(contractDir, docfile.DirMode); err != nil {
 			t.Fatal(err)
 		}
 
-		if err := os.WriteFile(filepath.Join(contractDir, fixture+".json"), output, config.FileMode); err != nil {
+		if err := os.WriteFile(filepath.Join(contractDir, fixture+".json"), output, docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 	}

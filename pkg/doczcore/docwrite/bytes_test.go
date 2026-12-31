@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
 )
 
@@ -103,7 +103,7 @@ func TestSetStatusBytes(t *testing.T) {
 			name:   "no frontmatter",
 			doc:    "# A document\n\nstatus: Draft\n",
 			status: "Accepted",
-			err:    document.ErrNoFrontmatter,
+			err:    docfile.ErrNoFrontmatter,
 		},
 		{
 			name:   "no status key",
@@ -128,13 +128,13 @@ func TestSetStatusBytes(t *testing.T) {
 			name:   "a lone CR is refused",
 			doc:    "---\nstatus: Draft\n---\nbo\rdy\n",
 			status: "Accepted",
-			err:    docwrite.ErrUnsupportedLineEndings,
+			err:    docfile.ErrUnsupportedLineEndings,
 		},
 		{
 			name:   "a lone CR in a CRLF document is refused",
 			doc:    "---\r\nstatus: Draft\r\n---\r\nbo\rdy\r\n",
 			status: "Accepted",
-			err:    docwrite.ErrUnsupportedLineEndings,
+			err:    docfile.ErrUnsupportedLineEndings,
 		},
 	}
 
@@ -310,7 +310,7 @@ func TestSetTaskStateBytes(t *testing.T) {
 			doc:     "- [ ] first\rmore\n",
 			line:    1,
 			checked: true,
-			err:     docwrite.ErrUnsupportedLineEndings,
+			err:     docfile.ErrUnsupportedLineEndings,
 		},
 	}
 
@@ -402,7 +402,7 @@ func TestCheckTaskIsSetTaskState(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "plan.md")
 
-	if err := os.WriteFile(path, []byte(taskDoc), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(taskDoc), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 
@@ -582,7 +582,7 @@ func TestNextNumber(t *testing.T) {
 
 			for _, name := range tt.files {
 				if err := os.WriteFile(filepath.Join(dir, name),
-					[]byte("---\n---\n"), config.FileMode); err != nil {
+					[]byte("---\n---\n"), docfile.FileMode); err != nil {
 					t.Fatal(err)
 				}
 			}

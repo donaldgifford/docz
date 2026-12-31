@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
@@ -150,12 +150,12 @@ func TestValidateDocument(t *testing.T) {
 			t.Helper()
 
 			outside := filepath.Join(t.TempDir(), "secret.md")
-			if err := os.WriteFile(outside, []byte(documentUnmarked("DESIGN-0009")), config.FileMode); err != nil {
+			if err := os.WriteFile(outside, []byte(documentUnmarked("DESIGN-0009")), docfile.FileMode); err != nil {
 				t.Fatal(err)
 			}
 
 			link := filepath.Join(r.TypeDir("design"), "0009-link.md")
-			if err := os.MkdirAll(filepath.Dir(link), config.DirMode); err != nil {
+			if err := os.MkdirAll(filepath.Dir(link), docfile.DirMode); err != nil {
 				t.Fatal(err)
 			}
 
@@ -167,7 +167,7 @@ func TestValidateDocument(t *testing.T) {
 			t.Helper()
 
 			outside := filepath.Join(t.TempDir(), "0001-x.md")
-			if err := os.WriteFile(outside, []byte("x\n"), config.FileMode); err != nil {
+			if err := os.WriteFile(outside, []byte("x\n"), docfile.FileMode); err != nil {
 				t.Fatal(err)
 			}
 
@@ -188,7 +188,7 @@ func TestValidateDocument(t *testing.T) {
 			t.Helper()
 
 			path := filepath.Join(r.Root, "README.md")
-			if err := os.WriteFile(path, []byte("x\n"), config.FileMode); err != nil {
+			if err := os.WriteFile(path, []byte("x\n"), docfile.FileMode); err != nil {
 				t.Fatal(err)
 			}
 

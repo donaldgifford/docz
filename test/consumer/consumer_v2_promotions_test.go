@@ -18,6 +18,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 	"github.com/donaldgifford/docz/v3/pkg/wiki"
 )
@@ -75,12 +76,12 @@ func TestExternalConsumerResolvesASchema(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "docs", "templates", "schema")
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 
 	override := "<!--docz:overview:start-->\n<!--docz:overview:end-->\n"
-	if err := os.WriteFile(filepath.Join(dir, "rfc.md"), []byte(override), config.FileMode); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "rfc.md"), []byte(override), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

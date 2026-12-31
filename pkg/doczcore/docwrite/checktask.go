@@ -6,8 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -64,7 +63,7 @@ func CheckTask(path string, line int) error {
 //   - ErrNotTaskItem if the line is not a checkbox task item.
 //   - ErrTaskAlreadyChecked or ErrTaskAlreadyUnchecked if the item already
 //     holds the requested state.
-//   - ErrUnsupportedLineEndings if the file holds a lone CR. A CRLF file
+//   - docfile.ErrUnsupportedLineEndings if the file holds a lone CR. A CRLF file
 //     is read, and written back in LF.
 //   - os.ReadFile / os.WriteFile errors, wrapped with path.
 func SetTaskState(path string, line int, checked bool) error {
@@ -78,7 +77,7 @@ func SetTaskState(path string, line int, checked bool) error {
 		return fmt.Errorf("%s: line %d: %w", path, line, err)
 	}
 
-	if err := os.WriteFile(path, out, config.FileMode); err != nil {
+	if err := os.WriteFile(path, out, docfile.FileMode); err != nil {
 		return fmt.Errorf("%s: %w", path, err)
 	}
 
@@ -93,7 +92,7 @@ func SetTaskState(path string, line int, checked bool) error {
 // API and commits through it too. The input is not modified: the splice lands
 // in a copy, so a caller may keep or reuse what it passed in.
 //
-// CRLF line endings are converted to LF first (document.NormalizeLineEndings),
+// CRLF line endings are converted to LF first (docfile.NormalizeLineEndings),
 // which moves no line, so line means the same thing either way and the result
 // is the whole document in LF.
 //
@@ -102,9 +101,9 @@ func SetTaskState(path string, line int, checked bool) error {
 func SetTaskStateBytes(doc []byte, line int, checked bool) ([]byte, error) {
 	// CRLF in, LF out. A CR left after that ends no line, and the line scan
 	// below would splice around it, so it is refused.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return nil, ErrUnsupportedLineEndings
+		return nil, docfile.ErrUnsupportedLineEndings
 	}
 
 	if line < 1 {

@@ -10,7 +10,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // statusDoc is a design document with an LF-terminated frontmatter block, the
@@ -49,7 +49,7 @@ func statusTestRepo(t *testing.T) (*repo.Repo, string) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "docs", "design")
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatalf("mkdir %s: %v", dir, err)
 	}
 
@@ -73,7 +73,7 @@ func statusTestRepo(t *testing.T) (*repo.Repo, string) {
 func statusTestWrite(t *testing.T, path, body string) {
 	t.Helper()
 
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", path, err)
 	}
 }
@@ -252,8 +252,8 @@ func TestSetStatus(t *testing.T) {
 
 				// The wrapping has to stay transparent: cmd maps this
 				// particular failure to its own exit code with errors.Is.
-				if !errors.Is(err, docwrite.ErrUnsupportedLineEndings) {
-					t.Error("want docwrite.ErrUnsupportedLineEndings to answer errors.Is through WriteError")
+				if !errors.Is(err, docfile.ErrUnsupportedLineEndings) {
+					t.Error("want docfile.ErrUnsupportedLineEndings to answer errors.Is through WriteError")
 				}
 			},
 		},

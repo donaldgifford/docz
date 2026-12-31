@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"reflect"
 	"testing"
+
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // parseBytesCases are the .docz.yaml shapes that exercise each normaliser
@@ -63,7 +65,7 @@ func TestParseBytes_MatchesLoad(t *testing.T) {
 
 			dir := t.TempDir()
 			path := filepath.Join(dir, ConfigFileName)
-			if err := os.WriteFile(path, []byte(tc.yaml), FileMode); err != nil {
+			if err := os.WriteFile(path, []byte(tc.yaml), docfile.FileMode); err != nil {
 				t.Fatal(err)
 			}
 
@@ -97,7 +99,7 @@ func TestParseBytes_ReadsNoFilesystem(t *testing.T) {
 	home := t.TempDir()
 	setHome(t, home)
 	global := "docs_dir: from-global\n"
-	if err := os.WriteFile(filepath.Join(home, ConfigFileName), []byte(global), FileMode); err != nil {
+	if err := os.WriteFile(filepath.Join(home, ConfigFileName), []byte(global), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 	t.Chdir(t.TempDir())

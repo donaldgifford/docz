@@ -21,7 +21,7 @@ import (
 	"text/template"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // Data holds all variables available for document-template rendering.
@@ -177,7 +177,7 @@ func ResolveSchema(name, docsDir string) ([]byte, error) {
 
 	local := filepath.Join(docsDir, config.TemplatesDir, schemaDir, name+".md")
 	if data, err := os.ReadFile(local); err == nil {
-		return document.NormalizeLineEndings(data), nil
+		return docfile.NormalizeLineEndings(data), nil
 	}
 
 	data, err := EmbeddedSchema(name)
@@ -215,7 +215,7 @@ func ResolveIndexHeader(docType, docsDir string, data IndexHeaderData) (string, 
 	// 1. On-disk override.
 	localPath := filepath.Join(docsDir, config.TemplatesDir, "index_"+docType+".md")
 	if b, err := os.ReadFile(localPath); err == nil {
-		return string(document.NormalizeLineEndings(b)), nil
+		return string(docfile.NormalizeLineEndings(b)), nil
 	}
 
 	return EmbeddedIndexHeader(docType, data)

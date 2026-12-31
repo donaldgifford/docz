@@ -18,6 +18,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // repoFixture builds a scaffolded repository in a temp directory and returns
@@ -363,7 +364,7 @@ func TestExternalConsumerMigratesADocument(t *testing.T) {
 		"## Consequences\n\nWhat follows.\n"
 
 	path := filepath.Join(r.TypeDir("adr"), "0001-an-older-decision.md")
-	if err := os.WriteFile(path, []byte(unmarked), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(unmarked), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 
@@ -435,7 +436,7 @@ func TestExternalConsumerValidatesAndMarksOneDocument(t *testing.T) {
 	sibling := filepath.Join(r.TypeDir("adr"), "0002-broken.md")
 
 	for p, b := range map[string]string{path: body, sibling: "no frontmatter\n"} {
-		if err := os.WriteFile(p, []byte(b), config.FileMode); err != nil {
+		if err := os.WriteFile(p, []byte(b), docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -467,7 +468,7 @@ func TestExternalConsumerValidatesAndMarksOneDocument(t *testing.T) {
 	}
 
 	outside := filepath.Join(t.TempDir(), "x.md")
-	if err := os.WriteFile(outside, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(outside, []byte(body), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

@@ -10,6 +10,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // CreateOptions holds the inputs for creating a new document.
@@ -72,7 +73,7 @@ type Rendered struct {
 func Create(opts *CreateOptions) (CreateResult, error) {
 	dir := filepath.Join(opts.DocsDir, opts.TypeDir)
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		return CreateResult{}, fmt.Errorf("creating directory %s: %w", dir, err)
 	}
 
@@ -92,7 +93,7 @@ func Create(opts *CreateOptions) (CreateResult, error) {
 		return CreateResult{}, fmt.Errorf("file already exists: %s", filePath)
 	}
 
-	if err := os.WriteFile(filePath, rendered.Content, config.FileMode); err != nil {
+	if err := os.WriteFile(filePath, rendered.Content, docfile.FileMode); err != nil {
 		return CreateResult{}, fmt.Errorf("writing file: %w", err)
 	}
 
@@ -142,7 +143,7 @@ func Render(opts *CreateOptions, number string) (Rendered, error) {
 	// A template override under docs/templates/ is a file in the working
 	// tree, so Git for Windows may have checked it out with CRLF. The
 	// document is written in LF either way (DESIGN-0030 part 1).
-	tmplContent = string(document.NormalizeLineEndings([]byte(tmplContent)))
+	tmplContent = string(docfile.NormalizeLineEndings([]byte(tmplContent)))
 
 	createdAt := opts.CreatedAt
 	if createdAt.IsZero() {

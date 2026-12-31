@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
 
@@ -123,7 +123,7 @@ func TestInsertRegions_LoneCRIsRefused(t *testing.T) {
 			path := regionsPutDoc(t, r, "design", "0001-fixture.md", tt.body)
 
 			_, err := r.InsertRegions(t.Context(), []string{"design"}, InsertRegionsOptions{})
-			if !errors.Is(err, docwrite.ErrUnsupportedLineEndings) {
+			if !errors.Is(err, docfile.ErrUnsupportedLineEndings) {
 				t.Fatalf("InsertRegions error = %v, want ErrUnsupportedLineEndings", err)
 			}
 
@@ -196,7 +196,7 @@ func TestValidate_CRLFReadmeHasNotDrifted(t *testing.T) {
 		t.Fatal("the fixture README already holds a carriage return")
 	}
 
-	if err := os.WriteFile(readme, []byte(crlf(lf)), config.FileMode); err != nil {
+	if err := os.WriteFile(readme, []byte(crlf(lf)), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

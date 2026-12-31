@@ -13,6 +13,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // initTestCustomType is a custom type with nothing embedded for it: no index
@@ -250,7 +251,7 @@ func TestInit_ForceOverwrites(t *testing.T) {
 	// Something a user would have edited, so the overwrite is observable
 	// rather than only reported.
 	readme := filepath.Join(root, r.Cfg.TypeDir("adr"), config.IndexFileName)
-	if err := os.WriteFile(readme, []byte("mine\n"), config.FileMode); err != nil {
+	if err := os.WriteFile(readme, []byte("mine\n"), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", readme, err)
 	}
 
@@ -258,7 +259,7 @@ func TestInit_ForceOverwrites(t *testing.T) {
 	// a run that overwrote it would be observable here rather than only in
 	// the report.
 	cfgPath := filepath.Join(root, config.ConfigFileName)
-	if err := os.WriteFile(cfgPath, []byte("docs_dir: docs\n"), config.FileMode); err != nil {
+	if err := os.WriteFile(cfgPath, []byte("docs_dir: docs\n"), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", cfgPath, err)
 	}
 

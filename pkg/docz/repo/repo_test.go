@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // coreRepo builds a Repo over dir with the default configuration.
@@ -56,7 +57,7 @@ func TestOpen(t *testing.T) {
 		dir := t.TempDir()
 		write := filepath.Join(dir, config.ConfigFileName)
 
-		if err := os.WriteFile(write, []byte("docs_dir: documentation\n"), config.FileMode); err != nil {
+		if err := os.WriteFile(write, []byte("docs_dir: documentation\n"), docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 
@@ -103,7 +104,7 @@ func TestOpen(t *testing.T) {
     id_width: 4
     statuses: [Draft]
 `
-		if err := os.WriteFile(filepath.Join(dir, config.ConfigFileName), []byte(body), config.FileMode); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, config.ConfigFileName), []byte(body), docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 
@@ -118,7 +119,7 @@ func TestOpen(t *testing.T) {
 		dir := t.TempDir()
 
 		body := "types:\n  rfc: [not, a, mapping]\n"
-		if err := os.WriteFile(filepath.Join(dir, config.ConfigFileName), []byte(body), config.FileMode); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, config.ConfigFileName), []byte(body), docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 

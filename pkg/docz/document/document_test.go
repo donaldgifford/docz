@@ -11,6 +11,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 func TestParseFrontmatter(t *testing.T) {
@@ -60,13 +61,13 @@ Body
 			name:    "no frontmatter",
 			content: "# Just a heading\n\nSome content.",
 			wantErr: true,
-			errIs:   ErrNoFrontmatter,
+			errIs:   docfile.ErrNoFrontmatter,
 		},
 		{
 			name:    "empty content",
 			content: "",
 			wantErr: true,
-			errIs:   ErrNoFrontmatter,
+			errIs:   docfile.ErrNoFrontmatter,
 		},
 		{
 			name: "unclosed frontmatter",
@@ -213,8 +214,8 @@ func TestLoadFrontmatter_NoFrontmatterReturnsSentinel(t *testing.T) {
 	}
 
 	fm, got, err := LoadFrontmatter(path)
-	if !errors.Is(err, ErrNoFrontmatter) {
-		t.Fatalf("err = %v, want ErrNoFrontmatter wrapped", err)
+	if !errors.Is(err, docfile.ErrNoFrontmatter) {
+		t.Fatalf("err = %v, want docfile.ErrNoFrontmatter wrapped", err)
 	}
 	if fm != (Frontmatter{}) {
 		t.Errorf("expected zero Frontmatter, got %+v", fm)
@@ -230,8 +231,8 @@ func TestLoadFrontmatter_ReadError(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for nonexistent file, got nil")
 	}
-	if errors.Is(err, ErrNoFrontmatter) {
-		t.Errorf("read error should not be classified as ErrNoFrontmatter: %v", err)
+	if errors.Is(err, docfile.ErrNoFrontmatter) {
+		t.Errorf("read error should not be classified as docfile.ErrNoFrontmatter: %v", err)
 	}
 }
 
@@ -249,8 +250,8 @@ func TestLoadFrontmatter_ParseError(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected parse error for unterminated frontmatter, got nil")
 	}
-	if errors.Is(err, ErrNoFrontmatter) {
-		t.Errorf("parse error should not be classified as ErrNoFrontmatter: %v", err)
+	if errors.Is(err, docfile.ErrNoFrontmatter) {
+		t.Errorf("parse error should not be classified as docfile.ErrNoFrontmatter: %v", err)
 	}
 }
 

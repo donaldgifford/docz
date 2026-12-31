@@ -3,8 +3,7 @@ package toc
 import (
 	"os"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // FileInput is a single document handed to UpdateFiles. Content is the
@@ -64,7 +63,7 @@ func UpdateFiles(files []FileInput, minHeadings int, dryRun bool) (UpdateReport,
 		// Compared in LF, so a CRLF document whose ToC is current is
 		// Unchanged and is not written, and one whose ToC is stale is
 		// written whole in LF (DESIGN-0030 part 1).
-		original := string(document.NormalizeLineEndings(f.Content))
+		original := string(docfile.NormalizeLineEndings(f.Content))
 		res := UpdateToC(original, minHeadings)
 		if !res.Found {
 			report.Skipped = append(report.Skipped, f.Path)
@@ -87,7 +86,7 @@ func UpdateFiles(files []FileInput, minHeadings int, dryRun bool) (UpdateReport,
 			continue
 		}
 
-		if err := os.WriteFile(f.Path, []byte(res.Updated), config.FileMode); err != nil {
+		if err := os.WriteFile(f.Path, []byte(res.Updated), docfile.FileMode); err != nil {
 			report.WriteErrors = append(report.WriteErrors, FileError{
 				Path: f.Path,
 				Err:  err,

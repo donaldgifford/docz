@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
@@ -24,13 +25,13 @@ type Options struct {
 }
 
 // ErrNoFrontmatter reports a document with no frontmatter block, which
-// gives a layout no id and no title. It wraps document.ErrNoFrontmatter.
-var ErrNoFrontmatter = fmt.Errorf("layout: %w", document.ErrNoFrontmatter)
+// gives a layout no id and no title. It wraps docfile.ErrNoFrontmatter.
+var ErrNoFrontmatter = fmt.Errorf("layout: %w", docfile.ErrNoFrontmatter)
 
 // ErrLineEndings reports a document holding a carriage return that is not
 // part of a CRLF line ending. CRLF itself is read as LF. It wraps
-// document.ErrUnsupportedLineEndings.
-var ErrLineEndings = fmt.Errorf("layout: %w", document.ErrUnsupportedLineEndings)
+// docfile.ErrUnsupportedLineEndings.
+var ErrLineEndings = fmt.Errorf("layout: %w", docfile.ErrUnsupportedLineEndings)
 
 // Build computes a document's layout.
 //
@@ -48,13 +49,13 @@ func Build(src []byte, opts Options) (Layout, error) {
 
 // build is Build, with the builder it read the facts through.
 func build(src []byte, opts Options) (Layout, *builder, error) {
-	src = document.NormalizeLineEndings(src)
+	src = docfile.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
 		return Layout{}, nil, ErrLineEndings
 	}
 
 	fm, err := document.ParseFrontmatter(src)
-	if errors.Is(err, document.ErrNoFrontmatter) {
+	if errors.Is(err, docfile.ErrNoFrontmatter) {
 		return Layout{}, nil, ErrNoFrontmatter
 	}
 

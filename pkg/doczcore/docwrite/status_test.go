@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 var update = flag.Bool("update", false, "update golden files")
@@ -244,12 +244,12 @@ func TestSetStatus_Errors(t *testing.T) {
 		{
 			name:    "a lone cr in a crlf file",
 			input:   "---\r\nstatus: Draft\r\n---\r\nbo\rdy\r\n",
-			wantErr: ErrUnsupportedLineEndings,
+			wantErr: docfile.ErrUnsupportedLineEndings,
 		},
 		{
 			name:    "lone cr endings",
 			input:   "---\rstatus: Draft\r---\rbody\r",
-			wantErr: ErrUnsupportedLineEndings,
+			wantErr: docfile.ErrUnsupportedLineEndings,
 		},
 		{
 			name:    "missing status key",
@@ -274,12 +274,12 @@ func TestSetStatus_Errors(t *testing.T) {
 		{
 			name:    "no frontmatter",
 			input:   "just a plain markdown file\nwith no frontmatter\n",
-			wantErr: document.ErrNoFrontmatter,
+			wantErr: docfile.ErrNoFrontmatter,
 		},
 		{
 			name:    "false closing delimiter",
 			input:   "---\nstatus: Draft\n---more text here\n",
-			wantErr: document.ErrNoFrontmatter,
+			wantErr: docfile.ErrNoFrontmatter,
 		},
 	}
 

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
@@ -42,16 +43,16 @@ const (
 // validate.Document to report against the schema: a runbook with only
 // scenarios, or with nothing filled in yet, is still a runbook.
 //
-// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// CRLF line endings are read as LF (docfile.NormalizeLineEndings), so a
 // document checked out by Git for Windows gives the same Doc, line numbers
 // included, as the one git stores. A carriage return that ends no line is
 // the failure above.
 func Parse(doc []byte) (Doc, error) {
 	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
 	// a CR that ends no line.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return Doc{}, fmt.Errorf("runbook: %w", document.ErrUnsupportedLineEndings)
+		return Doc{}, fmt.Errorf("runbook: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	fm, err := document.ParseFrontmatter(doc)

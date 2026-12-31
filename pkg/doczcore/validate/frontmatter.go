@@ -11,6 +11,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // codeIDPrefix is the one code covering every way an id can be wrong in its
@@ -37,7 +38,7 @@ func checkFrontmatter(content []byte, opts *Options) []Finding {
 		severity := Error
 
 		detail := err.Error()
-		if errors.Is(err, document.ErrNoFrontmatter) {
+		if errors.Is(err, docfile.ErrNoFrontmatter) {
 			detail = "document has no YAML frontmatter block"
 		}
 

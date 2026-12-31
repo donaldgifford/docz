@@ -10,12 +10,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
@@ -250,9 +248,9 @@ func (r *Repo) insertRegionsInDoc(
 	//
 	// A CR that is left ends no line, and is refused rather than spliced
 	// around, as every writer in the module refuses it.
-	content = document.NormalizeLineEndings(content)
+	content = docfile.NormalizeLineEndings(content)
 	if bytes.IndexByte(content, '\r') >= 0 {
-		return &WriteError{Path: rel, Err: docwrite.ErrUnsupportedLineEndings}
+		return &WriteError{Path: rel, Err: docfile.ErrUnsupportedLineEndings}
 	}
 
 	regions, inferred := kinds.ResolveRegions(content, spec)
@@ -281,7 +279,7 @@ func (r *Repo) insertRegionsInDoc(
 	}
 
 	if !opts.DryRun {
-		if err := os.WriteFile(path, out, config.FileMode); err != nil {
+		if err := os.WriteFile(path, out, docfile.FileMode); err != nil {
 			return &WriteError{Path: rel, Err: err}
 		}
 

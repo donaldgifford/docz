@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
@@ -60,7 +60,7 @@ var adrIDPattern = regexp.MustCompile(`(?i)\bADR-\d+\b`)
 func Validate(doc []byte) []validate.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
 	if err != nil {

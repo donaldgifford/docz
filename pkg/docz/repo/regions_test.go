@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -57,13 +58,13 @@ func regionsPutDoc(t *testing.T, r *Repo, typeName, filename, body string) strin
 
 	dir := r.TypeDir(typeName)
 
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		t.Fatalf("mkdir %s: %v", dir, err)
 	}
 
 	path := filepath.Join(dir, filename)
 
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", path, err)
 	}
 

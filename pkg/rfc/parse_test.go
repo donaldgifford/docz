@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
@@ -401,12 +401,12 @@ func TestParse_Errors(t *testing.T) {
 		{
 			name: "no frontmatter",
 			doc:  []byte("# RFC-0001\n\n## Summary\n\nA proposal.\n"),
-			want: document.ErrNoFrontmatter,
+			want: docfile.ErrNoFrontmatter,
 		},
 		{
 			name: "a lone CR",
 			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
-			want: document.ErrUnsupportedLineEndings,
+			want: docfile.ErrUnsupportedLineEndings,
 		},
 	}
 

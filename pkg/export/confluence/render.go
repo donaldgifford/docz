@@ -15,6 +15,7 @@ import (
 	"github.com/yuin/goldmark/util"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -110,7 +111,7 @@ type Rendered struct {
 //
 // It never modifies src, touches no filesystem, and keeps no state between
 // calls. It fails for a lone carriage return
-// (document.ErrUnsupportedLineEndings), for a document with neither
+// (docfile.ErrUnsupportedLineEndings), for a document with neither
 // frontmatter nor opts.Title, for frontmatter that does not parse, and for
 // output that is not well-formed XML (*MalformedError), which is how raw
 // HTML a renderer cannot place shows itself.
@@ -121,13 +122,13 @@ type Rendered struct {
 //
 //nolint:gocritic // RenderOptions by value is the API (DESIGN-0020); copied once per page.
 func Render(src []byte, opts RenderOptions) (Rendered, error) {
-	src = document.NormalizeLineEndings(src)
+	src = docfile.NormalizeLineEndings(src)
 	if bytes.IndexByte(src, '\r') >= 0 {
-		return Rendered{}, fmt.Errorf("confluence: %w", document.ErrUnsupportedLineEndings)
+		return Rendered{}, fmt.Errorf("confluence: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	body, fm, err := cutFrontmatter(bytes.Clone(src))
-	if err != nil && (!errors.Is(err, document.ErrNoFrontmatter) || opts.Title == "") {
+	if err != nil && (!errors.Is(err, docfile.ErrNoFrontmatter) || opts.Title == "") {
 		return Rendered{}, fmt.Errorf("confluence: %w", err)
 	}
 

@@ -7,6 +7,7 @@ import (
 	"unicode"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
@@ -38,7 +39,7 @@ func DocTitle(filePath string) (string, error) {
 		if fm.ID != "" && fm.Title != "" {
 			return fm.ID + ": " + fm.Title, nil
 		}
-	case errors.Is(err, document.ErrNoFrontmatter):
+	case errors.Is(err, docfile.ErrNoFrontmatter):
 		// No frontmatter is not fatal — fall through to H1 / filename
 		// fallback using the bytes LoadFrontmatter returned.
 	default:

@@ -13,6 +13,7 @@ import (
 	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
 	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 	"github.com/donaldgifford/docz/v3/pkg/docz/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
@@ -273,7 +274,7 @@ func (r *Repo) ValidateDocument(ctx context.Context, path string) (DocumentRepor
 	// The report's Content, its hash, and every finding's line describe the
 	// LF document, which is what Validate's scan hands the same checks
 	// (DESIGN-0030 part 1.5).
-	content = document.NormalizeLineEndings(content)
+	content = docfile.NormalizeLineEndings(content)
 
 	// A parse failure leaves the zero Frontmatter, which is what a document
 	// without one looks like to every check below; validate.Document reports
@@ -691,7 +692,7 @@ func indexDrifted(readme string, outcome *index.UpdateOutcome) (bool, error) {
 
 		// outcome.Body is LF, since index.Splice converts what it reads. A
 		// README checked out with CRLF and otherwise current has not drifted.
-		return string(document.NormalizeLineEndings(current)) != outcome.Body, nil
+		return string(docfile.NormalizeLineEndings(current)) != outcome.Body, nil
 	case index.ActionNoMarkers, index.ActionCreated, index.ActionUpdated:
 		// NoMarkers is somebody's own README. The other two are not values
 		// DryRunReadme returns; naming them means a new action cannot be

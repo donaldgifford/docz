@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // checkTaskDoc is a small task list exercising bullets, indentation, and
@@ -122,8 +124,8 @@ func TestCheckTask(t *testing.T) {
 		t.Parallel()
 		p := writeTemp(t, "- [ ] task\rmore\n")
 		err := CheckTask(p, 1)
-		if !errors.Is(err, ErrUnsupportedLineEndings) {
-			t.Errorf("error = %v, want ErrUnsupportedLineEndings", err)
+		if !errors.Is(err, docfile.ErrUnsupportedLineEndings) {
+			t.Errorf("error = %v, want docfile.ErrUnsupportedLineEndings", err)
 		}
 	})
 

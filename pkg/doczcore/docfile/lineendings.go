@@ -1,4 +1,4 @@
-package document
+package docfile
 
 import "bytes"
 
