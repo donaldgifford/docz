@@ -128,6 +128,7 @@ nav:
         - 'INV-0041: A repository docz-api first sees without a manifest is never ingested': investigation/0041-a-repository-docz-api-first-sees-without-a-manifest-is-never.md
         - 'INV-0042: docz validate as a lint: what it checks, what it misses, and the config': investigation/0042-docz-validate-as-a-lint-what-it-checks-what-it-misses-and-the.md
         - 'INV-0043: What docz does with an archived or removed repository': investigation/0043-what-docz-does-with-an-archived-or-removed-repository.md
+        - 'INV-0044: Donald Loop template selection, activation, prompt weight, and run measurement': investigation/0044-donald-loop-template-selection-activation-prompt-weight-and-run.md
     - RFCs:
         - Overview: rfc/README.md
     - Runbooks:
