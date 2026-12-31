@@ -79,6 +79,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Describe the config's findings and Config.Validate's new shape
 - *(impl)* Record Phase 3's checks and defer the merge and the tag
 - Record the ADR trial, the schema versions, and IMPL-0038's progress
+- *(impl)* Record the trial gate's answer
 
 ### Testing
 
