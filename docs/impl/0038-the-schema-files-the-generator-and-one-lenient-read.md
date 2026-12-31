@@ -186,7 +186,7 @@ is over. No command behaves differently when this phase ends.
   `schema.name`, and `file.name` codes equal to `check.Document`'s.
 - [x] Rename `test/consumer`'s `consumer_v2_*` files and bring its
   `doc.go` and comments up to the v3 layout.
-- [ ] Start `docs/migrating-to-v3.md` with a table of every moved package
+- [x] Start `docs/migrating-to-v3.md` with a table of every moved package
   and changed name, old beside new. The otel tracer names under
   `internal/` carry the module path and so changed to `/v3` too.
 - [ ] Update the root `CLAUDE.md` (the module path, the frozen-package

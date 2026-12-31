@@ -141,6 +141,7 @@ nav:
     - Migrating from docz v1 to v2: migrating-to-v2.md
     - Development:
         - Build notes: development/build-notes.md
+    - Migrating from docz v2 to v3: migrating-to-v3.md
 plugins:
     - techdocs-core
 site_description: Documentation for docz
