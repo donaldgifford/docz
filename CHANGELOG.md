@@ -12,10 +12,6 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(investigation)* Confirm that a repository made private stays readable
 - *(investigation)* Say when a repository made private is hidden
 
-### Miscellaneous Tasks
-
-- *(publish)* Fail when a chart push fails
-
 ## [2.11.0] - 2026-12-30
 
 ### Features
