@@ -159,7 +159,7 @@ successful ingest (`UpsertRepo`) clears the column.
   write is logged and never fails the ingest. One column decides something:
   `private`, the visibility last recorded. `RecordIngest` hides a repository
   recorded as public that is private now, in the same transaction, when the
-  outcome sets `IfPrivatized` (INV-0042). A check must not overwrite `private`,
+  outcome sets `IfPrivatized` (INV-0043). A check must not overwrite `private`,
   or the ingest it queues sees no change. A repository nobody has seen a docz config in gets no row
   (`RecordIngest` with a nil `Config`).
 - Only a `ConfigError`'s text is stored as it is. Every other error becomes a
