@@ -27,6 +27,8 @@ import (
 	"strings"
 
 	"go.yaml.in/yaml/v3"
+
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // TypeConfig holds configuration for a single document type.
@@ -183,6 +185,13 @@ type Config struct {
 	Sync      SyncConfig            `                        yaml:"sync"      json:"sync"`
 	Access    AccessConfig          `                        yaml:"access"    json:"access"`
 	HTML      HTMLConfig            `                        yaml:"html"      json:"html"`
+
+	// SchemaVersion is the version of the schema set the repository is
+	// held to (DESIGN-0033 §6): a rule that arrived in a later version is
+	// a warning here whatever its severity. A file that does not state it
+	// is at 1. EffectiveSchemaVersion is the value to resolve severities
+	// with.
+	SchemaVersion int `yaml:"schema_version" json:"schema_version"`
 }
 
 // DefaultConfig returns the built-in default configuration. The per-type
@@ -240,6 +249,9 @@ func DefaultConfig() Config {
 		// The theme `docz export html` and docz-review render in
 		// (DESIGN-0025 §3).
 		HTML: HTMLConfig{Theme: DefaultTheme},
+		// A file that states no schema_version is held to the first one.
+		// docz init writes the current one (doctemplate.DefaultConfigYAML).
+		SchemaVersion: finding.FirstSchemaVersion,
 	}
 }
 

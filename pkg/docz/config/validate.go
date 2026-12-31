@@ -86,6 +86,7 @@ func (c *Config) issues() []issue {
 		{"api", c.validateAPI},
 		{"sync", c.validateSync},
 		{"access", c.validateAccess},
+		{keySchemaVersion, c.validateSchemaVersion},
 	} {
 		if err := block.check(); err != nil {
 			out = append(out, invalid(block.key, err))
@@ -100,6 +101,8 @@ func (c *Config) issues() []issue {
 			Detail:   w,
 		}})
 	}
+
+	out = append(out, c.unknownSchemaVersion()...)
 
 	return out
 }

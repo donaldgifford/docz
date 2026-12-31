@@ -183,3 +183,8 @@ access:
 # dark). docz-site is themed by its deployment, not by this file.
 html:
   theme: {{ .HTML.Theme }}
+
+# The version of docz's rules this repository is held to. A rule added in
+# a later version is reported as a warning until this number is raised
+# to it. `docz schema` prints the newest version this docz knows.
+schema_version: {{ .SchemaVersion }}

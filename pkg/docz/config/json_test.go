@@ -225,7 +225,8 @@ func TestConfigJSON_MarshaledShape(t *testing.T) {
   },
   "html": {
     "theme": "classic"
-  }
+  },
+  "schema_version": 0
 }`
 	if string(got) != want {
 		t.Errorf("marshaled shape mismatch:\ngot:\n%s\nwant:\n%s", got, want)

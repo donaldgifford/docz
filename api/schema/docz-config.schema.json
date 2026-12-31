@@ -107,6 +107,10 @@
       },
       "type": "object"
     },
+    "schema_version": {
+      "description": "The version of the schema set the repository is held to. A rule newer than it is a warning. Absent means 1.",
+      "type": "integer"
+    },
     "sync": {
       "additionalProperties": false,
       "description": "Export targets.",

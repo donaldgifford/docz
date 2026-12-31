@@ -368,4 +368,9 @@ var knownKeys = []Key{
 			},
 		},
 	},
+	{
+		Name:    "schema_version",
+		Type:    KeyInt,
+		Summary: "The version of the schema set the repository is held to. A rule newer than it is a warning. Absent means 1.",
+	},
 }

@@ -294,4 +294,9 @@ config {
       summary = "The theme of exported pages and the review page."
     }
   }
+
+  key "schema_version" {
+    type    = "int"
+    summary = "The version of the schema set the repository is held to. A rule newer than it is a warning. Absent means 1."
+  }
 }

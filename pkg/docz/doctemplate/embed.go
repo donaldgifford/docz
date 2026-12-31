@@ -8,6 +8,7 @@ import (
 	"text/template"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 //go:embed templates/*.md templates/*.tmpl templates/schema/*.md
@@ -123,8 +124,13 @@ func DefaultConfigYAML() (string, error) {
 		return "", fmt.Errorf("parsing docz yaml template: %w", err)
 	}
 
+	// A new repository is held to the rules of the docz that created it,
+	// where a file that states no version is held to the first.
+	cfg := config.DefaultConfig()
+	cfg.SchemaVersion = finding.SchemaVersion
+
 	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, config.DefaultConfig()); err != nil {
+	if err := tmpl.Execute(&buf, cfg); err != nil {
 		return "", fmt.Errorf("rendering docz yaml template: %w", err)
 	}
 
