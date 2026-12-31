@@ -1,0 +1,39 @@
+# hclkit's lint schema for docz's schema files (`just schema-lint`). It
+# holds the top-level shape: which blocks a file may open and what each
+# must say about where its output goes. The generator's own validator
+# checks the rules inside them.
+
+block "core" {
+  labels = 0
+}
+
+block "type" {
+  labels = 1
+}
+
+attribute "go_package" {
+  block    = "core"
+  required = true
+  type     = string
+}
+
+attribute "page" {
+  block = "core"
+  type  = string
+}
+
+attribute "go_package" {
+  block    = "type"
+  required = true
+  type     = string
+}
+
+attribute "code_prefix" {
+  block = "type"
+  type  = string
+}
+
+unique {
+  block_kind = "type"
+  attribute  = "go_package"
+}

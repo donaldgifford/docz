@@ -289,9 +289,11 @@ behaves differently when this phase ends.
 - [x] Add `just gen-schema` and `just gen-schema-check`. The check
   regenerates in memory (`-check`), writes nothing, and fails on any
   difference or missing file.
-- [ ] Add `just schema-fmt` and `just schema-lint`, which run
+- [x] Add `just schema-fmt` and `just schema-lint`, which run
   `hclkit fmt --check` and `hclkit lint` over `schema/` (Open Question
-  14). Write the lint schema for docz's schema files.
+  14). Write the lint schema for docz's schema files:
+  `tools/schemagen/lint.hcl`, outside `schema/` so the generator does
+  not read it as a schema file.
 - [ ] Extend the layer test: nothing under `pkg/` imports hclkit,
   `hashicorp/hcl`, or `go-cty`. Prove it by adding an import by hand and
   watching it fail.

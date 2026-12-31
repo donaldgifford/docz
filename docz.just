@@ -358,6 +358,21 @@ gen-schema:
 gen-schema-check:
     @go run ./tools/schemagen -schema schema -root . -check
 
+# hclkit's CLI at the version go.mod pins, run from the module (IMPL-0038
+# Open Question 14): there is no second pin to keep in step.
+hclkit := "go run github.com/donaldgifford/hclkit/cmd/hclkit"
+
+# Fail when a schema file is not in hclkit's canonical format. To
+# rewrite: go run github.com/donaldgifford/hclkit/cmd/hclkit fmt schema/*.hcl
+[group('lint')]
+schema-fmt:
+    @{{ hclkit }} fmt --check schema/*.hcl tools/schemagen/lint.hcl
+
+# Lint the schema files' top-level shape against tools/schemagen/lint.hcl
+[group('lint')]
+schema-lint:
+    @{{ hclkit }} lint --schema tools/schemagen/lint.hcl schema/*.hcl
+
 # ─── License compliance ────────────────────────────────────────────
 
 # Check dependency licenses against the allow list
