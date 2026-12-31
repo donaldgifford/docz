@@ -29,6 +29,15 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(config)* Add Check, the findings of a .docz.yaml's bytes
 - *(validate)* Report the configuration's findings first
 - *(cli)* Add the config array to validate's JSON contract
+- *(types)* Add Read, one lenient call for the model and every finding
+- *(doccheck)* Add the switch from a type's name to its package
+- *(ingest)* Log each document that has errors
+- *(layout)* Give a layout problem a code
+- *(httpapi)* Report a document's errors as layout problems
+- *(schemagen)* Generate pkg/adr's tables, skeleton, Doc, and region switch
+- *(finding)* Add the schema set's version and resolve severities at one
+- *(config)* Add schema_version, the version a repository is held to
+- *(validate)* Report findings at the repository's schema version
 
 ### Bug Fixes
 
@@ -43,6 +52,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - [**breaking**] Split validate and docwrite between the two trees
 - *(validate)* Take each finding's severity from the catalogue
 - *(ingest)* Run config.Check for the required blocks
+- *(validate)* Call pkg/doccheck for the type tier
 
 ### Documentation
 
@@ -68,6 +78,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Record Phase 2's checks and defer the merge and the tag
 - Describe the config's findings and Config.Validate's new shape
 - *(impl)* Record Phase 3's checks and defer the merge and the tag
+- Record the ADR trial, the schema versions, and IMPL-0038's progress
 
 ### Testing
 
@@ -81,6 +92,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(cli)* Hold docz schema and docz explain in the contract test
 - *(ui)* Mark docz schema's list as an output docz-review never reads
 - *(config)* Hold Validate's findings to the catalogue
+- *(layer)* Hold the importers of a type package to a list
+- *(consumer)* Call Read and pkg/doccheck from outside the module
 
 ### Miscellaneous Tasks
 
@@ -93,6 +106,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(chart)* Bump charts/docz to 2.0.0-beta.3 for v3.0.0-beta.3
 - *(config)* Write this repository's access scope out
 - *(chart)* Bump charts/docz to 2.0.0-beta.4 for v3.0.0-beta.4
+- *(chart)* Bump charts/docz to 2.0.0-beta.5
+- Ignore a stray schemagen build at the root
 
 ## [2.11.0] - 2026-12-30
 
