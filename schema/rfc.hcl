@@ -9,6 +9,82 @@ type "rfc" {
   status "Rejected" {}
   status "Superseded" {}
 
+  region "summary" {
+    heading {
+      level = 2
+      text  = "Summary"
+    }
+    required = true
+  }
+
+  region "problem" {
+    heading {
+      level = 2
+      text  = "Problem Statement"
+    }
+    required = true
+  }
+
+  region "proposal" {
+    heading {
+      level = 2
+      text  = "Proposed Solution"
+    }
+    required = true
+  }
+
+  region "alternatives" {
+    heading {
+      level = 2
+      text  = "Alternatives Considered"
+    }
+    required = true
+  }
+
+  region "risks" {
+    heading {
+      level = 2
+      text  = "Risks and Mitigations"
+    }
+    reader   = "table"
+    columns  = ["Risk", "Mitigation"]
+    required = true
+  }
+
+  region "criteria" {
+    heading {
+      level = 2
+      text  = "Success Criteria"
+    }
+    reader   = "items"
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader = "questions"
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "rfc.parse" {
     severity = "error"
     since    = 1

@@ -359,8 +359,10 @@ says.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add every region to each type's schema file: kind, heading (level,
-  and text or prefix), parent, `required`, `repeat`, and reader.
+- [x] Add every region to each type's schema file: kind, heading (level,
+  and text or prefix), parent (a region nested in its parent's block),
+  `required`, `repeat`, and reader, with `columns` for a table and
+  `fields` for a field reader.
 - [ ] Declare docz's frontmatter fields and its marker prefix in the
   schema, where the code assumes them today.
 - [ ] Declare the reader set in the generator as a closed list (`questions`,

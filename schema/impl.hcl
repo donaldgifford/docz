@@ -9,6 +9,118 @@ type "impl" {
   status "Paused" {}
   status "Cancelled" {}
 
+  region "objective" {
+    heading {
+      level = 2
+      text  = "Objective"
+    }
+    required = true
+  }
+
+  region "scope" {
+    heading {
+      level = 2
+      text  = "Scope"
+    }
+    required = true
+
+    region "in-scope" {
+      heading {
+        level = 3
+        text  = "In Scope"
+      }
+      reader   = "items"
+      required = true
+    }
+
+    region "out-of-scope" {
+      heading {
+        level = 3
+        text  = "Out of Scope"
+      }
+      reader   = "items"
+      required = true
+    }
+  }
+
+  region "phase" {
+    heading {
+      level  = 3
+      prefix = "Phase"
+    }
+    required = true
+    repeat   = true
+
+    region "tasks" {
+      heading {
+        level = 4
+        text  = "Tasks"
+      }
+      reader   = "checklist"
+      required = true
+    }
+
+    region "criteria" {
+      heading {
+        level = 4
+        text  = "Success Criteria"
+      }
+      reader   = "items"
+      required = true
+    }
+  }
+
+  region "file-changes" {
+    heading {
+      level = 2
+      text  = "File Changes"
+    }
+    reader   = "table"
+    columns  = ["File", "Action", "Description"]
+    required = true
+  }
+
+  region "testing" {
+    heading {
+      level = 2
+      text  = "Testing Plan"
+    }
+    required = true
+  }
+
+  region "dependencies" {
+    heading {
+      level = 2
+      text  = "Dependencies"
+    }
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader = "questions"
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "impl.parse" {
     severity = "error"
     since    = 1

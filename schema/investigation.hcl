@@ -10,6 +10,102 @@ type "investigation" {
   status "Inconclusive" { finished = true }
   status "Abandoned" {}
 
+  region "question" {
+    heading {
+      level = 2
+      text  = "Question"
+    }
+    required = true
+  }
+
+  region "hypothesis" {
+    heading {
+      level = 2
+      text  = "Hypothesis"
+    }
+    required = true
+  }
+
+  region "context" {
+    heading {
+      level = 2
+      text  = "Context"
+    }
+    reader   = "field"
+    fields   = ["Triggered by"]
+    required = true
+  }
+
+  region "approach" {
+    heading {
+      level = 2
+      text  = "Approach"
+    }
+    reader   = "ordered"
+    required = true
+  }
+
+  region "environment" {
+    heading {
+      level = 2
+      text  = "Environment"
+    }
+    reader   = "table"
+    columns  = ["Component"]
+    required = true
+  }
+
+  region "findings" {
+    heading {
+      level = 2
+      text  = "Findings"
+    }
+    required = true
+  }
+
+  region "conclusion" {
+    heading {
+      level = 2
+      text  = "Conclusion"
+    }
+    reader   = "field"
+    fields   = ["Answer"]
+    required = true
+  }
+
+  region "recommendation" {
+    heading {
+      level = 2
+      text  = "Recommendation"
+    }
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader = "questions"
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "inv.parse" {
     severity = "error"
     since    = 1

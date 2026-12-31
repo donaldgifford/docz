@@ -8,6 +8,132 @@ type "runbook" {
   status "Needs Review" {}
   status "Deprecated" {}
 
+  region "last-verified" {
+    heading {
+      level = 2
+      text  = "Last Verified"
+    }
+    reader   = "table"
+    columns  = ["Date", "PR", "Commit", "Verified By"]
+    required = true
+  }
+
+  region "overview" {
+    heading {
+      level = 2
+      text  = "Overview"
+    }
+    reader   = "field"
+    fields   = ["Service", "Owner"]
+    required = true
+  }
+
+  region "when" {
+    heading {
+      level = 2
+      text  = "When to Use"
+    }
+    reader   = "items"
+    required = true
+  }
+
+  region "prerequisites" {
+    heading {
+      level = 2
+      text  = "Prerequisites"
+    }
+    reader   = "items"
+    required = true
+  }
+
+  region "procedure" {
+    heading {
+      level  = 3
+      prefix = "Procedure"
+    }
+    required = true
+    repeat   = true
+
+    region "steps" {
+      heading {
+        level = 4
+        text  = "Steps"
+      }
+      reader   = "ordered"
+      required = true
+    }
+
+    region "verification" {
+      heading {
+        level = 4
+        text  = "Verification"
+      }
+      reader   = "items"
+      required = true
+    }
+
+    region "rollback" {
+      heading {
+        level = 4
+        text  = "Rollback"
+      }
+      required = true
+    }
+  }
+
+  region "scenario" {
+    heading {
+      level  = 3
+      prefix = "Scenario:"
+    }
+    required = true
+    repeat   = true
+
+    region "steps" {
+      heading {
+        level = 4
+        text  = "Steps"
+      }
+      reader   = "ordered"
+      required = true
+    }
+  }
+
+  region "escalation" {
+    heading {
+      level = 2
+      text  = "Escalation"
+    }
+    reader   = "table"
+    columns  = ["Who", "When", "How"]
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader = "questions"
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "runbook.parse" {
     severity = "error"
     since    = 1

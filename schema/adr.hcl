@@ -8,6 +8,98 @@ type "adr" {
   status "Deprecated" {}
   status "Superseded" {}
 
+  region "summary" {
+    heading {
+      level = 2
+      text  = "Summary"
+    }
+    required = true
+  }
+
+  region "context" {
+    heading {
+      level = 2
+      text  = "Context"
+    }
+    required = true
+  }
+
+  region "decision" {
+    heading {
+      level = 2
+      text  = "Decision"
+    }
+    required = true
+  }
+
+  region "consequences" {
+    heading {
+      level = 2
+      text  = "Consequences"
+    }
+    required = true
+
+    region "positive" {
+      heading {
+        level = 3
+        text  = "Positive"
+      }
+      reader   = "items"
+      required = true
+    }
+
+    region "negative" {
+      heading {
+        level = 3
+        text  = "Negative"
+      }
+      reader   = "items"
+      required = true
+    }
+
+    region "neutral" {
+      heading {
+        level = 3
+        text  = "Neutral"
+      }
+      reader   = "items"
+      required = true
+    }
+  }
+
+  region "alternatives" {
+    heading {
+      level = 2
+      text  = "Alternatives Considered"
+    }
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader = "questions"
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "adr.parse" {
     severity = "error"
     since    = 1

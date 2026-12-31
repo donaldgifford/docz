@@ -59,12 +59,28 @@ type Status struct {
 // Region is one marked section of a document. A region nested in another
 // has that one as its parent.
 type Region struct {
-	Kind     string   `hcl:"kind,label"`
-	Heading  *Heading `hcl:"heading,block"`
-	Reader   string   `hcl:"reader,optional"`
-	Required bool     `hcl:"required,optional"`
-	Repeat   bool     `hcl:"repeat,optional"`
-	Regions  []Region `hcl:"region,block"`
+	Kind    string   `hcl:"kind,label"`
+	Heading *Heading `hcl:"heading,block"`
+
+	// Reader names how the region's content is read. Empty is text.
+	Reader string `hcl:"reader,optional"`
+
+	// Columns are the table reader's option: the header cells the reader
+	// needs, as the template writes them.
+	Columns []string `hcl:"columns,optional"`
+
+	// Fields are the field reader's option: the bold labels it reads.
+	Fields []string `hcl:"fields,optional"`
+
+	// Required says the type's skeleton carries the region, so a document
+	// without it has a region.missing finding.
+	Required bool `hcl:"required,optional"`
+
+	// Repeat says a document, or the region's parent, may hold more than
+	// one.
+	Repeat bool `hcl:"repeat,optional"`
+
+	Regions []Region `hcl:"region,block"`
 }
 
 // Heading is how an unmarked document's region is found: a level, and the

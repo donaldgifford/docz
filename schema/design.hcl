@@ -9,6 +9,106 @@ type "design" {
   status "Implemented" { finished = true }
   status "Abandoned" {}
 
+  region "overview" {
+    heading {
+      level = 2
+      text  = "Overview"
+    }
+    required = true
+  }
+
+  region "goals" {
+    heading {
+      level = 3
+      text  = "Goals"
+    }
+    reader   = "items"
+    required = true
+  }
+
+  region "non-goals" {
+    heading {
+      level = 3
+      text  = "Non-Goals"
+    }
+    reader   = "items"
+    required = true
+  }
+
+  region "background" {
+    heading {
+      level = 2
+      text  = "Background"
+    }
+    required = true
+  }
+
+  region "detailed-design" {
+    heading {
+      level = 2
+      text  = "Detailed Design"
+    }
+    required = true
+  }
+
+  region "api-changes" {
+    heading {
+      level = 2
+      text  = "API / Interface Changes"
+    }
+    required = true
+  }
+
+  region "data-model" {
+    heading {
+      level = 2
+      text  = "Data Model"
+    }
+    required = true
+  }
+
+  region "testing" {
+    heading {
+      level = 2
+      text  = "Testing Strategy"
+    }
+    required = true
+  }
+
+  region "rollout" {
+    heading {
+      level = 2
+      text  = "Migration / Rollout Plan"
+    }
+    required = true
+  }
+
+  region "open-questions" {
+    heading {
+      level = 2
+      text  = "Open Questions"
+    }
+    reader   = "questions"
+    required = true
+  }
+
+  region "references" {
+    heading {
+      level = 2
+      text  = "References"
+    }
+    reader   = "references"
+    required = true
+  }
+
+  region "decisions" {
+    heading {
+      level = 2
+      text  = "Decisions"
+    }
+    reader = "decisions"
+  }
+
   rule "design.parse" {
     severity = "error"
     since    = 1
