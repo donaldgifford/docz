@@ -529,9 +529,12 @@ check that the CLI and the server both run.
   block missing.
 - [x] Add `Config.Validate`'s change to `docs/migrating-to-v3.md`, and
   update the README's validate section and `internal/CLAUDE.md`.
-- [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
-  with `dont-release`, and cut `v3.0.0-beta.4` with `just release` from
-  the merge commit.
+- [x] Bump `charts/docz` to the beta (chart `2.0.0-beta.4`, appVersion
+  `3.0.0-beta.4`) and regenerate the changelog last.
+- [ ] Merge with `dont-release` and cut `v3.0.0-beta.4` with
+  `just release` from the merge commit.
+  **deferred - human required:** pushing, the pull request, the merge,
+  and the tag are the maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -546,6 +549,28 @@ check that the CLI and the server both run.
 - Every command other than `validate` prints what it printed before:
   `just parity` passes with no new normaliser.
 - `just ci` passes.
+
+Checked 2026-12-31 on `feat/v3-cut`. A configuration with `typez:`, a
+`plan` block, an `html.theme` of `papre`, and a custom type gives
+`config.key.unknown`, `config.type.removed`, and `config.theme.unknown`
+from `docz validate`, nothing for the custom type, exit 0 plain and
+exit 1 under `--strict`; `docz list` on the same file prints the three
+stderr warnings it printed before. A file with an empty `docs_dir` and a
+`write` scope reports two `config.invalid` findings where `docz list`
+stops on the first. `internal/ingest`'s `CheckConfig` tests pass with no
+test file changed; two other tests there called `cfg.Validate()`
+directly and were moved to its new signature. `just parity` passes with
+no new normaliser, and `just ci` passes.
+
+Three things differ from the tasks as written. The missing scope has
+two codes, `config.block.missing` for a private repository and
+`config.access.unset` otherwise, because a code has one severity in
+the catalogue. Today's note for a type that is not built in is still a
+finding of `Config.Validate`, `config.type.custom`, since every other
+command prints it and parity pins that; `config.Check`, which is what
+`docz validate` reports, drops it. An unknown theme has its own code,
+`config.theme.unknown`. This repository's `.docz.yaml` now writes its
+`access:` block out.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
