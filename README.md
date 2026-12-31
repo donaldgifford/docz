@@ -1028,6 +1028,27 @@ same lines and then fails with a one-line count:
 Error: 0 errors, 5 warnings
 ```
 
+### The Configuration
+
+A run over a type or the whole repository checks `.docz.yaml` first and
+prints what it finds in the same line format, ahead of any document:
+
+```text
+.docz.yaml:5 config.type.removed plan was a built-in type through v1 and was removed in v2; this block is read as a custom type
+.docz.yaml:9 config.key.unknown typez is not a key docz reads; did you mean types?
+.docz.yaml:11 config.theme.unknown html.theme "papre" is not a theme (have paper, charcoal, classic, docz); using "paper"
+```
+
+A key `docz` does not read, a `plan` block, an unknown theme, and a file
+that names no scope under `access:` are warnings, so they fail only under
+`--strict`. A missing `docs_dir` or `types:` block, a value `docz` cannot
+use, and a file that does not parse are errors, and every one is reported
+where other commands stop at the first. A custom type is not a finding.
+With `--format json` they are the `config` array, counted in `errors` and
+`warnings`. A one-document run checks the document alone.
+`api/schema/docz-config.schema.json` is a JSON Schema for the file, for an
+editor that validates YAML.
+
 ### Exit Codes
 
 | Code | Meaning |

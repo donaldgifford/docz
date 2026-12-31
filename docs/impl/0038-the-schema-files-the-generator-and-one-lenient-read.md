@@ -527,7 +527,7 @@ check that the CLI and the server both run.
 - [x] Tests: an unknown top-level key, an unknown nested key, a key under
   a custom type's block, `plan`, two errors at once, and each required
   block missing.
-- [ ] Add `Config.Validate`'s change to `docs/migrating-to-v3.md`, and
+- [x] Add `Config.Validate`'s change to `docs/migrating-to-v3.md`, and
   update the README's validate section and `internal/CLAUDE.md`.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.4` with `just release` from

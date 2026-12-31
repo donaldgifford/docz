@@ -41,6 +41,32 @@ passes; a `--strict` run fails on any warning and so on these.
 `docz explain <code>` says what each means, and `docz schema` prints the
 schema a document is checked against.
 
+From `v3.0.0-beta.4` `docz validate` checks `.docz.yaml` too, and prints
+what it finds before any document, as `.docz.yaml:line code detail`:
+
+- `config.key.unknown`, a warning, for a key docz does not read, such as
+  a misspelt `typez:`.
+- `config.type.removed`, a warning, for a `types.plan` block, which has
+  been a custom type since v2. A custom type of your own is not reported.
+- `config.theme.unknown`, a warning, for an `html.theme` docz does not
+  have.
+- `config.access.unset`, a warning, for a file that names no scope under
+  `access:`. docz-api refuses a private repository without one, and the
+  CLI cannot know whether yours is private. `access: {scopes:
+  [public:read]}` is what `docz init` writes.
+- `config.block.missing`, an error, for a file with no `docs_dir` or no
+  `types:` block written out. docz-api refuses such a repository.
+- `config.invalid` and `config.unparseable`, errors. `docz validate`
+  reports every one and exits 1, where it stopped at the first before.
+
+The warnings fail a `--strict` run, so a CI gate on `docz validate
+--strict` may need the `access:` block added. Every other command prints
+what it printed before. `docz validate --format json` carries the
+findings as a `config` array and counts them in `errors` and `warnings`;
+its schema is version 1.2. One schema file is new:
+`api/schema/docz-config.schema.json` is a JSON Schema for `.docz.yaml`,
+for an editor.
+
 ## Go library consumers
 
 ### The module path
@@ -116,6 +142,32 @@ JSON.
   `Filename`, and `check.Document` reports nothing about frontmatter.
   `validate.Document` runs it and adds docz's frontmatter rules, so its
   findings are what v2's were, in the same order.
+- **`Config.Validate` returns `[]finding.Finding` and nothing else**
+  (`v3.0.0-beta.4`), where it returned warning strings and the first
+  error. An error is a finding with that severity, coded
+  `config.invalid`; the warnings are `config.type.custom` and
+  `config.theme.unknown`, worded as before. Every block is checked, so
+  two wrong blocks are two findings. `config.FirstError(findings)` gives
+  the one error back for a caller that only asks whether the
+  configuration is usable:
+
+  ```go
+  // v2
+  if _, err := cfg.Validate(); err != nil { … }
+  // v3
+  if err := config.FirstError(cfg.Validate()); err != nil { … }
+  ```
+
+  The error no longer wraps `ErrInvalidAccess`, `ErrInvalidAPIPath`,
+  `ErrInvalidSync`, or `ErrInvalidChangelogFile`. A finding's `Kind` is
+  the key it is about (`access`, `api`, `sync`, `changelog`, `docs_dir`,
+  `types.<name>`, `html.theme`), which is what to match on.
+- **`config.Check(raw, CheckOptions)` is new.** It is `ParseBytes` and
+  `Validate` for a caller holding the file's bytes: the same findings on
+  the lines their keys are written at, plus an unknown key, a `plan`
+  block, a file that does not parse, and a required block that is not
+  written out. `CheckOptions.Private` makes a missing scope an error.
+  `config.Keys()` is the tree of keys it checks against.
 - **`finding.Sort` is exported**, for a caller that appends findings from
   more than one tier and wants them in document order.
 - **There is one line-ending error.** `document.ErrUnsupportedLineEndings`
@@ -181,3 +233,8 @@ Nothing changes in `v3.0.0-beta.1` beyond the version numbers: the images
 are `docz-api:3.0.0-beta.1` and `docz-site:3.0.0-beta.1`, and the chart
 carries the same version. A beta is opt-in; `latest` stays on v2 until
 v3.0.0.
+
+From `v3.0.0-beta.4` the server checks a repository's `.docz.yaml` with
+the code `docz validate` runs. What it refuses a repository for, and the
+codes and messages the ingest page shows, are unchanged; a key the
+server does not read is now one of an ingest's warnings.

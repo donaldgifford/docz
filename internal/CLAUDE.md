@@ -132,7 +132,14 @@ query variables, never in the query text.
 ## What a `.docz.yaml` needs before it is ingested
 
 `ingest.CheckConfig` is the one place that decides (IMPL-0035 Phase 3), and
-`Run` calls it before it reads any document. `docs_dir` and `types` must be in
+`Run` calls it before it reads any document. **The checking itself is
+`doczcfg.Check(raw, CheckOptions{Private: private})` (IMPL-0038 Phase 3),
+which `docz validate` runs too**: `CheckConfig` has no rule of its own, and
+only picks the finding that keeps the repository out (`config.unparseable`,
+then `config.block.missing`, then `config.invalid`) and words it under the
+queue's codes, by the finding's `Kind`. Its warnings are the findings'
+details, without `config.access.unset`, since the server knows whether the
+repository is private. `docs_dir` and `types` must be in
 the file itself, since `ParseBytes` would fill them in, and a private
 repository must also name a scope under `access:`. A refusal is a
 `queue.ConfigError` with a code; the worker does not retry one, because only a
