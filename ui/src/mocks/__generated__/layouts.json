@@ -884,7 +884,68 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "open question 1 is unresolved but the status is \"Approved\"",
+        "line": 962,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 3 is unresolved but the status is \"Approved\"",
+        "line": 1000,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 4 is unresolved but the status is \"Approved\"",
+        "line": 1010,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 5 is unresolved but the status is \"Approved\"",
+        "line": 1022,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 6 is unresolved but the status is \"Approved\"",
+        "line": 1031,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 7 is unresolved but the status is \"Approved\"",
+        "line": 1042,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 8 is unresolved but the status is \"Approved\"",
+        "line": 1055,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 9 is unresolved but the status is \"Approved\"",
+        "line": 1066,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 10 is unresolved but the status is \"Approved\"",
+        "line": 1078,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 11 is unresolved but the status is \"Approved\"",
+        "line": 1089,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 12 is unresolved but the status is \"Approved\"",
+        "line": 1101,
+        "code": "design.status.open-question"
+      },
+      {
+        "message": "open question 13 is unresolved but the status is \"Approved\"",
+        "line": 1113,
+        "code": "design.status.open-question"
+      }
+    ]
   },
   "donaldgifford/docz-api/DESIGN-0002": {
     "schema_version": 1,
@@ -1299,7 +1360,13 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "questions are written as a list, so none was read: a question is a heading like \"### 1. Title\" with lettered options under it",
+        "line": 354,
+        "code": "open-questions.unread"
+      }
+    ]
   },
   "donaldgifford/docz-api/RFC-0001": {
     "schema_version": 1,
@@ -1430,7 +1497,33 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "the schema requires a \"alternatives\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"criteria\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"problem\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"proposal\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"risks\" region",
+        "line": 0,
+        "code": "region.missing"
+      }
+    ]
   },
   "donaldgifford/docz-site/DESIGN-0001": {
     "schema_version": 1,
@@ -1859,7 +1952,13 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "questions are written as a list, so none was read: a question is a heading like \"### 1. Title\" with lettered options under it",
+        "line": 567,
+        "code": "open-questions.unread"
+      }
+    ]
   },
   "donaldgifford/docz-site/DESIGN-0777": {
     "schema_version": 1,
@@ -2004,7 +2103,43 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "the schema requires a \"api-changes\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"background\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"data-model\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"open-questions\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"references\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"rollout\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"testing\" region",
+        "line": 0,
+        "code": "region.missing"
+      }
+    ]
   },
   "donaldgifford/docz-site/IMPL-0001": {
     "schema_version": 1,
@@ -3097,7 +3232,13 @@
       }
     ],
     "inferred": true,
-    "problems": []
+    "problems": [
+      {
+        "message": "questions are written as a list, so none was read: a question is a heading like \"### 1. Title\" with lettered options under it",
+        "line": 729,
+        "code": "open-questions.unread"
+      }
+    ]
   },
   "donaldgifford/docz-site/RUNBOOK-0001": {
     "schema_version": 1,
@@ -3227,6 +3368,52 @@
       }
     ],
     "inferred": false,
-    "problems": []
+    "problems": [
+      {
+        "message": "the schema requires a \"escalation\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"overview\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"prerequisites\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"references\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"scenario\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"when\" region",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"rollback\" region inside \"procedure\"",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"verification\" region inside \"procedure\"",
+        "line": 0,
+        "code": "region.missing"
+      },
+      {
+        "message": "the schema requires a \"steps\" region inside \"scenario\"",
+        "line": 0,
+        "code": "region.missing"
+      }
+    ]
   }
 }

@@ -194,6 +194,27 @@ site renders the lines itself.
   frontmatter, a lone CR) is a 500 `{"error":"internal error"}`: ingest
   stores only documents with frontmatter, so it is a server fault and not
   a client's.
+- **The layout's `problems` hold the document's errors (IMPL-0038 Phase 4,
+  spec 1.11.0).** After `Build`, `buildLayout` appends each error finding
+  as `layout.Problem{Code, Message, Line}`: the finding's code, detail,
+  and line. The findings are `internal/docfindings.Check`, which is
+  `pkg/doccheck` with the type's block of the repository's stored config
+  snapshot (`ConfigFromSnapshot`), the stored path as the filename, and
+  the schema the document names or its type's embedded skeleton; the
+  ingest logs from the same call, so the two agree. Warnings are not
+  problems. `code` is optional in `LayoutProblem` and in
+  `api/layout.schema.json` (`$version` 1.1), absent for a problem `Build`
+  found itself, and `pkg/layout` never sets it. **The check is cached**:
+  `documentErrors` keys `layoutFindings` (a `docfindings.Cache`, 4096
+  entries, emptied when full) by the row's content hash, type, path, and
+  a hash of the config snapshot, because checking the largest fixture
+  takes about three times what laying it out does
+  (`layout_bench_test.go`: 0.69 ms for `Build`, 2.75 ms for the first
+  request of a version, 0.75 ms after). A row with no content hash, as a
+  test builds, is hashed on the spot. `layout_findings_test.go` holds
+  the layout, with its coded problems taken out, to `layout.Build`'s
+  bytes for every corpus document, which is how a document with no error
+  keeps the layout it had.
 - **Tests:** `layout_test.go` validates the answer for one document of
   every built-in type and one holding a region of every component against
   `api.LayoutSchema`, and covers the 404s and the refusal;
