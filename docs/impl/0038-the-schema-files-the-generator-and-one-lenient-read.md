@@ -402,8 +402,12 @@ says.
   unknown code exits 1 and names the nearest codes: those within three
   edits, then the rest of its family, five at most. `test/catalogue`
   holds the page's sections to the same summary and fix.
-- [ ] Govern `docz schema --format json` in `api/cli/` and add both
-  commands to `cmd/cli_contract_test.go`.
+- [x] Govern `docz schema --format json` in `api/cli/` and add both
+  commands to `cmd/cli_contract_test.go`. `api/cli/schema.schema.json`
+  governs the list; with an argument the output is a file of
+  `api/schema` and is validated against that package's shape. `explain`
+  prints text, so its contract is two committed outputs under
+  `cmd/testdata/explain/`.
 - [ ] Give every reader its unread rule in the schema, and implement the
   ones that do not exist yet as warnings: a `checklist`, `items`,
   `ordered`, `table`, or `field` region with content the reader read

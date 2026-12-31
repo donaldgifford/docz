@@ -1,0 +1,9 @@
+impl.phase.no-tasks
+
+Severity: error
+Since: 1
+Type: impl
+
+A phase has no tasks.
+
+Fix: Add a task list of checkboxes under the phase's Tasks heading.

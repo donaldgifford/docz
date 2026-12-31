@@ -1,0 +1,8 @@
+open-questions.unread
+
+Severity: error
+Since: 1
+
+The open-questions section has content and no question could be read from it.
+
+Fix: Write each question as a heading like "### 1. Title" with lettered options under it.
