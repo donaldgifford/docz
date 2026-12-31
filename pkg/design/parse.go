@@ -85,7 +85,7 @@ func readRegion(out *Doc, r docparse.Region, body []byte) {
 		out.Background = kinds.Body(body)
 	case kindDetailedDesign:
 		out.DetailedDesign = kinds.Body(body)
-	case kindAPIChanges:
+	case kindApiChanges:
 		out.APIChanges = kinds.Body(body)
 	case kindDataModel:
 		out.DataModel = kinds.Body(body)

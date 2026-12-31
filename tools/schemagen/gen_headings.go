@@ -54,6 +54,12 @@ func addHeadings(files Files, core *Core, t *Type) error {
 
 	for i := range flat {
 		name := kindConst(flat[i].Kind)
+		// One kind under two parents, as a runbook's steps are, is one
+		// constant and two rows of the table.
+		if seen[name] == flat[i].Kind {
+			continue
+		}
+
 		if other, dup := seen[name]; dup {
 			return fmt.Errorf("type %q: kinds %q and %q both give the constant %s", t.Name, other, flat[i].Kind, name)
 		}

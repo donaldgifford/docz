@@ -1,8 +1,10 @@
 # The investigation type: its statuses and the rules its package reports.
 
 type "investigation" {
-  go_package  = "pkg/investigation"
-  code_prefix = "inv"
+  go_package        = "pkg/investigation"
+  generate_headings = true
+  generate_skeleton = true
+  code_prefix       = "inv"
 
   status "Open" {}
   status "In Progress" {}

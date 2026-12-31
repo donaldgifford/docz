@@ -1,7 +1,9 @@
 # The design type: its statuses and the rules its package reports.
 
 type "design" {
-  go_package = "pkg/design"
+  go_package        = "pkg/design"
+  generate_headings = true
+  generate_skeleton = true
 
   status "Draft" {}
   status "In Review" {}

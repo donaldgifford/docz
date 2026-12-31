@@ -1,7 +1,9 @@
 # The impl type: its statuses and the rules its package reports.
 
 type "impl" {
-  go_package = "pkg/impl"
+  go_package        = "pkg/impl"
+  generate_headings = true
+  generate_skeleton = true
 
   status "Draft" {}
   status "In Progress" {}

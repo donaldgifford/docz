@@ -1,7 +1,9 @@
 # The rfc type: its statuses and the rules its package reports.
 
 type "rfc" {
-  go_package = "pkg/rfc"
+  go_package        = "pkg/rfc"
+  generate_headings = true
+  generate_skeleton = true
 
   status "Draft" {}
   status "Proposed" {}

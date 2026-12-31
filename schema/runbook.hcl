@@ -1,7 +1,9 @@
 # The runbook type: its statuses and the rules its package reports.
 
 type "runbook" {
-  go_package = "pkg/runbook"
+  go_package        = "pkg/runbook"
+  generate_headings = true
+  generate_skeleton = true
 
   status "Draft" {}
   status "Active" { finished = true }
