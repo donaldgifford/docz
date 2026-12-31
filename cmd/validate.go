@@ -124,6 +124,7 @@ func (r *Runner) validate(ctx context.Context, opts validateOpts, args []string)
 
 	if r.ConfigBroken {
 		report := repo.ValidateReport{Config: r.configFindings()}
+		report.Resolve(r.Cfg.EffectiveSchemaVersion())
 		retally(&report)
 
 		if err := r.printValidateReport(format, &report); err != nil {
@@ -174,6 +175,7 @@ func (r *Runner) validatePass(
 	// The configuration's findings ride every run over a type or the
 	// whole repository. One document is checked alone, without them.
 	report.Config = r.configFindings()
+	report.Resolve(r.Cfg.EffectiveSchemaVersion())
 	retally(&report)
 
 	return report, nil
@@ -274,6 +276,8 @@ func (r *Runner) documentPass(ctx context.Context, rp *repo.Repo, arg string) (r
 	}}}
 
 	applyTypeTier(&report)
+	report.Resolve(r.Cfg.EffectiveSchemaVersion())
+	retally(&report)
 
 	return report, nil
 }
@@ -558,7 +562,28 @@ func (r *Runner) printValidateText(report *repo.ValidateReport) error {
 		}
 	}
 
-	return nil
+	return r.printLowered(report)
+}
+
+// printLowered says, in one line, that some findings are warnings only
+// because of the schema version the repository is held to, and which key
+// changes that. Nothing is printed when none were lowered.
+func (r *Runner) printLowered(report *repo.ValidateReport) error {
+	if report.Lowered == 0 {
+		return nil
+	}
+
+	verb := "are warnings"
+	if report.Lowered == 1 {
+		verb = "is a warning"
+	}
+
+	_, err := fmt.Fprintf(r.Out,
+		"%s %s at schema version %d; raise schema_version in %s to make them errors (this docz knows %d)\n",
+		plural(report.Lowered, "finding"), verb, report.DocumentSchemaVersion,
+		config.ConfigFileName, finding.SchemaVersion)
+
+	return err
 }
 
 // printDocFindings writes one entry's findings.

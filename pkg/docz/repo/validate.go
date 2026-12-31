@@ -132,6 +132,38 @@ type ValidateReport struct {
 	// that folded the two would make the other policy unimplementable.
 	Errors   int `json:"errors"`
 	Warnings int `json:"warnings"`
+
+	// DocumentSchemaVersion is the schema version the findings were
+	// resolved at, the repository's Config.EffectiveSchemaVersion, and
+	// Lowered is how many of them are warnings only because their rule
+	// arrived in a later version. Resolve sets both. The JSON name is
+	// not schema_version, which the CLI's outputs use for their own
+	// shape.
+	DocumentSchemaVersion int `json:"document_schema_version,omitempty"`
+	Lowered               int `json:"lowered,omitempty"`
+}
+
+// Resolve lowers every error whose rule arrived after version to a
+// warning (finding.Resolve) across Docs, Templates, and Config, and
+// records the version and the count. It does not recount Errors and
+// Warnings, which a caller that adds findings counts last.
+//
+// Validate calls it with the repository's version. A caller that appends
+// a tier, as docz validate appends the type tier and the configuration's
+// findings, calls it again; it lowers only what is still an error.
+func (v *ValidateReport) Resolve(version int) {
+	v.DocumentSchemaVersion = version
+	v.Lowered = 0
+
+	finding.Resolve(v.Config, version)
+	v.Lowered += finding.Lowered(v.Config, version)
+
+	for _, group := range [][]DocFindings{v.Docs, v.Templates} {
+		for i := range group {
+			finding.Resolve(group[i].Findings, version)
+			v.Lowered += finding.Lowered(group[i].Findings, version)
+		}
+	}
 }
 
 // Validate runs the repository tier of DESIGN-0015 §4 over one or more types.
@@ -176,18 +208,21 @@ func (r *Repo) Validate(ctx context.Context, types []string, _ ValidateOptions) 
 
 	for _, typeName := range names {
 		if err := ctx.Err(); err != nil {
+			report.Resolve(r.Cfg.EffectiveSchemaVersion())
 			tally(&report)
 
 			return report, err
 		}
 
 		if err := run.checkType(ctx, typeName, &report); err != nil {
+			report.Resolve(r.Cfg.EffectiveSchemaVersion())
 			tally(&report)
 
 			return report, err
 		}
 	}
 
+	report.Resolve(r.Cfg.EffectiveSchemaVersion())
 	tally(&report)
 
 	return report, nil
@@ -267,6 +302,7 @@ func (r *Repo) ValidateDocument(ctx context.Context, path string) (DocumentRepor
 
 	run := &validateRun{repo: r, schemas: make(map[string]cachedSchema)}
 	found := run.checkDoc(run.typeContext(typeName), filepath.Dir(abs), &doc)
+	finding.Resolve(found.Findings, r.Cfg.EffectiveSchemaVersion())
 
 	return DocumentReport{
 		Entry:         Entry{DocEntry: doc, Type: typeName, Path: found.Path},

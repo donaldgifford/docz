@@ -25,5 +25,6 @@
     }
   ],
   "errors": 0,
-  "warnings": 2
+  "warnings": 2,
+  "document_schema_version": 1
 }

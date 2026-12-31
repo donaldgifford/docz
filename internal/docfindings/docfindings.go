@@ -35,6 +35,9 @@ func Check(cfg *doczcfg.Config, typeName, path string, content []byte) []finding
 		Type:        cfg.Types[typeName],
 		Filename:    path,
 		MinHeadings: cfg.TOC.MinHeadings,
+		// The repository's version, so the server lowers a newer rule as
+		// docz validate does.
+		SchemaVersion: cfg.EffectiveSchemaVersion(),
 	}})
 }
 

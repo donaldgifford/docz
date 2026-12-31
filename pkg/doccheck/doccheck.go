@@ -49,6 +49,10 @@ func Check(name string, content []byte, opts Options) []finding.Finding {
 	if opts.TypeTierOnly {
 		found, _ := typeTier(name, content)
 
+		if opts.SchemaVersion > 0 {
+			finding.Resolve(found, opts.SchemaVersion)
+		}
+
 		return found
 	}
 

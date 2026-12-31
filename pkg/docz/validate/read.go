@@ -30,6 +30,12 @@ type ReadOptions struct {
 
 	// MinHeadings is the ToC threshold, the repository's toc.min_headings.
 	MinHeadings int
+
+	// SchemaVersion is the schema version the repository is held to, its
+	// Config.EffectiveSchemaVersion. An error whose rule arrived later
+	// comes back a warning (finding.Resolve). Zero lowers nothing: a
+	// caller with no repository gets every rule at its own severity.
+	SchemaVersion int
 }
 
 // Compose is the shared half of every type package's Read: the general
@@ -67,6 +73,10 @@ func Compose(
 	// stable sort is the one docz validate has always applied to the two
 	// together.
 	finding.Sort(found)
+
+	if opts.SchemaVersion > 0 {
+		finding.Resolve(found, opts.SchemaVersion)
+	}
 
 	return found
 }
