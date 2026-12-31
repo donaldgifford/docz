@@ -178,11 +178,12 @@ is over. No command behaves differently when this phase ends.
   tree imports a type package; `pkg/` still imports nothing from
   `internal/`.
 - [x] Rewrite `test/consumer` for the v3 paths, keeping every assertion.
-- [ ] Give `pkg/doczcore/check` tests of its own for `Document`: the
-  code-family, fuzz, and runbook-kind tests moved to
-  `pkg/docz/validate` with the frontmatter rules, and only the schema
-  test stayed. Add a test that `validate.Document`'s findings less the
-  `frontmatter.*` and `schema.name` codes equal `check.Document`'s.
+- [x] Give `pkg/doczcore/check` tests of its own for `Document`: a
+  case per rule family, a fuzz target, and the runbook-kind tests, with
+  the code-family and corpus tests staying in `pkg/docz/validate`
+  beside the frontmatter rules. A test there holds
+  `validate.Document`'s findings less the `frontmatter.*`,
+  `schema.name`, and `file.name` codes equal to `check.Document`'s.
 - [ ] Rename `test/consumer`'s `consumer_v2_*` files and bring its
   `doc.go` and comments up to the v3 layout.
 - [ ] Start `docs/migrating-to-v3.md` with a table of every moved package

@@ -1,10 +1,10 @@
-package validate_test
+package check_test
 
 import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/check"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
@@ -136,7 +136,7 @@ func TestRunbookKinds(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			got := validate.Document([]byte(goodFrontmatter+tt.body), validate.Options{})
+			got := check.Document([]byte(goodFrontmatter+tt.body), check.Options{})
 
 			if tt.wantCode == "" {
 				if len(got) > 0 {
@@ -173,13 +173,13 @@ func TestRunbookKinds_StepsAreSingletonPerParent(t *testing.T) {
 	scenario := marked("scenario", "### Scenario: x", steps)
 
 	clean := procedure("1", steps) + procedure("2", steps) + scenario
-	if got := codesOf(validate.Document([]byte(goodFrontmatter+clean), validate.Options{})); len(got) > 0 {
+	if got := codesOf(check.Document([]byte(goodFrontmatter+clean), check.Options{})); len(got) > 0 {
 		t.Errorf("one steps region per parent reported %v", got)
 	}
 
 	doubled := procedure("1", steps+steps)
 
-	got := codesOf(validate.Document([]byte(goodFrontmatter+doubled), validate.Options{}))
+	got := codesOf(check.Document([]byte(goodFrontmatter+doubled), check.Options{}))
 	if !slices.Contains(got, "region.duplicate-singleton") {
 		t.Errorf("two steps regions in one procedure reported %v, want region.duplicate-singleton", got)
 	}
