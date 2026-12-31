@@ -189,7 +189,7 @@ is over. No command behaves differently when this phase ends.
 - [x] Start `docs/migrating-to-v3.md` with a table of every moved package
   and changed name, old beside new. The otel tracer names under
   `internal/` carry the module path and so changed to `/v3` too.
-- [ ] Update the root `CLAUDE.md` (the module path, the frozen-package
+- [x] Update the root `CLAUDE.md` (the module path, the frozen-package
   sentence, the area table), split `pkg/doczcore/CLAUDE.md` so
   `pkg/docz/` has its own, and correct each area's `CLAUDE.md`,
   `README.md`, and `DEVELOPMENT.md` where it names a moved package or

@@ -101,7 +101,7 @@ since the packages it touches have moved.
   and `ci.yml` itself. **Widen it when a Go job starts reading a new
   path.** Every push to `main` runs them unfiltered. One job, **Docs and
   repository checks**, runs on every PR: `just validate` plus `go test
-  ./pkg/doczcore/repo/... ./test/archive/... ./pkg/theme/...`, because they read the
+  ./pkg/docz/repo/... ./test/archive/... ./pkg/theme/...`, because they read the
   real tree (the migration test runs over `docs/`, `test/archive` scans every
   tracked file and `.docz.yaml`, and `pkg/theme` reads `ui/bun.lock`), so a PR
   that skips Test Go can break them. Add any

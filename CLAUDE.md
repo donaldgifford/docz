@@ -10,10 +10,14 @@ area's own `CLAUDE.md`, which loads only when a session works there (see
 `docz` is a Go **library** for generating and managing standardized
 documentation (RFCs, ADRs, design docs, implementation plans,
 investigations, runbooks) whose first consumer is its own CLI (ADR-0002).
-One module, `github.com/donaldgifford/docz/v2`, holds four things:
+One module, `github.com/donaldgifford/docz/v3`, holds four things. **`main`
+is the v3 beta line** (ADR-0006, IMPL-0038); v2 is maintained on
+`release/v2`.
 
 - **The library and CLI.** `pkg/` is the product; `cmd/` is flags,
-  printing, and exit codes over it.
+  printing, and exit codes over it. Below the type packages `pkg/` is two
+  trees: `pkg/doczcore/` is general (no docz type, config, or frontmatter)
+  and `pkg/docz/` is docz's own.
 - **docz-api**, the server (ADR-0004, DESIGN-0016): `cmd/docz-api/` is its
   binary, `internal/` is the server's and not the library's, and `api/`
   holds its OpenAPI contract. `pkg/` never imports `internal/`.
@@ -65,7 +69,7 @@ just chart lint     # charts/docz: helm lint with ci/ci-values.yaml (also templa
 - Go modules with Cobra for the CLI and `text/template` for rendering.
   Config merging is plain yaml.v3 plus a raw-map deep merge (no viper in
   the library; the server's `internal/config` uses it, env-only).
-- Every in-repo import carries the `/v2` path element. `docz.just`
+- Every in-repo import carries the `/v3` path element. `docz.just`
   derives the version ldflags from `module_path`, because a `-X` naming a
   path no package has is ignored silently.
 - Six built-in doc types: rfc, adr, design, impl, investigation, runbook.
@@ -73,17 +77,18 @@ just chart lint     # charts/docz: helm lint with ci/ci-values.yaml (also templa
   on the v2 line (ADR-0003); a repo that keeps a `types.plan` block gets a
   custom type. Aliases: `implementation` → `impl`, `inv` →
   `investigation`, `rb` → `runbook`.
-- Embedded templates live in `pkg/doczcore/doctemplate/templates/`, with
+- Embedded templates live in `pkg/docz/doctemplate/templates/`, with
   marker skeletons in `templates/schema/`. A template carries
   `<!-- markdownlint-disable-file MD025 MD041 -->` after its frontmatter
   (`MD024 MD025 MD041` for the IMPL and runbook templates), always a
   disable and never a `markdownlint-configure-file` or
   `markdownlint-enable`, and every line fits MD013's 80 outside tables
   and fences (`TestEmbeddedTemplatesFitMD013`).
-- The public packages under `pkg/` are semver-governed. `config`,
-  `document`, `docparse`, `docwrite`, and `toc` are frozen at their v1
-  shapes. Bytes in, values out; no library interfaces; the core never
-  imports a type package (`pkg/doczcore/layer_test.go`).
+- The public packages under `pkg/` are semver-governed from v3.0.0. Until
+  then a shape may change between betas, and every change to a path or a
+  shape goes in `docs/migrating-to-v3.md`. Bytes in, values out; no library
+  interfaces; `pkg/doczcore/` imports only itself and the standard library,
+  and neither tree imports a type package (`pkg/doczcore/layer_test.go`).
 - Lint: `golangci-lint` with `golines` for line length.
 - Tests: `t.TempDir()` for filesystem tests and golden files under
   `testdata/`, regenerated with `go test ./... -update` and never
@@ -106,6 +111,8 @@ just chart lint     # charts/docz: helm lint with ci/ci-values.yaml (also templa
   `docs:`).
 - Every PR needs one semver label: `major`, `minor`, `patch`, or
   `dont-release`. Releases are cut by label through `release.yml`.
+- Until v3.0.0 every PR to `main` is `dont-release`, and a beta is
+  `just release v3.0.0-beta.N` from the merge commit (`.github/CLAUDE.md`).
 - `CHANGELOG.md` is generated: `git-cliff -o CHANGELOG.md`, committed
   last as `chore(changelog): …`. A drift check fails a PR without it.
 - `docs/examples/plans/` contains user reference material; never commit
@@ -123,7 +130,8 @@ own when a session reads or edits files under its directory.
 | Area | File |
 | --- | --- |
 | CLI commands, exit codes, the CLI's JSON contract (`api/cli/`) | `cmd/CLAUDE.md` |
-| Core packages: `config`, `document`, `docparse`, `kinds`, `validate`, `docwrite`, `index`, `doctemplate`, `toc`, `repo` | `pkg/doczcore/CLAUDE.md` |
+| The general tree: `docfile`, `finding`, `docparse`, `kinds`, `check`, `docwrite`, `toc` | `pkg/doczcore/CLAUDE.md` |
+| docz's own: `config`, `document`, `doctemplate`, `index`, `repo`, `validate`, `doccreate` | `pkg/docz/CLAUDE.md` |
 | Type packages (`pkg/rfc` … `pkg/runbook`), `pkg/wiki`, `pkg/theme` | `pkg/CLAUDE.md` |
 | `pkg/export/html` and `pkg/export/confluence` | `pkg/export/CLAUDE.md` |
 | The parity suite and the consumer module | `test/CLAUDE.md` |

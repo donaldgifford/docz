@@ -19,15 +19,12 @@ docz/
 │   ├── config.go            # docz config
 │   ├── wiki.go              # docz wiki init/update
 │   └── version.go           # docz version (Version/Commit vars for ldflags)
-├── pkg/doczcore/            # PUBLIC, semver-governed core (ADR-0001; frozen at v1.0.0)
-│   ├── config/
-│   │   ├── config.go        # Config structs, Load(), Validate(), DefaultConfig()
-│   │   ├── constants.go     # FileMode/DirMode + filename constants
-│   │   └── doctype.go       # allDocTypes registry, DocTypeNames(), TypesHelp()
-│   ├── document/            # read side: frontmatter, scanning, changelog
-│   │   ├── document.go      # Frontmatter, ParseFrontmatter(), LoadFrontmatter()
-│   │   ├── scan.go          # ScanDocuments(), DoczFilePattern, IsDoczFile()
-│   │   └── changelog.go     # Changelog, ParseChangelog(), ErrNoVersions
+├── pkg/doczcore/            # PUBLIC, the general tree (ADR-0006): nothing of docz's own
+│   ├── docfile/             # line endings, two errors, file modes (stdlib-only)
+│   │   ├── docfile.go       # FileMode/DirMode, ErrNoFrontmatter, ErrUnsupportedLineEndings
+│   │   └── lineendings.go   # NormalizeLineEndings()
+│   ├── finding/             # the shape every check reports in
+│   │   └── finding.go       # Finding, Severity, Sort()
 │   ├── docparse/            # markdown fact extractor (stdlib-only)
 │   │   ├── headings.go      # Heading, Headings(), AnchorSlug()
 │   │   ├── taskitems.go     # TaskItem, TaskItems()
@@ -40,17 +37,31 @@ docz/
 │   │   ├── infer.go         # HeadingSpec, InferRegions(), ResolveRegions()
 │   │   ├── shift.go         # Shift* region-line → document-line helpers
 │   │   └── item.go …        # Items/Sections/References/Criteria/… readers
-│   ├── validate/            # generic validator (never fails, returns findings)
+│   ├── check/               # the general rules (never fails, returns findings)
 │   │   ├── document.go      # Document(), Options
 │   │   ├── schema.go        # Schema, SchemaFromMarkers()
-│   │   └── kindrule.go      # the 41-kind catalogue
-│   ├── docwrite/            # write side: create + status + checkbox
-│   │   ├── create.go        # Create(), NextNumber(), Render()
+│   │   └── kindrule.go      # the 50-kind catalogue
+│   ├── docwrite/            # write side: status + checkbox
 │   │   ├── status.go        # SetStatus()/SetStatusBytes() frontmatter mutator
 │   │   └── checktask.go     # CheckTask()/SetTaskState[Bytes]() checkbox splice
 │   ├── toc/
 │   │   ├── toc.go           # GenerateToC(), UpdateToC() (walks via docparse)
 │   │   └── update.go        # UpdateFiles() batch splice + UpdateReport
+│   └── layer_test.go        # the layer rules for all of pkg/
+├── pkg/docz/                # PUBLIC, docz's own: config, frontmatter, templates, operations
+│   ├── config/
+│   │   ├── config.go        # Config structs, Load(), Validate(), DefaultConfig()
+│   │   ├── constants.go     # filename constants
+│   │   └── doctype.go       # allDocTypes registry, DocTypeNames(), TypesHelp()
+│   ├── document/            # read side: frontmatter, scanning, changelog
+│   │   ├── document.go      # Frontmatter, ParseFrontmatter(), LoadFrontmatter()
+│   │   ├── scan.go          # ScanDocuments(), DoczFilePattern, IsDoczFile()
+│   │   └── changelog.go     # Changelog, ParseChangelog(), ErrNoVersions
+│   ├── validate/            # check plus docz's frontmatter rules
+│   │   ├── document.go      # Document(), Options
+│   │   └── frontmatter.go   # id, status, created, title, schema name, filename
+│   ├── doccreate/           # a new document from a template
+│   │   └── create.go        # Create(), NextNumber(), Render()
 │   ├── index/               # README index table + marker splice
 │   │   └── index.go         # GenerateTable(), Scaffold(), Splice(), UpdateReadme()
 │   ├── doctemplate/         # embedded templates, skeletons, resolution
@@ -88,7 +99,7 @@ docz/
 
 ## Package Responsibilities
 
-### `pkg/doczcore/config`
+### `pkg/docz/config`
 
 Loads and validates the `docz` configuration. The entry point is `Load()`.
 
@@ -123,14 +134,14 @@ rejects an absolute, traversing, or directory-shaped `changelog.file`,
 config load, so a repo can add it before the feature is turned on
 (DESIGN-0010).
 
-### `pkg/doczcore/doctemplate`
+### `pkg/docz/doctemplate`
 
 Handles template resolution and rendering.
 
 **Resolution order (first match wins):**
 1. `types.<type>.template` path in config (absolute or relative to repo root)
 2. `<docs_dir>/templates/<type>.md` (local override file)
-3. Embedded default (`pkg/doczcore/doctemplate/templates/<type>.md`)
+3. Embedded default (`pkg/docz/doctemplate/templates/<type>.md`)
 
 ```go
 content, err := doctemplate.Resolve(docType, tc.Template, cfg.DocsDir)
@@ -158,28 +169,29 @@ produce the same `.docz.yaml` from the same source of defaults.
 
 `ResolveWikiIndex(docsDir)` resolves the wiki homepage template:
 1. Local override at `<docs_dir>/templates/wiki_index.md`
-2. Embedded default (`pkg/doczcore/doctemplate/templates/wiki_index.md`)
+2. Embedded default (`pkg/docz/doctemplate/templates/wiki_index.md`)
 
 `RenderWikiIndex(tmpl, data)` renders the template with `WikiIndexData`
 (site name and enabled types).
 
-### `pkg/doczcore/docwrite`
+### `pkg/doczcore/docwrite` and `pkg/docz/doccreate`
 
-The public **write side** of the docz core (promoted whole in IMPL-0014;
-the read side is `pkg/doczcore/document`). Three operations, deliberately
-not a general editor: `Create` renders a template into a new document,
-`SetStatus` rewrites only the frontmatter status value bytes, and
-`CheckTask(path, line)` flips the `[ ]` on a 1-based line (typically a
-`docparse.TaskItem.Line`) to `[x]` with a single-byte splice. Both
-mutators are LF-only (`ErrUnsupportedLineEndings`).
+The public **write side**, in two packages since v3 (ADR-0006). `docwrite`
+is general and deliberately not an editor: `SetStatus` rewrites only the
+frontmatter status value bytes, and `CheckTask(path, line)` flips the `[ ]`
+on a 1-based line (typically a `docparse.TaskItem.Line`) to `[x]` with a
+single-byte splice. Both read CRLF, write LF, and refuse a lone carriage
+return with `docfile.ErrUnsupportedLineEndings`. `doccreate` is docz's own:
+`Create` renders one of docz's templates into a new, numbered document.
 
-Each has a **byte core** underneath it — `SetStatusBytes`,
-`SetTaskStateBytes`, and `NextNumber` + `Render` — for a consumer holding
-bytes it fetched rather than a path it can write. A core never modifies its
-input and returns bare sentinels; the path wrappers add the path and the line.
+Each has a **byte core** underneath it (`docwrite.SetStatusBytes`,
+`docwrite.SetTaskStateBytes`, and `doccreate.NextNumber` +
+`doccreate.Render`) for a consumer holding bytes it fetched rather than a
+path it can write. A core never modifies its input and returns bare
+sentinels; the path wrappers add the path and the line.
 
 ```go
-result, err := docwrite.Create(&docwrite.CreateOptions{
+result, err := doccreate.Create(&doccreate.CreateOptions{
     Type:    "rfc",
     Title:   "My Proposal",
     Author:  "Alice",
@@ -198,7 +210,7 @@ result, err := docwrite.Create(&docwrite.CreateOptions{
 (`NNNN-*.md`) files and returns `max(existing IDs) + 1`. It starts at 1 if the
 directory is empty or missing.
 
-### `pkg/doczcore/index`
+### `pkg/docz/index`
 
 Scans document directories and generates README tables.
 
@@ -219,7 +231,7 @@ If a README exists but has no markers, it is left untouched and a warning is
 printed. If the README does not exist, it is created using the embedded index
 header template.
 
-### `pkg/doczcore/document`
+### `pkg/docz/document`
 
 The read side: frontmatter parsing (`ParseFrontmatter`,
 `LoadFrontmatter`), directory scanning (`ScanDocuments`), the docz
@@ -248,7 +260,7 @@ Grammar rules worth knowing before you touch it:
 
 Fixtures live in `testdata/changelog/` — a verbatim snapshot of a real
 git-cliff changelog plus chart and edge cases — with `.golden.txt` fact
-files regenerated by `go test ./pkg/doczcore/document/ -update`.
+files regenerated by `go test ./pkg/docz/document/ -update`.
 
 ### `pkg/doczcore/docparse`
 
@@ -303,14 +315,21 @@ authoritative, and a repo that never runs the fixer keeps working forever.
 `SpecFromTemplate(tmpl)` derives a spec from a marked template, which is what
 binds each type package's heading table to its own template in a test.
 
-### `pkg/doczcore/validate`
+### `pkg/doczcore/check`, `pkg/doczcore/finding`, and `pkg/docz/validate`
 
-`Document(content, opts) []Finding` **never fails**. A document with no
-frontmatter is a document with a *finding*, because a validator that refused
-to look at a broken document would be useless on exactly the documents that
-need it most. Every `Options` field is optional and the zero value still
-yields a useful run: marker well-formedness, frontmatter shape, and the content
-rules of whatever kinds the document happens to carry.
+One validator in three packages since v3 (ADR-0006). `finding` is the shape
+every tier reports in: `Finding{Code, Severity, Line, Kind, Detail}` and
+`Sort`. `check.Document(content, opts) []finding.Finding` runs the general
+rules, the ones that need nothing of docz's: markers, required regions, the
+kind catalogue's content rules, ToC freshness, and the lone carriage
+return. `validate.Document` is docz's: it runs `check.Document`, adds the
+frontmatter rules (id, status, created, title, schema name, filename),
+and sorts the two together.
+
+Both **never fail**. A document with no frontmatter is a document with a
+*finding*, because a validator that refused to look at a broken document
+would be useless on exactly the documents that need it most. Every
+`Options` field is optional and the zero value still yields a useful run.
 
 `Schema` is the set of regions a document must carry, read from a marker
 skeleton by `SchemaFromMarkers`. **There is no schema language**, so nothing a
@@ -335,7 +354,7 @@ for the four files and the contract each package keeps.
 
 The generic tier and the type tier run side by side and never repeat each
 other. An *absent* alternatives section is `region.missing` from
-`validate.Document`; a section that is present and says nothing is
+`check.Document`; a section that is present and says nothing is
 `rfc.alternatives.empty` from `rfc.Validate`.
 
 ### `pkg/doczcore/toc`
@@ -350,7 +369,7 @@ Generates table of contents for markdown documents. Uses `<!--toc:start-->` /
 - **`update.go`** — `UpdateFiles()` batch splice over in-memory docs,
   returning a categorized `UpdateReport`.
 
-### `pkg/doczcore/repo`
+### `pkg/docz/repo`
 
 The repository tier: the package that makes "the CLI is one call plus
 printing" true. A `Repo` is a root directory and a loaded config, and every
@@ -380,7 +399,7 @@ rep, err := r.Update(ctx, types, repo.UpdateOptions{DryRun: dryRun})
 them to exit codes with `errors.As` and docz-api maps them to status codes:
 `NotFoundError`, `TypeDisabledError`, `ExistsError`, `InvalidStatusError`,
 `UnknownTypeError`, `WriteError`. Two of them wrap:
-`UnknownTypeError.Unwrap` returns `config.ErrUnknownType` so the frozen v1
+`UnknownTypeError.Unwrap` returns `config.ErrUnknownType` so the v1
 sentinel still answers `errors.Is`, and `WriteError.Unwrap` returns the cause
 so `docwrite.ErrUnsupportedLineEndings` stays reachable while the path comes
 off the struct. `TypeDisabledError` is deliberately distinct from
@@ -517,7 +536,7 @@ through adding a `postmortem` type.
 
 ### Step 1: Add the document template
 
-Create `pkg/doczcore/doctemplate/templates/postmortem.md`. The file is a Go `text/template`
+Create `pkg/docz/doctemplate/templates/postmortem.md`. The file is a Go `text/template`
 with access to all `template.Data` fields:
 
 | Variable | Type | Notes |
@@ -556,7 +575,7 @@ free. A kind nobody else uses is fine too — an unknown kind is allowed, and
 
 ### Step 2: Add the marker skeleton
 
-Create `pkg/doczcore/doctemplate/templates/schema/postmortem.md`: the *schema* for the type,
+Create `pkg/docz/doctemplate/templates/schema/postmortem.md`: the *schema* for the type,
 which is a markdown body of nothing but the template's marker pairs, in the same
 order and nesting, with no headings and no prose.
 
@@ -572,13 +591,13 @@ order and nesting, with no headings and no prose.
 ```
 
 There is no schema language: a skeleton is read by the same walker as a
-document (`validate.SchemaFromMarkers`), so nothing a schema can require is
+document (`check.SchemaFromMarkers`), so nothing a schema can require is
 something a document cannot show (DESIGN-0015 §3). Every kind listed is
 required at least once under the same parent; a kind *not* listed is optional
 and still checked by its content rule when present. A schema therefore only
 tightens by growing.
 
-The template and its skeleton must yield the **same** `validate.Schema`, pinned
+The template and its skeleton must yield the **same** `check.Schema`, pinned
 by a derivation test, so the pair can only ever be edited together. Documents
 may override the choice of skeleton with a `schema:` frontmatter field; an empty
 or absent field means the document's own type name, which is what every
@@ -586,7 +605,7 @@ built-in template ships.
 
 ### Step 3: Add the index header template
 
-Create `pkg/doczcore/doctemplate/templates/index_postmortem.md`. This is written to
+Create `pkg/docz/doctemplate/templates/index_postmortem.md`. This is written to
 `docs/postmortem/README.md` by `docz init` and must include the auto-generated
 markers so `docz update` can splice the table:
 
@@ -602,14 +621,14 @@ Description of what postmortem documents are for.
 ### Step 4: Embed pick-up
 
 The `//go:embed templates/*.md` directive in
-`pkg/doczcore/doctemplate/embed.go`
+`pkg/docz/doctemplate/embed.go`
 picks the new files up automatically. The Phase 8 consistency tests in
-`pkg/doczcore/config/doctype_test.go`
+`pkg/docz/config/doctype_test.go`
 (`TestDocTypeRegistry_AllHaveEmbeddedTemplate` and
 `TestDocTypeRegistry_AllHaveEmbeddedIndexHeader`) fail loudly if either
 template is missing.
 
-### Step 5: Register the type in `pkg/doczcore/config/doctype.go`
+### Step 5: Register the type in `pkg/docz/config/doctype.go`
 
 Append one entry to the `allDocTypes` slice. This is the only Go code
 change required — `DefaultConfig().Types`, `Wiki.NavTitles`,
@@ -617,7 +636,7 @@ change required — `DefaultConfig().Types`, `Wiki.NavTitles`,
 `valid types` list in `Config.ValidateType` are all derived from it.
 
 ```go
-// pkg/doczcore/config/doctype.go
+// pkg/docz/config/doctype.go
 {
     Name:    "postmortem",
     Aliases: nil, // or []string{"pm"}
@@ -652,7 +671,7 @@ the same four every type package has (DESIGN-0014 §2):
 | `doc.go` | the `Doc` struct, one field per region the type reads, plus any lookups |
 | `headings.go` | the `kind*` constants and `var headings kinds.HeadingSpec`, exported through `Headings()` |
 | `parse.go` | `Parse(doc []byte) (Doc, error)` |
-| `validate.go` | `Validate(doc []byte) []validate.Finding` and its `Code*` constants |
+| `validate.go` | `Validate(doc []byte) []finding.Finding` and its `Code*` constants |
 
 Copy the nearest existing package and change the table. The contract each one
 keeps:
@@ -697,7 +716,7 @@ for the new type so `docz --help` lists it.
 Run the template tests with `-update` to generate new golden files:
 
 ```bash
-go test ./pkg/doczcore/doctemplate/... -update
+go test ./pkg/docz/doctemplate/... -update
 go test ./pkg/postmortem/... -update      # the corpus fact files from Step 6
 ```
 
@@ -844,7 +863,7 @@ Version and commit information are injected at build time via ldflags:
 -X {{ module_path }}/cmd.Commit={{ commit_hash }}
 ```
 
-`module_path` is `github.com/donaldgifford/docz/v2` — the import path with
+`module_path` is `github.com/donaldgifford/docz/v3` — the import path with
 its major-version suffix. A `-X` flag that names a path no package has is
 ignored without a warning, so the suffix is load-bearing: drop it and
 `docz version` reports `dev` from a release build. v1.x tags keep the
@@ -862,7 +881,13 @@ var (
 ## Releasing
 
 Two paths. v1 shipped by label, the v2 betas by hand-pushed tag, and v2.0.0
-by label again.
+onward by label again. **`main` is now the v3 line and is in its beta
+window** (ADR-0006): every pull request carries `dont-release` and a beta
+is `just release v3.0.0-beta.N`, exactly as the v2.0.0 betas below were
+cut. A `major`, `minor`, or `patch` label on `main` before v3.0.0 would cut
+a release from the v3 tree, because `pr-semver-bump` bumps from the highest
+tag. v2 fixes are made on `release/v2`; `.github/CLAUDE.md` says what a
+release from there takes.
 
 ### The label path (v1, and v2 from v2.0.0)
 
@@ -902,17 +927,16 @@ matter of taste.
 Not every public package is equally settled, and a consumer has to be able to
 tell which is which from `go doc` alone (ADR-0002 Decision 7, Open Question 1).
 
-**Frozen** — `config`, `document`, `docparse`, `docwrite`, `toc`. Promoted at
-v1.0.0 and carried onto the v2 line in their v1 shapes. Additions only. The one
-breaking change v2 makes to them is `plan` leaving the catalogue `config`
-describes (ADR-0003).
+**On v2**, everything is stable. The five packages promoted at v1.0.0
+(`config`, `document`, `docparse`, `docwrite`, `toc`) were carried onto the
+v2 line in their v1 shapes, and the fourteen v2 added were experimental
+through the `v2.0.0-beta.N` tags and stable from v2.0.0 (#135).
 
-**Stable since v2.0.0** — the fourteen the v2 line added: `kinds`,
-`validate`, `repo`, `doctemplate`, `index`, `wiki`, the six type packages,
-`export/confluence`, and `export/confluence/confluencetest`. Through the
-`v2.0.0-beta.N` tags each one's doc comment carried an `EXPERIMENTAL`
-paragraph, and the surface could change between betas. The v2.0.0 cut removed
-the paragraphs (#135); from then on the whole surface is contract.
+**On the v3 beta line**, nothing under `pkg/` is settled (ADR-0006): the
+v1-shape freeze ended with the cut, packages moved between the two trees in
+`v3.0.0-beta.1`, and a later beta may change a shape again. Each change is
+listed in `docs/migrating-to-v3.md`. The shapes settle at v3.0.0, and from
+then the whole surface is contract.
 
 ### What pr-semver-bump v1.7.4 actually does with a beta tag
 
@@ -987,7 +1011,7 @@ func TestCreate(t *testing.T) {
 Golden files live under `testdata/golden/`. Update them with:
 
 ```bash
-go test ./pkg/doczcore/doctemplate/... -update
+go test ./pkg/docz/doctemplate/... -update
 ```
 
 Do not hand-edit golden files; always regenerate them via `-update` and review
@@ -995,13 +1019,13 @@ the diff.
 
 ### Time injection
 
-`docwrite.Create` stamps the document's `created:` date from
+`doccreate.Create` stamps the document's `created:` date from
 `CreateOptions.CreatedAt`; a zero value falls back to `time.Now()`. Tests (and
 `cmd/create.go`, which sources it from `runner.Now()`) pin the date by setting
 the field explicitly — no package-level clock global to reset:
 
 ```go
-opts := docwrite.CreateOptions{
+opts := doccreate.CreateOptions{
     // ...
     CreatedAt: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC),
 }

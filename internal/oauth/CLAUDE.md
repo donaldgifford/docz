@@ -10,7 +10,7 @@ reserved action except the literal `confluence:write`, the export's
 alone). IMPL-0026 lands in six phases, one `dont-release` PR each and one
 `minor` after the last. What has landed so far:
 
-- **Phase 1, the library** (`pkg/doczcore/config/access.go`): the
+- **Phase 1, the library** (`pkg/docz/config/access.go`): the
   `access.scopes` block, `ValidateScope`, `public:read` the default, and
   the parity normaliser `AccessNormalizer` for the block `docz init` now
   writes. See the config bullet above.
@@ -106,7 +106,7 @@ alone). IMPL-0026 lands in six phases, one `dont-release` PR each and one
 
 `docz:admin` opens `/api/v1/admin/*` and no repository. It is a literal,
 `authorize.ScopeAdmin`, and not part of the grammar in
-`pkg/doczcore/config`: `ParseScopeMap` accepts it by name, and
+`pkg/docz/config`: `ParseScopeMap` accepts it by name, and
 `access.scopes` refuses it. The constant itself is in `internal/auth`, the
 one package `config`, `session`, and `oauth` can all import.
 
