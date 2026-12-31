@@ -18,7 +18,7 @@ func TestShape_IsClosed(t *testing.T) {
 		t.Fatalf("the shape is not JSON: %v", err)
 	}
 
-	want := "https://github.com/donaldgifford/docz/schemas/schema/v" + strconv.Itoa(Version())
+	want := "https://github.com/donaldgifford/docz/schemas/schema/v" + strconv.Itoa(ShapeVersion)
 	if doc["$id"] != want {
 		t.Errorf("$id = %v, want %s", doc["$id"], want)
 	}
@@ -129,7 +129,7 @@ func TestNamesAndTypes(t *testing.T) {
 		}
 
 		var typed struct {
-			SchemaVersion int    `json:"schema_version"`
+			SchemaVersion int    `json:"schema_set_version"`
 			Kind          string `json:"kind"`
 			Name          string `json:"name"`
 		}

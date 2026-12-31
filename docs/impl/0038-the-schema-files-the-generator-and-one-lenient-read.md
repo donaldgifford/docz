@@ -392,9 +392,12 @@ says.
 - [x] Write `api/schema/schema.schema.json`, the closed JSON Schema for
   that shape, and a test that every generated file validates against
   it.
-- [ ] `docz schema [type] [--format json|yaml]`: with no argument, the
+- [x] `docz schema [type] [--format json|yaml]`: with no argument, the
   list of types and the schema set's version; with one, that type's
-  schema. Unknown type exits 2.
+  schema. Unknown type exits 2. YAML is the default, an alias names its
+  type, and `core` prints what belongs to no type. The generated files
+  carry the set's version as `schema_set_version`, since
+  `schema_version` is the shape's major in every other CLI output.
 - [ ] `docz explain <code>`: prints the page's text from the catalogue. An
   unknown code exits 1 and names the nearest codes.
 - [ ] Govern `docz schema --format json` in `api/cli/` and add both

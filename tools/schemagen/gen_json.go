@@ -8,10 +8,12 @@ import (
 )
 
 // The JSON model: what the schema files say, in the shape a consumer that
-// does not read HCL is given. Each file carries the schema set's version.
+// does not read HCL is given. Each file carries the schema set's version
+// as schema_set_version; the version of the files' own shape is in the $id
+// of the JSON Schema that governs them.
 
 type jsonCore struct {
-	SchemaVersion int          `json:"schema_version"`
+	SchemaVersion int          `json:"schema_set_version"`
 	Kind          string       `json:"kind"`
 	MarkerPrefix  string       `json:"marker_prefix"`
 	TocMarker     string       `json:"toc_marker"`
@@ -22,7 +24,7 @@ type jsonCore struct {
 }
 
 type jsonType struct {
-	SchemaVersion int          `json:"schema_version"`
+	SchemaVersion int          `json:"schema_set_version"`
 	Kind          string       `json:"kind"`
 	Name          string       `json:"name"`
 	CodePrefix    string       `json:"code_prefix"`

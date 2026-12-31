@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_set_version": 1,
   "kind": "type",
   "name": "investigation",
   "code_prefix": "inv",

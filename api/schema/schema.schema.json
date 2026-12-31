@@ -13,7 +13,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "schema_version",
+        "schema_set_version",
         "kind",
         "marker_prefix",
         "toc_marker",
@@ -23,7 +23,7 @@
         "rules"
       ],
       "properties": {
-        "schema_version": { "type": "integer", "minimum": 1 },
+        "schema_set_version": { "type": "integer", "minimum": 1 },
         "kind": { "const": "core" },
         "marker_prefix": { "type": "string", "minLength": 1 },
         "toc_marker": { "type": "string" },
@@ -50,7 +50,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "schema_version",
+        "schema_set_version",
         "kind",
         "name",
         "code_prefix",
@@ -60,7 +60,7 @@
         "rules"
       ],
       "properties": {
-        "schema_version": { "type": "integer", "minimum": 1 },
+        "schema_set_version": { "type": "integer", "minimum": 1 },
         "kind": { "const": "type" },
         "name": { "$ref": "#/$defs/name" },
         "code_prefix": { "$ref": "#/$defs/name" },

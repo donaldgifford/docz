@@ -18,7 +18,12 @@ import (
 //go:embed *.json
 var files embed.FS
 
+// The embedded files.
 const (
+	// ShapeVersion is the major version of the files' own shape, the one
+	// schema.schema.json's $id names. It is not the schema set's version.
+	ShapeVersion = 1
+
 	coreFile   = "core.json"
 	shapeFile  = "schema.schema.json"
 	jsonSuffix = ".json"
@@ -49,7 +54,7 @@ func Shape() []byte {
 // Version returns the schema set's version, which every file carries.
 func Version() int {
 	var core struct {
-		SchemaVersion int `json:"schema_version"`
+		SchemaVersion int `json:"schema_set_version"`
 	}
 
 	if err := json.Unmarshal(Core(), &core); err != nil {

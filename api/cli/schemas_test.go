@@ -15,6 +15,7 @@ var versions = map[string]int{
 	"create":      SchemaVersionCreate,
 	"review":      SchemaVersionReview,
 	"export-html": SchemaVersionExportHTML,
+	"schema":      SchemaVersionSchema,
 }
 
 func TestSchemas(t *testing.T) {
