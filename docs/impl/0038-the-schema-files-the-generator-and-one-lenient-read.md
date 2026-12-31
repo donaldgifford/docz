@@ -286,8 +286,9 @@ behaves differently when this phase ends.
   Confirmed by reading `internal/ingest/pages.go`'s `classifyDocsDir`:
   `docs/reference/codes.md` is under `docs_dir`, in no type directory,
   and under no `api.exclude` prefix. Not yet seen on a running server.
-- [ ] Add `just gen-schema` and `just gen-schema-check`. The check
-  regenerates into a temporary tree and fails on any difference.
+- [x] Add `just gen-schema` and `just gen-schema-check`. The check
+  regenerates in memory (`-check`), writes nothing, and fails on any
+  difference or missing file.
 - [ ] Add `just schema-fmt` and `just schema-lint`, which run
   `hclkit fmt --check` and `hclkit lint` over `schema/` (Open Question
   14). Write the lint schema for docz's schema files.

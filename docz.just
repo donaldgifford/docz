@@ -344,6 +344,20 @@ gen-charcoal:
     fi
     cd ui && bun scripts/gen-charcoal.ts
 
+# Generate everything tools/schemagen writes from schema/: the code
+# catalogue and the core's constants in pkg/doczcore/finding, each type
+# package's codes_gen.go, and docs/reference/codes.md (IMPL-0038). Run it
+# after any edit to a schema file and commit the result.
+[group('build')]
+gen-schema:
+    @go run ./tools/schemagen -schema schema -root .
+
+# Fail when a generated file differs from what schema/ says it should be.
+# The generator builds every file in memory and compares; it writes nothing.
+[group('lint')]
+gen-schema-check:
+    @go run ./tools/schemagen -schema schema -root . -check
+
 # ─── License compliance ────────────────────────────────────────────
 
 # Check dependency licenses against the allow list
