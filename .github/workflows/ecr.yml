@@ -347,15 +347,21 @@ jobs:
         if: |
           steps.idempotency.outputs.exists != 'true' &&
           inputs.dry_run != true
+        # pipefail, because tee would hide a failed push, and the error can hold
+        # a digest that reads like a successful one. helm adds the chart's name to
+        # the URL, which makes it CHART_REPO.
         run: |
+          set -euo pipefail
           registry="${{ needs.aws-auth.outputs.registry }}"
           tgz="${CHART_NAME}-${{ steps.version.outputs.chart_version }}.tgz"
-          helm push "${tgz}" "oci://${registry}/${CHART_REPO}" 2>&1 | tee /tmp/push.log
-          digest=$(grep -oE 'sha256:[a-f0-9]{64}' /tmp/push.log | head -1)
+          helm push "${tgz}" "oci://${registry}" 2>&1 | tee /tmp/push.log
+          digest=$(sed -nE 's/^Digest: (sha256:[a-f0-9]{64}).*/\1/p' /tmp/push.log | head -1)
           if [ -z "${digest}" ]; then
             echo "ERROR: failed to capture digest from helm push output"
             exit 1
           fi
+          helm show chart "oci://${registry}/${CHART_REPO}" \
+            --version "${{ steps.version.outputs.chart_version }}" > /dev/null
           echo "digest=${digest}" >> "$GITHUB_OUTPUT"
           echo "published=true" >> "$GITHUB_OUTPUT"
 

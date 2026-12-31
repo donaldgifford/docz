@@ -63,7 +63,7 @@ type IngestOutcome struct {
 	Config         *ConfigFacts
 	// IfPrivatized, when set, hides the repository if Config says it is private
 	// and it was last recorded as public, and is then put before Message. It is
-	// for an attempt whose config names nobody who may read it (INV-0042).
+	// for an attempt whose config names nobody who may read it (INV-0043).
 	IfPrivatized string
 }
 
