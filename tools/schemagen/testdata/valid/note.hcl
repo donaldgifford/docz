@@ -1,6 +1,10 @@
 type "note" {
-  go_package  = "pkg/note"
-  code_prefix = "nt"
+  go_package        = "pkg/note"
+  generate_headings = true
+  generate_skeleton = true
+  generate_doc      = true
+  doc_comment       = "a parsed note."
+  code_prefix       = "nt"
 
   status "Draft" {}
   status "Done" { finished = true }
@@ -20,6 +24,13 @@ type "note" {
       }
       reader   = "checklist"
       required = true
+      field    = "Checks"
+
+      doc = "Checks are every step's checks."
+
+      go_type = "[]Check"
+
+      fill = "readChecks"
     }
   }
 

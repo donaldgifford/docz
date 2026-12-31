@@ -31,6 +31,16 @@ attribute "json_dir" {
   type  = string
 }
 
+attribute "kinds_package" {
+  block = "core"
+  type  = string
+}
+
+attribute "skeleton_dir" {
+  block = "core"
+  type  = string
+}
+
 attribute "go_module" {
   block = "core"
   type  = string
@@ -64,6 +74,26 @@ attribute "go_package" {
 }
 
 attribute "code_prefix" {
+  block = "type"
+  type  = string
+}
+
+attribute "generate_headings" {
+  block = "type"
+  type  = bool
+}
+
+attribute "generate_skeleton" {
+  block = "type"
+  type  = bool
+}
+
+attribute "generate_doc" {
+  block = "type"
+  type  = bool
+}
+
+attribute "doc_comment" {
   block = "type"
   type  = string
 }

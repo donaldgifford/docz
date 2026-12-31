@@ -82,6 +82,21 @@ type Core struct {
 	// Empty writes none.
 	SwitchPackage string `hcl:"switch_package,optional"`
 
+	// KindsPackage is the directory, relative to the root, of the Go
+	// package that declares HeadingSpec, which a generated headings table
+	// is written in.
+	KindsPackage string `hcl:"kinds_package,optional"`
+
+	// SkeletonDir is the directory, relative to the root, that receives
+	// the marker skeleton of each type that asks for one, as <type>.md.
+	SkeletonDir string `hcl:"skeleton_dir,optional"`
+
+	// GoImports are the packages a generated Doc and its switch may name.
+	GoImports []GoImport `hcl:"go_import,block"`
+
+	// ReaderGo is the Go reading of each reader a generated switch uses.
+	ReaderGo []ReaderGo `hcl:"reader_go,block"`
+
 	// Version is the schema set's version: the highest version any rule's
 	// since may name.
 	Version int `hcl:"version"`
@@ -108,6 +123,29 @@ type Field struct {
 
 	// Summary is one sentence saying what the key holds.
 	Summary string `hcl:"summary,optional"`
+
+	// GoField is the field of a generated Doc that holds the key's value.
+	// Empty gives the Doc no field for it.
+	GoField string `hcl:"go_field,optional"`
+
+	// GoType is that field's type. Empty is string.
+	GoType string `hcl:"go_type,optional"`
+}
+
+// GoImport is a package a generated file may name: the name it is written
+// by, and its directory relative to the root.
+type GoImport struct {
+	Name string `hcl:"name,label"`
+	Path string `hcl:"path"`
+}
+
+// ReaderGo is how a reader's regions are read in generated Go: the type of
+// the field a region fills, and the expression that reads it, written
+// over body, the region's bytes, and r, the region.
+type ReaderGo struct {
+	Reader string `hcl:"reader,label"`
+	Type   string `hcl:"type"`
+	Read   string `hcl:"read"`
 }
 
 // Type is one document type: its statuses, its regions, and its rules.
@@ -121,6 +159,21 @@ type Type struct {
 	// CodePrefix is the first segment of every code the type owns. Empty
 	// means the type's name.
 	CodePrefix string `hcl:"code_prefix,optional"`
+
+	// GenerateHeadings writes the type's kind constants and its headings
+	// table into its package, as headings_gen.go.
+	GenerateHeadings bool `hcl:"generate_headings,optional"`
+
+	// GenerateSkeleton writes the type's marker skeleton into the core's
+	// skeleton directory.
+	GenerateSkeleton bool `hcl:"generate_skeleton,optional"`
+
+	// GenerateDoc writes the type's Doc struct, the types it holds, and
+	// the switch from a region's kind to the field it fills, as doc_gen.go.
+	GenerateDoc bool `hcl:"generate_doc,optional"`
+
+	// DocComment is the Doc struct's comment, less its opening words.
+	DocComment string `hcl:"doc_comment,optional"`
 
 	Statuses []Status `hcl:"status,block"`
 	Regions  []Region `hcl:"region,block"`
@@ -168,6 +221,26 @@ type Region struct {
 	// Repeat says a document, or the region's parent, may hold more than
 	// one.
 	Repeat bool `hcl:"repeat,optional"`
+
+	// Field is the Go field the region fills, in the Doc or, for a nested
+	// region, in its parent's struct. Empty means the region fills none.
+	Field string `hcl:"field,optional"`
+
+	// Doc is the field's comment.
+	Doc string `hcl:"doc,optional"`
+
+	// GoType is the field's type when the reader's own is not it.
+	GoType string `hcl:"go_type,optional"`
+
+	// Fill names a hand-written function, func(body []byte, r Region)
+	// returning the field's type, that reads the region in place of its
+	// reader's expression.
+	Fill string `hcl:"fill,optional"`
+
+	// Struct names a generated struct type the region's field is, holding
+	// the fields of the regions nested in it. StructDoc is its comment.
+	Struct    string `hcl:"struct,optional"`
+	StructDoc string `hcl:"struct_doc,optional"`
 
 	Regions []Region `hcl:"region,block"`
 }

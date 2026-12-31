@@ -6,6 +6,8 @@ core {
   go_package     = "pkg/doczcore/finding"
   go_module      = "github.com/donaldgifford/docz/v3"
   switch_package = "pkg/doccheck"
+  kinds_package  = "pkg/doczcore/kinds"
+  skeleton_dir   = "pkg/docz/doctemplate/templates/schema"
   page           = "docs/reference/codes.md"
   json_dir       = "api/schema"
 
@@ -23,26 +25,65 @@ core {
 
   # The frontmatter keys docz reads. A required key is one whose absence is
   # a finding.
+  # The packages a generated Doc and its switch may name, beside kinds.
+  go_import "config" {
+    path = "pkg/docz/config"
+  }
+
+  go_import "docparse" {
+    path = "pkg/doczcore/docparse"
+  }
+
+  # How each reader's regions are read in a generated switch: the type of
+  # the field, and the expression over body, the region's bytes, and r, the
+  # region. A reader with no block here is read by a function the region
+  # names in fill.
+  reader_go "text" {
+    type = "string"
+    read = "kinds.Body(body)"
+  }
+
+  reader_go "items" {
+    type = "[]kinds.Item"
+    read = "kinds.ShiftItems(kinds.Items(body), r)"
+  }
+
+  reader_go "questions" {
+    type = "[]kinds.Question"
+    read = "kinds.ShiftQuestions(kinds.OpenQuestions(body), r)"
+  }
+
+  reader_go "references" {
+    type = "[]kinds.Reference"
+    read = "kinds.ShiftReferences(kinds.References(body), r)"
+  }
+
   frontmatter "id" {
+    go_field = "ID"
     required = true
     summary  = "The type's prefix, a hyphen, and the document's number."
   }
 
   frontmatter "title" {
+    go_field = "Title"
     required = true
     summary  = "The document's title."
   }
 
   frontmatter "status" {
+    go_field = "Status"
+    go_type  = "config.Status"
     required = true
     summary  = "One of the type's statuses."
   }
 
   frontmatter "author" {
-    summary = "Who wrote the document."
+    go_field = "Author"
+    summary  = "Who wrote the document."
   }
 
   frontmatter "created" {
+    go_field = "Created"
     required = true
     summary  = "The date the document was written, as YYYY-MM-DD."
   }

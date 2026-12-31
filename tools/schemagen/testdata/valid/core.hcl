@@ -2,9 +2,20 @@ core {
   go_package     = "pkg/finding"
   go_module      = "example.com/demo"
   switch_package = "pkg/doccheck"
+  kinds_package  = "pkg/kinds"
+  skeleton_dir   = "templates/schema"
   page           = "docs/codes.md"
   json_dir       = "api/schema"
   version        = 2
+
+  go_import "docparse" {
+    path = "pkg/docparse"
+  }
+
+  reader_go "ordered" {
+    type = "[]kinds.Step"
+    read = "kinds.Steps(body)"
+  }
 
   rule "region.missing" {
     severity = "error"

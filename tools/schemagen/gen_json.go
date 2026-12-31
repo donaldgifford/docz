@@ -111,7 +111,7 @@ func genJSON(schema *Schema, files Files) error {
 	}
 
 	for _, f := range core.Frontmatter {
-		out.Frontmatter = append(out.Frontmatter, jsonField(f))
+		out.Frontmatter = append(out.Frontmatter, jsonField{Name: f.Name, Required: f.Required, Summary: f.Summary})
 	}
 
 	for i := range readers {
