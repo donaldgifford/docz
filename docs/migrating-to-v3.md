@@ -34,6 +34,13 @@ release:
 mise use -g github:donaldgifford/docz@v3.0.0-beta.1
 ```
 
+From `v3.0.0-beta.3` three warnings are new: `checklist.unread`,
+`ordered.unread`, and `field.unread`, each for a section with content its
+reader reads nothing from. None is an error, so a run that passed still
+passes; a `--strict` run fails on any warning and so on these.
+`docz explain <code>` says what each means, and `docz schema` prints the
+schema a document is checked against.
+
 ## Go library consumers
 
 ### The module path
