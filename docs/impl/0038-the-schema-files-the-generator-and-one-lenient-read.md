@@ -147,7 +147,7 @@ is over. No command behaves differently when this phase ends.
 - [x] Create `release/v2` from `main` at the last v2 release (Open
   Question 17). It is on origin at the merge of #291, which is v2.11.0
   plus documents.
-- [ ] Record in `.github/CLAUDE.md` what a v2 fix release from
+- [x] Record in `.github/CLAUDE.md` what a v2 fix release from
   `release/v2` takes: every workflow there triggers on `main` only.
 - [x] Change the module path to `/v3`: `go.mod`, every import, `ui/go.mod`,
   `test/consumer/go.mod` and its `replace`, `module_path` in `docz.just`,

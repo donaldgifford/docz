@@ -25,6 +25,30 @@ ECR stays behind `vars.ECR_PUBLISH_ENABLED`. The image tag is metadata-action's
 (`2.0.0-beta.3`) — a `v`-prefixed default 404s on pull, and the chart's
 bare-semver test says so.
 
+**The v3 line** (ADR-0006, IMPL-0038) is cut as v2's was: every pull
+request to `main` carries `dont-release`, a beta is
+`just release v3.0.0-beta.N` from the merge commit with `charts/docz` bumped
+to the beta first, and v3.0.0 comes from a `major`-labelled pull request. The
+freeze above ends for v3: a package under `pkg/` may move or change shape
+between betas, each change goes in `docs/migrating-to-v3.md`, and the shapes
+settle again at v3.0.0. **Do not put `major`, `minor`, or `patch` on a pull
+request to `main` before then**: `pr-semver-bump` would cut a release from
+the v3 tree.
+
+**v2 is maintained on `release/v2`**, cut from `main` at v2.11.0: fixes only
+until v3.0.0, security fixes for six months after (IMPL-0038 question 17).
+**Nothing runs there yet.** Every workflow triggers on `main` (`ci.yml`,
+`codeql.yml`, `license-check.yml` on pull requests to it; `release.yml` and
+`changelog-regen.yml` on pushes to it), a workflow is read from the branch
+that was pushed, and a non-beta tag pushed by hand triggers none. The first
+v2 fix therefore needs, on `release/v2` itself and before the fix:
+`release/v2` added to the `branches` of `ci.yml`'s `pull_request` and of
+`release.yml`'s `push`, and a check that `pr-semver-bump` bumps from the
+newest `v2.*` tag and not from a `v3.0.0-beta.N` one, which sorts higher. If
+it does not, cut the v2 tag by hand and publish with a `workflow_dispatch`.
+The fix is made on `release/v2` first and forward-ported to `main` by hand,
+since the packages it touches have moved.
+
 ## Publishing and path filters
 
 - **Three components publish from one tag.** Bake has `-api` and `-ui` target
