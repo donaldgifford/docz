@@ -99,3 +99,6 @@ coverage.txt
 # docz-review's embedded-asset module and compiled binaries (just ui build-review)
 ui/review/__generated__/
 ui/dist-review-bin/
+
+# A stray build of the generator at the root (go build ./tools/schemagen).
+/schemagen
