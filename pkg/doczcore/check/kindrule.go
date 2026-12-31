@@ -145,7 +145,7 @@ func checkReferences(region []byte, at docparse.Region) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     finding.CodeReferencesNoLink,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeReferencesNoLink),
 			Line:     at.Start + ref.Line,
 			Kind:     "references",
 			Detail:   fmt.Sprintf("reference has no link: %s", truncate(ref.Text)),
@@ -184,7 +184,7 @@ func checkOpenQuestions(region []byte, at docparse.Region) []finding.Finding {
 		if q.Number <= prev {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeOpenQuestionsNumbering,
-				Severity: finding.Error,
+				Severity: finding.SeverityOf(finding.CodeOpenQuestionsNumbering),
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
 				Detail: fmt.Sprintf("question is numbered %d, which does not follow %d",
@@ -197,7 +197,7 @@ func checkOpenQuestions(region []byte, at docparse.Region) []finding.Finding {
 		if len(q.Options) == 0 {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeOpenQuestionsNoOptions,
-				Severity: finding.Warning,
+				Severity: finding.SeverityOf(finding.CodeOpenQuestionsNoOptions),
 				Line:     at.Start + q.Line,
 				Kind:     kindOpenQuestions,
 				Detail:   fmt.Sprintf("question %d has no lettered options", q.Number),
@@ -233,7 +233,7 @@ func unreadQuestions(region []byte, at docparse.Region) []finding.Finding {
 	unread := func(line int, detail string) []finding.Finding {
 		return []finding.Finding{{
 			Code:     finding.CodeOpenQuestionsUnread,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeOpenQuestionsUnread),
 			Line:     line,
 			Kind:     kindOpenQuestions,
 			Detail:   detail,
@@ -302,7 +302,7 @@ func checkTasks(region []byte, at docparse.Region) []finding.Finding {
 		if task.Indent > 0 {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeTasksNestedCheckbox,
-				Severity: finding.Error,
+				Severity: finding.SeverityOf(finding.CodeTasksNestedCheckbox),
 				Line:     at.Start + task.Line,
 				Kind:     kindTasks,
 				Detail: fmt.Sprintf("nested checkbox is not a task: %s",
@@ -318,7 +318,7 @@ func checkTasks(region []byte, at docparse.Region) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     finding.CodeTasksNotCheckbox,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeTasksNotCheckbox),
 			Line:     at.Start + item.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task list item is not a checkbox: %s", truncate(item.Text)),
@@ -350,7 +350,7 @@ func checkCriteria(region []byte, at docparse.Region) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeContentNotBullets,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeContentNotBullets),
 		Line:     at.Start + items[0].Line,
 		Kind:     "criteria",
 		Detail:   "criteria are dash bullets, and this section has none",
@@ -370,7 +370,7 @@ func checkItems(region []byte, at docparse.Region) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeContentNotBullets,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeContentNotBullets),
 		Line:     at.Start,
 		Detail:   "section is prose where the kind is a list of bullets",
 	}}
@@ -384,7 +384,7 @@ func checkOrderedList(region []byte, at docparse.Region) []finding.Finding {
 		if item.Indent == 0 && !item.Ordered && item.Text != "" {
 			return []finding.Finding{{
 				Code:     finding.CodeContentNotOrdered,
-				Severity: finding.Warning,
+				Severity: finding.SeverityOf(finding.CodeContentNotOrdered),
 				Line:     at.Start + item.Line,
 				Detail:   "steps are a sequence and should be a numbered list",
 			}}
@@ -417,7 +417,7 @@ func checkSteps(region []byte, at docparse.Region) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeStepsNotOrdered,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeStepsNotOrdered),
 		Line:     at.Start + items[0].Line,
 		Kind:     "steps",
 		Detail:   "steps are a bullet list; number them so they can be followed and addressed",
@@ -461,7 +461,7 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 
 		return []finding.Finding{{
 			Code:     finding.CodeContentNoTable,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeContentNoTable),
 			Line:     at.Start,
 			Kind:     kind,
 			Detail:   "section is prose where the kind is a table",
@@ -487,7 +487,7 @@ func checkTable(region []byte, at docparse.Region, kind string, columns ...strin
 
 	return []finding.Finding{{
 		Code:     finding.CodeContentTableColumns,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeContentTableColumns),
 		Line:     at.Start + tables[0].Line,
 		Kind:     kind,
 		Detail: fmt.Sprintf("table is missing the %s column(s)",

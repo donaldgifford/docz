@@ -45,7 +45,7 @@ func Validate(doc []byte) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeParse),
 			Detail:   strings.TrimPrefix(err.Error(), "adr: "),
 		}}
 	}
@@ -93,7 +93,7 @@ func openQuestionsPastAccepted(parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeStatusOpenQuestion),
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -118,7 +118,7 @@ func emptyDecision(doc []byte, parsed *Doc, regions []docparse.Region) []finding
 
 	return []finding.Finding{{
 		Code:     CodeDecisionEmpty,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(CodeDecisionEmpty),
 		Line:     regionLine(doc, regions, kindDecision),
 		Kind:     kindDecision,
 		Detail: fmt.Sprintf("status is %q but the decision section is empty",
@@ -140,7 +140,7 @@ func emptyConsequences(doc []byte, parsed *Doc, regions []docparse.Region) []fin
 
 	return []finding.Finding{{
 		Code:     CodeConsequencesEmpty,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeConsequencesEmpty),
 		Line:     regionLine(doc, regions, kindConsequences),
 		Kind:     kindConsequences,
 		Detail:   "no positive, negative, or neutral consequences are listed",
@@ -164,7 +164,7 @@ func supersededWithoutReference(
 
 	return []finding.Finding{{
 		Code:     CodeSupersededNoReference,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeSupersededNoReference),
 		Line:     regionLine(doc, regions, kindReferences),
 		Kind:     kindReferences,
 		Detail:   "status is Superseded but nothing in the document names another ADR",

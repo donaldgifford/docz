@@ -40,8 +40,6 @@ var (
 func checkFrontmatter(content []byte, opts *Options) []finding.Finding {
 	fm, err := document.ParseFrontmatter(content)
 	if err != nil {
-		severity := finding.Error
-
 		detail := err.Error()
 		if errors.Is(err, docfile.ErrNoFrontmatter) {
 			detail = "document has no YAML frontmatter block"
@@ -49,7 +47,7 @@ func checkFrontmatter(content []byte, opts *Options) []finding.Finding {
 
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterMissing,
-			Severity: severity,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterMissing),
 			Line:     1,
 			Detail:   detail,
 		}}
@@ -75,7 +73,7 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding
 	if fm.ID == "" {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterIdPrefix,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterIdPrefix),
 			Line:     frontmatterLine,
 			Detail:   "document has no id",
 		}}
@@ -85,7 +83,7 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding
 	if m == nil {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterIdPrefix,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterIdPrefix),
 			Line:     frontmatterLine,
 			Detail:   fmt.Sprintf("id %q is not a prefix and a number", fm.ID),
 		}}
@@ -98,7 +96,7 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding
 	if typ.IDPrefix != "" && !strings.EqualFold(m[1], typ.IDPrefix) {
 		out = append(out, finding.Finding{
 			Code:     finding.CodeFrontmatterIdPrefix,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterIdPrefix),
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("id prefix is %q, but this type uses %q",
 				m[1], typ.IDPrefix),
@@ -108,7 +106,7 @@ func checkID(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Finding
 	if typ.IDWidth > 0 && len(m[2]) != typ.IDWidth {
 		out = append(out, finding.Finding{
 			Code:     finding.CodeFrontmatterIdNumber,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterIdNumber),
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("id number %q is %d digits, but this type uses %d",
 				m[2], len(m[2]), typ.IDWidth),
@@ -131,7 +129,7 @@ func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Fin
 	if fm.Status == "" {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterStatus,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterStatus),
 			Line:     frontmatterLine,
 			Detail: fmt.Sprintf("document has no status; this type allows %s",
 				strings.Join(typ.Statuses, ", ")),
@@ -146,7 +144,7 @@ func checkStatus(fm *document.Frontmatter, typ *config.TypeConfig) []finding.Fin
 
 	return []finding.Finding{{
 		Code:     finding.CodeFrontmatterStatus,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeFrontmatterStatus),
 		Line:     frontmatterLine,
 		Detail: fmt.Sprintf("status %q is not one of %s",
 			fm.Status, strings.Join(typ.Statuses, ", ")),
@@ -160,7 +158,7 @@ func checkCreated(fm *document.Frontmatter) []finding.Finding {
 	if fm.Created == "" {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterCreated,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterCreated),
 			Line:     frontmatterLine,
 			Detail:   "document has no created date",
 		}}
@@ -169,7 +167,7 @@ func checkCreated(fm *document.Frontmatter) []finding.Finding {
 	if _, err := time.Parse(time.DateOnly, strings.Trim(fm.Created, `"'`)); err != nil {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterCreated,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterCreated),
 			Line:     frontmatterLine,
 			Detail:   fmt.Sprintf("created date %q is not YYYY-MM-DD", fm.Created),
 		}}
@@ -184,7 +182,7 @@ func checkTitle(fm *document.Frontmatter) []finding.Finding {
 	if strings.TrimSpace(fm.Title) == "" {
 		return []finding.Finding{{
 			Code:     finding.CodeFrontmatterTitle,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeFrontmatterTitle),
 			Line:     frontmatterLine,
 			Detail:   "document has no title",
 		}}
@@ -207,7 +205,7 @@ func checkSchemaName(fm *document.Frontmatter) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeSchemaName,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeSchemaName),
 		Line:     frontmatterLine,
 		Detail: fmt.Sprintf("schema name %q is not lower-case letters, digits, hyphens, and underscores",
 			fm.Schema),
@@ -227,7 +225,7 @@ func checkFilename(fm *document.Frontmatter, path string) []finding.Finding {
 	if !document.IsDoczFile(name) {
 		return []finding.Finding{{
 			Code:     finding.CodeFileName,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeFileName),
 			Detail: fmt.Sprintf("filename %q is not a docz filename (0001-some-slug.md)",
 				name),
 		}}
@@ -252,7 +250,7 @@ func checkFilename(fm *document.Frontmatter, path string) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeFileName,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeFileName),
 		Detail: fmt.Sprintf("filename says document %d but the id says %d",
 			fromName, fromID),
 	}}

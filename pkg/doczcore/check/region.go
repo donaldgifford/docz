@@ -51,7 +51,7 @@ func checkMissing(present map[SchemaRegion][]docparse.Region, schema Schema) []f
 
 		out = append(out, finding.Finding{
 			Code:     finding.CodeRegionMissing,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeRegionMissing),
 			Kind:     want.Kind,
 			Detail:   missingDetail(want),
 		})
@@ -106,7 +106,7 @@ func checkSingletons(regions []docparse.Region) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     finding.CodeRegionDuplicateSingleton,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeRegionDuplicateSingleton),
 			Line:     r.Start,
 			Kind:     r.Kind,
 			Detail: fmt.Sprintf("a document holds one %q region%s; the first is at line %d",
@@ -165,7 +165,7 @@ func checkParents(present map[SchemaRegion][]docparse.Region, schema Schema) []f
 		for _, r := range found {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeRegionWrongParent,
-				Severity: finding.Error,
+				Severity: finding.SeverityOf(finding.CodeRegionWrongParent),
 				Line:     r.Start,
 				Kind:     entry.Kind,
 				Detail: fmt.Sprintf("%q belongs%s, but this one is%s",
@@ -273,7 +273,7 @@ func inferredFinding(regions []docparse.Region, schema Schema, spec kinds.Headin
 		detail += "; not found, looked for " + strings.Join(looked, ", ")
 	}
 
-	return finding.Finding{Code: finding.CodeRegionInferred, Severity: finding.Warning, Detail: detail}
+	return finding.Finding{Code: finding.CodeRegionInferred, Severity: finding.SeverityOf(finding.CodeRegionInferred), Detail: detail}
 }
 
 // headingFor describes the heading a spec rule looks for, so a finding can

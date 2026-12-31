@@ -136,7 +136,7 @@ func checkToC(content []byte, opts *Options) []finding.Finding {
 
 		return []finding.Finding{{
 			Code:     finding.CodeTocMissing,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(finding.CodeTocMissing),
 			Kind:     docparse.TocKind,
 			Detail:   "the schema requires a table of contents and the document has no marker pair",
 		}}
@@ -159,7 +159,7 @@ func checkToC(content []byte, opts *Options) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeTocStale,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeTocStale),
 		Line:     region.Start,
 		Kind:     docparse.TocKind,
 		Detail: fmt.Sprintf("table of contents is out of date; %s",

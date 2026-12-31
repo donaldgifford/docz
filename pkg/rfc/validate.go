@@ -36,7 +36,7 @@ func Validate(doc []byte) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeParse),
 			Detail:   strings.TrimPrefix(err.Error(), "rfc: "),
 		}}
 	}
@@ -78,7 +78,7 @@ func emptyAlternatives(doc []byte, parsed *Doc) []finding.Finding {
 
 		return []finding.Finding{{
 			Code:     CodeAlternativesEmpty,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeAlternativesEmpty),
 			Line:     headingLine(doc, r),
 			Kind:     kindAlternatives,
 			Detail: "the alternatives section holds no alternatives, " +
@@ -125,7 +125,7 @@ func unmitigatedRisks(parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodeRisksNoMitigation,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeRisksNoMitigation),
 			Line:     risk.Line,
 			Kind:     kindRisks,
 			Detail:   fmt.Sprintf("risk %q has no mitigation", risk.Risk),
@@ -162,7 +162,7 @@ func openQuestionsPastAccepted(parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeStatusOpenQuestion),
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(

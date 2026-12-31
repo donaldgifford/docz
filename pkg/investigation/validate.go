@@ -32,7 +32,7 @@ func Validate(doc []byte) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeParse),
 			Detail:   strings.TrimPrefix(err.Error(), "investigation: "),
 		}}
 	}
@@ -71,7 +71,7 @@ func triggerFinding(parsed *Doc, regions []docparse.Region) (finding.Finding, bo
 
 	return finding.Finding{
 		Code:     CodeContextNoTrigger,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeContextNoTrigger),
 		Line:     at,
 		Kind:     kindContext,
 		Detail: `context region has no "**Triggered by:**" field, ` +
@@ -99,7 +99,7 @@ func conclusionFinding(parsed *Doc, regions []docparse.Region) (finding.Finding,
 		// link has nothing to render.
 		return finding.Finding{
 			Code:     CodeConclusionNoAnswer,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeConclusionNoAnswer),
 			Line:     at,
 			Kind:     kindConclusion,
 			Detail: fmt.Sprintf(
@@ -114,7 +114,7 @@ func conclusionFinding(parsed *Doc, regions []docparse.Region) (finding.Finding,
 
 	return finding.Finding{
 		Code:     CodeConclusionVerdict,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeConclusionVerdict),
 		Line:     at,
 		Kind:     kindConclusion,
 		Detail: fmt.Sprintf(

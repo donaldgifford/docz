@@ -36,7 +36,7 @@ func checkMarkers(content []byte) []finding.Finding {
 		if !m.Canonical {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeMarkerSpelling,
-				Severity: finding.Warning,
+				Severity: finding.SeverityOf(finding.CodeMarkerSpelling),
 				Line:     m.Line,
 				Kind:     m.Kind,
 				Detail: fmt.Sprintf("marker is not in the canonical spelling; docz writes %s",
@@ -55,7 +55,7 @@ func checkMarkers(content []byte) []finding.Finding {
 		if len(lines) == 0 {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeMarkerStrayEnd,
-				Severity: finding.Error,
+				Severity: finding.SeverityOf(finding.CodeMarkerStrayEnd),
 				Line:     m.Line,
 				Kind:     m.Kind,
 				Detail:   fmt.Sprintf("end marker for %q has no start", m.Kind),
@@ -78,7 +78,7 @@ func checkMarkers(content []byte) []finding.Finding {
 		for _, line := range lines {
 			out = append(out, finding.Finding{
 				Code:     finding.CodeMarkerUnclosed,
-				Severity: finding.Error,
+				Severity: finding.SeverityOf(finding.CodeMarkerUnclosed),
 				Line:     line,
 				Kind:     kind,
 				Detail:   fmt.Sprintf("start marker for %q is never closed", kind),
@@ -150,7 +150,7 @@ func checkMarkersInFences(content []byte) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeMarkerInFence,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeMarkerInFence),
 		Line:     first,
 		Detail:   detail,
 	}}

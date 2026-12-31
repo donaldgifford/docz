@@ -27,7 +27,7 @@ func checkFile(content []byte) []finding.Finding {
 
 	return []finding.Finding{{
 		Code:     finding.CodeFileCrlf,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeFileCrlf),
 		Line:     bytes.Count(content[:i], []byte("\n")) + 1,
 		Detail: "file contains a bare carriage return, one that is not part " +
 			"of a CRLF line ending; status, task, and ToC updates would be " +

@@ -467,7 +467,7 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 	if tc.tmplErr != nil {
 		entry.Findings = []finding.Finding{{
 			Code:     finding.CodeTemplateUnresolved,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeTemplateUnresolved),
 			Detail:   tc.tmplErr.Error(),
 		}}
 
@@ -486,7 +486,7 @@ func (v *validateRun) checkTemplate(tc *typeContext) DocFindings {
 	if err != nil {
 		entry.Findings = append(entry.Findings, finding.Finding{
 			Code:     finding.CodeTemplateRender,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(finding.CodeTemplateRender),
 			Detail:   err.Error(),
 		})
 
@@ -588,7 +588,7 @@ func (v *validateRun) tocDrift(content []byte, reported []finding.Finding) []fin
 
 	return []finding.Finding{{
 		Code:     finding.CodeTocStale,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(finding.CodeTocStale),
 		Line:     tocStartLine(content),
 		Kind:     docparse.TocKind,
 		Detail:   "table of contents is out of date; run docz update to regenerate it",
@@ -754,7 +754,7 @@ func (v *validateRun) resolveByName(name string) cachedSchema {
 func schemaUnresolvedFinding(name string, err error) finding.Finding {
 	return finding.Finding{
 		Code:     finding.CodeSchemaUnresolved,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(finding.CodeSchemaUnresolved),
 		Line:     1,
 		Detail:   fmt.Sprintf("schema %q resolves to no skeleton: %v", name, err),
 	}

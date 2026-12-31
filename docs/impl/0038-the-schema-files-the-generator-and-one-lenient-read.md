@@ -273,7 +273,7 @@ behaves differently when this phase ends.
   in `pkg/doczcore/finding`, which were string literals (Open Question
   3). A name is the code's words, so six `impl` and eleven `runbook`
   constants rename; `docs/migrating-to-v3.md` lists them.
-- [ ] Take each finding's severity from the catalogue at the emit site, in
+- [x] Take each finding's severity from the catalogue at the emit site, in
   place of the literal beside it (Open Question 2).
 - [ ] Generate one file, `docs/reference/codes.md`, with a section per
   code grouped by family: the code as the heading, its severity, the

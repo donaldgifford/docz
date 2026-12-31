@@ -84,7 +84,7 @@ func parseFinding(err error) finding.Finding {
 
 		return finding.Finding{
 			Code:     CodeProcedureDuplicateToken,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeProcedureDuplicateToken),
 			Line:     line,
 			Kind:     kindProcedure,
 			Detail: fmt.Sprintf("procedure token %q is claimed twice, so its step IDs are ambiguous",
@@ -94,7 +94,7 @@ func parseFinding(err error) finding.Finding {
 
 	return finding.Finding{
 		Code:     CodeParse,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(CodeParse),
 		Detail:   strings.TrimPrefix(err.Error(), "runbook: "),
 	}
 }
@@ -110,7 +110,7 @@ func overviewFindings(parsed *Doc, regions []docparse.Region) []finding.Finding 
 
 	return []finding.Finding{{
 		Code:     CodeOverviewNoOwner,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeOverviewNoOwner),
 		Line:     at.Start,
 		Kind:     kindOverview,
 		Detail:   "the overview names no owner, so nobody is answerable for this runbook",
@@ -126,7 +126,7 @@ func lastVerifiedFindings(doc []byte, parsed *Doc, regions []docparse.Region) []
 		if rows := dataRows(kinds.RegionBytes(doc, at)); rows > 1 {
 			out = append(out, finding.Finding{
 				Code:     CodeLastVerifiedExtraRows,
-				Severity: finding.Warning,
+				Severity: finding.SeverityOf(CodeLastVerifiedExtraRows),
 				Line:     at.Start,
 				Kind:     kindLastVerified,
 				Detail: fmt.Sprintf("the table has %d rows; only the first is read, "+
@@ -140,29 +140,29 @@ func lastVerifiedFindings(doc []byte, parsed *Doc, regions []docparse.Region) []
 		return out
 	}
 
-	cellFinding := func(code string, sev finding.Severity, detail string) {
+	cellFinding := func(code, detail string) {
 		out = append(out, finding.Finding{
-			Code: code, Severity: sev, Line: v.Line, Kind: kindLastVerified, Detail: detail,
+			Code: code, Severity: finding.SeverityOf(code), Line: v.Line, Kind: kindLastVerified, Detail: detail,
 		})
 	}
 
 	if v.Date != "" && !isoDate.MatchString(v.Date) {
-		cellFinding(CodeLastVerifiedBadDate, finding.Error,
+		cellFinding(CodeLastVerifiedBadDate,
 			fmt.Sprintf("date %q is not YYYY-MM-DD", v.Date))
 	}
 
 	if v.PR != "" && !prRef.MatchString(v.PR) {
-		cellFinding(CodeLastVerifiedBadPr, finding.Warning,
+		cellFinding(CodeLastVerifiedBadPr,
 			fmt.Sprintf("PR %q is neither #N nor a URL", v.PR))
 	}
 
 	if v.Commit != "" && !commitSHA.MatchString(v.Commit) {
-		cellFinding(CodeLastVerifiedBadCommit, finding.Error,
+		cellFinding(CodeLastVerifiedBadCommit,
 			fmt.Sprintf("commit %q is not 7 to 40 hex characters", v.Commit))
 	}
 
 	if v.Date != "" && len(v.VerifiedBy) == 0 {
-		cellFinding(CodeLastVerifiedNoVerifier, finding.Error,
+		cellFinding(CodeLastVerifiedNoVerifier,
 			"the row has a date but names nobody who ran it")
 	}
 
@@ -191,7 +191,7 @@ func statusFindings(parsed *Doc) []finding.Finding {
 	if parsed.LastVerified == nil {
 		out = append(out, finding.Finding{
 			Code:     CodeLastVerifiedMissing,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeLastVerifiedMissing),
 			Kind:     kindLastVerified,
 			Detail:   "the runbook is Active but its Last Verified row is empty",
 		})
@@ -200,7 +200,7 @@ func statusFindings(parsed *Doc) []finding.Finding {
 	if len(parsed.Procedures) == 0 && len(parsed.Scenarios) == 0 {
 		out = append(out, finding.Finding{
 			Code:     CodeStatusNoProcedure,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeStatusNoProcedure),
 			Detail:   "the runbook is Active but has neither a procedure nor a scenario",
 		})
 	}
@@ -217,7 +217,7 @@ func procedureFindings(p *Procedure, lines []string) []finding.Finding {
 		// document has one and is not broken.
 		out = append(out, finding.Finding{
 			Code:     CodeProcedureNoTitle,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeProcedureNoTitle),
 			Line:     p.Line,
 			Kind:     kindProcedure,
 			Detail:   fmt.Sprintf("procedure %s has no title", p.Token),
@@ -227,7 +227,7 @@ func procedureFindings(p *Procedure, lines []string) []finding.Finding {
 	if len(p.Steps) == 0 {
 		out = append(out, finding.Finding{
 			Code:     CodeProcedureNoSteps,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeProcedureNoSteps),
 			Line:     p.Line,
 			Kind:     kindProcedure,
 			Detail:   fmt.Sprintf("procedure %s has no steps", p.Token),
@@ -247,7 +247,7 @@ func scenarioFindings(s *Scenario, lines []string) []finding.Finding {
 	if s.Symptom == "" {
 		out = append(out, finding.Finding{
 			Code:     CodeScenarioNoSymptom,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeScenarioNoSymptom),
 			Line:     s.Line,
 			Kind:     kindScenario,
 			Detail:   fmt.Sprintf("scenario %d names no symptom", s.Index),
@@ -257,7 +257,7 @@ func scenarioFindings(s *Scenario, lines []string) []finding.Finding {
 	if len(s.Steps) == 0 {
 		out = append(out, finding.Finding{
 			Code:     CodeScenarioNoSteps,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeScenarioNoSteps),
 			Line:     s.Line,
 			Kind:     kindScenario,
 			Detail:   fmt.Sprintf("scenario %d has no steps", s.Index),
@@ -283,7 +283,7 @@ func emptySteps(steps []Step, lines []string) []finding.Finding {
 			if len(items) == 1 && items[0].Text == "" {
 				out = append(out, finding.Finding{
 					Code:     CodeStepEmpty,
-					Severity: finding.Error,
+					Severity: finding.SeverityOf(CodeStepEmpty),
 					Line:     s.Line,
 					Kind:     kindSteps,
 					Detail:   fmt.Sprintf("step %s has no text", s.ID),
@@ -309,7 +309,7 @@ func unorderedFindings(lines []string, regions []docparse.Region) []finding.Find
 		for _, line := range stepLevelBullets(lines, r) {
 			out = append(out, finding.Finding{
 				Code:     CodeStepUnordered,
-				Severity: finding.Warning,
+				Severity: finding.SeverityOf(CodeStepUnordered),
 				Line:     line,
 				Kind:     kindSteps,
 				Detail:   "a bullet at step level is not a step; number it, or indent it under one",

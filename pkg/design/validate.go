@@ -41,7 +41,7 @@ func Validate(doc []byte) []finding.Finding {
 	if err != nil {
 		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeParse),
 			Detail:   strings.TrimPrefix(err.Error(), "design: "),
 		}}
 	}
@@ -83,7 +83,7 @@ func emptyGoals(doc []byte, regions []docparse.Region, parsed *Doc) []finding.Fi
 
 	return []finding.Finding{{
 		Code:     CodeGoalsEmpty,
-		Severity: finding.Warning,
+		Severity: finding.SeverityOf(CodeGoalsEmpty),
 		Line:     headingLine(doc, r),
 		Kind:     kindGoals,
 		Detail:   "the goals section has no goals in it",
@@ -114,7 +114,7 @@ func unresolvedPastApproval(parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeStatusOpenQuestion),
 			Line:     q.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf("open question %d is unresolved but the status is %q",
@@ -181,7 +181,7 @@ func decisionMismatches(regions []docparse.Region, parsed *Doc) []finding.Findin
 
 		out = append(out, finding.Finding{
 			Code:     CodeDecisionsMismatch,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeDecisionsMismatch),
 			Line:     q.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -196,7 +196,7 @@ func decisionMismatches(regions []docparse.Region, parsed *Doc) []finding.Findin
 
 		out = append(out, finding.Finding{
 			Code:     CodeDecisionsMismatch,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeDecisionsMismatch),
 			Line:     d.Line,
 			Kind:     kindDecisions,
 			Detail:   unmatchedRow(d.Number),

@@ -75,7 +75,7 @@ func openQuestionsPastCompleted(parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeStatusOpenQuestion),
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(
@@ -101,7 +101,7 @@ func parseFinding(err error) finding.Finding {
 
 		return finding.Finding{
 			Code:     CodePhaseDuplicateToken,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodePhaseDuplicateToken),
 			Line:     line,
 			Kind:     kindPhase,
 			Detail: fmt.Sprintf("phase token %q is claimed twice, so its task IDs are ambiguous",
@@ -111,7 +111,7 @@ func parseFinding(err error) finding.Finding {
 
 	return finding.Finding{
 		Code:     CodeParse,
-		Severity: finding.Error,
+		Severity: finding.SeverityOf(CodeParse),
 		Detail:   strings.TrimPrefix(err.Error(), "impl: "),
 	}
 }
@@ -140,7 +140,7 @@ func unreadablePhases(doc []byte, parsed *Doc) []finding.Finding {
 
 		out = append(out, finding.Finding{
 			Code:     CodePhaseNoHeading,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodePhaseNoHeading),
 			Line:     r.Start,
 			Kind:     kindPhase,
 			Detail: "phase region has no heading matching " +
@@ -181,7 +181,7 @@ func phaseFindings(phase *Phase, lines []string) []finding.Finding {
 		// reads as "Phase 2" in every list a consumer renders.
 		out = append(out, finding.Finding{
 			Code:     CodePhaseNoTitle,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodePhaseNoTitle),
 			Line:     phase.Line,
 			Kind:     kindPhase,
 			Detail:   fmt.Sprintf("phase %s has no title", phase.Token),
@@ -194,7 +194,7 @@ func phaseFindings(phase *Phase, lines []string) []finding.Finding {
 		// template's own phases each ship with one (INV-0042).
 		out = append(out, finding.Finding{
 			Code:     CodePhaseNoTasks,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodePhaseNoTasks),
 			Line:     phase.Line,
 			Kind:     kindPhase,
 			Detail:   fmt.Sprintf("phase %s has no tasks", phase.Token),
@@ -215,7 +215,7 @@ func taskFindings(task *Task, lines []string) []finding.Finding {
 	if task.Text == "" {
 		out = append(out, finding.Finding{
 			Code:     CodeTaskEmpty,
-			Severity: finding.Error,
+			Severity: finding.SeverityOf(CodeTaskEmpty),
 			Line:     task.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task %s has no text", task.ID),
@@ -227,7 +227,7 @@ func taskFindings(task *Task, lines []string) []finding.Finding {
 	if task.Verify == "" && hasVerifyLine(task, lines) {
 		out = append(out, finding.Finding{
 			Code:     CodeTaskVerifyNoCommand,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeTaskVerifyNoCommand),
 			Line:     task.Line,
 			Kind:     kindTasks,
 			Detail: fmt.Sprintf("task %s has a verify line with no command in backticks",
@@ -240,7 +240,7 @@ func taskFindings(task *Task, lines []string) []finding.Finding {
 		// reviewed later. This is the one place the package asks for prose.
 		out = append(out, finding.Finding{
 			Code:     CodeTaskSkippedNoNote,
-			Severity: finding.Warning,
+			Severity: finding.SeverityOf(CodeTaskSkippedNoNote),
 			Line:     task.Skipped.Line,
 			Kind:     kindTasks,
 			Detail:   fmt.Sprintf("task %s is skipped with no reason given", task.ID),
