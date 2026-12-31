@@ -431,7 +431,7 @@ says.
   that existed report, over this repository: `content.not-bullets` 1,
   `content.no-table` 1, `open-questions.unread` 0. All three new rules
   stay warnings.
-- [ ] Document both commands in the README and in `cmd/CLAUDE.md`.
+- [x] Document both commands in the README and in `cmd/CLAUDE.md`.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.3` with `just release` from
   the merge commit.

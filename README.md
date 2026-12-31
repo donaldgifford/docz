@@ -191,6 +191,8 @@ docz update --dry-run  # preview changes without writing
 | `docz list [type]` | List documents, optionally filtered by type |
 | `docz validate [type\|id\|path]` | Check documents, or one document, against their schema and report drift |
 | `docz inspect <id\|path>` | Report one document's structure: regions, headings, open questions, tasks |
+| `docz schema [type]` | Print the schema documents are checked against: the types, or one type's statuses, regions, and rules |
+| `docz explain <code>` | Explain a finding's code: its severity, what is wrong, and the fix |
 | `docz export confluence [id\|path...]` | Export documents to Confluence Cloud as pages ([Sync](#sync)) |
 | `docz export html [id\|path...]` | Export documents as standalone HTML pages ([HTML pages](#html-pages)) |
 | `docz template show <type>` | Print the resolved template to stdout |
@@ -262,12 +264,40 @@ type allows, and its bytes with their SHA-256, all from one read. A type
 name, or a path outside the repository or outside an enabled type's
 directory, exits 2.
 
+### `docz schema` and `docz explain`
+
+| Flag | Description |
+|------|-------------|
+| `--format <fmt>` | `docz schema` only. Output format: `yaml` (default), `json` |
+
+`docz schema` prints the schema built into this `docz`; it does not read
+the repository. With no argument it lists the types that have a schema and
+the schema set's version. With a type or one of its aliases it prints that
+type's statuses, its regions (each with its heading, its reader, and
+whether it is required or may repeat), the marker skeleton they imply, and
+its rules. `docz schema core` prints what belongs to no type: the marker
+prefix, the frontmatter keys, the readers, and the core rules. An unknown
+type exits 2.
+
+`docz explain <code>` prints one rule: its severity, the schema version it
+arrived in, what is wrong, and the fix. It is the code's section of
+[the codes page](docs/reference/codes.md). An unknown code exits 1 and
+names the nearest ones.
+
+```bash
+docz schema                       # the types and the schema set's version
+docz schema impl --format json    # one type, as api/schema/impl.json
+docz explain open-questions.unread
+```
+
 ### Machine-readable output
 
 The JSON outputs of `docz inspect`, `docz validate`, `docz create`,
-`docz list`, and `docz export html`, and the review record docz-review
-writes, are governed by the
-JSON Schemas in [`api/cli/`](api/cli/). Every output but `list`'s bare array
+`docz list`, `docz export html`, and `docz schema` with no argument, and
+the review record docz-review writes, are governed by the
+JSON Schemas in [`api/cli/`](api/cli/). `docz schema <type> --format json`
+prints a file of [`api/schema/`](api/schema/), whose shape is
+`api/schema/schema.schema.json`. Every output but `list`'s bare array
 carries a `schema_version`; a consumer validates against the schema with
 `additionalProperties` relaxed and ignores fields it does not know.
 
@@ -1027,6 +1057,12 @@ warnings. The errors authors meet most:
 | `impl.phase.no-tasks` | A phase with no tasks |
 | `region.duplicate-singleton` | Two sections of a kind a document holds one of |
 | `<type>.status.open-question` | A question still open in an Accepted RFC or ADR, an Approved or Implemented design, or a Completed IMPL |
+
+`docz explain <code>` prints any code's meaning and its fix, and
+[the codes page](docs/reference/codes.md) lists them all. A section with
+content its reader reads nothing from is reported whatever the section:
+`checklist.unread`, `ordered.unread`, and `field.unread` are warnings, and
+the rules above are the ones that are errors.
 
 An open question is a level-3 heading numbered from 1, with lettered
 options under it and, once it is answered, a `Resolved` blockquote:
