@@ -15,11 +15,11 @@
 package consumer_test
 
 import (
-	"errors"
 	"slices"
 	"testing"
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // TestExternalConsumerReadsAccessScopes proves the access: block
@@ -38,13 +38,16 @@ func TestExternalConsumerReadsAccessScopes(t *testing.T) {
 		t.Errorf("Access.Scopes = %q, want %q", cfg.Access.Scopes, want)
 	}
 
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Errorf("Validate() = %v, want nil", err)
 	}
 
 	cfg.Access.Scopes = []string{"impl:write"}
-	if _, err := cfg.Validate(); !errors.Is(err, config.ErrInvalidAccess) {
-		t.Errorf("Validate() with a write scope = %v, want ErrInvalidAccess", err)
+	// An error is a finding (v3): its code is config.invalid and its Kind
+	// is the block, where v2 returned an error wrapping ErrInvalidAccess.
+	found := cfg.Validate()
+	if len(found) != 1 || found[0].Code != finding.CodeConfigInvalid || found[0].Kind != "access" {
+		t.Errorf("Validate() with a write scope = %v, want one config.invalid for access", found)
 	}
 
 	if err := config.ValidateScope(config.ScopePublicRead); err != nil {

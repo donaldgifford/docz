@@ -73,6 +73,86 @@ A task list section has content and no checkbox could be read from it.
 
 **Fix:** Write each task as - [ ] followed by the task.
 
+## config
+
+### config.access.unset
+
+- Severity: warning
+- Since: 1
+
+The configuration names no scope under access, so docz-api would refuse the
+repository if it is private.
+
+**Fix:** Add an access block with a scope, such as public:read, or ignore it for
+a public repository.
+
+### config.block.missing
+
+- Severity: error
+- Since: 1
+
+The configuration leaves out a block every repository must write: docs_dir,
+types, or, for a private repository, a scope under access.
+
+**Fix:** Write the block out; docz init shows each one.
+
+### config.invalid
+
+- Severity: error
+- Since: 1
+
+A value in the configuration is one docz cannot use.
+
+**Fix:** Correct the value the finding names.
+
+### config.key.unknown
+
+- Severity: warning
+- Since: 1
+
+The configuration holds a key docz does not read.
+
+**Fix:** Correct the spelling, or remove the key.
+
+### config.theme.unknown
+
+- Severity: warning
+- Since: 1
+
+html.theme names a theme docz does not have, and the default is used.
+
+**Fix:** Name one of the themes the finding lists.
+
+### config.type.custom
+
+- Severity: warning
+- Since: 1
+
+The configuration declares a type that is not built in. Commands print it as a
+note, and docz validate does not report it.
+
+**Fix:** Nothing, if the type is meant; correct the name if it is a typo.
+
+### config.type.removed
+
+- Severity: warning
+- Since: 1
+
+The configuration declares plan, which was a built-in type through v1 and is now
+read as a custom type.
+
+**Fix:** Keep the block to go on using it as a custom type, or remove it.
+
+### config.unparseable
+
+- Severity: error
+- Since: 1
+
+The configuration file is not YAML docz can read.
+
+**Fix:** Correct the syntax, or the value of the wrong type, at the line the
+finding names.
+
 ## content
 
 ### content.no-table

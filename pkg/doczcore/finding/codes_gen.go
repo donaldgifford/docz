@@ -7,6 +7,30 @@ const (
 	// CodeChecklistUnread is checklist.unread. A task list section has content and no checkbox could be read from it.
 	CodeChecklistUnread = "checklist.unread"
 
+	// CodeConfigAccessUnset is config.access.unset. The configuration names no scope under access, so docz-api would refuse the repository if it is private.
+	CodeConfigAccessUnset = "config.access.unset"
+
+	// CodeConfigBlockMissing is config.block.missing. The configuration leaves out a block every repository must write: docs_dir, types, or, for a private repository, a scope under access.
+	CodeConfigBlockMissing = "config.block.missing"
+
+	// CodeConfigInvalid is config.invalid. A value in the configuration is one docz cannot use.
+	CodeConfigInvalid = "config.invalid"
+
+	// CodeConfigKeyUnknown is config.key.unknown. The configuration holds a key docz does not read.
+	CodeConfigKeyUnknown = "config.key.unknown"
+
+	// CodeConfigThemeUnknown is config.theme.unknown. html.theme names a theme docz does not have, and the default is used.
+	CodeConfigThemeUnknown = "config.theme.unknown"
+
+	// CodeConfigTypeCustom is config.type.custom. The configuration declares a type that is not built in. Commands print it as a note, and docz validate does not report it.
+	CodeConfigTypeCustom = "config.type.custom"
+
+	// CodeConfigTypeRemoved is config.type.removed. The configuration declares plan, which was a built-in type through v1 and is now read as a custom type.
+	CodeConfigTypeRemoved = "config.type.removed"
+
+	// CodeConfigUnparseable is config.unparseable. The configuration file is not YAML docz can read.
+	CodeConfigUnparseable = "config.unparseable"
+
 	// CodeContentNoTable is content.no-table. A section whose kind is a table is written as prose.
 	CodeContentNoTable = "content.no-table"
 

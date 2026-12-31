@@ -66,7 +66,7 @@ func TestParseBytes_HTMLTheme(t *testing.T) {
 				t.Errorf("HTML.Theme = %q, want %q", cfg.HTML.Theme, tt.want)
 			}
 
-			warnings, err := cfg.Validate()
+			warnings, err := config.ValidateErr(&cfg)
 			if err != nil {
 				t.Fatalf("Validate() error = %v, want nil", err)
 			}
@@ -88,7 +88,7 @@ func TestValidate_HTMLThemeWarnsEveryRun(t *testing.T) {
 		t.Fatalf("ParseBytes: %v", err)
 	}
 	for run := range 2 {
-		warnings, err := cfg.Validate()
+		warnings, err := config.ValidateErr(&cfg)
 		if err != nil {
 			t.Fatalf("Validate() run %d error = %v", run, err)
 		}
@@ -106,7 +106,7 @@ func TestValidate_HTMLThemeOnHandBuiltConfig(t *testing.T) {
 	cfg := config.DefaultConfig()
 	cfg.HTML.Theme = "neon"
 
-	warnings, err := cfg.Validate()
+	warnings, err := config.ValidateErr(&cfg)
 	if err != nil {
 		t.Fatalf("Validate() error = %v", err)
 	}

@@ -113,7 +113,7 @@ func TestLegacyPlan_LoadsAsACustomType(t *testing.T) {
 		t.Fatalf("Load = %v, want nil", err)
 	}
 
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("Validate = %v, want nil: a dormant or live plan block must keep loading", err)
 	}
 

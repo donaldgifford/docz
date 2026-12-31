@@ -489,7 +489,7 @@ check that the CLI and the server both run.
   file, and a test that the config `docz init` writes validates against
   it, as does every parity fixture's.
 - [x] Generate the tree of known keys as Go data.
-- [ ] Change `Config.Validate` to return findings, every one of them,
+- [x] Change `Config.Validate` to return findings, every one of them,
   where it returns warning strings and the first error (Open Question
   4). The detail of each warning keeps today's wording.
 - [ ] Report `config.key.unknown`, a warning, for a key the tree does not

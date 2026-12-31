@@ -161,7 +161,7 @@ func TestValidate_Access(t *testing.T) {
 				t.Fatalf("ParseBytes: %v", err)
 			}
 
-			_, err = cfg.Validate()
+			_, err = config.ValidateErr(&cfg)
 			if tt.wantErr == "" {
 				if err != nil {
 					t.Fatalf("Validate() = %v, want nil", err)
@@ -190,7 +190,7 @@ func TestValidate_AccessDuplicateOnHandBuiltConfig(t *testing.T) {
 	cfg := config.DefaultConfig()
 	cfg.Access.Scopes = []string{"team:read", "team:read"}
 
-	_, err := cfg.Validate()
+	_, err := config.ValidateErr(&cfg)
 	if err == nil || !strings.Contains(err.Error(), `access.scopes[1] "team:read" is listed twice`) {
 		t.Fatalf("Validate() = %v, want the duplicate named", err)
 	}
@@ -206,7 +206,7 @@ func TestValidate_AccessEmptyHandBuiltListIsValid(t *testing.T) {
 	cfg := config.DefaultConfig()
 	cfg.Access.Scopes = nil
 
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Fatalf("Validate() = %v, want nil: an empty list means the default and is the normaliser's to fill", err)
 	}
 }

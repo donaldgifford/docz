@@ -92,7 +92,7 @@ func TestLoad_SyncLayoutDefaults(t *testing.T) {
 	if got.Parent != "docz" || got.Folder != "docs" {
 		t.Errorf("Parent, Folder = %q, %q; want docz, docs", got.Parent, got.Folder)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Errorf("Validate: %v", err)
 	}
 
@@ -120,7 +120,7 @@ func TestValidate_SyncDormantBlockIsNeverJudged(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Errorf("Validate() = %v, want nil for a dormant block", err)
 	}
 }
@@ -171,7 +171,7 @@ func TestValidate_Sync(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			_, err = cfg.Validate()
+			_, err = config.ValidateErr(&cfg)
 			if tt.wantErr == "" {
 				if err != nil {
 					t.Fatalf("Validate() = %v, want nil", err)
@@ -201,7 +201,7 @@ func TestValidate_SyncAPIPagesRequiresAPI(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, err := cfg.Validate(); !errors.Is(err, config.ErrInvalidSync) ||
+	if _, err := config.ValidateErr(&cfg); !errors.Is(err, config.ErrInvalidSync) ||
 		!strings.Contains(err.Error(), "api.enabled") {
 		t.Fatalf("Validate() = %v, want ErrInvalidSync naming api.enabled", err)
 	}

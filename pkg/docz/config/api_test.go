@@ -433,7 +433,7 @@ func TestValidate_API(t *testing.T) {
 			enabled := config.DefaultConfig()
 			enabled.API = tt.api
 			enabled.API.Enabled = true
-			_, err := enabled.Validate()
+			_, err := config.ValidateErr(&enabled)
 
 			switch {
 			case tt.wantErr == "" && err != nil:
@@ -456,7 +456,7 @@ func TestValidate_API(t *testing.T) {
 			dormant := config.DefaultConfig()
 			dormant.API = tt.api
 			dormant.API.Enabled = false
-			if _, err := dormant.Validate(); err != nil {
+			if _, err := config.ValidateErr(&dormant); err != nil {
 				t.Errorf("Validate() = %v, want nil: a disabled block must never fail load", err)
 			}
 		})
@@ -477,13 +477,13 @@ func TestValidate_APIFollowsNonDefaultDocsDir(t *testing.T) {
 		LandingPage:    "documentation/index.md",
 		AdditionalDocs: []string{"docs/legacy.md"},
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Errorf("Validate() = %v, want nil: %q is not under docs_dir %q",
 			err, "docs/legacy.md", cfg.DocsDir)
 	}
 
 	cfg.API.AdditionalDocs = []string{"documentation/legacy.md"}
-	_, err := cfg.Validate()
+	_, err := config.ValidateErr(&cfg)
 	if err == nil || !strings.Contains(err.Error(), "already under docs_dir") {
 		t.Errorf("Validate() = %v, want the docs_dir overlap rejection", err)
 	}
@@ -508,7 +508,7 @@ func TestValidate_APIUncleanDocsDir(t *testing.T) {
 				LandingPage:    "index.md",
 				AdditionalDocs: []string{"docs/secret.md"},
 			}
-			_, err := cfg.Validate()
+			_, err := config.ValidateErr(&cfg)
 			if err == nil || !strings.Contains(err.Error(), "already under docs_dir") {
 				t.Errorf("Validate() = %v, want the docs_dir overlap rejection for docs_dir %q",
 					err, docsDir)
@@ -530,7 +530,7 @@ func TestValidate_APIRepoRootDocsDir(t *testing.T) {
 		LandingPage:    "index.md",
 		AdditionalDocs: []string{"CONTRIBUTING.md"},
 	}
-	_, err := cfg.Validate()
+	_, err := config.ValidateErr(&cfg)
 	if err == nil || !strings.Contains(err.Error(), "already under docs_dir") {
 		t.Errorf("Validate() = %v, want the docs_dir overlap rejection", err)
 	}
@@ -566,7 +566,7 @@ func TestValidate_APICustomTypeTokens(t *testing.T) {
 				LandingPage:    "docs/index.md",
 				AdditionalDocs: []string{segment + "/notes.md"},
 			}
-			_, err := cfg.Validate()
+			_, err := config.ValidateErr(&cfg)
 			if err == nil || !strings.Contains(err.Error(), `reserved by the enabled "frameworks" type`) {
 				t.Errorf("Validate() = %v, want %q rejected as a reserved route segment",
 					err, segment)
@@ -586,7 +586,7 @@ func TestValidate_APICustomTypeTokens(t *testing.T) {
 			LandingPage:    "docs/index.md",
 			AdditionalDocs: []string{"fw/notes.md"},
 		}
-		if _, err := cfg.Validate(); err != nil {
+		if _, err := config.ValidateErr(&cfg); err != nil {
 			t.Errorf("Validate() = %v, want nil: a disabled type claims no route segment", err)
 		}
 	})
@@ -648,7 +648,7 @@ api:
 		t.Errorf("API.AdditionalDocs = %q, want %q decoded verbatim",
 			cfg.API.AdditionalDocs, want)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Errorf("Validate() = %v, want nil while the block is dormant", err)
 	}
 }

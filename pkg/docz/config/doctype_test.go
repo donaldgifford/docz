@@ -74,7 +74,7 @@ func TestDocTypeRegistry_NoAliasCollidesWithCanonical(t *testing.T) {
 func TestDocTypeRegistry_DefaultConfigValidates(t *testing.T) {
 	t.Parallel()
 	cfg := config.DefaultConfig()
-	warnings, err := cfg.Validate()
+	warnings, err := config.ValidateErr(&cfg)
 	if err != nil {
 		t.Fatalf("DefaultConfig() failed Validate(): %v", err)
 	}

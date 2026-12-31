@@ -17,7 +17,7 @@ func loadPagesConfig(t *testing.T, yaml string) doczcfg.Config {
 	if err != nil {
 		t.Fatalf("ParseBytes: %v", err)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if err := doczcfg.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("Validate: %v", err)
 	}
 	return cfg

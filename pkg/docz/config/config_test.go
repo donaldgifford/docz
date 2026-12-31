@@ -402,7 +402,7 @@ func TestTypesHelp(t *testing.T) {
 func TestValidate_DefaultConfig(t *testing.T) {
 	t.Parallel()
 	cfg := DefaultConfig()
-	warnings, err := cfg.Validate()
+	warnings, err := ValidateErr(&cfg)
 	if err != nil {
 		t.Errorf("Validate() error: %v", err)
 	}
@@ -415,7 +415,7 @@ func TestValidate_EmptyDocsDir(t *testing.T) {
 	t.Parallel()
 	cfg := DefaultConfig()
 	cfg.DocsDir = ""
-	_, err := cfg.Validate()
+	_, err := ValidateErr(&cfg)
 	if err == nil {
 		t.Error("expected error for empty docs_dir, got nil")
 	}
@@ -428,7 +428,7 @@ func TestValidate_EmptyStatuses(t *testing.T) {
 	tc.Statuses = nil
 	cfg.Types["rfc"] = tc
 
-	_, err := cfg.Validate()
+	_, err := ValidateErr(&cfg)
 	if err == nil {
 		t.Error("expected error for empty statuses, got nil")
 	}
@@ -598,7 +598,7 @@ func TestValidate_UnknownType(t *testing.T) {
 	cfg := DefaultConfig()
 	cfg.Types["custom"] = TypeConfig{Enabled: true, Statuses: []string{"Draft"}}
 
-	warnings, err := cfg.Validate()
+	warnings, err := ValidateErr(&cfg)
 	if err != nil {
 		t.Errorf("Validate() error: %v", err)
 	}
@@ -647,7 +647,7 @@ func TestValidate_DuplicateIDPrefix(t *testing.T) {
 	// "RFC" collides with the built-in rfc type's name/prefix.
 	cfg.Types["frameworks"] = customType("frameworks", "RFC")
 
-	_, err := cfg.Validate()
+	_, err := ValidateErr(&cfg)
 	if err == nil {
 		t.Fatal("Validate() = nil, want a duplicate id_prefix collision error")
 	}
@@ -673,7 +673,7 @@ func TestValidate_AliasCollision(t *testing.T) {
 			t.Parallel()
 			cfg := DefaultConfig()
 			cfg.Types["frameworks"] = customType("frameworks", "FW", tt.alias)
-			if _, err := cfg.Validate(); err == nil {
+			if _, err := ValidateErr(&cfg); err == nil {
 				t.Errorf("Validate() = nil, want collision error for alias %q", tt.alias)
 			}
 		})
@@ -688,7 +688,7 @@ func TestValidate_AliasCollidesWithOtherCustomPrefix(t *testing.T) {
 	cfg.Types["frameworks"] = customType("frameworks", "FW")
 	cfg.Types["adapters"] = customType("adapters", "AD", "fw") // "fw" == frameworks prefix
 
-	if _, err := cfg.Validate(); err == nil {
+	if _, err := ValidateErr(&cfg); err == nil {
 		t.Fatal("Validate() = nil, want collision between adapters alias 'fw' and frameworks prefix 'FW'")
 	}
 }
@@ -700,7 +700,7 @@ func TestValidate_ValidCustomConfigPasses(t *testing.T) {
 	cfg := DefaultConfig()
 	cfg.Types["frameworks"] = customType("frameworks", "FW", "fw", "framework")
 
-	warnings, err := cfg.Validate()
+	warnings, err := ValidateErr(&cfg)
 	if err != nil {
 		t.Fatalf("Validate() error = %v, want nil for a well-formed custom config", err)
 	}

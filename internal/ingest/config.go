@@ -8,6 +8,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/internal/queue"
 	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // ConfigError is what CheckConfig returns for a .docz.yaml that cannot be
@@ -46,8 +47,13 @@ func CheckConfig(raw []byte, private bool) (cfg doczcfg.Config, warnings []strin
 		return doczcfg.Config{}, nil, err
 	}
 
-	warnings, err = cfg.Validate()
-	if err != nil {
+	found := cfg.Validate()
+	for i := range found {
+		if found[i].Severity == finding.Warning {
+			warnings = append(warnings, found[i].Detail)
+		}
+	}
+	if err := doczcfg.FirstError(found); err != nil {
 		return doczcfg.Config{}, warnings, &ConfigError{
 			Code: queue.ConfigInvalid, Message: ".docz.yaml is not valid: " + err.Error(), Err: err,
 		}

@@ -380,7 +380,7 @@ func TestLoad_TypeExplicitEmptyStatusesPreserved(t *testing.T) {
 	if got := cfg.Types["rfc"].Statuses; len(got) != 0 {
 		t.Errorf("Statuses = %v, want explicit empty preserved", got)
 	}
-	if _, err := cfg.Validate(); err == nil {
+	if _, err := config.ValidateErr(&cfg); err == nil {
 		t.Error("Validate should error on explicit empty statuses")
 	}
 }

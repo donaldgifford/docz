@@ -202,7 +202,7 @@ func TestValidate_ChangelogFile(t *testing.T) {
 
 			enabled := config.DefaultConfig()
 			enabled.Changelog = config.ChangelogConfig{Enabled: true, File: tt.file}
-			_, err := enabled.Validate()
+			_, err := config.ValidateErr(&enabled)
 
 			switch {
 			case tt.wantErr == "" && err != nil:
@@ -225,7 +225,7 @@ func TestValidate_ChangelogFile(t *testing.T) {
 			// Decision 7: the identical value is fine while dormant.
 			dormant := config.DefaultConfig()
 			dormant.Changelog = config.ChangelogConfig{Enabled: false, File: tt.file}
-			if _, err := dormant.Validate(); err != nil {
+			if _, err := config.ValidateErr(&dormant); err != nil {
 				t.Errorf("Validate() = %v, want nil: a disabled block must never fail load", err)
 			}
 		})
@@ -253,7 +253,7 @@ changelog:
 	if cfg.Changelog.File != "../shared/CHANGELOG.md" {
 		t.Errorf("Changelog.File = %q, want the block to decode verbatim", cfg.Changelog.File)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if _, err := config.ValidateErr(&cfg); err != nil {
 		t.Errorf("Validate() = %v, want nil while the block is dormant", err)
 	}
 }

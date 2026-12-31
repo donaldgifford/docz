@@ -103,6 +103,62 @@
       "fix": "Write each task as - [ ] followed by the task."
     },
     {
+      "code": "config.access.unset",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The configuration names no scope under access, so docz-api would refuse the repository if it is private.",
+      "fix": "Add an access block with a scope, such as public:read, or ignore it for a public repository."
+    },
+    {
+      "code": "config.block.missing",
+      "severity": "error",
+      "since": 1,
+      "summary": "The configuration leaves out a block every repository must write: docs_dir, types, or, for a private repository, a scope under access.",
+      "fix": "Write the block out; docz init shows each one."
+    },
+    {
+      "code": "config.invalid",
+      "severity": "error",
+      "since": 1,
+      "summary": "A value in the configuration is one docz cannot use.",
+      "fix": "Correct the value the finding names."
+    },
+    {
+      "code": "config.key.unknown",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The configuration holds a key docz does not read.",
+      "fix": "Correct the spelling, or remove the key."
+    },
+    {
+      "code": "config.theme.unknown",
+      "severity": "warning",
+      "since": 1,
+      "summary": "html.theme names a theme docz does not have, and the default is used.",
+      "fix": "Name one of the themes the finding lists."
+    },
+    {
+      "code": "config.type.custom",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The configuration declares a type that is not built in. Commands print it as a note, and docz validate does not report it.",
+      "fix": "Nothing, if the type is meant; correct the name if it is a typo."
+    },
+    {
+      "code": "config.type.removed",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The configuration declares plan, which was a built-in type through v1 and is now read as a custom type.",
+      "fix": "Keep the block to go on using it as a custom type, or remove it."
+    },
+    {
+      "code": "config.unparseable",
+      "severity": "error",
+      "since": 1,
+      "summary": "The configuration file is not YAML docz can read.",
+      "fix": "Correct the syntax, or the value of the wrong type, at the line the finding names."
+    },
+    {
       "code": "content.no-table",
       "severity": "warning",
       "since": 1,

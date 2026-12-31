@@ -78,7 +78,7 @@ func Open(_ context.Context, root, configFile string) (*Repo, error) {
 		return nil, fmt.Errorf("loading config: %w", err)
 	}
 
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		return nil, fmt.Errorf("invalid config: %w", err)
 	}
 

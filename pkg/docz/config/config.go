@@ -496,55 +496,6 @@ func TypesHelp() string {
 	return b.String()
 }
 
-// Validate checks the configuration for common errors and returns a list of
-// warnings and the first error found (if any).
-func (c *Config) Validate() ([]string, error) {
-	var warnings []string
-
-	if c.DocsDir == "" {
-		return warnings, errors.New("docs_dir must not be empty")
-	}
-
-	validTypes := map[string]bool{}
-	for _, t := range DocTypeNames() {
-		validTypes[t] = true
-	}
-
-	for name := range c.Types {
-		if !validTypes[name] {
-			warnings = append(warnings,
-				fmt.Sprintf("config declares non-built-in type %q (typo?)", name))
-		}
-		if c.Types[name].Enabled && len(c.Types[name].Statuses) == 0 {
-			return warnings, fmt.Errorf("type %q has no statuses defined", name)
-		}
-	}
-
-	if err := c.validateResolution(); err != nil {
-		return warnings, err
-	}
-
-	if err := c.validateChangelog(); err != nil {
-		return warnings, err
-	}
-
-	if err := c.validateAPI(); err != nil {
-		return warnings, err
-	}
-
-	if err := c.validateSync(); err != nil {
-		return warnings, err
-	}
-
-	if err := c.validateAccess(); err != nil {
-		return warnings, err
-	}
-
-	warnings = append(warnings, c.validateHTML()...)
-
-	return warnings, nil
-}
-
 // ErrInvalidChangelogFile is the sentinel wrapped by every
 // changelog.file validation failure, so a consumer can tell a bad
 // changelog path from any other config problem without matching on

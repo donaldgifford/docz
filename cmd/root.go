@@ -29,6 +29,7 @@ import (
 
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 var (
@@ -160,11 +161,13 @@ func loadAndValidateConfig(cmd *cobra.Command, _ []string) error {
 	// puts a --docs-dir override back inside validation, where it was
 	// before the swap. Validate is pure and in-memory, so the only cost
 	// is the call.
-	warnings, validErr := rp.Cfg.Validate()
-	for _, w := range warnings {
-		fmt.Fprintf(os.Stderr, "Warning: %s\n", w)
+	found := rp.Cfg.Validate()
+	for i := range found {
+		if found[i].Severity == finding.Warning {
+			fmt.Fprintf(os.Stderr, "Warning: %s\n", found[i].Detail)
+		}
 	}
-	if validErr != nil {
+	if validErr := config.FirstError(found); validErr != nil {
 		return fmt.Errorf("invalid config: %w", validErr)
 	}
 
