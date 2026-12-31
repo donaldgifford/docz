@@ -5,6 +5,12 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Documentation
+
+- Add DESIGN-0033 and IMPL-0038 for the schema and generator as v3
+
+## [2.11.0] - 2026-12-30
+
 ### Features
 
 - *(validate)* Report sections docz cannot read as errors
