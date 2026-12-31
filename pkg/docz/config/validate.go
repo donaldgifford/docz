@@ -14,21 +14,24 @@ const (
 	keyTypes   = "types"
 )
 
-// issue is one thing Validate found, before it is a finding: the key it
-// is about and either an error or a warning's wording.
+// issue is one thing Validate found: the finding, and for an error the
+// error it was made from, which still wraps its block's sentinel.
 type issue struct {
-	// key is the configuration key the issue is about, dotted, as
-	// "types.rfc" or "html.theme".
-	key string
-
-	// code is the finding's code.
-	code string
+	found finding.Finding
 
 	// err is set for an error and nil for a warning.
 	err error
+}
 
-	// warning is a warning's wording.
-	warning string
+// invalid is the issue of a value docz cannot use, under the key it is
+// about, dotted, as "types.rfc" or "access".
+func invalid(key string, err error) issue {
+	return issue{err: err, found: finding.Finding{
+		Code:     finding.CodeConfigInvalid,
+		Severity: finding.SeverityOf(finding.CodeConfigInvalid),
+		Kind:     key,
+		Detail:   err.Error(),
+	}}
 }
 
 // Validate checks the configuration and returns everything it found, as
@@ -44,18 +47,8 @@ func (c *Config) Validate() []finding.Finding {
 	issues := c.issues()
 	out := make([]finding.Finding, 0, len(issues))
 
-	for _, is := range issues {
-		detail := is.warning
-		if is.err != nil {
-			detail = is.err.Error()
-		}
-
-		out = append(out, finding.Finding{
-			Code:     is.code,
-			Severity: finding.SeverityOf(is.code),
-			Kind:     is.key,
-			Detail:   detail,
-		})
+	for i := range issues {
+		out = append(out, issues[i].found)
 	}
 
 	return out
@@ -79,10 +72,7 @@ func (c *Config) issues() []issue {
 	var out []issue
 
 	if c.DocsDir == "" {
-		out = append(out, issue{
-			key: keyDocsDir, code: finding.CodeConfigInvalid,
-			err: errors.New("docs_dir must not be empty"),
-		})
+		out = append(out, invalid(keyDocsDir, errors.New("docs_dir must not be empty")))
 	}
 
 	out = append(out, c.typeIssues()...)
@@ -98,12 +88,17 @@ func (c *Config) issues() []issue {
 		{"access", c.validateAccess},
 	} {
 		if err := block.check(); err != nil {
-			out = append(out, issue{key: block.key, code: finding.CodeConfigInvalid, err: err})
+			out = append(out, invalid(block.key, err))
 		}
 	}
 
 	for _, w := range c.validateHTML() {
-		out = append(out, issue{key: "html.theme", code: finding.CodeConfigThemeUnknown, warning: w})
+		out = append(out, issue{found: finding.Finding{
+			Code:     finding.CodeConfigThemeUnknown,
+			Severity: finding.SeverityOf(finding.CodeConfigThemeUnknown),
+			Kind:     "html.theme",
+			Detail:   w,
+		}})
 	}
 
 	return out
@@ -130,17 +125,16 @@ func (c *Config) typeIssues() []issue {
 		key := keyTypes + "." + name
 
 		if !builtin[name] {
-			out = append(out, issue{
-				key: key, code: finding.CodeConfigTypeCustom,
-				warning: fmt.Sprintf("config declares non-built-in type %q (typo?)", name),
-			})
+			out = append(out, issue{found: finding.Finding{
+				Code:     finding.CodeConfigTypeCustom,
+				Severity: finding.SeverityOf(finding.CodeConfigTypeCustom),
+				Kind:     key,
+				Detail:   fmt.Sprintf("config declares non-built-in type %q (typo?)", name),
+			}})
 		}
 
 		if c.Types[name].Enabled && len(c.Types[name].Statuses) == 0 {
-			out = append(out, issue{
-				key: key, code: finding.CodeConfigInvalid,
-				err: fmt.Errorf("type %q has no statuses defined", name),
-			})
+			out = append(out, invalid(key, fmt.Errorf("type %q has no statuses defined", name)))
 		}
 	}
 

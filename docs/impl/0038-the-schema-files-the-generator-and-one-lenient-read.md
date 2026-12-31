@@ -524,7 +524,7 @@ check that the CLI and the server both run.
   types.
 - [x] Add the `config.*` rules to `schema/core.hcl`, so they are on the page
   and `docz explain` knows them.
-- [ ] Tests: an unknown top-level key, an unknown nested key, a key under
+- [x] Tests: an unknown top-level key, an unknown nested key, a key under
   a custom type's block, `plan`, two errors at once, and each required
   block missing.
 - [ ] Add `Config.Validate`'s change to `docs/migrating-to-v3.md`, and

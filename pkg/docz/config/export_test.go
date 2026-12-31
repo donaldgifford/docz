@@ -12,7 +12,7 @@ func ValidateErr(c *Config) ([]string, error) {
 	for _, is := range c.issues() {
 		switch {
 		case is.err == nil:
-			warnings = append(warnings, is.warning)
+			warnings = append(warnings, is.found.Detail)
 		case first == nil:
 			first = is.err
 		}
