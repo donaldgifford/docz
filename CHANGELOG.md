@@ -38,6 +38,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(finding)* Add the schema set's version and resolve severities at one
 - *(config)* Add schema_version, the version a repository is held to
 - *(validate)* Report findings at the repository's schema version
+- *(schemagen)* Generate every type's heading table and skeleton
+- *(schemagen)* Generate Doc for rfc, design, and investigation
 
 ### Bug Fixes
 
@@ -80,6 +82,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(impl)* Record Phase 3's checks and defer the merge and the tag
 - Record the ADR trial, the schema versions, and IMPL-0038's progress
 - *(impl)* Record the trial gate's answer
+- Record the generated type packages
 
 ### Testing
 
@@ -95,6 +98,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(config)* Hold Validate's findings to the catalogue
 - *(layer)* Hold the importers of a type package to a list
 - *(consumer)* Call Read and pkg/doccheck from outside the module
+- *(schemagen)* Delete the heading-table and skeleton agreement tests
 
 ### Miscellaneous Tasks
 
