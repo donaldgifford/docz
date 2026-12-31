@@ -96,14 +96,19 @@ since the packages it touches have moved.
   `changes` job's `go` filter matches, and Security Scan also on `ui` (Trivy
   scans its lockfile). The `go` filter is every Go *input*, not just `*.go`:
   `pkg/**` (embedded templates and schemas), `cmd/**`, `internal/**`,
-  `api/**`, `test/**` (parity fixtures, goldens), `**/go.{mod,sum}`, the
+  `api/**`, `test/**` (parity fixtures, goldens), `schema/**` and `tools/**`
+  (the schema files and the generator, IMPL-0038), `**/go.{mod,sum}`, the
   justfiles, `.golangci.yml`, `.goreleaser.yml`, `mise.toml`, `sqlc.yaml`,
   and `ci.yml` itself. **Widen it when a Go job starts reading a new
   path.** Every push to `main` runs them unfiltered. One job, **Docs and
-  repository checks**, runs on every PR: `just validate` plus `go test
-  ./pkg/docz/repo/... ./test/archive/... ./pkg/theme/...`, because they read the
+  repository checks**, runs on every PR: `just validate`, `just
+  gen-schema-check schema-fmt schema-lint` (the generated
+  `docs/reference/codes.md` is under `docs/`, so a docs-only PR can make it
+  stale), plus `go test ./pkg/docz/repo/... ./test/archive/...
+  ./test/catalogue/... ./pkg/theme/...`, because they read the
   real tree (the migration test runs over `docs/`, `test/archive` scans every
-  tracked file and `.docz.yaml`, and `pkg/theme` reads `ui/bun.lock`), so a PR
+  tracked file and `.docz.yaml`, `test/catalogue` reads every tracked Go
+  file, and `pkg/theme` reads `ui/bun.lock`), so a PR
   that skips Test Go can break them. Add any
   new test that reads the real tree to that job. CodeQL runs on PRs only for
   Go or `ui/` changes, and the licence check only for `go.mod`/`go.sum`. No

@@ -30,14 +30,15 @@ _default:
 
 # ─── Composite gates ───────────────────────────────────────────────
 
-# Full CI gate: lint + test + consumer + parity + the generated-markdown lint +
+# Full CI gate: lint + the schema checks (generated files current, format,
+# lint) + test + consumer + parity + the generated-markdown lint +
 # validate + build + licences,
 # then the server's lint and tests from the api module, the charts/docz lint
 # from the chart module, then the frontend's chain from the ui module
 # (DESIGN-0017 OQ 6). ui::e2e stays out:
 # it needs Playwright's browsers, and CI runs it as its own job.
 [group('gate')]
-ci: lint test test-consumer parity lint-generated validate build license-check api::lint api::test chart::lint ui::install ui::gen-api ui::lint ui::fmt-check ui::typecheck ui::test ui::test-server ui::build ui::bundle-budget ui::gen-api-check
+ci: lint gen-schema-check schema-fmt schema-lint test test-consumer parity lint-generated validate build license-check api::lint api::test chart::lint ui::install ui::gen-api ui::lint ui::fmt-check ui::typecheck ui::test ui::test-server ui::build ui::bundle-budget ui::gen-api-check
     @echo "✓ CI pipeline complete"
 
 # Pre-commit gate: lint + test

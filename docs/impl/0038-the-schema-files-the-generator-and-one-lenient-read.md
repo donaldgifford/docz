@@ -307,9 +307,10 @@ behaves differently when this phase ends.
   `finding.SeverityOf`, the constants and the catalogue are one set, and
   each code is named by a test. `template.render` was named by none and
   got one.
-- [ ] Wire `gen-schema-check`, `schema-fmt`, and `schema-lint` into
-  `just ci` and into CI, and widen the `go` path filter to `schema/**`
-  and `tools/**`.
+- [x] Wire `gen-schema-check`, `schema-fmt`, and `schema-lint` into
+  `just ci` and into CI (the "Docs and repository checks" job, with
+  `test/catalogue`), and widen the `go` path filter to `schema/**` and
+  `tools/**`.
 - [ ] Record the generator, the schema directory, and the catalogue in the
   root `CLAUDE.md`'s table and in the general tree's `CLAUDE.md`.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge

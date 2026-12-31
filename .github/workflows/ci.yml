@@ -46,6 +46,11 @@ jobs:
               - 'internal/**'
               - 'api/**'
               - 'test/**'
+              # The schema files and the generator that writes the code
+              # catalogue and each package's constants from them
+              # (IMPL-0038).
+              - 'schema/**'
+              - 'tools/**'
               # cmd/review_fixture_test.go reads the review page's capture
               - 'ui/e2e/fixtures/review-**'
               # internal/httpapi lays out the MSW demo documents and the XSS
@@ -271,7 +276,8 @@ jobs:
     # file and reads .docz.yaml. A docs-only PR can break either one, and
     # it skips Test Go, so they run here. pkg/theme reads ui/bun.lock, to
     # hold the generated charcoal.css to the design system it pins. All
-    # are quick, and so is the docz build validate needs.
+    # are quick, and so is the docz build validate needs. test/catalogue
+    # reads every tracked Go file to hold the code catalogue closed.
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'graft') }}
     runs-on: ubuntu-latest
     steps:
@@ -289,8 +295,13 @@ jobs:
       - name: Validate this repository's docs
         run: just validate
 
+      # Here because docs/reference/codes.md is generated from schema/:
+      # a docs-only pull request that edits it by hand has to fail.
+      - name: Check the schema files and what they generate
+        run: just gen-schema-check schema-fmt schema-lint
+
       - name: Run the tests that read the real tree
-        run: go test ./pkg/docz/repo/... ./test/archive/... ./pkg/theme/...
+        run: go test ./pkg/docz/repo/... ./test/archive/... ./test/catalogue/... ./pkg/theme/...
 
   security:
     name: Security Scan
