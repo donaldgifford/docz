@@ -398,8 +398,10 @@ says.
   type, and `core` prints what belongs to no type. The generated files
   carry the set's version as `schema_set_version`, since
   `schema_version` is the shape's major in every other CLI output.
-- [ ] `docz explain <code>`: prints the page's text from the catalogue. An
-  unknown code exits 1 and names the nearest codes.
+- [x] `docz explain <code>`: prints the page's text from the catalogue. An
+  unknown code exits 1 and names the nearest codes: those within three
+  edits, then the rest of its family, five at most. `test/catalogue`
+  holds the page's sections to the same summary and fix.
 - [ ] Govern `docz schema --format json` in `api/cli/` and add both
   commands to `cmd/cli_contract_test.go`.
 - [ ] Give every reader its unread rule in the schema, and implement the

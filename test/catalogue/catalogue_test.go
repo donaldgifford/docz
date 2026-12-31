@@ -277,3 +277,49 @@ func namedByATest(tests map[string]string, c constant) bool {
 
 	return false
 }
+
+// TestThePageHoldsEveryCode holds docs/reference/codes.md to the catalogue:
+// a section per code, holding the summary and the fix that docz explain
+// prints. The page wraps at 80 columns, so both sides are compared with
+// their whitespace folded.
+func TestThePageHoldsEveryCode(t *testing.T) {
+	t.Parallel()
+
+	page, err := os.ReadFile(filepath.Join(repoRoot(t), "docs", "reference", "codes.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	fold := func(s string) string { return strings.Join(strings.Fields(s), " ") }
+
+	sections := make(map[string]string)
+
+	for _, section := range strings.Split(string(page), "\n### ")[1:] {
+		code, body, _ := strings.Cut(section, "\n")
+		// A family heading closes the section before it.
+		body, _, _ = strings.Cut(body, "\n## ")
+		sections[code] = fold(body)
+	}
+
+	codes := finding.Codes()
+	if len(sections) != len(codes) {
+		t.Errorf("the page has %d sections and the catalogue %d codes", len(sections), len(codes))
+	}
+
+	for _, info := range codes {
+		section, ok := sections[info.Code]
+		if !ok {
+			t.Errorf("%s has no section in the page", info.Code)
+
+			continue
+		}
+
+		for _, part := range []string{
+			"Severity: " + info.Severity.String(), fold(info.Summary), fold("**Fix:** " + info.Fix),
+		} {
+			if !strings.Contains(section, part) {
+				t.Errorf("%s: the page's section does not hold %q", info.Code, part)
+			}
+		}
+	}
+}
