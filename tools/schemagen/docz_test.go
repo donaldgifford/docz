@@ -1,12 +1,18 @@
 package main
 
 import (
+	"bytes"
+	"os"
 	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/santhosh-tekuri/jsonschema/v6"
+	"gopkg.in/yaml.v3"
+
+	apischema "github.com/donaldgifford/docz/v3/api/schema"
 	"github.com/donaldgifford/docz/v3/pkg/adr"
 	"github.com/donaldgifford/docz/v3/pkg/design"
 	"github.com/donaldgifford/docz/v3/pkg/docz/config"
@@ -281,4 +287,106 @@ func structKeys(t *testing.T, typ reflect.Type, prefix string) []string {
 	}
 
 	return out
+}
+
+// configSchema compiles the generated JSON Schema for .docz.yaml.
+func configSchema(t *testing.T) *jsonschema.Schema {
+	t.Helper()
+
+	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(apischema.Config()))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c := jsonschema.NewCompiler()
+	if err := c.AddResource("docz-config.schema.json", doc); err != nil {
+		t.Fatal(err)
+	}
+
+	compiled, err := c.Compile("docz-config.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return compiled
+}
+
+// validateConfig checks a .docz.yaml's bytes against the schema.
+func validateConfig(t *testing.T, compiled *jsonschema.Schema, name string, data []byte) {
+	t.Helper()
+
+	var inst any
+	if err := yaml.Unmarshal(data, &inst); err != nil {
+		t.Fatalf("%s is not YAML: %v", name, err)
+	}
+
+	if err := compiled.Validate(inst); err != nil {
+		t.Errorf("%s does not validate:\n%v", name, err)
+	}
+}
+
+// TestDoczSchema_ConfigSchemaAcceptsWhatInitWrites holds the generated
+// JSON Schema to the configuration docz init writes.
+func TestDoczSchema_ConfigSchemaAcceptsWhatInitWrites(t *testing.T) {
+	t.Parallel()
+
+	body, err := doctemplate.DefaultConfigYAML()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	validateConfig(t, configSchema(t), "docz init's config", []byte(body))
+}
+
+// TestDoczSchema_ConfigSchemaAcceptsTheParityFixtures holds it to every
+// parity fixture's configuration, the legacy one with its plan block
+// included, and to this repository's own.
+func TestDoczSchema_ConfigSchemaAcceptsTheParityFixtures(t *testing.T) {
+	t.Parallel()
+
+	root := filepath.Join("..", "..")
+
+	paths, err := filepath.Glob(filepath.Join(root, "test", "parity", "fixtures", "*", ".docz.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(paths) == 0 {
+		t.Fatal("no parity fixture has a .docz.yaml")
+	}
+
+	paths = append(paths, filepath.Join(root, ".docz.yaml"))
+	compiled := configSchema(t)
+
+	for _, p := range paths {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		validateConfig(t, compiled, p, data)
+	}
+}
+
+// TestDoczSchema_ConfigSchemaRefusesAnUnknownKey is the other direction: a
+// key the tree does not hold fails, at the top and under a type.
+func TestDoczSchema_ConfigSchemaRefusesAnUnknownKey(t *testing.T) {
+	t.Parallel()
+
+	compiled := configSchema(t)
+
+	for _, body := range []string{
+		"docs_dir: docs\ntypes: {}\ntypez: {}\n",
+		"docs_dir: docs\ntypes:\n  rfc:\n    enbled: true\n",
+		"types: {}\n",
+	} {
+		var inst any
+		if err := yaml.Unmarshal([]byte(body), &inst); err != nil {
+			t.Fatal(err)
+		}
+
+		if err := compiled.Validate(inst); err == nil {
+			t.Errorf("the schema accepted:\n%s", body)
+		}
+	}
 }

@@ -26,6 +26,7 @@ const (
 
 	coreFile   = "core.json"
 	shapeFile  = "schema.schema.json"
+	configFile = "docz-config.schema.json"
 	jsonSuffix = ".json"
 )
 
@@ -46,6 +47,18 @@ func Shape() []byte {
 	b, err := files.ReadFile(shapeFile)
 	if err != nil {
 		panic(fmt.Sprintf("schema: %s is not embedded: %v", shapeFile, err))
+	}
+
+	return b
+}
+
+// Config returns docz-config.schema.json, a JSON Schema for .docz.yaml:
+// every key the file may hold, closed at every level. It is generated from
+// schema/config.hcl. The bytes are a fresh copy each call.
+func Config() []byte {
+	b, err := files.ReadFile(configFile)
+	if err != nil {
+		panic(fmt.Sprintf("schema: %s is not embedded: %v", configFile, err))
 	}
 
 	return b

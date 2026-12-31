@@ -83,7 +83,8 @@ func TestFiles_MatchTheShape(t *testing.T) {
 	checked := 0
 
 	for _, entry := range entries {
-		if entry.Name() == shapeFile {
+		// The two JSON Schemas are not instances of the shape.
+		if entry.Name() == shapeFile || entry.Name() == configFile {
 			continue
 		}
 
@@ -146,6 +147,56 @@ func TestNamesAndTypes(t *testing.T) {
 	for _, name := range []string{"", "core", "schema.schema", "plan", "../core"} {
 		if _, err := Type(name); err == nil {
 			t.Errorf("Type(%q) returned a schema", name)
+		}
+	}
+}
+
+// TestConfig_IsAClosedSchema holds the configuration file's schema to a
+// compiling JSON Schema with no open object in it.
+func TestConfig_IsAClosedSchema(t *testing.T) {
+	t.Parallel()
+
+	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(Config()))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c := jsonschema.NewCompiler()
+	if err := c.AddResource(configFile, doc); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := c.Compile(configFile); err != nil {
+		t.Fatal(err)
+	}
+
+	var raw map[string]any
+	if err := json.Unmarshal(Config(), &raw); err != nil {
+		t.Fatal(err)
+	}
+
+	want := "https://github.com/donaldgifford/docz/schemas/docz-config/v" + strconv.Itoa(Version())
+	if raw["$id"] != want {
+		t.Errorf("$id = %v, want %s", raw["$id"], want)
+	}
+
+	closedProperties(t, "#", raw)
+}
+
+// closedProperties fails for an object schema that lists properties and
+// leaves additionalProperties open.
+func closedProperties(t *testing.T, path string, node map[string]any) {
+	t.Helper()
+
+	if _, ok := node["properties"]; ok {
+		if ap, isBool := node["additionalProperties"].(bool); !isBool || ap {
+			t.Errorf("%s: properties without additionalProperties: false", path)
+		}
+	}
+
+	for k, child := range node {
+		if m, ok := child.(map[string]any); ok {
+			closedProperties(t, path+"/"+k, m)
 		}
 	}
 }

@@ -1,0 +1,310 @@
+{
+  "$id": "https://github.com/donaldgifford/docz/schemas/docz-config/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The configuration file of a docz repository, at schema version 1. Generated from the schema files; do not edit.",
+  "properties": {
+    "access": {
+      "additionalProperties": false,
+      "description": "Who may read the repository through docz-api.",
+      "properties": {
+        "scopes": {
+          "description": "The scopes that may read it, each <audience>:read.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "api": {
+      "additionalProperties": false,
+      "description": "What docz-api publishes beyond the docz documents.",
+      "properties": {
+        "additional_docs": {
+          "description": "Markdown outside docs_dir that is published too.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "description": "Publish the markdown under docs_dir as pages.",
+          "type": "boolean"
+        },
+        "exclude": {
+          "description": "Path prefixes under docs_dir that are never published.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "landing_page": {
+          "description": "The repository's home page; <docs_dir>/index.md when empty.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "author": {
+      "additionalProperties": false,
+      "description": "Where a new document's author comes from.",
+      "properties": {
+        "default": {
+          "description": "The author when git gives none.",
+          "type": "string"
+        },
+        "from_git": {
+          "description": "Read the author from git's user.name.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "changelog": {
+      "additionalProperties": false,
+      "description": "Where the repository's changelog is, for tools that read this file.",
+      "properties": {
+        "enabled": {
+          "description": "Whether the repository declares a changelog.",
+          "type": "boolean"
+        },
+        "file": {
+          "description": "The changelog's path, relative to the repository root.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "docs_dir": {
+      "description": "The directory documents live under, relative to the repository root.",
+      "type": "string"
+    },
+    "html": {
+      "additionalProperties": false,
+      "description": "The HTML docz writes for the repository.",
+      "properties": {
+        "theme": {
+          "description": "The theme of exported pages and the review page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "index": {
+      "additionalProperties": false,
+      "description": "How the README index tables are generated.",
+      "properties": {
+        "auto_update": {
+          "description": "Regenerate a type's index when a document of it is created.",
+          "type": "boolean"
+        },
+        "preserve_header": {
+          "description": "Keep the text above the generated table when regenerating.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "sync": {
+      "additionalProperties": false,
+      "description": "Export targets.",
+      "properties": {
+        "confluence": {
+          "additionalProperties": false,
+          "description": "The Confluence Cloud export.",
+          "properties": {
+            "api_pages": {
+              "description": "Also export the api block's landing page and additional docs.",
+              "type": "boolean"
+            },
+            "enabled": {
+              "description": "Whether the export is configured; nothing else here is checked until it is.",
+              "type": "boolean"
+            },
+            "exclude": {
+              "description": "Path prefixes under docs_dir that are never exported.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "folder": {
+              "description": "The folder's title; the repository's name when empty.",
+              "type": "string"
+            },
+            "layout": {
+              "description": "folder, one folder per repository, or page, everything under a parent page.",
+              "type": "string"
+            },
+            "mermaid": {
+              "additionalProperties": false,
+              "description": "How diagrams are exported.",
+              "properties": {
+                "viewer": {
+                  "description": "auto, off, or a diagram viewer's extension key.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "parent": {
+              "description": "The page the folder sits under, or the root page of the page layout.",
+              "type": "string"
+            },
+            "site": {
+              "description": "The Cloud site's URL.",
+              "type": "string"
+            },
+            "space": {
+              "description": "The space key.",
+              "type": "string"
+            },
+            "types": {
+              "description": "The types to export; every enabled type but impl when empty.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "toc": {
+      "additionalProperties": false,
+      "description": "The generated table of contents.",
+      "properties": {
+        "enabled": {
+          "description": "Whether docz update writes tables of contents.",
+          "type": "boolean"
+        },
+        "min_headings": {
+          "description": "How many headings a document needs before it gets one.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "types": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "description": "Other names the type answers to on the command line.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "dir": {
+            "description": "The type's directory under docs_dir.",
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether the type is scaffolded, created, listed, and checked.",
+            "type": "boolean"
+          },
+          "id_prefix": {
+            "description": "The word a document's id opens with, unique across types.",
+            "type": "string"
+          },
+          "id_width": {
+            "description": "How many digits a document's number is padded to.",
+            "type": "integer"
+          },
+          "plural_label": {
+            "description": "The type's name in headings and index titles.",
+            "type": "string"
+          },
+          "status_field": {
+            "description": "The frontmatter key the status is read from.",
+            "type": "string"
+          },
+          "statuses": {
+            "description": "The statuses a document of the type may carry.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "template": {
+            "description": "A template path that overrides the local override and the embedded default.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "description": "The document types the repository uses, by name. A repository that lists any uses only the ones it lists.",
+      "type": "object"
+    },
+    "wiki": {
+      "additionalProperties": false,
+      "description": "The MkDocs and TechDocs integration.",
+      "properties": {
+        "auto_update": {
+          "description": "Rebuild the nav when a document is created.",
+          "type": "boolean"
+        },
+        "docs_dir": {
+          "description": "The docs_dir docz wiki init writes to mkdocs.yml.",
+          "type": "string"
+        },
+        "exclude": {
+          "description": "Directories under docs_dir left out of the nav.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "markdown_extensions": {
+          "description": "The markdown extensions docz wiki init writes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mkdocs_path": {
+          "description": "Where mkdocs.yml is, relative to the repository root.",
+          "type": "string"
+        },
+        "nav_titles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "A nav section's title, by directory name.",
+          "type": "object"
+        },
+        "plugins": {
+          "description": "The MkDocs plugins docz wiki init writes.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "repo_url": {
+          "description": "The repository's URL for mkdocs.yml.",
+          "type": "string"
+        },
+        "site_url": {
+          "description": "The site's URL for mkdocs.yml.",
+          "type": "string"
+        },
+        "theme": {
+          "description": "The MkDocs theme docz wiki init writes.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "docs_dir",
+    "types"
+  ],
+  "title": ".docz.yaml",
+  "type": "object"
+}
