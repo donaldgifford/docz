@@ -140,5 +140,5 @@ func checkFiles(root string, files Files, out io.Writer) error {
 // report prints one line about a path. A failed write to the report is not
 // worth failing the run for: the files are what the run is for.
 func report(out io.Writer, what, path string) {
-	_, _ = fmt.Fprintln(out, what, path)
+	fmt.Fprintln(out, what, path) //nolint:errcheck // a report line, as every command's.
 }
