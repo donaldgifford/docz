@@ -279,10 +279,13 @@ behaves differently when this phase ends.
   code grouped by family: the code as the heading, its severity, the
   version it arrived in, the summary, and the fix. It passes
   markdownlint and fits 80 columns.
-- [ ] Add it to the wiki nav under a Reference heading, and confirm
-  docz-api serves it as a page: a file under `docs_dir` is ingested
-  with no `api.additional_docs` entry, which that key refuses for a
-  path under `docs_dir` (Open Question 13).
+- [x] Add it to the wiki nav under a Reference heading (`docz wiki
+  update` wrote it), and confirm docz-api serves it as a page: a file
+  under `docs_dir` is ingested with no `api.additional_docs` entry,
+  which that key refuses for a path under `docs_dir` (Open Question 13).
+  Confirmed by reading `internal/ingest/pages.go`'s `classifyDocsDir`:
+  `docs/reference/codes.md` is under `docs_dir`, in no type directory,
+  and under no `api.exclude` prefix. Not yet seen on a running server.
 - [ ] Add `just gen-schema` and `just gen-schema-check`. The check
   regenerates into a temporary tree and fails on any difference.
 - [ ] Add `just schema-fmt` and `just schema-lint`, which run
