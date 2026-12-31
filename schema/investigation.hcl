@@ -54,6 +54,7 @@ type "investigation" {
   }
 
   region "approach" {
+    check   = "checkOrderedList"
     field   = "Approach"
     doc     = "Approach are the steps of the approach region's list, numbered or bulleted alike: the fleet writes it ordered, and a document that bullets it is describing the same thing."
     go_type = "[]kinds.Item"
@@ -67,6 +68,7 @@ type "investigation" {
   }
 
   region "environment" {
+    check   = "checkEnvironmentTable"
     field   = "Environment"
     doc     = "Environment are the rows of the environment table, mapped by column position. Nil for a document with no table, or one whose only row is the template's empty placeholder."
     go_type = "[]Component"
@@ -127,6 +129,7 @@ type "investigation" {
   }
 
   region "references" {
+    check = "checkReferences"
     field = "References"
     heading {
       level = 2
@@ -137,6 +140,7 @@ type "investigation" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     field = "OpenQuestions"
     doc   = "OpenQuestions is nil when the document has none. The section is optional for every type but design."
     heading {

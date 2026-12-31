@@ -4,6 +4,8 @@ core {
   switch_package = "pkg/doccheck"
   kinds_package  = "pkg/kinds"
   skeleton_dir   = "templates/schema"
+  check_package  = "pkg/check"
+  owned_kinds    = ["toc"]
   page           = "docs/codes.md"
   json_dir       = "api/schema"
   version        = 2

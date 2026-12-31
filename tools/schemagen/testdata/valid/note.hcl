@@ -23,6 +23,7 @@ type "note" {
         text  = "Checks"
       }
       reader   = "checklist"
+      check    = "checkChecks"
       required = true
       field    = "Checks"
 

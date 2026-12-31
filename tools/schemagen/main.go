@@ -90,7 +90,7 @@ var generators = []func(*Schema, Files) error{
 	genSwitch,
 	genHeadings,
 	genSkeletons,
-	genDoc,
+	genDoc, genKinds,
 }
 
 // File and directory modes for what the generator writes.

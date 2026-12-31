@@ -27,6 +27,7 @@ type "impl" {
     required = true
 
     region "in-scope" {
+      check = "checkItems"
       heading {
         level = 3
         text  = "In Scope"
@@ -36,6 +37,7 @@ type "impl" {
     }
 
     region "out-of-scope" {
+      check = "checkItems"
       heading {
         level = 3
         text  = "Out of Scope"
@@ -54,6 +56,7 @@ type "impl" {
     repeat   = true
 
     region "tasks" {
+      check = "checkTasks"
       heading {
         level = 4
         text  = "Tasks"
@@ -63,6 +66,7 @@ type "impl" {
     }
 
     region "criteria" {
+      check = "checkCriteria"
       heading {
         level = 4
         text  = "Success Criteria"
@@ -73,6 +77,7 @@ type "impl" {
   }
 
   region "file-changes" {
+    check = "checkFileChangesTable"
     heading {
       level = 2
       text  = "File Changes"
@@ -99,6 +104,7 @@ type "impl" {
   }
 
   region "references" {
+    check = "checkReferences"
     heading {
       level = 2
       text  = "References"
@@ -108,6 +114,7 @@ type "impl" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     heading {
       level = 2
       text  = "Open Questions"

@@ -8,6 +8,8 @@ core {
   switch_package = "pkg/doccheck"
   kinds_package  = "pkg/doczcore/kinds"
   skeleton_dir   = "pkg/docz/doctemplate/templates/schema"
+  check_package  = "pkg/doczcore/check"
+  owned_kinds    = ["toc", "index"]
   page           = "docs/reference/codes.md"
   json_dir       = "api/schema"
 

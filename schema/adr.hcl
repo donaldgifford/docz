@@ -57,6 +57,7 @@ type "adr" {
     required = true
 
     region "positive" {
+      check = "checkItems"
       field = "Positive"
       heading {
         level = 3
@@ -67,6 +68,7 @@ type "adr" {
     }
 
     region "negative" {
+      check = "checkItems"
       field = "Negative"
       heading {
         level = 3
@@ -77,6 +79,7 @@ type "adr" {
     }
 
     region "neutral" {
+      check = "checkItems"
       field = "Neutral"
       heading {
         level = 3
@@ -100,6 +103,7 @@ type "adr" {
   }
 
   region "references" {
+    check = "checkReferences"
     field = "References"
     heading {
       level = 2
@@ -110,6 +114,7 @@ type "adr" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     field = "OpenQuestions"
     doc   = "OpenQuestions is nil when the document has none. The section is optional for every type but design."
     heading {

@@ -24,6 +24,7 @@ type "design" {
   }
 
   region "goals" {
+    check = "checkItems"
     field = "Goals"
     doc   = "Goals and NonGoals are the two lists under the template's \"Goals and Non-Goals\" heading. That heading is not itself a region, so both are top-level spans and not children of it."
     heading {
@@ -35,6 +36,7 @@ type "design" {
   }
 
   region "non-goals" {
+    check = "checkItems"
     field = "NonGoals"
     heading {
       level = 3
@@ -105,6 +107,7 @@ type "design" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     field = "OpenQuestions"
     doc   = "OpenQuestions is nil when the document has none. Design is the type the section matters most to, because a question left open past approval is what design.status.open-question reports."
     heading {
@@ -116,6 +119,7 @@ type "design" {
   }
 
   region "references" {
+    check = "checkReferences"
     field = "References"
     doc   = "References is the references region's bullets."
     heading {

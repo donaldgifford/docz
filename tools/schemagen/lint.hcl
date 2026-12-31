@@ -112,3 +112,13 @@ attribute "json_schema" {
   block = "config"
   type  = string
 }
+
+attribute "check_package" {
+  block = "core"
+  type  = string
+}
+
+attribute "owned_kinds" {
+  block = "core"
+  type  = list(string)
+}

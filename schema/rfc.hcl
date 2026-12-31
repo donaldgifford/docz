@@ -56,6 +56,7 @@ type "rfc" {
   }
 
   region "risks" {
+    check   = "checkRisksTable"
     field   = "Risks"
     doc     = "Risks are the rows of the risks table."
     go_type = "[]Risk"
@@ -70,6 +71,7 @@ type "rfc" {
   }
 
   region "criteria" {
+    check   = "checkCriteria"
     field   = "Criteria"
     doc     = "Criteria are the success criteria at the document level. An RFC has one set for the whole proposal, unlike an IMPL, which has one per phase."
     go_type = "[]kinds.Criterion"
@@ -83,6 +85,7 @@ type "rfc" {
   }
 
   region "references" {
+    check = "checkReferences"
     field = "References"
     heading {
       level = 2
@@ -93,6 +96,7 @@ type "rfc" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     field = "OpenQuestions"
     doc   = "OpenQuestions is nil when the document has none. The section is optional for every type but design."
     heading {

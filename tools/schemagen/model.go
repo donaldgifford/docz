@@ -91,6 +91,12 @@ type Core struct {
 	// the marker skeleton of each type that asks for one, as <type>.md.
 	SkeletonDir string `hcl:"skeleton_dir,optional"`
 
+	// CheckPackage is the package the kind catalogue is generated into,
+	// and OwnedKinds are the kinds no type declares that are in it all
+	// the same: the spans the tool itself writes.
+	CheckPackage string   `hcl:"check_package,optional"`
+	OwnedKinds   []string `hcl:"owned_kinds,optional"`
+
 	// GoImports are the packages a generated Doc and its switch may name.
 	GoImports []GoImport `hcl:"go_import,block"`
 
@@ -241,6 +247,10 @@ type Region struct {
 	// the fields of the regions nested in it. StructDoc is its comment.
 	Struct    string `hcl:"struct,optional"`
 	StructDoc string `hcl:"struct_doc,optional"`
+
+	// Check names the function in the core's check package that holds the
+	// region's content to its rule. Empty means the kind has none.
+	Check string `hcl:"check,optional"`
 
 	// Also are more fields the region fills beside Field, declared after
 	// it: a label read out of the same bytes, or a value derived from

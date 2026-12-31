@@ -26,44 +26,21 @@ var placedByParent = map[string]bool{
 	"toc": true, "index": true,
 }
 
-// catalogueKinds reads the kinds validate's catalogue lists from its
-// source, since the map is unexported: each quoted key, and each constant
-// key resolved through the package's own kind constants.
+// catalogueKinds reads the kinds the check package's catalogue lists from
+// its generated source, since the map is unexported: each quoted key.
 func catalogueKinds(t *testing.T) []string {
 	t.Helper()
 
-	dir := filepath.Join("..", "..", "doczcore", "check")
-
-	src, err := os.ReadFile(filepath.Join(dir, "kindrule.go"))
+	src, err := os.ReadFile(filepath.Join("..", "..", "doczcore", "check", "catalogue_gen.go"))
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	body := string(src)
-	start := strings.Index(body, "var catalogue = map[string]KindRule{")
-	end := strings.Index(body[start:], "\n}\n")
-	if start < 0 || end < 0 {
-		t.Fatal("kindrule.go has no catalogue")
-	}
+	matches := regexp.MustCompile(`(?m)^\s*"([a-z-]+)":\s*\{`).FindAllStringSubmatch(string(src), -1)
+	out := make([]string, 0, len(matches))
 
-	block := body[start : start+end]
-
-	consts := map[string]string{"docparse.TocKind": docparse.TocKind, "docparse.IndexKind": docparse.IndexKind}
-	for _, m := range regexp.MustCompile(`(?m)^\s*(kind\w+)\s*=\s*"([a-z-]+)"`).FindAllStringSubmatch(body, -1) {
-		consts[m[1]] = m[2]
-	}
-
-	var out []string
-
-	for _, m := range regexp.MustCompile(`(?m)^\s*("([a-z-]+)"|([\w.]+))\s*:\s*\{`).FindAllStringSubmatch(block, -1) {
-		switch {
-		case m[2] != "":
-			out = append(out, m[2])
-		case consts[m[3]] != "":
-			out = append(out, consts[m[3]])
-		default:
-			t.Fatalf("catalogue key %s resolves to no kind", m[3])
-		}
+	for _, m := range matches {
+		out = append(out, m[1])
 	}
 
 	if len(out) < 40 {

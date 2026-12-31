@@ -11,6 +11,7 @@ type "runbook" {
   status "Deprecated" {}
 
   region "last-verified" {
+    check = "checkLastVerifiedTable"
     heading {
       level = 2
       text  = "Last Verified"
@@ -31,6 +32,7 @@ type "runbook" {
   }
 
   region "when" {
+    check = "checkItems"
     heading {
       level = 2
       text  = "When to Use"
@@ -40,6 +42,7 @@ type "runbook" {
   }
 
   region "prerequisites" {
+    check = "checkItems"
     heading {
       level = 2
       text  = "Prerequisites"
@@ -57,6 +60,7 @@ type "runbook" {
     repeat   = true
 
     region "steps" {
+      check = "checkSteps"
       heading {
         level = 4
         text  = "Steps"
@@ -66,6 +70,7 @@ type "runbook" {
     }
 
     region "verification" {
+      check = "checkItems"
       heading {
         level = 4
         text  = "Verification"
@@ -92,6 +97,7 @@ type "runbook" {
     repeat   = true
 
     region "steps" {
+      check = "checkSteps"
       heading {
         level = 4
         text  = "Steps"
@@ -102,6 +108,7 @@ type "runbook" {
   }
 
   region "escalation" {
+    check = "checkEscalationTable"
     heading {
       level = 2
       text  = "Escalation"
@@ -112,6 +119,7 @@ type "runbook" {
   }
 
   region "references" {
+    check = "checkReferences"
     heading {
       level = 2
       text  = "References"
@@ -121,6 +129,7 @@ type "runbook" {
   }
 
   region "open-questions" {
+    check = "checkOpenQuestions"
     heading {
       level = 2
       text  = "Open Questions"
