@@ -6,11 +6,11 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/mcp"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/mcp"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // mountMCP mounts the MCP server at /mcp when MCP_ENABLED (DESIGN-0023 §2):

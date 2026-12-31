@@ -1,6 +1,6 @@
 package kinds
 
-import "github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+import "github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 
 // Every reader in this package numbers lines from the start of the region it
 // was handed. A type package's Doc numbers them from the start of the

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
 // grammar is the marked fixture every grammar assertion reads. One document

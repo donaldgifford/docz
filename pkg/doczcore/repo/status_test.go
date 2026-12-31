@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
 )
 
 // statusDoc is a design document with an LF-terminated frontmatter block, the

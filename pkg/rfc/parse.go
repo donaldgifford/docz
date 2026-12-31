@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // Parse interprets an RFC document. It never touches the filesystem.

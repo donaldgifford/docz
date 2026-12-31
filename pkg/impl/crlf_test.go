@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // TestCorpusCRLFTwins pins DESIGN-0030 part 1 for this package: a document

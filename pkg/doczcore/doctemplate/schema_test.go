@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // pairs walks a marked document and returns one "kind under parent" string per

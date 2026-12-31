@@ -1,6 +1,6 @@
 package rfc
 
-import "github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+import "github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 
 // The region kinds this package names. Constants because the parser and the
 // heading table have to agree on every one of them: a typo in either would

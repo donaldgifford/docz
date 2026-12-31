@@ -9,9 +9,9 @@ import (
 	"html/template"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 //go:embed templates/page.html.tmpl

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // FuzzParse pins the total contract: Parse returns a Doc or an error and

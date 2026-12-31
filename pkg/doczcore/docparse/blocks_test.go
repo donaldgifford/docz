@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 func headingTexts(content string) []string {

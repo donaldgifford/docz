@@ -7,8 +7,8 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // newConfluenceClient is the one Confluence client the process uses

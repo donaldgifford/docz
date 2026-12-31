@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 // markerLine matches a whole region-marker line, for seeding the fuzzer

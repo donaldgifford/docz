@@ -16,15 +16,15 @@ import (
 	"github.com/google/go-github/v88/github"
 	"github.com/hibiken/asynq"
 
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/internal/webhook"
+	"github.com/donaldgifford/docz/v3/internal/auth"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/webhook"
 )
 
 // changingRepo is a RepoFetcher for a repository whose visibility and config a

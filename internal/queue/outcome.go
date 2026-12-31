@@ -13,7 +13,7 @@ import (
 	"github.com/google/go-github/v88/github"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // recordTimeout bounds one write of an outcome, so a slow database cannot hold a

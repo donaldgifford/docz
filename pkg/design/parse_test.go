@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/design"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // grammar is the marked fixture every assertion reads. One document rather

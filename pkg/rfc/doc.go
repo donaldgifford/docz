@@ -19,8 +19,8 @@
 package rfc
 
 import (
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // Doc is a parsed RFC document: one field per section of the template.

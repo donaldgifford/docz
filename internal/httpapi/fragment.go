@@ -8,12 +8,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/export/html"
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/export/html"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 // DocumentHTMLDTO is one document rendered by pkg/export/html as a

@@ -21,8 +21,8 @@
 package investigation
 
 import (
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // The words this package compares against and renders, lower-cased.

@@ -8,7 +8,7 @@ import (
 
 // modulePath is the v2 module path. Spelled out rather than read from go.mod
 // so a test that is about import paths does not depend on parsing one.
-const modulePath = "github.com/donaldgifford/docz/v2"
+const modulePath = "github.com/donaldgifford/docz/v3"
 
 // corePackages are the type-agnostic packages of the docz API. Listed rather
 // than globbed so adding a core package is a deliberate edit to this list,

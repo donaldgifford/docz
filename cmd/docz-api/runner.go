@@ -4,15 +4,15 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/export"
-	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/repocheck"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/export"
+	"github.com/donaldgifford/docz/v3/internal/githubapp"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/repocheck"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // ingestRunner adapts the ingest pipeline to queue.Ingestor. It builds a

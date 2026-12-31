@@ -4,7 +4,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
 )
 
 // StatusOptions is what a caller can vary about a status mutation.

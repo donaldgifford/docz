@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // TestSchemaFromMarkers_DerivesTheSameSchemaAsItsTemplate is why the schema

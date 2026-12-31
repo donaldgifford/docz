@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // fragmentDoc is a document with frontmatter and markers, linking to a

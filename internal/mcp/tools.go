@@ -11,11 +11,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // The tool names, which are also the metric's tool label and the audit

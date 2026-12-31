@@ -20,15 +20,15 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/api"
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/api"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/githubapp"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // Build metadata, injected via -ldflags at release time (see justfile).

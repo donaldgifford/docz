@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 func readGoldenFixture(t *testing.T, dir, name string) []byte {

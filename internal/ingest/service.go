@@ -15,15 +15,15 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // tracer is the instrumentation scope for the ingest pipeline spans.
-var tracer = otel.Tracer("github.com/donaldgifford/docz/v2/internal/ingest")
+var tracer = otel.Tracer("github.com/donaldgifford/docz/v3/internal/ingest")
 
 // repoStore is the persistence surface the pipeline needs: reconcile a repo in
 // one transaction, then read back the documents and pages that changed so they

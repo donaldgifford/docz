@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/index"
 )
 
 // InitOptions is what a caller can vary about scaffolding a repository.

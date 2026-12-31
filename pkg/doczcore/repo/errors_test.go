@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // One test per error shape (IMPL-0018 Phase 3 task 2). What matters for each

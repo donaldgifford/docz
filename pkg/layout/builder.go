@@ -1,11 +1,11 @@
 package layout
 
 import (
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 // builder holds one document while its sections' facts are read.

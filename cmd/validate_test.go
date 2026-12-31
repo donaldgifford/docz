@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // vtestADRClean is an ADR carrying every region its schema requires, with

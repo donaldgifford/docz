@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 const frontmatter = "---\nid: RUNBOOK-0009\ntitle: \"t\"\nstatus: Draft\nauthor: a\ncreated: 2026-01-02\n---\n\n"

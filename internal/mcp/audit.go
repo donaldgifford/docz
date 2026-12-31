@@ -13,12 +13,12 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
 )
 
 // tracer is the instrumentation scope for the mcp.<method> spans.
-var tracer = otel.Tracer("github.com/donaldgifford/docz/v2/internal/mcp")
+var tracer = otel.Tracer("github.com/donaldgifford/docz/v3/internal/mcp")
 
 // The MCP methods the middleware singles out, and the request headers the
 // 2026-07-28 revision carries beside the body.

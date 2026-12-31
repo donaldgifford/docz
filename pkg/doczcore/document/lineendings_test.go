@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 func TestNormalizeLineEndings(t *testing.T) {

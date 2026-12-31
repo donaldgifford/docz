@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // Alternative is one option an RFC or ADR considered and did not take.

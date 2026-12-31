@@ -9,7 +9,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // The surface this package gained on promotion (IMPL-0018 Phase 2,

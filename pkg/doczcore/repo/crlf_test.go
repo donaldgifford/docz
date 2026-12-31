@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/toc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docwrite"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
 
 // The tests in this file pin DESIGN-0030 part 1 at the repository tier: a

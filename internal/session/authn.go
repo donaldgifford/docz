@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/oauth"
+	"github.com/donaldgifford/docz/v3/internal/auth"
+	"github.com/donaldgifford/docz/v3/internal/oauth"
 )
 
 // TokenVerifier is the bearer half of Authn; *oauth.Verifier satisfies it.

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/design"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 // parsers are the type packages' Parse functions as any, so the test can

@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"text/template"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 //go:embed templates/*.md templates/*.tmpl templates/schema/*.md

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // codeIDPrefix is the one code covering every way an id can be wrong in its

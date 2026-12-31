@@ -7,10 +7,10 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/index"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/toc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/toc"
 )
 
 // UpdateOptions is the per-invocation input to Update.

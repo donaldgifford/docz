@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // Parameter names and values the flow spells more than once.

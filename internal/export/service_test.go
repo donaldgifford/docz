@@ -13,10 +13,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence/confluencetest"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence/confluencetest"
 )
 
 const (

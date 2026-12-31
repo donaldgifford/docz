@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // classify maps an export's error to the run's status and whether retrying

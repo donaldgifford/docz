@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // KindRule is what the catalogue knows about one region kind (DESIGN-0015

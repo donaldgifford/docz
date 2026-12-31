@@ -15,11 +15,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/index"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/wiki"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/index"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/wiki"
 )
 
 // TestExternalConsumerReadsAnEmbeddedTemplate covers what docz-api needs to

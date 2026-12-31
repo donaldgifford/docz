@@ -1,6 +1,6 @@
 package impl
 
-import "github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+import "github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 
 // headings is the heading table Parse falls back to for a document that
 // carries no docz markers.

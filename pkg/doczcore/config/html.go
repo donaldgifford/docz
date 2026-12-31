@@ -19,7 +19,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 // DefaultTheme is the theme a repository gets when its html: block names

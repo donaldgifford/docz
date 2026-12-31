@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // TestPhasesCountMatchesImplProgress holds the phases count of every IMPL

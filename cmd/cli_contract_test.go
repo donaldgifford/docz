@@ -11,8 +11,8 @@ import (
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 
-	clischema "github.com/donaldgifford/docz/v2/api/cli"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	clischema "github.com/donaldgifford/docz/v3/api/cli"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // contractDir holds one committed output per governed command, captured

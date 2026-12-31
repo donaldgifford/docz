@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 var update = flag.Bool("update", false, "update golden files")

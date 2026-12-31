@@ -6,8 +6,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // ConfigError is what CheckConfig returns for a .docz.yaml that cannot be

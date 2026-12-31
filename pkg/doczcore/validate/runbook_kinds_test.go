@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // marked wraps a body in a kind's markers, heading first.

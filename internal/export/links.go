@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // blobResolver places a relative link the export does not write as the

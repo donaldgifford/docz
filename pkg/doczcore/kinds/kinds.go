@@ -21,7 +21,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // bodyOffset converts a body line number back to a region line number.

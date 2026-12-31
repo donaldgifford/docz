@@ -8,7 +8,7 @@ import (
 
 	"github.com/hibiken/asynq"
 
-	"github.com/donaldgifford/docz/v2/internal/export"
+	"github.com/donaldgifford/docz/v3/internal/export"
 )
 
 // fakeExporter records Run calls and returns a fixed result and error.

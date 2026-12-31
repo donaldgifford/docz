@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // front is nine lines, so a component document's first line is line 10.

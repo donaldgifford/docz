@@ -17,11 +17,11 @@ builds:
     env:
       - CGO_ENABLED=0
     ldflags:
-      - -X github.com/donaldgifford/docz/v2/cmd.Version={{ .Version }}
-      - -X github.com/donaldgifford/docz/v2/cmd.Commit={{ .ShortCommit }}
+      - -X github.com/donaldgifford/docz/v3/cmd.Version={{ .Version }}
+      - -X github.com/donaldgifford/docz/v3/cmd.Commit={{ .ShortCommit }}
 
   # docz-api, the server (IMPL-0019 Phase 2). Its ldflags target package
-  # main, which the /v2 module path does not change.
+  # main, which the /v3 module path does not change.
   - id: docz-api
     binary: docz-api
     main: ./cmd/docz-api

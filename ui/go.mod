@@ -4,6 +4,6 @@
 // root's `go list ./...`, `go test ./...`, and golangci-lint walk into them.
 // A directory with its own go.mod is a separate module and `./...` stops at
 // its boundary.
-module github.com/donaldgifford/docz/v2/ui
+module github.com/donaldgifford/docz/v3/ui
 
 go 1.26.12

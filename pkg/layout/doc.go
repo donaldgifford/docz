@@ -22,6 +22,6 @@
 // the document's type name, so a custom type carrying IMPL regions gets
 // phases (ADR-0002 R7).
 //
-// [kinds.ResolveRegions]: https://pkg.go.dev/github.com/donaldgifford/docz/v2/pkg/doczcore/kinds#ResolveRegions
-// [docparse.Headings]: https://pkg.go.dev/github.com/donaldgifford/docz/v2/pkg/doczcore/docparse#Headings
+// [kinds.ResolveRegions]: https://pkg.go.dev/github.com/donaldgifford/docz/v3/pkg/doczcore/kinds#ResolveRegions
+// [docparse.Headings]: https://pkg.go.dev/github.com/donaldgifford/docz/v3/pkg/doczcore/docparse#Headings
 package layout

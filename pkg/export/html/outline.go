@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // section is one span of the document that a tab shows: a depth-0 region,

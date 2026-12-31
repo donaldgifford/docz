@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/internal/githubapp/githubtest"
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/githubapp/githubtest"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // look is one check in a sequence, some time after the one before.

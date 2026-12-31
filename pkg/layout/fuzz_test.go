@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // FuzzBuild holds Build to never panicking, and every layout it returns to

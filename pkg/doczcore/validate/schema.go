@@ -3,7 +3,7 @@ package validate
 import (
 	"sort"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // SchemaRegion is one region a schema requires: a kind, and the kind it

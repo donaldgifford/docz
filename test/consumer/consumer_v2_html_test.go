@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/export/html"
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/pkg/export/html"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 func TestExternalConsumerReadsTheThemes(t *testing.T) {

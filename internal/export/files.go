@@ -7,11 +7,11 @@ import (
 	"testing/fstest"
 	"unicode"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	doczdoc "github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/index"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/index"
 )
 
 // files builds the repository tree an export reads, keyed by repository

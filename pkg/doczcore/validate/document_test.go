@@ -7,10 +7,10 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // optionsFor builds the Options a caller assembles for a built-in type: the

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
 // alternativeBullets is the fixture's whole alternatives list, so a case can

@@ -3,8 +3,8 @@ package validate_test
 import (
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/validate"
 )
 
 // FuzzDocument pins the contract that makes Document usable in a CI gate: it

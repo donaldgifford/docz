@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/export"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence/confluencetest"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/export"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence/confluencetest"
 )
 
 // confluenceConfig is a repository config exporting to the test site's

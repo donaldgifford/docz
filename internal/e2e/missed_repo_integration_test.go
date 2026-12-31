@@ -22,9 +22,9 @@ import (
 	"github.com/google/go-github/v88/github"
 	"github.com/hibiken/asynq"
 
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/webhook"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/webhook"
 )
 
 // growingRepo is a RepoFetcher for a repository that starts empty and gains a

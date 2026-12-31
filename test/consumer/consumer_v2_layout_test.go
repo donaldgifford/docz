@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 func TestExternalConsumerBuildsALayout(t *testing.T) {

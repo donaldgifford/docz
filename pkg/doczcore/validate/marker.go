@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // markerShaped matches a marker line without caring whether the walker

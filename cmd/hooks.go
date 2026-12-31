@@ -1,9 +1,9 @@
 package cmd
 
 import (
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
-	"github.com/donaldgifford/docz/v2/pkg/export/html"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/pkg/export/html"
 )
 
 // hooks returns the repo.Hooks that narrate an operation onto this

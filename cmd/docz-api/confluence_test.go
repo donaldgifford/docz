@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/config"
 )
 
 // rewrite sends every request to srv, whatever host it names.

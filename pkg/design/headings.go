@@ -1,6 +1,6 @@
 package design
 
-import "github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+import "github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 
 // The region kinds this package names. Constants because the parser, the
 // heading table, and the findings have to agree on every one of them: a typo

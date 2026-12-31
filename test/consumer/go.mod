@@ -3,17 +3,17 @@
 // promoted packages are importable and usable from outside the docz module
 // (DESIGN-0007 / IMPL-0013 Phase 3). It uses a local replace while docz is
 // unreleased; a real consumer pins a published tag instead. The require
-// version is a v2.0.0 placeholder because a /v2 path may not require a v0
+// version is a v3.0.0 placeholder because a /v3 path may not require a v0
 // version; the replace is what resolves it.
 module doczconsumer
 
 go 1.26.12
 
-require github.com/donaldgifford/docz/v2 v2.0.0
+require github.com/donaldgifford/docz/v3 v3.0.0
 
 require (
 	github.com/yuin/goldmark v1.8.6 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 )
 
-replace github.com/donaldgifford/docz/v2 => ../..
+replace github.com/donaldgifford/docz/v3 => ../..

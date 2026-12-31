@@ -1,4 +1,4 @@
-module github.com/donaldgifford/docz/v2
+module github.com/donaldgifford/docz/v3
 
 go 1.26.12
 

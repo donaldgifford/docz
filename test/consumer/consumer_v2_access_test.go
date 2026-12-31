@@ -19,7 +19,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
 )
 
 // TestExternalConsumerReadsAccessScopes proves the access: block

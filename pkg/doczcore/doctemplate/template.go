@@ -20,8 +20,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/document"
 )
 
 // Data holds all variables available for document-template rendering.

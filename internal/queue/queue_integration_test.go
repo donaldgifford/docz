@@ -22,8 +22,8 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
-	"github.com/donaldgifford/docz/v2/internal/export"
-	"github.com/donaldgifford/docz/v2/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/export"
+	"github.com/donaldgifford/docz/v3/internal/queue"
 )
 
 // redisURL points at the shared Redis container started in TestMain.

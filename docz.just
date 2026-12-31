@@ -11,11 +11,11 @@ project_name  := "docz"
 project_owner := "donaldgifford"
 go_package    := "github.com/" + project_owner + "/" + project_name
 
-# module_path is the import path with its major-version suffix. The v2 line
-# ships as .../docz/v2 (ADR-0002 Decision 3), and ldflags must name that path
+# module_path is the import path with its major-version suffix. The v3 line
+# ships as .../docz/v3 (ADR-0006), and ldflags must name that path
 # or the version injection silently no-ops — a `-X` on a path no package has
 # is ignored without a word.
-module_path := go_package + "/v2"
+module_path := go_package + "/v3"
 
 ## Directories
 
