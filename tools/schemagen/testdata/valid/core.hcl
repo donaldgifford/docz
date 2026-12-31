@@ -1,8 +1,10 @@
 core {
-  go_package = "pkg/finding"
-  page       = "docs/codes.md"
-  json_dir   = "api/schema"
-  version    = 2
+  go_package     = "pkg/finding"
+  go_module      = "example.com/demo"
+  switch_package = "pkg/doccheck"
+  page           = "docs/codes.md"
+  json_dir       = "api/schema"
+  version        = 2
 
   rule "region.missing" {
     severity = "error"

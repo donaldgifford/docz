@@ -31,6 +31,16 @@ attribute "json_dir" {
   type  = string
 }
 
+attribute "go_module" {
+  block = "core"
+  type  = string
+}
+
+attribute "switch_package" {
+  block = "core"
+  type  = string
+}
+
 attribute "version" {
   block    = "core"
   required = true

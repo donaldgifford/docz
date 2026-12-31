@@ -3,9 +3,11 @@
 # codes; run `just gen-schema` after an edit.
 
 core {
-  go_package = "pkg/doczcore/finding"
-  page       = "docs/reference/codes.md"
-  json_dir   = "api/schema"
+  go_package     = "pkg/doczcore/finding"
+  go_module      = "github.com/donaldgifford/docz/v3"
+  switch_package = "pkg/doccheck"
+  page           = "docs/reference/codes.md"
+  json_dir       = "api/schema"
 
   # The schema set's version. A rule's since names the version it arrived
   # in, and none may name a later one.

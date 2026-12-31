@@ -73,6 +73,15 @@ type Core struct {
 	// none.
 	JSONDir string `hcl:"json_dir,optional"`
 
+	// Module is the Go module path the packages are in, for the import
+	// lines of the generated switch.
+	Module string `hcl:"go_module,optional"`
+
+	// SwitchPackage is the directory, relative to the root, of the Go
+	// package that receives the switch from a type's name to its package.
+	// Empty writes none.
+	SwitchPackage string `hcl:"switch_package,optional"`
+
 	// Version is the schema set's version: the highest version any rule's
 	// since may name.
 	Version int `hcl:"version"`

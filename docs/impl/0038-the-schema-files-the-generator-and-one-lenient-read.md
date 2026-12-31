@@ -596,7 +596,7 @@ call, and the server starts looking at what it ingests.
   document, so nothing parses twice.
 - [x] A document `Parse` rejects comes back as a zero `Doc` and the
   findings that say why.
-- [ ] Add `pkg/doccheck` (Open Question 7) with one function from a
+- [x] Add `pkg/doccheck` (Open Question 7) with one function from a
   schema or type name, content, and options to every finding. Its switch
   is generated from the list of schema files.
 - [ ] Replace `typeValidator` and `applyTypeTier` in `cmd/validate.go`
