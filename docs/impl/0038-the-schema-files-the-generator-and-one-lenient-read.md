@@ -311,7 +311,7 @@ behaves differently when this phase ends.
   `just ci` and into CI (the "Docs and repository checks" job, with
   `test/catalogue`), and widen the `go` path filter to `schema/**` and
   `tools/**`.
-- [ ] Record the generator, the schema directory, and the catalogue in the
+- [x] Record the generator, the schema directory, and the catalogue in the
   root `CLAUDE.md`'s table and in the general tree's `CLAUDE.md`.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.2` with `just release` from

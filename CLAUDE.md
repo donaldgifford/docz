@@ -43,6 +43,7 @@ just validate       # docz validate over this repo's own docs/, non-strict
 just lint-generated # markdownlint over a repository docz scaffolds
 just lint           # golangci-lint + golines
 just fmt            # gofmt + goimports
+just gen-schema     # regenerate the code catalogue, constants, and codes page from schema/
 just ci             # every gate: the Go chain, api::{lint,test}, chart::lint, the ui:: chain
 just api build      # the server binary to build/bin/docz-api (api.just, a module)
 just api test       # the server's packages only: ./cmd/docz-api/... ./internal/... ./api/...
@@ -89,6 +90,10 @@ just chart lint     # charts/docz: helm lint with ci/ci-values.yaml (also templa
   shape goes in `docs/migrating-to-v3.md`. Bytes in, values out; no library
   interfaces; `pkg/doczcore/` imports only itself and the standard library,
   and neither tree imports a type package (`pkg/doczcore/layer_test.go`).
+- A finding's code, severity, summary, and fix are written once, as a
+  `rule` in `schema/*.hcl`. `*_gen.go` and `docs/reference/codes.md` are
+  generated from them and never hand-edited: edit the rule, run
+  `just gen-schema`, commit both.
 - Lint: `golangci-lint` with `golines` for line length.
 - Tests: `t.TempDir()` for filesystem tests and golden files under
   `testdata/`, regenerated with `go test ./... -update` and never
@@ -131,6 +136,7 @@ own when a session reads or edits files under its directory.
 | --- | --- |
 | CLI commands, exit codes, the CLI's JSON contract (`api/cli/`) | `cmd/CLAUDE.md` |
 | The general tree: `docfile`, `finding`, `docparse`, `kinds`, `check`, `docwrite`, `toc` | `pkg/doczcore/CLAUDE.md` |
+| The schema files (`schema/`), the generator (`tools/schemagen`), the code catalogue | `pkg/doczcore/CLAUDE.md` |
 | docz's own: `config`, `document`, `doctemplate`, `index`, `repo`, `validate`, `doccreate` | `pkg/docz/CLAUDE.md` |
 | Type packages (`pkg/rfc` … `pkg/runbook`), `pkg/wiki`, `pkg/theme` | `pkg/CLAUDE.md` |
 | `pkg/export/html` and `pkg/export/confluence` | `pkg/export/CLAUDE.md` |
