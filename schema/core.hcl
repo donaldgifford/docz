@@ -6,6 +6,44 @@ core {
   go_package = "pkg/doczcore/finding"
   page       = "docs/reference/codes.md"
 
+  # Every region marker is an HTML comment that opens with this word:
+  # <!--docz:summary:start-->.
+  marker_prefix = "docz"
+
+  # The one region docz generates rather than reads, and the marker it
+  # keeps from before the prefix: <!--toc:start-->.
+  toc_marker = "toc"
+
+  # The frontmatter keys docz reads. A required key is one whose absence is
+  # a finding.
+  frontmatter "id" {
+    required = true
+    summary  = "The type's prefix, a hyphen, and the document's number."
+  }
+
+  frontmatter "title" {
+    required = true
+    summary  = "The document's title."
+  }
+
+  frontmatter "status" {
+    required = true
+    summary  = "One of the type's statuses."
+  }
+
+  frontmatter "author" {
+    summary = "Who wrote the document."
+  }
+
+  frontmatter "created" {
+    required = true
+    summary  = "The date the document was written, as YYYY-MM-DD."
+  }
+
+  frontmatter "schema" {
+    summary = "The marker skeleton the document follows, when it is not its type's own."
+  }
+
   rule "content.no-table" {
     severity = "warning"
     since    = 1

@@ -14,7 +14,7 @@ type "runbook" {
       text  = "Last Verified"
     }
     reader   = "table"
-    columns  = ["Date", "PR", "Commit", "Verified By"]
+    columns  = ["Date", "PR", "Commit", "Verified by"]
     required = true
   }
 

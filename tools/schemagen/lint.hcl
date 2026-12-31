@@ -22,6 +22,16 @@ attribute "page" {
   type  = string
 }
 
+attribute "marker_prefix" {
+  block = "core"
+  type  = string
+}
+
+attribute "toc_marker" {
+  block = "core"
+  type  = string
+}
+
 attribute "go_package" {
   block    = "type"
   required = true

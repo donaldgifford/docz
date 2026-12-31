@@ -363,8 +363,11 @@ says.
   and text or prefix), parent (a region nested in its parent's block),
   `required`, `repeat`, and reader, with `columns` for a table and
   `fields` for a field reader.
-- [ ] Declare docz's frontmatter fields and its marker prefix in the
-  schema, where the code assumes them today.
+- [x] Declare docz's frontmatter fields and its marker prefix in the
+  schema, where the code assumes them today: `marker_prefix`,
+  `toc_marker`, and a `frontmatter` block per key in `schema/core.hcl`,
+  held to `document.Frontmatter` and to `docparse` by
+  `tools/schemagen/docz_test.go`.
 - [ ] Declare the reader set in the generator as a closed list (`questions`,
   `checklist`, `items`, `ordered`, `table`, `field`, `references`,
   `decisions`, `text`) with each reader's options, and register hclkit's

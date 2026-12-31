@@ -18,7 +18,28 @@ type Core struct {
 	// code. Empty writes none.
 	Page string `hcl:"page,optional"`
 
+	// MarkerPrefix is the word every region marker opens with.
+	MarkerPrefix string `hcl:"marker_prefix,optional"`
+
+	// TocMarker is the kind of the generated table of contents, whose
+	// marker carries no prefix. Empty means a skeleton opens with none.
+	TocMarker string `hcl:"toc_marker,optional"`
+
+	// Frontmatter is the keys a document's frontmatter may carry.
+	Frontmatter []Field `hcl:"frontmatter,block"`
+
 	Rules []Rule `hcl:"rule,block"`
+}
+
+// Field is one frontmatter key.
+type Field struct {
+	Name string `hcl:"name,label"`
+
+	// Required says the key's absence is a finding.
+	Required bool `hcl:"required,optional"`
+
+	// Summary is one sentence saying what the key holds.
+	Summary string `hcl:"summary,optional"`
 }
 
 // Type is one document type: its statuses, its regions, and its rules.
