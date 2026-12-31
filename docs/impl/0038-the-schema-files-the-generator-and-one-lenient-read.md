@@ -432,9 +432,12 @@ says.
   `content.no-table` 1, `open-questions.unread` 0. All three new rules
   stay warnings.
 - [x] Document both commands in the README and in `cmd/CLAUDE.md`.
-- [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
-  with `dont-release`, and cut `v3.0.0-beta.3` with `just release` from
-  the merge commit.
+- [x] Bump `charts/docz` to the beta (chart `2.0.0-beta.3`, appVersion
+  `3.0.0-beta.3`) and regenerate the changelog last.
+- [ ] Merge with `dont-release` and cut `v3.0.0-beta.3` with
+  `just release` from the merge commit.
+  **deferred - human required:** pushing, the pull request, the merge,
+  and the tag are the maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -449,6 +452,19 @@ says.
 - No new unread rule is an error, and the counts for each are written
   in this document.
 - `just ci` and `just parity` pass.
+
+Checked 2026-12-31 on `feat/v3-cut`. The regions, skeleton, and kind
+catalogue tests run for all six types with no entry skipped, and each
+failed when a heading, a required flag, a reader, or a table column was
+changed by hand. `cmd`'s contract test validates
+`docz schema <type> --format json` for every type and for `core`
+against `schema.schema.json`. `docz explain` prints the catalogue's
+summary and fix for every code, and `test/catalogue` holds each code's
+section of the page to the same two strings. The three new unread
+rules are warnings, with their counts under the task above. `just ci`
+and `just parity` pass; `just ci` failed first in the frontend, whose
+test wants a parser for every committed CLI fixture, and `schema.json`
+is now listed there as an output docz-review never reads.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
