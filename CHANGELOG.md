@@ -40,6 +40,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(validate)* Report findings at the repository's schema version
 - *(schemagen)* Generate every type's heading table and skeleton
 - *(schemagen)* Generate Doc for rfc, design, and investigation
+- *(schemagen)* Generate the kind catalogue from the schema files
 
 ### Bug Fixes
 
@@ -83,6 +84,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - Record the ADR trial, the schema versions, and IMPL-0038's progress
 - *(impl)* Record the trial gate's answer
 - Record the generated type packages
+- Record the generated kind catalogue and what Phase 5 has left
 
 ### Testing
 
