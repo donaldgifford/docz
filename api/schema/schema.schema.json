@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/donaldgifford/docz/schemas/schema/v1",
+  "$version": "1.0.0",
+  "title": "docz document schema",
+  "description": "The shape of the files under api/schema: core.json, and one file per document type. Generated from the HCL schema files; closed, so an added or renamed field fails a test.",
+  "oneOf": [
+    { "$ref": "#/$defs/core" },
+    { "$ref": "#/$defs/type" }
+  ],
+  "$defs": {
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "marker_prefix",
+        "toc_marker",
+        "types",
+        "frontmatter",
+        "readers",
+        "rules"
+      ],
+      "properties": {
+        "schema_version": { "type": "integer", "minimum": 1 },
+        "kind": { "const": "core" },
+        "marker_prefix": { "type": "string", "minLength": 1 },
+        "toc_marker": { "type": "string" },
+        "types": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" },
+          "uniqueItems": true
+        },
+        "frontmatter": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/field" }
+        },
+        "readers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reader" }
+        },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rule" }
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "name",
+        "code_prefix",
+        "statuses",
+        "regions",
+        "skeleton",
+        "rules"
+      ],
+      "properties": {
+        "schema_version": { "type": "integer", "minimum": 1 },
+        "kind": { "const": "type" },
+        "name": { "$ref": "#/$defs/name" },
+        "code_prefix": { "$ref": "#/$defs/name" },
+        "statuses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/status" }
+        },
+        "regions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/region" }
+        },
+        "skeleton": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^<!--[a-z:-]+-->$" }
+        },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rule" }
+        }
+      }
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required", "summary"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "required": { "type": "boolean" },
+        "summary": { "type": "string" }
+      }
+    },
+    "reader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "options"],
+      "properties": {
+        "name": { "$ref": "#/$defs/readerName" },
+        "options": {
+          "type": "array",
+          "items": { "enum": ["columns", "fields"] }
+        }
+      }
+    },
+    "readerName": {
+      "enum": [
+        "checklist",
+        "decisions",
+        "field",
+        "items",
+        "ordered",
+        "questions",
+        "references",
+        "table",
+        "text"
+      ]
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "finished"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "finished": { "type": "boolean" }
+      }
+    },
+    "heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "text": { "type": "string", "minLength": 1 },
+        "prefix": { "type": "string", "minLength": 1 }
+      },
+      "oneOf": [{ "required": ["text"] }, { "required": ["prefix"] }]
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "heading", "reader", "required", "repeat", "regions"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/name" },
+        "heading": { "$ref": "#/$defs/heading" },
+        "reader": { "$ref": "#/$defs/readerName" },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required": { "type": "boolean" },
+        "repeat": { "type": "boolean" },
+        "regions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/region" }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "since", "summary", "fix"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" },
+        "severity": { "enum": ["error", "warning"] },
+        "since": { "type": "integer", "minimum": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "fix": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

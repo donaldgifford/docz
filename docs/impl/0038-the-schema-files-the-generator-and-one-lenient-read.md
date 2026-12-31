@@ -387,7 +387,7 @@ says.
   `Shape`). The core's `json_dir` names the directory and its `version`
   is the schema set's version, which no rule's `since` may pass. Done
   before the kind-catalogue test below, which reads these files.
-- [ ] Write `api/schema/schema.schema.json`, the closed JSON Schema for
+- [x] Write `api/schema/schema.schema.json`, the closed JSON Schema for
   that shape, and a test that every generated file validates against
   it.
 - [ ] `docz schema [type] [--format json|yaml]`: with no argument, the
