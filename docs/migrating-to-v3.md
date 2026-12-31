@@ -67,6 +67,12 @@ its schema is version 1.2. One schema file is new:
 `api/schema/docz-config.schema.json` is a JSON Schema for `.docz.yaml`,
 for an editor.
 
+With the schema versions, `docz init` writes `schema_version` at the end
+of `.docz.yaml`, `docz config` prints it, and `docz version` prints the
+schema set's version on a second line. A file without the key is at
+version 1 and nothing about it changes; see
+[Schema versions](#schema-versions).
+
 ## Go library consumers
 
 ### The module path
@@ -132,6 +138,32 @@ Every type package's `Validate` returns `[]finding.Finding` where it
 returned `[]validate.Finding`. The type is the same struct with the same
 JSON.
 
+### New: one call for the model and the findings
+
+From `v3.0.0-beta.5` each type package has `Read`, and `pkg/doccheck`
+checks a document by its type's name. Nothing is removed: `Parse` and
+`Validate` are as they were.
+
+```go
+// The model and every finding, from one parse. A document Parse would
+// reject is a zero Doc and the findings that say why.
+doc, findings := impl.Read(content, impl.ReadOptions{
+    Type:        cfg.Types["impl"], // statuses, id prefix and width
+    Filename:    path,              // "" skips the filename rule
+    MinHeadings: cfg.TOC.MinHeadings,
+})
+
+// The findings alone, when the type is a name from a config.
+findings = doccheck.Check(typeName, content, doccheck.Options{})
+```
+
+`ReadOptions{}` reads against the type's built-in schema. `Read`'s
+findings are `validate.Document`'s and the package's `Validate`'s
+together, in document order, so a caller that ran both and sorted them
+can call `Read` instead. `doccheck.Check` returns no model; a name that
+is not a built-in type's gets the general and frontmatter findings.
+`layout.Problem` gains `Code`, which `layout.Build` leaves empty.
+
 ### Changed shapes
 
 - **`validate.Options.Schema` is a `check.Schema`.** Build it with
@@ -173,6 +205,23 @@ JSON.
 - **There is one line-ending error.** `document.ErrUnsupportedLineEndings`
   and `docwrite.ErrUnsupportedLineEndings` were the same value under two
   names; `docfile.ErrUnsupportedLineEndings` is that value.
+
+### Generated type packages
+
+From `v3.0.0-beta.6` a type package's `Doc` struct, its kind constants,
+and its heading table are written by the generator from `schema/<type>.hcl`
+(`doc_gen.go`, `headings_gen.go`). `pkg/adr` is the first.
+
+- **`pkg/adr`: `apidiff` reports no difference.** Every exported name,
+  type, and signature is what it was.
+- **`adr.Doc`'s last two fields changed places.** `References` is now
+  before `OpenQuestions`, the order the sections have in the template. A
+  keyed literal and every field access are unaffected. An unkeyed
+  `adr.Doc{…}` literal no longer compiles as written, and code that walks
+  the struct by reflection sees the new order.
+- **Doc comments are the schema's.** The text `go doc` prints for `Doc`,
+  `Consequences`, and their fields comes from the `doc` attributes in
+  `schema/adr.hcl`.
 
 ### Code constants
 
@@ -221,6 +270,44 @@ name. Two packages rename:
 it arrived in, a summary, and a fix; `finding.LookupCode(code)` returns one
 entry and `finding.SeverityOf(code)` its severity.
 
+### Schema versions
+
+The set of rules has a version, an integer that starts at 1.
+`finding.SchemaVersion` is the newest one a build knows, `docz schema`
+and `docz version` print it, and each code's section in
+[the code reference](reference/codes.md) says which version its rule
+arrived in (`Since`).
+
+A repository states the version it is held to with `schema_version` in
+`.docz.yaml`. A file with no such line is at 1, and `docz init` writes
+the version of the docz that ran it.
+
+- **A rule newer than the repository's version is a warning there**,
+  whatever its severity, with `(an error at schema version N)` at the
+  end of its detail. `docz validate` prints one more line when that
+  happened, naming the key to raise, and its JSON has
+  `document_schema_version` and, when any finding was lowered, `lowered`
+  (`schema_version` in that output is still the output's own shape).
+- **To adopt newer rules**, raise `schema_version` to the number
+  `docz schema` prints, run `docz validate`, and fix what is now an
+  error.
+- **A version this docz does not know** is `config.schema-version.unknown`,
+  a warning, and the repository is read at the newest version it does
+  know. Zero or less is `config.invalid`.
+- **A release note names the version when it moves**: which rules arrived
+  or became errors, and that a repository keeps its old result until it
+  raises the key. A new warning needs no new version. Every rule in
+  v3.0.0 is at version 1, so nothing changes for a repository that
+  states none.
+
+For a Go caller: `Config.SchemaVersion` is the stated value and
+`Config.EffectiveSchemaVersion()` the one to use.
+`ReadOptions.SchemaVersion` carries it through each type package's `Read`
+and `pkg/doccheck` (zero lowers nothing), `repo.Validate` and
+`repo.ValidateDocument` resolve at the repository's version, and
+`ValidateReport.Resolve(version)` is for a caller that appends findings
+of its own. `finding.Resolve(findings, version)` is the rule itself.
+
 ### Telemetry names
 
 docz-api's OpenTelemetry tracer names carry the module path, so each is now
@@ -238,3 +325,12 @@ From `v3.0.0-beta.4` the server checks a repository's `.docz.yaml` with
 the code `docz validate` runs. What it refuses a repository for, and the
 codes and messages the ingest page shows, are unchanged; a key the
 server does not read is now one of an ingest's warnings.
+
+
+From `v3.0.0-beta.5` the server checks each document it ingests, as
+`docz validate` would, against the repository's own configuration. A
+document with errors is still stored and served. The ingest writes one
+`WARN` line for it, `document has errors`, with `repo`, `path`,
+`errors`, and `codes`, and the layout endpoint lists each error in
+`problems` with a `code` (OpenAPI 1.11.0; the field is optional and
+additive). Nothing in the line quotes the document.

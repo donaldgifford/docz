@@ -605,26 +605,36 @@ call, and the server starts looking at what it ingests.
   and `cmd/` are the only importers of a type package.
   `internal/mcp` is allowed by name too: it serves a document's typed
   fields, which `pkg/doccheck` does not return.
-- [ ] Add `Read` and `pkg/doccheck` to `test/consumer`.
-- [ ] In docz-api, call `pkg/doccheck` for each document at ingest,
+- [x] Add `Read` and `pkg/doccheck` to `test/consumer`.
+- [x] In docz-api, call `pkg/doccheck` for each document at ingest,
   against the repository's own config. Log one line per document that has
   errors, with the count and the codes, following
   `internal/queue/CLAUDE.md`'s rules for what a log line may hold.
-- [ ] Add an optional `code` to `LayoutProblem` in `api/openapi.yaml` and
+- [x] Add an optional `code` to `LayoutProblem` in `api/openapi.yaml` and
   `api/layout.schema.json` (Open Question 8), bump the `$version`, and
   regenerate the reader's client.
-- [ ] Where the server builds a document's layout, append each error
+- [x] Where the server builds a document's layout, append each error
   finding to `problems` with its code, detail, and line.
-- [ ] Measure the layout endpoint's time before and after on the largest
+- [x] Measure the layout endpoint's time before and after on the largest
   document in the fixtures, and record both numbers here.
-- [ ] A server test over a document with an unread Open Questions
+  On `pkg/design/testdata/docz-design-0014.md` (101,687 bytes), Apple M5
+  Max, `go test ./internal/httpapi -bench BenchmarkLayout`: 0.69 ms
+  before. After, 2.75 ms the first time a version of a document is
+  served and 0.75 ms every time after, because the check's result is
+  cached by content hash, type, path, and configuration. The check
+  alone is about three times the layout, so without the cache every
+  request would have been four times as slow.
+- [x] A server test over a document with an unread Open Questions
   section: the log line is written and the layout's `problems` holds
   `open-questions.unread`.
-- [ ] Update `internal/httpapi/CLAUDE.md`, `pkg/CLAUDE.md`, and
+- [x] Update `internal/httpapi/CLAUDE.md`, `pkg/CLAUDE.md`, and
   `cmd/CLAUDE.md`.
-- [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
-  with `dont-release`, and cut `v3.0.0-beta.5` with `just release` from
-  the merge commit.
+- [x] Bump `charts/docz` to the beta (chart `2.0.0-beta.5`, appVersion
+  `3.0.0-beta.5`) and regenerate the changelog last.
+- [ ] Merge with `dont-release` and cut `v3.0.0-beta.5` with
+  `just release` from the merge commit.
+  **deferred - human required:** pushing, the pull request, the merge,
+  and the tag are the maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -640,6 +650,22 @@ call, and the server starts looking at what it ingests.
 - A document with no errors has the same layout as before, byte for
   byte.
 - `just ci` passes, with `just api test` and the consumer module.
+
+Checked 2026-12-31 on `feat/v3-cut`. `read_test.go` in each type
+package holds `Read` to the two tiers together for every corpus
+document, marked and unmarked. `docz validate --format json` over this
+repository and the seven parity fixtures is byte-identical before and
+after the switch (101,883 bytes for the repository). `cmd/validate_test.go`
+is unedited. The layout's time is under the measurement task: a
+request for a version already served grows by 8%, inside the fifth
+allowed, and the first request for a version does not meet it, at four
+times. `layout_findings_test.go` holds the endpoint's layout, with its
+coded problems removed, to `layout.Build`'s bytes for all 46 corpus
+documents. `just ci` passes, which runs `api::test` and the consumer
+module.
+
+The OpenAPI contract is 1.11.0 and `api/cli/inspect.schema.json` 1.4,
+since `docz inspect` embeds the same problem shape.
 
 <!--docz:criteria:end-->
 <!--docz:phase:end-->
@@ -657,45 +683,95 @@ difference goes in the migration guide.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Generate `pkg/adr/headings_gen.go` (the kind constants and the
+- [x] Generate `pkg/adr/headings_gen.go` (the kind constants and the
   `headings` table) and `templates/schema/adr.md`, and delete the
-  hand-written ones.
-- [ ] Extend the schema so a region can name its Go field, its doc
-  comment, and whether a hand-written function fills it.
-- [ ] Generate `pkg/adr/doc_gen.go`: the `Doc` struct and the types it
+  hand-written ones. A type opts in with `generate_headings` and
+  `generate_skeleton`; the skeleton's bytes did not change.
+- [x] Extend the schema so a region can name its Go field, its doc
+  comment, and whether a hand-written function fills it. A region takes
+  `field`, `doc`, `go_type`, `fill`, and `struct` with `struct_doc`; the
+  core takes `go_field` on a frontmatter key, `go_import` blocks, and a
+  `reader_go` block per reader with the field's type and the expression
+  that reads it, so the generator still names no docz package.
+- [x] Generate `pkg/adr/doc_gen.go`: the `Doc` struct and the types it
   holds.
-- [ ] Generate the body of `Parse`'s switch from region kind to reader
+- [x] Generate the body of `Parse`'s switch from region kind to reader
   for the regions a plain reader fills. What is left hand-written is a
-  function per field the schema marks as such.
-- [ ] Run the ADR corpus and `FuzzParse`. The golden fact files change
-  only where a field was renamed, and every such line is reviewed.
-- [ ] List every difference between the hand-written and the generated
-  `pkg/adr` API, from `apidiff`, in `docs/migrating-to-v3.md`.
-- [ ] **Trial gate.** Write the verdict here: the line counts of schema
+  function per field the schema marks as such. The switch is
+  `fillRegions` in `doc_gen.go`; `Parse` keeps the frontmatter and the
+  region resolution and calls it.
+- [x] Run the ADR corpus and `FuzzParse`. The golden fact files change
+  only where a field was renamed, and every such line is reviewed. No
+  golden changed, and `FuzzParse` ran clean for sixty seconds.
+- [x] List every difference between the hand-written and the generated
+  `pkg/adr` API, from `apidiff`, in `docs/migrating-to-v3.md`. `apidiff`
+  reports none; the guide lists the one thing it does not see, that
+  `References` and `OpenQuestions` changed places in the struct.
+- [x] **Trial gate.** Write the verdict here: the line counts of schema
   plus generated plus hand-written code before and after, how many
   fields needed a hand-written function, and a recommendation to continue
   or to stop (Open Question 9). Stop and ask before the next task.
+
+  **Verdict, 2026-12-31. Awaiting the maintainer's answer.**
+
+  | `pkg/adr` | Before | After |
+  | --- | --- | --- |
+  | Hand-written (`doc.go`, `headings.go`, `parse.go`) | 247 | 100 |
+  | Hand-written skeleton (`templates/schema/adr.md`) | 20 | 0 |
+  | Generated (`doc_gen.go`, `headings_gen.go`, skeleton) | 0 | 164 |
+  | Schema lines for ADR (`schema/adr.hcl`) | 0 | 29 |
+
+  Paid once, for every type: 42 lines in `schema/core.hcl` and 491 lines
+  of generator (`gen_doc.go` 343, `gen_headings.go` 148), with goldens.
+
+  One field of nine needed a hand-written function: `Alternatives`,
+  whose function is one line, because the closed reader set has no
+  reader for a labelled subsection. The other eight are read by the
+  expression their reader declares. The corpus goldens did not change,
+  `apidiff` reports nothing, and `just ci` and `just parity` pass.
+
+  Recommendation: continue, in two steps. The heading table and the
+  skeleton are worth generating for all six types now, since that is
+  what lets the agreement tests go. The `Doc` struct is worth
+  generating for RFC, design, and investigation, which are shaped as
+  ADR is. IMPL and runbook are not: their phases, tasks, steps, and
+  lookups are walkers, so most of their fields would be `fill`
+  functions over hand-written types, and the generator would write
+  little more than the struct's outer shell. Decide those two after
+  the three plain types are done. ADR is the simplest type, so this
+  trial is the best case and says little about the hard ones.
 - [ ] RFC: the same generated files, corpus, fuzz, and migration notes.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Design: the same.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Investigation: the same.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] IMPL: the same, including the phase and task grammar's fields.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Runbook: the same.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Delete the three agreement tests from Phase 2 for each type as its
   tables become generated, since there is nothing left to agree with.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Generate the kind catalogue's entries (`Singleton` and which `Check`)
   from the schema, leaving the `Check` functions hand-written.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Generate the `Layout*` components of `api/openapi.yaml` and
   `api/layout.schema.json` from the schema (Open Question 10), with
   the hand-written ones as the test: the generated files are
   byte-identical to them, or each difference is reviewed and listed.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Follow each changed type through `pkg/layout`, `pkg/export`, the
   server, and the MCP tools, and confirm the HTTP and CLI contracts did
   not move: the contract tests pass with no fixture regenerated.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Update `pkg/CLAUDE.md`: which files in a type package are generated
   and what a new region needs.
+  deferred - human required: waits for the answer to the trial gate.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.6` with `just release` from
   the merge commit.
+  deferred - human required: waits for the answer to the trial gate.
 
 <!--docz:tasks:end-->
 
@@ -725,37 +801,43 @@ to, and a rule newer than that is a warning there.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add the schema set's version as a generated constant, 1, and print
-  it from `docz schema` and `docz version`.
-- [ ] Add the config key (Open Question 11) to `config`, to
+- [x] Add the schema set's version as a generated constant, 1, and print
+  it from `docz schema` and `docz version`. `finding.SchemaVersion`, from `core.hcl`'s `version`; `docz version`
+  prints a second line, and `docz schema` already had it.
+- [x] Add the config key (Open Question 11) to `config`, to
   `schema/config.hcl`, and to `docz config`'s output. Absent means 1.
-- [ ] `docz init` writes the key at the current version (Open Question
+- [x] `docz init` writes the key at the current version (Open Question
   12), with a parity normaliser that drops the line, as `access` and
   `html` have.
-- [ ] Resolve a finding's severity at report time: a rule whose `since`
+- [x] Resolve a finding's severity at report time: a rule whose `since`
   is above the repository's version is a warning, with "an error at
-  schema version N" appended to its detail.
-- [ ] Print one line when any finding was lowered that way, naming the
+  schema version N" appended to its detail. `finding.Resolve`, run last by each caller that knows the version.
+- [x] Print one line when any finding was lowered that way, naming the
   key to change.
-- [ ] Report `config.schema-version.unknown`, a warning, for a version
+- [x] Report `config.schema-version.unknown`, a warning, for a version
   above the one this docz knows, and read the repository at the newest
-  known version.
-- [ ] Carry the repository's version through `Read`'s options and
-  `pkg/doccheck`, so docz-api resolves severities the same way.
-- [ ] Report the version in `docz validate --format json` under a name
+  known version. Zero or less is `config.invalid`.
+- [x] Carry the repository's version through `Read`'s options and
+  `pkg/doccheck`, so docz-api resolves severities the same way. `ReadOptions.SchemaVersion`; zero lowers nothing.
+- [x] Report the version in `docz validate --format json` under a name
   that is not `schema_version`, which that output already uses for its
-  own contract.
-- [ ] Tests with a catalogue built for the test that holds a rule at
+  own contract. `document_schema_version`, and `lowered` when any;
+  `validate.schema.json` is `$version` 1.3.
+- [x] Tests with a catalogue built for the test that holds a rule at
   `since = 2`: a repository at 1 gets a warning, at 2 an error, at 3 the
-  unknown-version finding and an error.
-- [ ] Show each rule's `since` in its section, and write "Schema versions"
+  unknown-version finding and an error. `finding/version_test.go` for the severities and
+  `config/schemaversion_test.go` for the unknown version.
+- [x] Show each rule's `since` in its section, and write "Schema versions"
   in `docs/migrating-to-v3.md`: what the number is, how to raise it, and
-  what a release note says when it moves.
-- [ ] Record in `.github/CLAUDE.md` that a rule added as an error, or a
+  what a release note says when it moves. The page has had `Since` since Phase 1.
+- [x] Record in `.github/CLAUDE.md` that a rule added as an error, or a
   warning made one, needs a new schema version.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.7` with `just release` from
   the merge commit.
+  deferred - human required: the beta's number and the pull request wait
+  for the answer to Phase 5's trial gate, and merging and tagging are the
+  maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -783,30 +865,46 @@ The release, the records, and the consumers outside this repository.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Finish `docs/migrating-to-v3.md`: the module path, every moved
+- [x] Finish `docs/migrating-to-v3.md`: the module path, every moved
   package, every changed shape, the two new commands, config findings,
   and schema versions.
+  Each is in the guide as of Phase 6. The generated type packages after
+  ADR are added with them, if the trial continues.
 - [ ] Walk a real cluster on the last beta: the site and the API behave
   as on v2, one document with an error shows it in its layout, and the
   server's log has the line.
+  deferred - human required: a deployment and a promotion are the
+  maintainer's.
 - [ ] Build one outside consumer of docz's Go packages against the last
   beta, following only the migration guide, and fix the guide where it
   fell short.
+  deferred - blocked: needs a pushed beta tag to `go get`.
 - [ ] Open the release pull request with the `major` label, which takes
   the last beta to v3.0.0, with `charts/docz` bumped for it.
+  deferred - human required: pull requests and labels are the
+  maintainer's.
 - [ ] Verify the release by hand: the chart and both images are pullable
   at the new version, and `go install .../docz/v3/cmd/docz@v3.0.0`
   works.
+  deferred - blocked: there is no release yet.
 - [ ] Set DESIGN-0033 to Implemented, or to Approved with a note when the
   trial stopped Phase 5.
+  deferred - human required: which status depends on the answer to
+  Phase 5's trial gate.
 - [ ] Comment on #272 with what shipped and close it, or name what is
   left in a new issue.
+  deferred - human required: nothing has shipped yet, and the comment
+  is public.
 - [ ] File the follow-ups: the ingest screen, the reader showing a
   section's problems, and any reader the unread counts in Phase 2 argue for
   promoting.
+  deferred - human required: issues are filed by the maintainer.
 - [ ] Resync the docz plugin in the marketplace: its skill names the
   codes and the question grammar, and can now point at `docz explain`.
+  deferred - blocked: the plugin is in another repository and follows
+  the release.
 - [ ] Set this plan to Completed.
+  deferred - human required: after the release.
 
 <!--docz:tasks:end-->
 
@@ -861,26 +959,29 @@ The release, the records, and the consumers outside this repository.
 <!--docz:testing:start-->
 ## Testing Plan
 
-- [ ] The layer test holds the two trees apart and fails when shown a
+- [x] The layer test holds the two trees apart and fails when shown a
   bad import (Phase 0).
-- [ ] The catalogue is closed both ways (Phase 1).
-- [ ] `gen-schema-check` fails on a hand edit (Phase 1).
-- [ ] `docz validate --format json` is byte-identical across Phases 0,
+- [x] The catalogue is closed both ways (Phase 1).
+- [x] `gen-schema-check` fails on a hand edit (Phase 1).
+- [x] `docz validate --format json` is byte-identical across Phases 0,
   1, 2, and 4 for this repository and every parity fixture.
-- [ ] Schema regions equal the hand-written tables and skeletons until
+- [x] Schema regions equal the hand-written tables and skeletons until
   those are generated (Phases 2 and 5).
-- [ ] Config findings: unknown keys at two depths, `plan`, two errors,
+- [x] Config findings: unknown keys at two depths, `plan`, two errors,
   each required block (Phase 3).
-- [ ] `Read`'s findings equal the two tiers' together for every corpus
+- [x] `Read`'s findings equal the two tiers' together for every corpus
   document (Phase 4).
 - [ ] The corpus facts and the fuzz test for each generated type
   package, and the contract tests with no fixture regenerated (Phase 5).
-- [ ] Severity by version with a test catalogue at `since = 2` (Phase
+  deferred - human required: done for ADR; the other five wait for the
+  answer to Phase 5's trial gate.
+- [x] Severity by version with a test catalogue at `since = 2` (Phase
   6).
-- [ ] `just ci`, `just parity`, and `just test-consumer` at the end of
+- [x] `just ci`, `just parity`, and `just test-consumer` at the end of
   every phase.
 - [ ] A walk of a real cluster and an outside consumer's build on the
   last beta (Phase 7).
+  deferred - human required: see Phase 7.
 
 <!--docz:testing:end-->
 

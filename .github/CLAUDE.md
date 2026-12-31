@@ -49,6 +49,15 @@ it does not, cut the v2 tag by hand and publish with a `workflow_dispatch`.
 The fix is made on `release/v2` first and forward-ported to `main` by hand,
 since the packages it touches have moved.
 
+- **A rule added as an error, or a warning made an error, needs a new
+  schema version** (IMPL-0038 Phase 6, DESIGN-0033 §6). Raise `version` in
+  `schema/core.hcl` by one, give the rule that number as `since`, run
+  `just gen-schema`, and say in the release notes which rules arrived or
+  became errors and that a repository keeps its old result until it
+  raises `schema_version` in `.docz.yaml`. A new warning, or an error
+  made a warning, needs no new version. The loader fails for a `since`
+  above `version`, and `docz init` writes the new number by itself.
+
 ## Publishing and path filters
 
 - **Three components publish from one tag.** Bake has `-api` and `-ui` target
