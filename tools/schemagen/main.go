@@ -86,6 +86,7 @@ var generators = []func(*Schema, Files) error{
 	genPage,
 	genJSON,
 	genConfigSchema,
+	genKeys,
 }
 
 // File and directory modes for what the generator writes.

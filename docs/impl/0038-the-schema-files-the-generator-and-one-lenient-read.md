@@ -488,7 +488,7 @@ check that the CLI and the server both run.
 - [x] Generate `api/schema/docz-config.schema.json`, a JSON Schema for the
   file, and a test that the config `docz init` writes validates against
   it, as does every parity fixture's.
-- [ ] Generate the tree of known keys as Go data.
+- [x] Generate the tree of known keys as Go data.
 - [ ] Change `Config.Validate` to return findings, every one of them,
   where it returns warning strings and the first error (Open Question
   4). The detail of each warning keeps today's wording.
