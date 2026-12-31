@@ -16,6 +16,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 ### Miscellaneous Tasks
 
 - *(publish)* Fail when a chart push fails
+- *(ui)* Install the design system from npmjs.org
 
 ## [2.11.0] - 2026-12-30
 
