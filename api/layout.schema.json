@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/layout/v1",
-  "$version": "1.0",
+  "$version": "1.1",
   "title": "docz document layout",
   "description": "One document's layout as pkg/layout computes it (DESIGN-0032 §2): its header, and its sections in document order, each with the component that draws it, its lines, its headings, and that component's facts. Facts carry structure, state, and lines, and never content: a surface takes content from its own render of the lines. Lines are 1-based and inclusive, counted in the source with its frontmatter.",
   "type": "object",
@@ -222,7 +222,7 @@
       }
     },
     "problem": {
-      "description": "Something that could not be laid out as its component and was laid out as text",
+      "description": "Something that could not be laid out as its component and was laid out as text, or an error a check reported for the document, which then carries its code",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -237,6 +237,10 @@
           "type": "integer",
           "minimum": 0,
           "description": "0 when the problem has no one line"
+        },
+        "code": {
+          "type": "string",
+          "description": "The code of the finding the problem is, such as open-questions.unread. Absent for a section that only fell back to text"
         }
       }
     },

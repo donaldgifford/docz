@@ -2,7 +2,7 @@
 openapi: 3.1.0
 info:
   title: docz-api
-  version: 1.10.0
+  version: 1.11.0
   description: |
     HTTP contract for docz-api's `/api/v1` read and search surface, plus the
     site auth endpoints and the GitHub webhook receiver. Hand-authored and kept
@@ -1707,7 +1707,7 @@ components:
           type: integer
           minimum: 1
     LayoutProblem:
-      description: Something that could not be laid out as its component and was laid out as text
+      description: Something that could not be laid out as its component and was laid out as text, or an error a check reported for the document, which then carries its code
       type: object
       additionalProperties: false
       required:
@@ -1720,6 +1720,9 @@ components:
           type: integer
           minimum: 0
           description: 0 when the problem has no one line
+        code:
+          type: string
+          description: The code of the finding the problem is, such as open-questions.unread. Absent for a section that only fell back to text
     LayoutCount:
       type: object
       additionalProperties: false

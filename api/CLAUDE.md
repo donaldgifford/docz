@@ -54,7 +54,9 @@ version + document consumption). `api/README.md` is the consumer-facing guide.
   UI (OQ-3d). `info.version` is **SemVer from `1.0.0`** (OQ-5a), bumped by hand on
   any specced wire change (patch = editorial, minor = additive, major = breaking),
   independent of the binary version — the consumer-pin signal. **Currently
-  `1.10.0`** (IMPL-0036: `getDocLayout`, the `…/docs/{doc_id}/layout` route
+  `1.11.0`** (IMPL-0038 Phase 4: `LayoutProblem` gains an optional `code`,
+  the code of the finding the problem is; `1.10.0` was IMPL-0036:
+  `getDocLayout`, the `…/docs/{doc_id}/layout` route
   answering `DocumentLayout`; `1.9.0` was IMPL-0035: the `admin` tag, five operations behind `docz:admin`;
   `TestOpenAPIAdminEnums` holds the state and reason enums to the constants
   the store and the queue write; `1.8.0` was IMPL-0032: the `html` route serving a document as a
