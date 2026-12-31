@@ -36,6 +36,17 @@
           "regions": []
         }
       ]
+    },
+    {
+      "kind": "outcome",
+      "heading": {
+        "level": 2,
+        "text": "Outcome"
+      },
+      "reader": "text",
+      "required": false,
+      "repeat": false,
+      "regions": []
     }
   ],
   "skeleton": [

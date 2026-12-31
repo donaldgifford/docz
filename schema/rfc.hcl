@@ -4,6 +4,8 @@ type "rfc" {
   go_package        = "pkg/rfc"
   generate_headings = true
   generate_skeleton = true
+  generate_doc      = true
+  doc_comment       = "a parsed RFC document: one field per section of the template. Every string is copied out of the input, so a caller may reuse or modify the bytes it passed to Parse."
 
   status "Draft" {}
   status "Proposed" {}
@@ -12,6 +14,8 @@ type "rfc" {
   status "Superseded" {}
 
   region "summary" {
+    field = "Summary"
+    doc   = "Summary is the summary region's body."
     heading {
       level = 2
       text  = "Summary"
@@ -20,6 +24,8 @@ type "rfc" {
   }
 
   region "problem" {
+    field = "Problem"
+    doc   = "Problem is the problem region's body, its Supporting Data subsection included: the heading and the evidence under it are part of the statement, not a section of their own. The template does not mark the subsection, so there is nothing to read it separately with, and an author who moves a number from the prose into the table has not changed what the problem is."
     heading {
       level = 2
       text  = "Problem Statement"
@@ -28,6 +34,8 @@ type "rfc" {
   }
 
   region "proposal" {
+    field = "Proposal"
+    doc   = "Proposal is the proposal region's body."
     heading {
       level = 2
       text  = "Proposed Solution"
@@ -36,6 +44,10 @@ type "rfc" {
   }
 
   region "alternatives" {
+    field   = "Alternatives"
+    doc     = "Alternatives are the options the RFC considered and did not take, read from whichever shape the document uses (kinds.Alternatives)."
+    go_type = "[]kinds.Alternative"
+    fill    = "readAlternatives"
     heading {
       level = 2
       text  = "Alternatives Considered"
@@ -44,6 +56,10 @@ type "rfc" {
   }
 
   region "risks" {
+    field   = "Risks"
+    doc     = "Risks are the rows of the risks table."
+    go_type = "[]Risk"
+    fill    = "risks"
     heading {
       level = 2
       text  = "Risks and Mitigations"
@@ -54,6 +70,10 @@ type "rfc" {
   }
 
   region "criteria" {
+    field   = "Criteria"
+    doc     = "Criteria are the success criteria at the document level. An RFC has one set for the whole proposal, unlike an IMPL, which has one per phase."
+    go_type = "[]kinds.Criterion"
+    fill    = "readCriteria"
     heading {
       level = 2
       text  = "Success Criteria"
@@ -63,6 +83,7 @@ type "rfc" {
   }
 
   region "references" {
+    field = "References"
     heading {
       level = 2
       text  = "References"
@@ -72,6 +93,8 @@ type "rfc" {
   }
 
   region "open-questions" {
+    field = "OpenQuestions"
+    doc   = "OpenQuestions is nil when the document has none. The section is optional for every type but design."
     heading {
       level = 2
       text  = "Open Questions"

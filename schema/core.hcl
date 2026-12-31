@@ -53,6 +53,11 @@ core {
     read = "kinds.ShiftQuestions(kinds.OpenQuestions(body), r)"
   }
 
+  reader_go "decisions" {
+    type = "[]kinds.Decision"
+    read = "kinds.ShiftDecisions(kinds.Decisions(body), r)"
+  }
+
   reader_go "references" {
     type = "[]kinds.Reference"
     read = "kinds.ShiftReferences(kinds.References(body), r)"

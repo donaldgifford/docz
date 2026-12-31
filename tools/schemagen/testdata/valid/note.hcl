@@ -34,6 +34,22 @@ type "note" {
     }
   }
 
+  region "outcome" {
+    heading {
+      level = 2
+      text  = "Outcome"
+    }
+    field    = "Outcome"
+    doc      = "Outcome is what the note's steps came to."
+    go_type  = "string"
+    fill_doc = "readOutcome"
+
+    also "Done" {
+      type = "bool"
+      doc  = "Done is true when the outcome says so."
+    }
+  }
+
   rule "nt.steps.none" {
     severity = "error"
     since    = 2

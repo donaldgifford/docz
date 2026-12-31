@@ -6,8 +6,9 @@ import "example.com/demo/pkg/kinds"
 
 // The region kinds the type's schema declares, in the schema's order.
 const (
-	kindSteps  = "steps"
-	kindChecks = "checks"
+	kindSteps   = "steps"
+	kindChecks  = "checks"
+	kindOutcome = "outcome"
 )
 
 // headings is the heading table Parse falls back to for a document that
@@ -16,6 +17,7 @@ const (
 var headings = kinds.HeadingSpec{
 	{Kind: kindSteps, Level: 2, Prefix: "step"},
 	{Kind: kindChecks, Level: 3, Text: "checks", Parent: kindSteps},
+	{Kind: kindOutcome, Level: 2, Text: "outcome"},
 }
 
 // Headings returns the heading table this package infers regions from, for

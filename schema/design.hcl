@@ -4,6 +4,8 @@ type "design" {
   go_package        = "pkg/design"
   generate_headings = true
   generate_skeleton = true
+  generate_doc      = true
+  doc_comment       = "a parsed design document: one field per section of the template. Every string is copied out of the input, so a caller may reuse or modify the bytes it passed to Parse."
 
   status "Draft" {}
   status "In Review" {}
@@ -12,6 +14,8 @@ type "design" {
   status "Abandoned" {}
 
   region "overview" {
+    field = "Overview"
+    doc   = "Overview is the overview region's body: what is being designed and why."
     heading {
       level = 2
       text  = "Overview"
@@ -20,6 +24,8 @@ type "design" {
   }
 
   region "goals" {
+    field = "Goals"
+    doc   = "Goals and NonGoals are the two lists under the template's \"Goals and Non-Goals\" heading. That heading is not itself a region, so both are top-level spans and not children of it."
     heading {
       level = 3
       text  = "Goals"
@@ -29,6 +35,7 @@ type "design" {
   }
 
   region "non-goals" {
+    field = "NonGoals"
     heading {
       level = 3
       text  = "Non-Goals"
@@ -38,6 +45,8 @@ type "design" {
   }
 
   region "background" {
+    field = "Background"
+    doc   = "Background is the background region's body: context and prior art."
     heading {
       level = 2
       text  = "Background"
@@ -46,6 +55,8 @@ type "design" {
   }
 
   region "detailed-design" {
+    field = "DetailedDesign"
+    doc   = "DetailedDesign is the whole detailed-design region's body. Its numbered subsections are the author's structure, not a grammar (see the package comment), so they stay in the body, headings and all."
     heading {
       level = 2
       text  = "Detailed Design"
@@ -54,6 +65,8 @@ type "design" {
   }
 
   region "api-changes" {
+    field = "APIChanges"
+    doc   = "APIChanges is the body of the \"API / Interface Changes\" region."
     heading {
       level = 2
       text  = "API / Interface Changes"
@@ -62,6 +75,8 @@ type "design" {
   }
 
   region "data-model" {
+    field = "DataModel"
+    doc   = "DataModel is the body of the data-model region."
     heading {
       level = 2
       text  = "Data Model"
@@ -70,6 +85,8 @@ type "design" {
   }
 
   region "testing" {
+    field = "Testing"
+    doc   = "Testing is the body of the testing-strategy region. Prose, not checkboxes: a design says how a thing will be tested, and the checkboxes that track the testing live in the IMPL that implements it."
     heading {
       level = 2
       text  = "Testing Strategy"
@@ -78,6 +95,8 @@ type "design" {
   }
 
   region "rollout" {
+    field = "Rollout"
+    doc   = "Rollout is the body of the \"Migration / Rollout Plan\" region."
     heading {
       level = 2
       text  = "Migration / Rollout Plan"
@@ -86,6 +105,8 @@ type "design" {
   }
 
   region "open-questions" {
+    field = "OpenQuestions"
+    doc   = "OpenQuestions is nil when the document has none. Design is the type the section matters most to, because a question left open past approval is what design.status.open-question reports."
     heading {
       level = 2
       text  = "Open Questions"
@@ -95,6 +116,8 @@ type "design" {
   }
 
   region "references" {
+    field = "References"
+    doc   = "References is the references region's bullets."
     heading {
       level = 2
       text  = "References"
@@ -104,6 +127,8 @@ type "design" {
   }
 
   region "decisions" {
+    field = "Decisions"
+    doc   = "Decisions is the rows of the decisions table, nil when the document has no decisions region. The DESIGN template does not ship one (it is a shared kind a document grows by hand once its questions start being answered), which is why design.decisions.mismatch is silent for a document that has none."
     heading {
       level = 2
       text  = "Decisions"

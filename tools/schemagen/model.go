@@ -242,7 +242,25 @@ type Region struct {
 	Struct    string `hcl:"struct,optional"`
 	StructDoc string `hcl:"struct_doc,optional"`
 
+	// Also are more fields the region fills beside Field, declared after
+	// it: a label read out of the same bytes, or a value derived from
+	// one. A region with any names FillDoc.
+	Also []AlsoField `hcl:"also,block"`
+
+	// FillDoc names a hand-written function, func(out *Doc, body []byte, r
+	// Region), that sets every field the region fills, in place of a
+	// reader's expression or Fill. It is how one region fills more than
+	// one field.
+	FillDoc string `hcl:"fill_doc,optional"`
+
 	Regions []Region `hcl:"region,block"`
+}
+
+// AlsoField is a field a region fills beside its own.
+type AlsoField struct {
+	Name string `hcl:"name,label"`
+	Type string `hcl:"type"`
+	Doc  string `hcl:"doc,optional"`
 }
 
 // Heading is how an unmarked document's region is found: a level, and the

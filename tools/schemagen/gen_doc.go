@@ -167,6 +167,14 @@ func regionFields(core *Core, regions []Region) ([]docField, error) {
 		}
 
 		out = append(out, docField{name: r.Field, typ: typ, doc: r.Doc})
+
+		if len(r.Also) > 0 && r.FillDoc == "" {
+			return nil, fmt.Errorf("region %q: also fields need fill_doc, the function that sets them", r.Kind)
+		}
+
+		for j := range r.Also {
+			out = append(out, docField{name: r.Also[j].Name, typ: r.Also[j].Type, doc: r.Also[j].Doc})
+		}
 	}
 
 	return out, nil
@@ -182,7 +190,15 @@ func fieldType(core *Core, r *Region) (string, error) {
 		return r.GoType, nil
 	}
 
-	if r.Fill != "" {
+	if r.Fill != "" || r.FillDoc != "" {
+		// A reader's type still serves a field a function fills, when the
+		// function returns what the reader would.
+		for i := range core.ReaderGo {
+			if core.ReaderGo[i].Reader == r.ReaderName() {
+				return core.ReaderGo[i].Type, nil
+			}
+		}
+
 		return "", fmt.Errorf("region %q: a filled field needs go_type", r.Kind)
 	}
 
@@ -280,38 +296,50 @@ func writeCases(b *bytes.Buffer, core *Core, regions []Region, target string) er
 			continue
 		}
 
-		// A field read whole has no place for a nested region's field: the
-		// struct is what gives one somewhere to go.
-		for j := range r.Regions {
-			if r.Regions[j].Field != "" {
-				return fmt.Errorf(
-					"region %q: names a field under %q, which is read whole; give %q a struct",
-					r.Regions[j].Kind, r.Kind, r.Kind,
-				)
-			}
+		stmt, err := caseBody(core, r, target, field)
+		if err != nil {
+			return err
 		}
 
-		read := ""
-
-		switch {
-		case r.Fill != "":
-			read = r.Fill + "(body, r)"
-		default:
-			for j := range core.ReaderGo {
-				if core.ReaderGo[j].Reader == r.ReaderName() {
-					read = core.ReaderGo[j].Read
-				}
-			}
-		}
-
-		if read == "" {
-			return fmt.Errorf("region %q: nothing reads it", r.Kind)
-		}
-
-		fmt.Fprintf(b, "case %s:\n%s = %s\n", kindConst(r.Kind), field, read)
+		fmt.Fprintf(b, "case %s:\n%s\n", kindConst(r.Kind), stmt)
 	}
 
 	return nil
+}
+
+// caseBody is the statement of one region's case: its fill_doc call, or
+// its field set from its fill function or its reader's expression.
+func caseBody(core *Core, r *Region, target, field string) (string, error) {
+	// A field read whole has no place for a nested region's field: the
+	// struct is what gives one somewhere to go.
+	for j := range r.Regions {
+		if r.Regions[j].Field != "" {
+			return "", fmt.Errorf(
+				"region %q: names a field under %q, which is read whole; give %q a struct",
+				r.Regions[j].Kind, r.Kind, r.Kind,
+			)
+		}
+	}
+
+	if r.FillDoc != "" {
+		if target != "out" {
+			return "", fmt.Errorf("region %q: fill_doc is for a region that fills the Doc itself", r.Kind)
+		}
+
+		return r.FillDoc + "(out, body, r)", nil
+	}
+
+	if r.Fill != "" {
+		return field + " = " + r.Fill + "(body, r)", nil
+	}
+
+	for j := range core.ReaderGo {
+		if core.ReaderGo[j].Reader == r.ReaderName() {
+			return field + " = " + core.ReaderGo[j].Read, nil
+		}
+	}
+
+	return "", fmt.Errorf("region %q: nothing reads it", r.Kind)
 }
 
 // comment renders text as a Go comment, wrapped. Empty text is no comment.

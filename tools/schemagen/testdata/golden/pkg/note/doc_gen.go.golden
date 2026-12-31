@@ -16,6 +16,12 @@ type Doc struct {
 
 	// Checks are every step's checks.
 	Checks []Check
+
+	// Outcome is what the note's steps came to.
+	Outcome string
+
+	// Done is true when the outcome says so.
+	Done bool
 }
 
 // fillRegions sets each field of out that a region fills: the switch from a
@@ -32,6 +38,8 @@ func fillRegions(out *Doc, doc []byte, regions []docparse.Region) {
 		switch r.Kind {
 		case kindChecks:
 			out.Checks = readChecks(body, r)
+		case kindOutcome:
+			readOutcome(out, body, r)
 		}
 	}
 }

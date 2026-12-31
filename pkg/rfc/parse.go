@@ -51,39 +51,13 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
-	for _, r := range regions {
-		if !r.Closed {
-			continue
-		}
-
-		body := kinds.RegionBytes(doc, r)
-
-		// Every reader in docparse and kinds numbers lines from the start of
-		// the bytes it was handed, which for a region is the region. A Doc's
-		// lines are the document's, because a Line is an address a consumer
-		// acts on — the line docwrite splices at, the line an editor jumps to
-		// (DESIGN-0014 §5). kinds owns that conversion for its own value
-		// types, so five type packages do not carry five chances to be off by
-		// one; Risk is this package's own type and risks shifts it itself.
-		switch r.Kind {
-		case kindSummary:
-			out.Summary = kinds.Body(body)
-		case kindProblem:
-			out.Problem = kinds.Body(body)
-		case kindProposal:
-			out.Proposal = kinds.Body(body)
-		case kindAlternatives:
-			out.Alternatives = kinds.ShiftAlternatives(kinds.Alternatives(body), r)
-		case kindRisks:
-			out.Risks = risks(body, r)
-		case kindCriteria:
-			out.Criteria = kinds.ShiftCriteria(kinds.Criteria(body), r)
-		case kindOpenQuestions:
-			out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), r)
-		case kindReferences:
-			out.References = kinds.ShiftReferences(kinds.References(body), r)
-		}
-	}
+	// The switch from a region's kind to the field it fills is generated
+	// from the schema (doc_gen.go). It selects on the kind and never on
+	// the document's type name (ADR-0002 R7), which is what lets a custom
+	// type carrying these regions parse with this package. Every line a
+	// Doc carries is the document's: the kinds.Shift helpers convert a
+	// reader's region-relative lines, here and in the functions below.
+	fillRegions(&out, doc, regions)
 
 	return out, nil
 }
@@ -134,4 +108,16 @@ func cell(row []string, i int) string {
 	}
 
 	return strings.TrimSpace(row[i])
+}
+
+// readAlternatives reads the alternatives region, whichever shape the
+// document writes it in.
+func readAlternatives(body []byte, r docparse.Region) []kinds.Alternative {
+	return kinds.ShiftAlternatives(kinds.Alternatives(body), r)
+}
+
+// readCriteria reads the criteria region's list as criteria, which keep
+// a checkbox's state where the plain list reader would not.
+func readCriteria(body []byte, r docparse.Region) []kinds.Criterion {
+	return kinds.ShiftCriteria(kinds.Criteria(body), r)
 }
