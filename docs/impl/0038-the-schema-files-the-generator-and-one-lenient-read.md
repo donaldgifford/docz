@@ -659,7 +659,8 @@ after the switch (101,883 bytes for the repository). `cmd/validate_test.go`
 is unedited. The layout's time is under the measurement task: a
 request for a version already served grows by 8%, inside the fifth
 allowed, and the first request for a version does not meet it, at four
-times. `layout_findings_test.go` holds the endpoint's layout, with its
+times. The maintainer accepted the first request's time on
+2026-12-31. `layout_findings_test.go` holds the endpoint's layout, with its
 coded problems removed, to `layout.Build`'s bytes for all 46 corpus
 documents. `just ci` passes, which runs `api::test` and the consumer
 module.
@@ -712,7 +713,7 @@ difference goes in the migration guide.
   fields needed a hand-written function, and a recommendation to continue
   or to stop (Open Question 9). Stop and ask before the next task.
 
-  **Verdict, 2026-12-31. Awaiting the maintainer's answer.**
+  **Verdict, 2026-12-31.**
 
   | `pkg/adr` | Before | After |
   | --- | --- | --- |
@@ -740,38 +741,32 @@ difference goes in the migration guide.
   little more than the struct's outer shell. Decide those two after
   the three plain types are done. ADR is the simplest type, so this
   trial is the best case and says little about the hard ones.
+
+  > **Answered 2026-12-31: continue, as recommended.** Tables and
+  > skeletons for all six types, `Doc` for RFC, design, and
+  > investigation, and IMPL and runbook decided after those. Phases 0 to
+  > 6 ship as one pull request and one beta.
 - [ ] RFC: the same generated files, corpus, fuzz, and migration notes.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Design: the same.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Investigation: the same.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] IMPL: the same, including the phase and task grammar's fields.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Runbook: the same.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Delete the three agreement tests from Phase 2 for each type as its
   tables become generated, since there is nothing left to agree with.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Generate the kind catalogue's entries (`Singleton` and which `Check`)
   from the schema, leaving the `Check` functions hand-written.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Generate the `Layout*` components of `api/openapi.yaml` and
   `api/layout.schema.json` from the schema (Open Question 10), with
   the hand-written ones as the test: the generated files are
   byte-identical to them, or each difference is reviewed and listed.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Follow each changed type through `pkg/layout`, `pkg/export`, the
   server, and the MCP tools, and confirm the HTTP and CLI contracts did
   not move: the contract tests pass with no fixture regenerated.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Update `pkg/CLAUDE.md`: which files in a type package are generated
   and what a new region needs.
-  deferred - human required: waits for the answer to the trial gate.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.6` with `just release` from
   the merge commit.
-  deferred - human required: waits for the answer to the trial gate.
 
 <!--docz:tasks:end-->
 
@@ -973,8 +968,6 @@ The release, the records, and the consumers outside this repository.
   document (Phase 4).
 - [ ] The corpus facts and the fuzz test for each generated type
   package, and the contract tests with no fixture regenerated (Phase 5).
-  deferred - human required: done for ADR; the other five wait for the
-  answer to Phase 5's trial gate.
 - [x] Severity by version with a test catalogue at `since = 2` (Phase
   6).
 - [x] `just ci`, `just parity`, and `just test-consumer` at the end of
