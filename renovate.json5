@@ -21,8 +21,4 @@
       "automerge": false
     }
   ]
-  // Still to add, by a person: a `hostRules` entry for npm.pkg.github.com
-  // with a token encrypted for this repository (hostType "npm", matchHost
-  // "npm.pkg.github.com", encrypted.token). Renovate cannot read the
-  // package's versions without it, so it proposes no bump until then.
 }

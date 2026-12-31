@@ -7,16 +7,9 @@ issues, propose changes, and submit pull requests.
 
 ```bash
 mise install                               # toolchain pinned in the root mise.toml
-NPM_TOKEN=$(gh auth token) just ui install # bun install, in ui/
+just ui install                            # bun install, in ui/
 just ui lint                               # lint
 ```
-
-Installing needs a GitHub token with the `read:packages` scope in
-`NPM_TOKEN`, because `@donaldgifford/design-system` comes from GitHub
-Packages. `gh auth token` prints one; add the scope with
-`gh auth refresh --scopes read:packages` if the install answers 401 or
-403. The token stays in the environment: never write it into `.npmrc`
-or any other file.
 
 ### Pull requests from a fork
 
@@ -51,7 +44,7 @@ Use [GitHub Issues](https://github.com/donaldgifford/docz/issues) for:
 git clone https://github.com/donaldgifford/docz.git
 cd docz
 # the frontend lives in ui/; its recipes are `just ui <recipe>`
-NPM_TOKEN=$(gh auth token) just ui install
+just ui install
 just ui lint
 ```
 
