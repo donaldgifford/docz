@@ -379,8 +379,10 @@ says.
   hand-written `headings` table, entry for entry.
 - [x] A test per type that the skeleton the schema implies equals
   `templates/schema/<type>.md`, line for line.
-- [ ] A test that each kind's reader and `repeat` agree with the kind
-  catalogue's `Check` and `Singleton`.
+- [x] A test that each kind's reader and `repeat` agree with the kind
+  catalogue's `Check` and `Singleton`. It is in `pkg/doczcore/check`,
+  where the catalogue is, and reads the generated JSON; a table's
+  columns are held by running its `Check` with and without each one.
 - [x] Generate `api/schema/<type>.json` and `api/schema/core.json`, the
   schema model as JSON, and embed them the way `api/cli` embeds its
   schemas (package `api/schema`: `Core`, `Type`, `Names`, `Version`,
