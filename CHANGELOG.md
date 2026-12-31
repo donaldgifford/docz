@@ -5,6 +5,13 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Refactor
+
+- [**breaking**] Move the module path to github.com/donaldgifford/docz/v3
+- [**breaking**] Move docz's own packages to pkg/docz
+- [**breaking**] Add pkg/doczcore/docfile for what readers and writers share
+- [**breaking**] Split validate and docwrite between the two trees
+
 ### Documentation
 
 - Add DESIGN-0033 and IMPL-0038 for the schema and generator as v3
@@ -12,10 +19,23 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(investigation)* Settle INV-0042's open questions
 - *(investigation)* Confirm that a repository made private stays readable
 - *(investigation)* Say when a repository made private is hidden
+- *(adr)* Add ADR-0006, docz v3 ends the v1 shape freeze
+- *(impl)* Tick IMPL-0038 Phase 0's finished tasks and name what is left
+- *(ci)* Record the v3 beta line and what a v2 fix from release/v2 takes
+- Start the v2 to v3 migration guide
+- Bring the READMEs and CLAUDE.md files to the v3 layout
+- *(adr)* Note in ADR-0001 and ADR-0002 that ADR-0006 ends the freeze
+- *(impl)* Record Phase 0's checks and defer the merge and the tag
+
+### Testing
+
+- *(check)* Give the general rules their own tests and hold the split
+- *(consumer)* Name the consumer module's files for the v3 layout
 
 ### Miscellaneous Tasks
 
 - *(publish)* Fail when a chart push fails
+- *(chart)* Bump charts/docz to 2.0.0-beta.1 for 3.0.0-beta.1
 
 ## [2.11.0] - 2026-12-30
 
