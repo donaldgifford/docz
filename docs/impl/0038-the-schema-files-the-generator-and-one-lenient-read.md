@@ -240,9 +240,9 @@ behaves differently when this phase ends.
 <!--docz:tasks:start-->
 #### Tasks
 
-- [ ] Add `github.com/donaldgifford/hclkit` at v0.2.0 to `go.mod` and
+- [x] Add `github.com/donaldgifford/hclkit` at v0.2.0 to `go.mod` and
   `hashicorp/hcl` with it. Run `just license-check` and `govulncheck`.
-- [ ] Create the generator in `tools/schemagen/`, with the schema's Go
+- [x] Create the generator in `tools/schemagen/`, with the schema's Go
   structs: `Type`, `Status`, `Region`, `Heading`, `Rule`, and the `core`
   file's shape. Decode with hclkit's `LoadDir`.
 - [ ] The generator takes a schema directory and an output package path
