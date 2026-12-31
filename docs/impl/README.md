@@ -70,5 +70,6 @@ docz create impl "Your Implementation Title"
 | IMPL-0035 | Missed repositories: the push fix, batched reads, and the ingest page | Completed | 2026-12-24 | Donald Gifford | [0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md](0035-missed-repositories-the-push-fix-batched-reads-and-the-ingest.md) |
 | IMPL-0036 | The layout model and the reader's document view | Draft | 2026-12-28 | Donald Gifford | [0036-the-layout-model-and-the-readers-document-view.md](0036-the-layout-model-and-the-readers-document-view.md) |
 | IMPL-0037 | The docz look, the exported page's new frame, and the review page on the document view | Draft | 2026-12-28 | Donald Gifford | [0037-the-docz-look-the-exported-pages-new-frame-and-the-review-page.md](0037-the-docz-look-the-exported-pages-new-frame-and-the-review-page.md) |
+| IMPL-0038 | The schema files, the generator, and one lenient read | Draft | 2026-12-30 | Donald Gifford | [0038-the-schema-files-the-generator-and-one-lenient-read.md](0038-the-schema-files-the-generator-and-one-lenient-read.md) |
 <!-- markdownlint-restore -->
 <!-- END DOCZ AUTO-GENERATED -->

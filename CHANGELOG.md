@@ -7,6 +7,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Documentation
 
+- Add DESIGN-0033 and IMPL-0038 for the schema and generator as v3
 - *(investigation)* INV-0042, archived and removed repositories
 - *(investigation)* Settle INV-0042's open questions
 - *(investigation)* Confirm that a repository made private stays readable
