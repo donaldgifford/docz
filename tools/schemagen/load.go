@@ -54,7 +54,7 @@ type ruleValidator struct{}
 func (ruleValidator) Validate(bodies []hcl.Body, ctx *hcl.EvalContext) hcl.Diagnostics {
 	var diags hcl.Diagnostics
 
-	seen := make(map[string]hcl.Range)
+	check := ruleCheck{seen: make(map[string]hcl.Range), version: setVersion(bodies, ctx), ctx: ctx}
 
 	for _, body := range bodies {
 		syn, ok := body.(*hclsyntax.Body)
@@ -65,9 +65,9 @@ func (ruleValidator) Validate(bodies []hcl.Body, ctx *hcl.EvalContext) hcl.Diagn
 		for _, block := range syn.Blocks {
 			switch block.Type {
 			case "core":
-				diags = append(diags, checkRules(block.Body, "", seen, ctx)...)
+				diags = append(diags, check.rules(block.Body, "")...)
 			case "type":
-				diags = append(diags, checkRules(block.Body, typePrefix(block, ctx), seen, ctx)...)
+				diags = append(diags, check.rules(block.Body, typePrefix(block, ctx))...)
 			}
 		}
 	}
@@ -91,8 +91,43 @@ func typePrefix(block *hclsyntax.Block, ctx *hcl.EvalContext) string {
 	return ""
 }
 
-func checkRules(body *hclsyntax.Body, prefix string, seen map[string]hcl.Range, ctx *hcl.EvalContext) hcl.Diagnostics {
+// ruleCheck is one run of the rule validator: the codes seen so far, and
+// the schema set's version, which is zero when the core does not give one
+// the validator can read.
+type ruleCheck struct {
+	seen    map[string]hcl.Range
+	version int64
+	ctx     *hcl.EvalContext
+}
+
+// setVersion reads the core block's version attribute.
+func setVersion(bodies []hcl.Body, ctx *hcl.EvalContext) int64 {
+	for _, body := range bodies {
+		syn, ok := body.(*hclsyntax.Body)
+		if !ok {
+			continue
+		}
+
+		for _, block := range syn.Blocks {
+			if block.Type != "core" {
+				continue
+			}
+
+			if attr, ok := block.Body.Attributes["version"]; ok {
+				if n, ok := intValue(attr, ctx); ok {
+					return n
+				}
+			}
+		}
+	}
+
+	return 0
+}
+
+func (c *ruleCheck) rules(body *hclsyntax.Body, prefix string) hcl.Diagnostics {
 	var diags hcl.Diagnostics
+
+	seen, ctx := c.seen, c.ctx
 
 	for _, block := range body.Blocks {
 		if block.Type != "rule" || len(block.Labels) == 0 {
@@ -114,13 +149,13 @@ func checkRules(body *hclsyntax.Body, prefix string, seen map[string]hcl.Range, 
 				fmt.Sprintf("Code %q is in a type whose codes open with %q.", code, prefix+".")))
 		}
 
-		diags = append(diags, checkRuleAttributes(block, ctx)...)
+		diags = append(diags, checkRuleAttributes(block, c.version, ctx)...)
 	}
 
 	return diags
 }
 
-func checkRuleAttributes(block *hclsyntax.Block, ctx *hcl.EvalContext) hcl.Diagnostics {
+func checkRuleAttributes(block *hclsyntax.Block, version int64, ctx *hcl.EvalContext) hcl.Diagnostics {
 	var diags hcl.Diagnostics
 
 	if attr, ok := block.Body.Attributes["severity"]; ok {
@@ -131,11 +166,14 @@ func checkRuleAttributes(block *hclsyntax.Block, ctx *hcl.EvalContext) hcl.Diagn
 	}
 
 	if attr, ok := block.Body.Attributes["since"]; ok {
-		val, valDiags := attr.Expr.Value(ctx)
-		if !valDiags.HasErrors() && val.IsKnown() && !val.IsNull() && val.Type().FriendlyName() == "number" {
-			if n, _ := val.AsBigFloat().Int64(); n < 1 {
+		if n, ok := intValue(attr, ctx); ok {
+			switch {
+			case n < 1:
 				diags = append(diags, problem(attr.Expr.Range(), "Schema version below 1",
 					"A rule's since is the schema version it arrived in, and the first version is 1."))
+			case version > 0 && n > version:
+				diags = append(diags, problem(attr.Expr.Range(), "Schema version not reached",
+					fmt.Sprintf("The rule arrives in version %d and the schema set's version is %d.", n, version)))
 			}
 		}
 	}
@@ -164,6 +202,18 @@ func stringValue(attr *hclsyntax.Attribute, ctx *hcl.EvalContext) (string, bool)
 	}
 
 	return val.AsString(), true
+}
+
+// intValue evaluates an attribute that should hold a whole number.
+func intValue(attr *hclsyntax.Attribute, ctx *hcl.EvalContext) (int64, bool) {
+	val, diags := attr.Expr.Value(ctx)
+	if diags.HasErrors() || !val.IsKnown() || val.IsNull() || val.Type().FriendlyName() != "number" {
+		return 0, false
+	}
+
+	n, _ := val.AsBigFloat().Int64()
+
+	return n, true
 }
 
 func problem(at hcl.Range, summary, detail string) *hcl.Diagnostic {

@@ -381,9 +381,12 @@ says.
   `templates/schema/<type>.md`, line for line.
 - [ ] A test that each kind's reader and `repeat` agree with the kind
   catalogue's `Check` and `Singleton`.
-- [ ] Generate `api/schema/<type>.json` and `api/schema/core.json`, the
+- [x] Generate `api/schema/<type>.json` and `api/schema/core.json`, the
   schema model as JSON, and embed them the way `api/cli` embeds its
-  schemas.
+  schemas (package `api/schema`: `Core`, `Type`, `Names`, `Version`,
+  `Shape`). The core's `json_dir` names the directory and its `version`
+  is the schema set's version, which no rule's `since` may pass. Done
+  before the kind-catalogue test below, which reads these files.
 - [ ] Write `api/schema/schema.schema.json`, the closed JSON Schema for
   that shape, and a test that every generated file validates against
   it.

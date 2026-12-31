@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "kind": "type",
+  "name": "note",
+  "code_prefix": "nt",
+  "statuses": [
+    {
+      "name": "Draft",
+      "finished": false
+    },
+    {
+      "name": "Done",
+      "finished": true
+    }
+  ],
+  "regions": [
+    {
+      "kind": "steps",
+      "heading": {
+        "level": 2,
+        "prefix": "Step"
+      },
+      "reader": "ordered",
+      "required": false,
+      "repeat": true,
+      "regions": [
+        {
+          "kind": "checks",
+          "heading": {
+            "level": 3,
+            "text": "Checks"
+          },
+          "reader": "checklist",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        }
+      ]
+    }
+  ],
+  "skeleton": [
+    ""
+  ],
+  "rules": [
+    {
+      "code": "nt.steps.none",
+      "severity": "error",
+      "since": 2,
+      "summary": "A note has no steps.",
+      "fix": "Add at least one step."
+    }
+  ]
+}

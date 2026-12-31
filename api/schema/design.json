@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "kind": "type",
+  "name": "design",
+  "code_prefix": "design",
+  "statuses": [
+    {
+      "name": "Draft",
+      "finished": false
+    },
+    {
+      "name": "In Review",
+      "finished": false
+    },
+    {
+      "name": "Approved",
+      "finished": true
+    },
+    {
+      "name": "Implemented",
+      "finished": true
+    },
+    {
+      "name": "Abandoned",
+      "finished": false
+    }
+  ],
+  "regions": [
+    {
+      "kind": "overview",
+      "heading": {
+        "level": 2,
+        "text": "Overview"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "goals",
+      "heading": {
+        "level": 3,
+        "text": "Goals"
+      },
+      "reader": "items",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "non-goals",
+      "heading": {
+        "level": 3,
+        "text": "Non-Goals"
+      },
+      "reader": "items",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "background",
+      "heading": {
+        "level": 2,
+        "text": "Background"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "detailed-design",
+      "heading": {
+        "level": 2,
+        "text": "Detailed Design"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "api-changes",
+      "heading": {
+        "level": 2,
+        "text": "API / Interface Changes"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "data-model",
+      "heading": {
+        "level": 2,
+        "text": "Data Model"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "testing",
+      "heading": {
+        "level": 2,
+        "text": "Testing Strategy"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "rollout",
+      "heading": {
+        "level": 2,
+        "text": "Migration / Rollout Plan"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "open-questions",
+      "heading": {
+        "level": 2,
+        "text": "Open Questions"
+      },
+      "reader": "questions",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "references",
+      "heading": {
+        "level": 2,
+        "text": "References"
+      },
+      "reader": "references",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decisions",
+      "heading": {
+        "level": 2,
+        "text": "Decisions"
+      },
+      "reader": "decisions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    }
+  ],
+  "skeleton": [
+    "<!--toc:start-->",
+    "<!--toc:end-->",
+    "<!--docz:overview:start-->",
+    "<!--docz:overview:end-->",
+    "<!--docz:goals:start-->",
+    "<!--docz:goals:end-->",
+    "<!--docz:non-goals:start-->",
+    "<!--docz:non-goals:end-->",
+    "<!--docz:background:start-->",
+    "<!--docz:background:end-->",
+    "<!--docz:detailed-design:start-->",
+    "<!--docz:detailed-design:end-->",
+    "<!--docz:api-changes:start-->",
+    "<!--docz:api-changes:end-->",
+    "<!--docz:data-model:start-->",
+    "<!--docz:data-model:end-->",
+    "<!--docz:testing:start-->",
+    "<!--docz:testing:end-->",
+    "<!--docz:rollout:start-->",
+    "<!--docz:rollout:end-->",
+    "<!--docz:open-questions:start-->",
+    "<!--docz:open-questions:end-->",
+    "<!--docz:references:start-->",
+    "<!--docz:references:end-->"
+  ],
+  "rules": [
+    {
+      "code": "design.parse",
+      "severity": "error",
+      "since": 1,
+      "summary": "The document could not be read as this type: it has no frontmatter, or it holds a bare carriage return.",
+      "fix": "Fix the finding the general rules report for the same document; this one goes with it."
+    },
+    {
+      "code": "design.goals.empty",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The goals section has no items in it.",
+      "fix": "List each goal as a bullet."
+    },
+    {
+      "code": "design.status.open-question",
+      "severity": "error",
+      "since": 1,
+      "summary": "A question is still open at a status that says the document is settled (Approved or Implemented).",
+      "fix": "Resolve the question with a > **Resolved DATE: (a).** blockquote under it, or move the status back."
+    },
+    {
+      "code": "design.decisions.mismatch",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A resolved question has no row in the decisions table, or a row has no question.",
+      "fix": "Add the missing row, or remove the row that names no question."
+    }
+  ]
+}

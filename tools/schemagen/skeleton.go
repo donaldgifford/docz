@@ -70,3 +70,8 @@ func Skeleton(core *Core, t *Type) string {
 
 	return b.String()
 }
+
+// skeletonLines is Skeleton as a list of lines.
+func skeletonLines(core *Core, t *Type) []string {
+	return strings.Split(strings.TrimRight(Skeleton(core, t), "\n"), "\n")
+}

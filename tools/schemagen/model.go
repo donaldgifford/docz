@@ -18,6 +18,15 @@ type Core struct {
 	// code. Empty writes none.
 	Page string `hcl:"page,optional"`
 
+	// JSONDir is the directory, relative to the root, that receives the
+	// schema model as JSON: core.json and one file per type. Empty writes
+	// none.
+	JSONDir string `hcl:"json_dir,optional"`
+
+	// Version is the schema set's version: the highest version any rule's
+	// since may name.
+	Version int `hcl:"version"`
+
 	// MarkerPrefix is the word every region marker opens with.
 	MarkerPrefix string `hcl:"marker_prefix,optional"`
 

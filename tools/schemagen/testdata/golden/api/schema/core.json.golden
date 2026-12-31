@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "kind": "core",
+  "marker_prefix": "",
+  "toc_marker": "",
+  "types": [
+    "note"
+  ],
+  "frontmatter": [],
+  "readers": [
+    {
+      "name": "checklist",
+      "options": []
+    },
+    {
+      "name": "decisions",
+      "options": []
+    },
+    {
+      "name": "field",
+      "options": [
+        "fields"
+      ]
+    },
+    {
+      "name": "items",
+      "options": []
+    },
+    {
+      "name": "ordered",
+      "options": []
+    },
+    {
+      "name": "questions",
+      "options": []
+    },
+    {
+      "name": "references",
+      "options": []
+    },
+    {
+      "name": "table",
+      "options": [
+        "columns"
+      ]
+    },
+    {
+      "name": "text",
+      "options": []
+    }
+  ],
+  "rules": [
+    {
+      "code": "region.missing",
+      "severity": "error",
+      "since": 1,
+      "summary": "A section the schema requires is not in the document.",
+      "fix": "Add the section, with its heading, where the template has it."
+    },
+    {
+      "code": "toc.stale",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The table of contents does not match the headings.",
+      "fix": "Run the update command to regenerate it."
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "kind": "type",
+  "name": "investigation",
+  "code_prefix": "inv",
+  "statuses": [
+    {
+      "name": "Open",
+      "finished": false
+    },
+    {
+      "name": "In Progress",
+      "finished": false
+    },
+    {
+      "name": "Concluded",
+      "finished": true
+    },
+    {
+      "name": "Inconclusive",
+      "finished": true
+    },
+    {
+      "name": "Abandoned",
+      "finished": false
+    }
+  ],
+  "regions": [
+    {
+      "kind": "question",
+      "heading": {
+        "level": 2,
+        "text": "Question"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "hypothesis",
+      "heading": {
+        "level": 2,
+        "text": "Hypothesis"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "context",
+      "heading": {
+        "level": 2,
+        "text": "Context"
+      },
+      "reader": "field",
+      "fields": [
+        "Triggered by"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "approach",
+      "heading": {
+        "level": 2,
+        "text": "Approach"
+      },
+      "reader": "ordered",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "environment",
+      "heading": {
+        "level": 2,
+        "text": "Environment"
+      },
+      "reader": "table",
+      "columns": [
+        "Component"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "findings",
+      "heading": {
+        "level": 2,
+        "text": "Findings"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "conclusion",
+      "heading": {
+        "level": 2,
+        "text": "Conclusion"
+      },
+      "reader": "field",
+      "fields": [
+        "Answer"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "recommendation",
+      "heading": {
+        "level": 2,
+        "text": "Recommendation"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "references",
+      "heading": {
+        "level": 2,
+        "text": "References"
+      },
+      "reader": "references",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "open-questions",
+      "heading": {
+        "level": 2,
+        "text": "Open Questions"
+      },
+      "reader": "questions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decisions",
+      "heading": {
+        "level": 2,
+        "text": "Decisions"
+      },
+      "reader": "decisions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    }
+  ],
+  "skeleton": [
+    "<!--toc:start-->",
+    "<!--toc:end-->",
+    "<!--docz:question:start-->",
+    "<!--docz:question:end-->",
+    "<!--docz:hypothesis:start-->",
+    "<!--docz:hypothesis:end-->",
+    "<!--docz:context:start-->",
+    "<!--docz:context:end-->",
+    "<!--docz:approach:start-->",
+    "<!--docz:approach:end-->",
+    "<!--docz:environment:start-->",
+    "<!--docz:environment:end-->",
+    "<!--docz:findings:start-->",
+    "<!--docz:findings:end-->",
+    "<!--docz:conclusion:start-->",
+    "<!--docz:conclusion:end-->",
+    "<!--docz:recommendation:start-->",
+    "<!--docz:recommendation:end-->",
+    "<!--docz:references:start-->",
+    "<!--docz:references:end-->"
+  ],
+  "rules": [
+    {
+      "code": "inv.parse",
+      "severity": "error",
+      "since": 1,
+      "summary": "The document could not be read as this type: it has no frontmatter, or it holds a bare carriage return.",
+      "fix": "Fix the finding the general rules report for the same document; this one goes with it."
+    },
+    {
+      "code": "inv.context.no-trigger",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The context section does not say what triggered the investigation.",
+      "fix": "Fill the **Triggered by:** line in the context section."
+    },
+    {
+      "code": "inv.conclusion.no-answer",
+      "severity": "error",
+      "since": 1,
+      "summary": "A concluded investigation has no answer in its conclusion.",
+      "fix": "Fill the **Answer:** line in the conclusion section."
+    },
+    {
+      "code": "inv.conclusion.verdict",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The conclusion's answer does not open with yes, no, or inconclusive, so no verdict is read from it.",
+      "fix": "Open the answer with Yes, No, or Inconclusive, or leave it when the question has no such answer."
+    }
+  ]
+}

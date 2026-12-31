@@ -61,6 +61,7 @@ func TestLoad_ReportsEveryProblemWithItsPosition(t *testing.T) {
 		"note.hcl:9",  // a reader outside the closed set
 		"note.hcl:13", // a table with no columns
 		"note.hcl:25", // fields on a text region
+		"Schema version not reached",
 		"Reference to undeclared reader",
 		"Reader option missing",
 		"Option of another reader",

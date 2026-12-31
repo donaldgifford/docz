@@ -5,6 +5,11 @@
 core {
   go_package = "pkg/doczcore/finding"
   page       = "docs/reference/codes.md"
+  json_dir   = "api/schema"
+
+  # The schema set's version. A rule's since names the version it arrived
+  # in, and none may name a later one.
+  version = 1
 
   # Every region marker is an HTML comment that opens with this word:
   # <!--docz:summary:start-->.

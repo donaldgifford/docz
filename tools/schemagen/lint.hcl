@@ -22,6 +22,17 @@ attribute "page" {
   type  = string
 }
 
+attribute "json_dir" {
+  block = "core"
+  type  = string
+}
+
+attribute "version" {
+  block    = "core"
+  required = true
+  type     = number
+}
+
 attribute "marker_prefix" {
   block = "core"
   type  = string

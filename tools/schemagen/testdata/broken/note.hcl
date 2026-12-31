@@ -32,4 +32,11 @@ type "note" {
     summary  = "Declared twice, and outside its type."
     fix      = "Rename it."
   }
+
+  rule "note.late" {
+    severity = "error"
+    since    = 3
+    summary  = "Arrives in a version the set has not reached."
+    fix      = "Raise the set's version first."
+  }
 }
