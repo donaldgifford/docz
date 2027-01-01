@@ -245,6 +245,7 @@
       }
     },
     "count": {
+      "description": "The section's progress: for phases, tasks checked of every task but the skipped; for questions, those resolved of all",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -260,8 +261,7 @@
           "type": "integer",
           "minimum": 0
         }
-      },
-      "description": "The section's progress: for phases, tasks checked of every task but the skipped; for questions, those resolved of all"
+      }
     },
     "task": {
       "description": "One task of a phase, with its state",
@@ -433,8 +433,8 @@
           "$ref": "#/$defs/resolution"
         },
         "resolutions": {
-          "description": "The lines of each blockquote that records the resolution or a revision of it.",
           "type": "array",
+          "description": "The lines of each blockquote that records the resolution or a revision of it.",
           "items": {
             "$ref": "#/$defs/lines"
           }
@@ -471,9 +471,9 @@
           "$ref": "#/$defs/lines"
         },
         "heading": {
-          "description": "The line of the heading that labels the card, 0 when it has none and label stands.",
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "The line of the heading that labels the card, 0 when it has none and label stands."
         }
       }
     },
@@ -701,6 +701,7 @@
       }
     },
     "facts": {
+      "description": "The component's typed data, under the component's name (last_verified for last-verified): structure, state, and lines, never content",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -904,8 +905,7 @@
             }
           }
         }
-      },
-      "description": "The component's typed data, under the component's name (last_verified for last-verified): structure, state, and lines, never content"
+      }
     }
   }
 }

@@ -82,14 +82,19 @@ version + document consumption). `api/README.md` is the consumer-facing guide.
   promotes `kin-openapi` to a direct require).
 - **The layout model's shapes are copied, not referenced** (IMPL-0036 Phase
   4). `api/layout.schema.json` (embedded as `api.LayoutSchema`) is the one
-  definition of `pkg/layout`'s JSON. `openapi.yaml` carries the same shapes
+  definition of `pkg/layout`'s JSON. **It and the spec's copy are
+  generated from `schema/layout.hcl`** (IMPL-0038 Phase 5): the schema
+  file whole, and the spec's components between the
+  `schemagen:layout:start` and `schemagen:layout:end` comments, which
+  `just gen-schema` rewrites and `gen-schema-check` holds, so neither is
+  edited by hand. `openapi.yaml` carries the same shapes
   as `DocumentLayout` and one `Layout<Name>` component per `$def`, and
   `api/cli/inspect.schema.json` as `$defs.layout` and `layout_<def>`,
   because each file is consumed alone (orval, the embedded spec, `gen-cli`).
   `api/layout_test.go`'s `TestOpenAPILayoutSchemasMatch` and
   `TestInspectLayoutSchemasMatch` hold both copies equal to the schema with
-  the `$ref`s rewritten, so a change to a fact is the schema, both copies,
-  and the goldens in one commit. Three things the tools forced: every
+  the `$ref`s rewritten, so a change to a fact is `schema/layout.hcl`, `just gen-schema`, the
+  inspect schema's hand-written copy, and the goldens in one commit. Three things the tools forced: every
   `$def` has a `description` (vacuum), `schema_version` has `type: integer`
   beside its `const` (orval's mock generator writes `{}` for a typeless
   const and the frontend's typecheck fails), and `header.summary` carries

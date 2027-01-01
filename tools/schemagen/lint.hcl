@@ -15,6 +15,10 @@ block "config" {
   labels = 0
 }
 
+block "layout" {
+  labels = 0
+}
+
 attribute "go_package" {
   block    = "core"
   required = true

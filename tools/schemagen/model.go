@@ -6,6 +6,64 @@ type Schema struct {
 	Core   *Core   `hcl:"core,block"`
 	Config *Config `hcl:"config,block"`
 	Types  []Type  `hcl:"type,block"`
+	Layout *Layout `hcl:"layout,block"`
+}
+
+// Layout is a JSON model described once and written twice: as a JSON
+// Schema of its own, and as component schemas inside an OpenAPI document.
+type Layout struct {
+	// JSONSchema is the file, relative to the root, that receives the JSON
+	// Schema. Empty writes none.
+	JSONSchema string `hcl:"json_schema,optional"`
+
+	// OpenAPI is a hand-written OpenAPI document, relative to the root,
+	// that holds the components between its two marker lines. Empty
+	// splices none. OpenAPIRoot is the top-level object's component name
+	// and OpenAPIPrefix what a def's name is appended to.
+	OpenAPI       string `hcl:"openapi,optional"`
+	OpenAPIRoot   string `hcl:"openapi_root,optional"`
+	OpenAPIPrefix string `hcl:"openapi_prefix,optional"`
+
+	// ID, Version, and Title are the JSON Schema's $id, $version, and
+	// title; Description is the top-level object's.
+	ID          string `hcl:"id"`
+	Version     string `hcl:"version"`
+	Title       string `hcl:"title"`
+	Description string `hcl:"description,optional"`
+
+	Properties []LayoutProp `hcl:"property,block"`
+	Defs       []LayoutDef  `hcl:"def,block"`
+}
+
+// LayoutDef is one named object of the layout, which a property refers to.
+type LayoutDef struct {
+	Name        string       `hcl:"name,label"`
+	Description string       `hcl:"description,optional"`
+	Properties  []LayoutProp `hcl:"property,block"`
+}
+
+// LayoutProp is one property of an object.
+type LayoutProp struct {
+	Name string `hcl:"name,label"`
+
+	// Type is the JSON type, and Ref the def the value is. A property
+	// with nested properties is a closed object written in place.
+	Type string `hcl:"type,optional"`
+	Ref  string `hcl:"ref,optional"`
+
+	// Array says the property is a list of what the rest describes.
+	Array bool `hcl:"array,optional"`
+
+	Description string   `hcl:"description,optional"`
+	Minimum     *int     `hcl:"minimum,optional"`
+	Maximum     *int     `hcl:"maximum,optional"`
+	Const       *int     `hcl:"const,optional"`
+	Enum        []string `hcl:"enum,optional"`
+
+	// Required lists the property in its object's required.
+	Required bool `hcl:"required,optional"`
+
+	Properties []LayoutProp `hcl:"property,block"`
 }
 
 // Config is the schema of a configuration file: every key it may hold.

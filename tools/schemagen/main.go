@@ -43,6 +43,10 @@ func run(args []string, out io.Writer) error {
 		return err
 	}
 
+	if err := Splice(&schema, *root, files); err != nil {
+		return err
+	}
+
 	if *check {
 		return checkFiles(*root, files, out)
 	}
@@ -79,7 +83,8 @@ func Generate(schema *Schema) (Files, error) {
 }
 
 // generators is every output, in the order they run. Each adds its files to
-// the set; none reads what another wrote.
+// the set; none reads what another wrote. Splice, which run calls after
+// them, is the one output that is part of a file somebody else writes.
 var generators = []func(*Schema, Files) error{
 	genCatalogue,
 	genCodes,
@@ -90,7 +95,9 @@ var generators = []func(*Schema, Files) error{
 	genSwitch,
 	genHeadings,
 	genSkeletons,
-	genDoc, genKinds,
+	genDoc,
+	genKinds,
+	genLayout,
 }
 
 // File and directory modes for what the generator writes.

@@ -779,16 +779,21 @@ difference goes in the migration guide.
   attribute; the fifty entries are the hand-written ones. The
   agreement test stays for what is still stated by hand: that a kind's
   reader is the one its check reads.
-- [ ] Generate the `Layout*` components of `api/openapi.yaml` and
+- [x] Generate the `Layout*` components of `api/openapi.yaml` and
   `api/layout.schema.json` from the schema (Open Question 10), with
   the hand-written ones as the test: the generated files are
   byte-identical to them, or each difference is reviewed and listed.
-  deferred - human required: Open Question 10 was answered (b), without
-  adding the layout's facts to the schema files, and nothing in
-  `schema/*.hcl` declares them, so there is nothing to generate the
-  twenty-two definitions from. It needs (c), a schema file for the
-  layout model, or (a), a follow-up. `TestOpenAPILayoutSchemasMatch`
-  already holds the two hand-written files to each other.
+  Decided 2027-01-01: a schema file for the layout model, now.
+  `schema/layout.hcl` declares the top-level object and the twenty-two
+  definitions, and the generator writes `api/layout.schema.json` whole
+  and the components into `api/openapi.yaml` between two marker
+  comments. Both parse to the values the hand-written files held. The
+  differences, all reviewed: a description now comes before `type` in
+  `count` and `facts`, and after it in `question.resolutions` and
+  `card.heading`, as everywhere else; in the YAML, four descriptions
+  that were folded at 120 columns are one line each, and the two marker
+  lines are new. `api/cli/inspect.schema.json` keeps its hand-written
+  copy, held by `TestInspectLayoutSchemasMatch`.
 - [x] Follow each changed type through `pkg/layout`, `pkg/export`, the
   server, and the MCP tools, and confirm the HTTP and CLI contracts did
   not move: the contract tests pass with no fixture regenerated.
@@ -1146,6 +1151,10 @@ declare.
 - c. Yes, by adding the layout's facts to the schema files first.
 
 > **Resolved 2026-12-30: (b).** Section 4 of DESIGN-0033 stands as written.
+>
+> **Revised 2027-01-01: (b), by way of (c).** The layout model has a
+> schema file of its own, `schema/layout.hcl`, since a type's schema
+> declares none of it.
 
 ### 11. What is the config key for the version called?
 

@@ -206,3 +206,18 @@ func addJSON(files Files, name string, v any) error {
 
 	return nil
 }
+
+// encodeJSON writes one value compactly, angle brackets unescaped, with no
+// newline after it.
+func encodeJSON(b *bytes.Buffer, v any) error {
+	enc := json.NewEncoder(b)
+	enc.SetEscapeHTML(false)
+
+	if err := enc.Encode(v); err != nil {
+		return err
+	}
+
+	b.Truncate(b.Len() - 1)
+
+	return nil
+}
