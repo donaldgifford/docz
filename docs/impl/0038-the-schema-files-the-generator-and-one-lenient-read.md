@@ -77,8 +77,11 @@ tables and types of each type package, plus one lenient read that
 returns a document's model with its findings, the config checked by
 `docz validate`, and schema versions.
 
-Eight phases. Phases 0 to 6 are each a pull request and a beta, and
-Phase 7 is v3.0.0. The CLI, its JSON contracts, docz-api's HTTP
+Eight phases. Phases 0 to 6 were planned as a pull request and a beta
+each; on 2026-12-31 the maintainer decided they ship as one pull request
+and one beta, `v3.0.0-beta.1` (chart `2.0.0-beta.1`), so the later beta
+numbers in the phases' tasks are the plan's and were never cut. Phase 7
+is v3.0.0. The CLI, its JSON contracts, docz-api's HTTP
 contract, and every document are unchanged except where a phase says
 otherwise.
 
@@ -793,6 +796,8 @@ difference goes in the migration guide.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.6` with `just release` from
   the merge commit.
+  The chart is at `2.0.0-beta.1`, the one beta Phases 0 to 6 ship as.
+  deferred - human required: merging and tagging are the maintainer's.
 
 <!--docz:tasks:end-->
 
@@ -856,9 +861,8 @@ to, and a rule newer than that is a warning there.
 - [ ] Bump `charts/docz` to the beta, regenerate the changelog last, merge
   with `dont-release`, and cut `v3.0.0-beta.7` with `just release` from
   the merge commit.
-  deferred - human required: the beta's number and the pull request wait
-  for the answer to Phase 5's trial gate, and merging and tagging are the
-  maintainer's.
+  The chart is at `2.0.0-beta.1`, the one beta Phases 0 to 6 ship as.
+  deferred - human required: merging and tagging are the maintainer's.
 
 <!--docz:tasks:end-->
 

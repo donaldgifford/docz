@@ -27,21 +27,21 @@ and the plan is
 
 ## CLI users
 
-Nothing changes in `v3.0.0-beta.1`. Install it the way you install any
-release:
+`v3.0.0-beta.1` is the first v3 release. Install it the way you install
+any release:
 
 ```bash
 mise use -g github:donaldgifford/docz@v3.0.0-beta.1
 ```
 
-From `v3.0.0-beta.3` three warnings are new: `checklist.unread`,
+Three warnings are new: `checklist.unread`,
 `ordered.unread`, and `field.unread`, each for a section with content its
 reader reads nothing from. None is an error, so a run that passed still
 passes; a `--strict` run fails on any warning and so on these.
 `docz explain <code>` says what each means, and `docz schema` prints the
 schema a document is checked against.
 
-From `v3.0.0-beta.4` `docz validate` checks `.docz.yaml` too, and prints
+`docz validate` checks `.docz.yaml` too, and prints
 what it finds before any document, as `.docz.yaml:line code detail`:
 
 - `config.key.unknown`, a warning, for a key docz does not read, such as
@@ -140,7 +140,7 @@ JSON.
 
 ### New: one call for the model and the findings
 
-From `v3.0.0-beta.5` each type package has `Read`, and `pkg/doccheck`
+Each type package has `Read`, and `pkg/doccheck`
 checks a document by its type's name. Nothing is removed: `Parse` and
 `Validate` are as they were.
 
@@ -174,9 +174,8 @@ is not a built-in type's gets the general and frontmatter findings.
   `Filename`, and `check.Document` reports nothing about frontmatter.
   `validate.Document` runs it and adds docz's frontmatter rules, so its
   findings are what v2's were, in the same order.
-- **`Config.Validate` returns `[]finding.Finding` and nothing else**
-  (`v3.0.0-beta.4`), where it returned warning strings and the first
-  error. An error is a finding with that severity, coded
+- **`Config.Validate` returns `[]finding.Finding` and nothing else**,
+  where it returned warning strings and the first error. An error is a finding with that severity, coded
   `config.invalid`; the warnings are `config.type.custom` and
   `config.theme.unknown`, worded as before. Every block is checked, so
   two wrong blocks are two findings. `config.FirstError(findings)` gives
@@ -235,7 +234,7 @@ their hand-written `Doc`.
 
 ### Code constants
 
-From `v3.0.0-beta.2` every code constant is generated from the schema
+Every code constant is generated from the schema
 files under `schema/`, and its name is the code's own words: `Code`, then
 each word of the code, with a type's prefix left out of its own package.
 The code strings do not change, so a consumer that matches on the string
@@ -326,18 +325,17 @@ rule that matches on the instrumentation scope name needs the same edit.
 
 ## Server operators
 
-Nothing changes in `v3.0.0-beta.1` beyond the version numbers: the images
-are `docz-api:3.0.0-beta.1` and `docz-site:3.0.0-beta.1`, and the chart
-carries the same version. A beta is opt-in; `latest` stays on v2 until
+The images are `docz-api:3.0.0-beta.1` and `docz-site:3.0.0-beta.1`, and
+the chart is `2.0.0-beta.1`. A beta is opt-in; `latest` stays on v2 until
 v3.0.0.
 
-From `v3.0.0-beta.4` the server checks a repository's `.docz.yaml` with
+The server checks a repository's `.docz.yaml` with
 the code `docz validate` runs. What it refuses a repository for, and the
 codes and messages the ingest page shows, are unchanged; a key the
 server does not read is now one of an ingest's warnings.
 
 
-From `v3.0.0-beta.5` the server checks each document it ingests, as
+The server also checks each document it ingests, as
 `docz validate` would, against the repository's own configuration. A
 document with errors is still stored and served. The ingest writes one
 `WARN` line for it, `document has errors`, with `repo`, `path`,
