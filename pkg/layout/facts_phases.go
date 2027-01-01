@@ -1,6 +1,6 @@
 package layout
 
-import "github.com/donaldgifford/docz/v2/pkg/impl"
+import "github.com/donaldgifford/docz/v3/pkg/impl"
 
 // phases reads a section of phase regions: for each region, the phase
 // pkg/impl found under a heading inside it. A region that holds no phase

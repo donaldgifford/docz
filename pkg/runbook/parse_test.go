@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
 )
 
 const frontmatter = "---\nid: RUNBOOK-0009\ntitle: \"t\"\nstatus: Draft\nauthor: a\ncreated: 2026-01-02\n---\n\n"
@@ -352,7 +352,7 @@ func TestParse_Failures(t *testing.T) {
 	t.Run("no frontmatter", func(t *testing.T) {
 		t.Parallel()
 
-		if _, err := runbook.Parse([]byte("# no frontmatter\n")); !errors.Is(err, document.ErrNoFrontmatter) {
+		if _, err := runbook.Parse([]byte("# no frontmatter\n")); !errors.Is(err, docfile.ErrNoFrontmatter) {
 			t.Errorf("err = %v, want ErrNoFrontmatter", err)
 		}
 	})
@@ -361,7 +361,7 @@ func TestParse_Failures(t *testing.T) {
 		t.Parallel()
 
 		_, err := runbook.Parse([]byte("---\nid: X\n---\n\na lone\rcarriage return\n"))
-		if !errors.Is(err, document.ErrUnsupportedLineEndings) {
+		if !errors.Is(err, docfile.ErrUnsupportedLineEndings) {
 			t.Errorf("err = %v, want ErrUnsupportedLineEndings", err)
 		}
 	})

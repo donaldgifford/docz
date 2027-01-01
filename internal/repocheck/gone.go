@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/githubapp"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // secondLook is how long after the first look a second one may hide a

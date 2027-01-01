@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // grammar is the marked fixture every grammar assertion reads. One document
@@ -576,12 +576,12 @@ func TestParse_Errors(t *testing.T) {
 		{
 			name: "no frontmatter",
 			doc:  []byte("# IMPL-0001\n\n### Phase 1: One\n\n#### Tasks\n\n- [ ] a\n"),
-			want: document.ErrNoFrontmatter,
+			want: docfile.ErrNoFrontmatter,
 		},
 		{
 			name: "a lone CR",
 			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
-			want: document.ErrUnsupportedLineEndings,
+			want: docfile.ErrUnsupportedLineEndings,
 		},
 		{
 			name: "no phases",

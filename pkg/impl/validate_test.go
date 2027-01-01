@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -27,7 +27,7 @@ func TestValidate_CleanDocument(t *testing.T) {
 
 	got := impl.Validate(grammar(t))
 
-	want := []string{impl.CodeVerifyNoCommand}
+	want := []string{impl.CodeTaskVerifyNoCommand}
 	if !equal(codes(got), want) {
 		t.Errorf("Validate() = %v, want %v", codes(got), want)
 	}
@@ -46,28 +46,28 @@ func TestValidate_Rules(t *testing.T) {
 		{
 			name: "a phase with no title",
 			edit: replace("### Phase 2B: Cleanup", "### Phase 2B:"),
-			want: []string{impl.CodeNoTitle, impl.CodeVerifyNoCommand},
+			want: []string{impl.CodePhaseNoTitle, impl.CodeTaskVerifyNoCommand},
 		},
 		{
 			name: "a phase with no tasks",
 			edit: replace("- [x] ~~Delete the compatibility shim~~ — skipped: the shim shipped\n"+
 				"- [ ] Update the docs\n      **verify:** run the linter by hand\n", ""),
-			want: []string{impl.CodeNoTasks},
+			want: []string{impl.CodePhaseNoTasks},
 		},
 		{
 			name: "a task with no text",
 			edit: replace("- [x] Write the parser", "- [ ]"),
-			want: []string{impl.CodeTaskEmpty, impl.CodeVerifyNoCommand},
+			want: []string{impl.CodeTaskEmpty, impl.CodeTaskVerifyNoCommand},
 		},
 		{
 			name: "a skipped task with no reason",
 			edit: replace("— skipped: the shim shipped", "— skipped:"),
-			want: []string{impl.CodeSkippedNoNote, impl.CodeVerifyNoCommand},
+			want: []string{impl.CodeTaskSkippedNoNote, impl.CodeTaskVerifyNoCommand},
 		},
 		{
 			name: "a phase region whose heading is not a phase heading",
 			edit: replace("### Phase 2B: Cleanup", "### Cleanup"),
-			want: []string{impl.CodeNoHeading},
+			want: []string{impl.CodePhaseNoHeading},
 		},
 		{
 			// The fixture's own verify-line finding, plus one per question a
@@ -77,18 +77,18 @@ func TestValidate_Rules(t *testing.T) {
 				replace("status: In Progress", "status: Completed"),
 				replace("<!--docz:references:start-->", questions+"<!--docz:references:start-->"),
 			),
-			want: []string{impl.CodeVerifyNoCommand, impl.CodeStatusOpenQuestion},
+			want: []string{impl.CodeTaskVerifyNoCommand, impl.CodeStatusOpenQuestion},
 		},
 		{
 			name: "in progress with a question still open",
 			edit: replace("<!--docz:references:start-->", questions+"<!--docz:references:start-->"),
-			want: []string{impl.CodeVerifyNoCommand},
+			want: []string{impl.CodeTaskVerifyNoCommand},
 		},
 		{
 			// The verify line that is already in the fixture, plus a second.
 			name: "a verify line with no command",
 			edit: replace("verify: `go test ./pkg/impl/...`", "verify: run the tests"),
-			want: []string{impl.CodeVerifyNoCommand, impl.CodeVerifyNoCommand},
+			want: []string{impl.CodeTaskVerifyNoCommand, impl.CodeTaskVerifyNoCommand},
 		},
 	}
 
@@ -127,7 +127,7 @@ func TestValidate_FindingLines(t *testing.T) {
 	noTitle := impl.Validate([]byte(strings.ReplaceAll(string(doc),
 		"### Phase 1: Foundations", "### Phase 1:")))
 
-	if len(noTitle) == 0 || noTitle[0].Code != impl.CodeNoTitle {
+	if len(noTitle) == 0 || noTitle[0].Code != impl.CodePhaseNoTitle {
 		t.Fatalf("Validate() = %+v, want the no-title finding first", noTitle)
 	}
 
@@ -167,7 +167,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 			name: "duplicate phase token",
 			doc: []byte(strings.ReplaceAll(string(doc),
 				"### Phase 2B: Cleanup", "### Phase 1: Cleanup")),
-			code: impl.CodeDuplicateToken,
+			code: impl.CodePhaseDuplicateToken,
 		},
 	}
 
@@ -185,7 +185,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, tt.code)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 
@@ -227,7 +227,7 @@ func TestValidate_Template(t *testing.T) {
 	got := impl.Validate(renderedTemplate(t))
 
 	for _, f := range got {
-		if f.Code != impl.CodeNoTitle {
+		if f.Code != impl.CodePhaseNoTitle {
 			t.Errorf("template reports %s at line %d: %s", f.Code, f.Line, f.Detail)
 		}
 	}

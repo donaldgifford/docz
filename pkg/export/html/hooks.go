@@ -4,7 +4,7 @@ import "context"
 
 // Hooks are callbacks Export calls as it works, carried in the context so
 // a package that prints nothing can still be narrated (the shape of
-// pkg/doczcore/repo's and pkg/export/confluence's). A nil field is not
+// pkg/docz/repo's and pkg/export/confluence's). A nil field is not
 // called.
 type Hooks struct {
 	// PageDone is called after each page, written, unchanged, or failed.

@@ -9,7 +9,7 @@ package ingest
 import (
 	"context"
 
-	"github.com/donaldgifford/docz/v2/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/queue"
 )
 
 // The states a RepoFetcher reports as errors although nothing went wrong.

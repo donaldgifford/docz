@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // grammar is the marked fixture every assertion reads. One document rather
@@ -424,12 +424,12 @@ func TestParse_Errors(t *testing.T) {
 		{
 			name: "no frontmatter",
 			doc:  []byte("# ADR-0001\n\n## Decision\n\nDo the thing.\n"),
-			want: document.ErrNoFrontmatter,
+			want: docfile.ErrNoFrontmatter,
 		},
 		{
 			name: "a lone CR",
 			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
-			want: document.ErrUnsupportedLineEndings,
+			want: docfile.ErrUnsupportedLineEndings,
 		},
 	}
 

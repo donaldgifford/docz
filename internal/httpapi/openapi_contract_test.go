@@ -27,17 +27,17 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/donaldgifford/docz/v2/api"
-	"github.com/donaldgifford/docz/v2/internal/adminapi"
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/authhttp"
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/oauth"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/search"
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/internal/webhook"
+	"github.com/donaldgifford/docz/v3/api"
+	"github.com/donaldgifford/docz/v3/internal/adminapi"
+	"github.com/donaldgifford/docz/v3/internal/auth"
+	"github.com/donaldgifford/docz/v3/internal/authhttp"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/oauth"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/search"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/webhook"
 )
 
 // This is the OpenAPI contract test: it loads the hand-authored spec

@@ -115,3 +115,6 @@ sync:
       - archive
 html:
   theme: paper # docz export html and docz-review (IMPL-0030)
+access:
+  scopes:
+    - public:read # everyone who can sign in to docz; written out so docz validate has nothing to say (IMPL-0038 Phase 3)

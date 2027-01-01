@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/queue"
 )
 
 func TestCheckConfig(t *testing.T) {

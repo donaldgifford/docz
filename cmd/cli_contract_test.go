@@ -11,8 +11,9 @@ import (
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 
-	clischema "github.com/donaldgifford/docz/v2/api/cli"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	clischema "github.com/donaldgifford/docz/v3/api/cli"
+	docschema "github.com/donaldgifford/docz/v3/api/schema"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // contractDir holds one committed output per governed command, captured
@@ -58,6 +59,31 @@ func contractSchemas(t *testing.T) map[string]*jsonschema.Schema {
 	return out
 }
 
+// schemaShape compiles api/schema's closed schema, which governs what
+// `docz schema <type> --format json` prints.
+func schemaShape(t *testing.T) *jsonschema.Schema {
+	t.Helper()
+
+	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(docschema.Shape()))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c := jsonschema.NewCompiler()
+	c.AssertFormat()
+
+	if err := c.AddResource("schema.schema.json", doc); err != nil {
+		t.Fatal(err)
+	}
+
+	sch, err := c.Compile("schema.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return sch
+}
+
 // contractCheck validates one output against its schema and, under -update,
 // records it as the committed fixture.
 func contractCheck(t *testing.T, sch *jsonschema.Schema, fixture string, output []byte) {
@@ -81,11 +107,11 @@ func contractCheck(t *testing.T, sch *jsonschema.Schema, fixture string, output 
 	}
 
 	if *updateExportGoldens {
-		if err := os.MkdirAll(contractDir, config.DirMode); err != nil {
+		if err := os.MkdirAll(contractDir, docfile.DirMode); err != nil {
 			t.Fatal(err)
 		}
 
-		if err := os.WriteFile(filepath.Join(contractDir, fixture+".json"), output, config.FileMode); err != nil {
+		if err := os.WriteFile(filepath.Join(contractDir, fixture+".json"), output, docfile.FileMode); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -218,6 +244,13 @@ func TestCLIJSONContract(t *testing.T) {
 		_ = r.validate(t.Context(), validateOpts{format: formatJSON}, []string{"RFC-0001"})
 		contractCheck(t, schemas["validate"], "validate-document", out.Bytes())
 
+		// The legacy fixture's configuration has a plan block and names
+		// no scope, so its report carries the config array.
+		cr, cout, croot := fixtureRunner(t, "legacy")
+		cr.ConfigFile = filepath.Join(croot, ".docz.yaml")
+		_ = cr.validate(t.Context(), validateOpts{format: formatJSON}, nil)
+		contractCheck(t, schemas["validate"], "validate-config", cout.Bytes())
+
 		vr, vout, _ := vtestRunner(t, vtestUnmarked())
 		_ = vr.validate(t.Context(), validateOpts{format: formatJSON, fix: true}, nil)
 		contractCheck(t, schemas["validate"], "validate-fix", vout.Bytes())
@@ -247,6 +280,70 @@ func TestCLIJSONContract(t *testing.T) {
 		}
 
 		contractCheck(t, schemas["list"], "list", out.Bytes())
+	})
+
+	t.Run("schema", func(t *testing.T) {
+		r, out, _ := fixtureRunner(t, "custom")
+		if err := r.schema(formatJSON, nil); err != nil {
+			t.Fatalf("schema = %v", err)
+		}
+
+		contractCheck(t, schemas["schema"], "schema", out.Bytes())
+
+		// With an argument the output is a file of api/schema, which that
+		// package's own closed schema governs.
+		shape := schemaShape(t)
+
+		for _, arg := range append(docschema.Names(), schemaCore) {
+			r, out, _ := fixtureRunner(t, "custom")
+			if err := r.schema(formatJSON, []string{arg}); err != nil {
+				t.Fatalf("schema %s = %v", arg, err)
+			}
+
+			// No fixture: the output is the committed file itself.
+			inst, err := jsonschema.UnmarshalJSON(bytes.NewReader(out.Bytes()))
+			if err != nil {
+				t.Fatalf("schema %s: output is not JSON: %v", arg, err)
+			}
+
+			if err := shape.Validate(inst); err != nil {
+				t.Errorf("schema %s: output does not match api/schema's shape:\n%v", arg, err)
+			}
+		}
+	})
+
+	// explain prints text, so its contract is the text: one code of the
+	// core's and one of a type's, held to the committed output.
+	t.Run("explain", func(t *testing.T) {
+		for _, code := range []string{"open-questions.unread", "impl.phase.no-tasks"} {
+			r, out, _ := fixtureRunner(t, "custom")
+			if err := r.explain(code); err != nil {
+				t.Fatalf("explain %s = %v", code, err)
+			}
+
+			fixture := filepath.Join("testdata", "explain", code+".txt")
+
+			if *updateExportGoldens {
+				if err := os.MkdirAll(filepath.Dir(fixture), docfile.DirMode); err != nil {
+					t.Fatal(err)
+				}
+
+				if err := os.WriteFile(fixture, out.Bytes(), docfile.FileMode); err != nil {
+					t.Fatal(err)
+				}
+
+				continue
+			}
+
+			want, err := os.ReadFile(fixture)
+			if err != nil {
+				t.Fatalf("%v (run with -update)", err)
+			}
+
+			if !bytes.Equal(docfile.NormalizeLineEndings(want), out.Bytes()) {
+				t.Errorf("explain %s differs from %s:\n%s", code, fixture, out.String())
+			}
+		}
 	})
 
 	t.Run("export-html", func(t *testing.T) {

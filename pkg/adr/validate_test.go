@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -218,12 +218,12 @@ func TestValidate_Severities(t *testing.T) {
 	tests := []struct {
 		edit func(string) string
 		code string
-		want validate.Severity
+		want finding.Severity
 	}{
-		{chain(accept, emptyDecision), adr.CodeDecisionEmpty, validate.Error},
-		{acceptOpen, adr.CodeStatusOpenQuestion, validate.Error},
-		{emptyConsequences, adr.CodeConsequencesEmpty, validate.Warning},
-		{chain(supersede, dropForwardPointer), adr.CodeSupersededNoReference, validate.Warning},
+		{chain(accept, emptyDecision), adr.CodeDecisionEmpty, finding.Error},
+		{acceptOpen, adr.CodeStatusOpenQuestion, finding.Error},
+		{emptyConsequences, adr.CodeConsequencesEmpty, finding.Warning},
+		{chain(supersede, dropForwardPointer), adr.CodeSupersededNoReference, finding.Warning},
 	}
 
 	for _, tt := range tests {
@@ -285,7 +285,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, adr.CodeParse)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 

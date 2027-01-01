@@ -14,11 +14,11 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/oauth"
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/oauth"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
 )
 
 // The conformance stack's constants.

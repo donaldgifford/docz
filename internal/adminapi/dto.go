@@ -8,7 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 type listDTO struct {

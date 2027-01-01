@@ -5,6 +5,60 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/).
 ## [unreleased]
 
+### Features
+
+- *(schemagen)* Add the generator's loader and schema model over hclkit
+- *(schemagen)* Take the schema directory and the output root as arguments
+- *(schema)* Write the core rules as schema/core.hcl
+- *(schema)* Write the six type schema files with statuses and rules
+- *(schemagen)* Generate the code catalogue into the finding package
+- *(schemagen)* [**breaking**] Generate every package's code constants from the schema
+- *(schemagen)* Generate docs/reference/codes.md, a section per code
+- *(schema)* Add every region to the six type schema files
+- *(schema)* Declare the frontmatter keys and the marker prefix in core.hcl
+- *(schemagen)* Hold a region's reader to a closed set
+- *(schemagen)* Generate the schema model as JSON under api/schema
+- *(api)* Add the closed JSON Schema for the schema files
+- *(cli)* Add docz schema
+- *(cli)* Add docz explain
+- *(validate)* Give every reader an unread rule
+- *(schema)* Write schema/config.hcl, every key .docz.yaml may hold
+- *(schema)* Generate a JSON Schema for .docz.yaml
+- *(config)* Generate the tree of known keys as Go data
+- *(config)* [**breaking**] Return findings from Config.Validate
+- *(config)* Add Check, the findings of a .docz.yaml's bytes
+- *(validate)* Report the configuration's findings first
+- *(cli)* Add the config array to validate's JSON contract
+- *(types)* Add Read, one lenient call for the model and every finding
+- *(doccheck)* Add the switch from a type's name to its package
+- *(ingest)* Log each document that has errors
+- *(layout)* Give a layout problem a code
+- *(httpapi)* Report a document's errors as layout problems
+- *(schemagen)* Generate pkg/adr's tables, skeleton, Doc, and region switch
+- *(finding)* Add the schema set's version and resolve severities at one
+- *(config)* Add schema_version, the version a repository is held to
+- *(validate)* Report findings at the repository's schema version
+- *(schemagen)* Generate every type's heading table and skeleton
+- *(schemagen)* Generate Doc for rfc, design, and investigation
+- *(schemagen)* Generate the kind catalogue from the schema files
+- *(schemagen)* Generate Doc for impl and runbook
+- *(schemagen)* Generate the layout model's schema and OpenAPI components
+
+### Bug Fixes
+
+- *(schemagen)* Mark the report line's unchecked write as every command's is
+- *(config)* Read the file with the yaml module the library already uses
+
+### Refactor
+
+- [**breaking**] Move the module path to github.com/donaldgifford/docz/v3
+- [**breaking**] Move docz's own packages to pkg/docz
+- [**breaking**] Add pkg/doczcore/docfile for what readers and writers share
+- [**breaking**] Split validate and docwrite between the two trees
+- *(validate)* Take each finding's severity from the catalogue
+- *(ingest)* Run config.Check for the required blocks
+- *(validate)* Call pkg/doccheck for the type tier
+
 ### Documentation
 
 - Add DESIGN-0033 and IMPL-0038 for the schema and generator as v3
@@ -12,11 +66,60 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(investigation)* Settle INV-0042's open questions
 - *(investigation)* Confirm that a repository made private stays readable
 - *(investigation)* Say when a repository made private is hidden
+- *(adr)* Add ADR-0006, docz v3 ends the v1 shape freeze
+- *(impl)* Tick IMPL-0038 Phase 0's finished tasks and name what is left
+- *(ci)* Record the v3 beta line and what a v2 fix from release/v2 takes
+- Start the v2 to v3 migration guide
+- Bring the READMEs and CLAUDE.md files to the v3 layout
+- *(adr)* Note in ADR-0001 and ADR-0002 that ADR-0006 ends the freeze
+- *(impl)* Record Phase 0's checks and defer the merge and the tag
+- *(impl)* Tick the schema file tasks of IMPL-0038 Phase 1
+- *(wiki)* Add the finding codes page to the nav under Reference
+- *(claude)* Record the schema files, the generator, and the catalogue
+- *(impl)* Record Phase 1's checks and defer the merge and the tag
+- *(impl)* Record the new unread rules' counts
+- Document docz schema and docz explain
+- *(migrating)* Note the three new unread warnings
+- *(impl)* Record Phase 2's checks and defer the merge and the tag
+- Describe the config's findings and Config.Validate's new shape
+- *(impl)* Record Phase 3's checks and defer the merge and the tag
+- Record the ADR trial, the schema versions, and IMPL-0038's progress
+- *(impl)* Record the trial gate's answer
+- Record the generated type packages
+- Record the generated kind catalogue and what Phase 5 has left
+
+### Testing
+
+- *(check)* Give the general rules their own tests and hold the split
+- *(consumer)* Name the consumer module's files for the v3 layout
+- *(schemagen)* Hold the rule validator to every problem and its position
+- *(layer)* Name hclkit, hcl, and go-cty as refused under pkg/
+- *(catalogue)* Hold the code catalogue closed both ways
+- *(schemagen)* Hold the schema's regions to the tables and skeletons
+- *(check)* Hold the schema's readers to the kind catalogue
+- *(cli)* Hold docz schema and docz explain in the contract test
+- *(ui)* Mark docz schema's list as an output docz-review never reads
+- *(config)* Hold Validate's findings to the catalogue
+- *(layer)* Hold the importers of a type package to a list
+- *(consumer)* Call Read and pkg/doccheck from outside the module
+- *(schemagen)* Delete the heading-table and skeleton agreement tests
+- *(ui)* Scope the session menu's provider check to the menu
 
 ### Miscellaneous Tasks
 
 - *(publish)* Fail when a chart push fails
+- *(chart)* Bump charts/docz to 2.0.0-beta.1 for 3.0.0-beta.1
+- *(just)* Add gen-schema and gen-schema-check
+- *(just)* Add schema-fmt and schema-lint over hclkit's CLI
+- Run the schema checks in just ci and on every pull request
+- *(chart)* Bump charts/docz to 2.0.0-beta.2 for v3.0.0-beta.2
+- *(chart)* Bump charts/docz to 2.0.0-beta.3 for v3.0.0-beta.3
+- *(config)* Write this repository's access scope out
+- *(chart)* Bump charts/docz to 2.0.0-beta.4 for v3.0.0-beta.4
+- *(chart)* Bump charts/docz to 2.0.0-beta.5
+- Ignore a stray schemagen build at the root
 - *(ui)* Install the design system from npmjs.org
+- *(chart)* Renumber the v3 beta to v3.0.0-beta.1
 
 ## [2.11.0] - 2026-12-30
 

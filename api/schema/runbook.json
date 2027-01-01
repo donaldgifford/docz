@@ -1,0 +1,339 @@
+{
+  "schema_set_version": 1,
+  "kind": "type",
+  "name": "runbook",
+  "code_prefix": "runbook",
+  "statuses": [
+    {
+      "name": "Draft",
+      "finished": false
+    },
+    {
+      "name": "Active",
+      "finished": true
+    },
+    {
+      "name": "Needs Review",
+      "finished": false
+    },
+    {
+      "name": "Deprecated",
+      "finished": false
+    }
+  ],
+  "regions": [
+    {
+      "kind": "last-verified",
+      "heading": {
+        "level": 2,
+        "text": "Last Verified"
+      },
+      "reader": "table",
+      "columns": [
+        "Date",
+        "PR",
+        "Commit",
+        "Verified by"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "overview",
+      "heading": {
+        "level": 2,
+        "text": "Overview"
+      },
+      "reader": "field",
+      "fields": [
+        "Service",
+        "Owner"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "when",
+      "heading": {
+        "level": 2,
+        "text": "When to Use"
+      },
+      "reader": "items",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "prerequisites",
+      "heading": {
+        "level": 2,
+        "text": "Prerequisites"
+      },
+      "reader": "items",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "procedure",
+      "heading": {
+        "level": 3,
+        "prefix": "Procedure"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": true,
+      "regions": [
+        {
+          "kind": "steps",
+          "heading": {
+            "level": 4,
+            "text": "Steps"
+          },
+          "reader": "ordered",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        },
+        {
+          "kind": "verification",
+          "heading": {
+            "level": 4,
+            "text": "Verification"
+          },
+          "reader": "items",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        },
+        {
+          "kind": "rollback",
+          "heading": {
+            "level": 4,
+            "text": "Rollback"
+          },
+          "reader": "text",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        }
+      ]
+    },
+    {
+      "kind": "scenario",
+      "heading": {
+        "level": 3,
+        "prefix": "Scenario:"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": true,
+      "regions": [
+        {
+          "kind": "steps",
+          "heading": {
+            "level": 4,
+            "text": "Steps"
+          },
+          "reader": "ordered",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        }
+      ]
+    },
+    {
+      "kind": "escalation",
+      "heading": {
+        "level": 2,
+        "text": "Escalation"
+      },
+      "reader": "table",
+      "columns": [
+        "Who",
+        "When",
+        "How"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "references",
+      "heading": {
+        "level": 2,
+        "text": "References"
+      },
+      "reader": "references",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "open-questions",
+      "heading": {
+        "level": 2,
+        "text": "Open Questions"
+      },
+      "reader": "questions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decisions",
+      "heading": {
+        "level": 2,
+        "text": "Decisions"
+      },
+      "reader": "decisions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    }
+  ],
+  "skeleton": [
+    "<!--toc:start-->",
+    "<!--toc:end-->",
+    "<!--docz:last-verified:start-->",
+    "<!--docz:last-verified:end-->",
+    "<!--docz:overview:start-->",
+    "<!--docz:overview:end-->",
+    "<!--docz:when:start-->",
+    "<!--docz:when:end-->",
+    "<!--docz:prerequisites:start-->",
+    "<!--docz:prerequisites:end-->",
+    "<!--docz:procedure:start-->",
+    "<!--docz:steps:start-->",
+    "<!--docz:steps:end-->",
+    "<!--docz:verification:start-->",
+    "<!--docz:verification:end-->",
+    "<!--docz:rollback:start-->",
+    "<!--docz:rollback:end-->",
+    "<!--docz:procedure:end-->",
+    "<!--docz:scenario:start-->",
+    "<!--docz:steps:start-->",
+    "<!--docz:steps:end-->",
+    "<!--docz:scenario:end-->",
+    "<!--docz:escalation:start-->",
+    "<!--docz:escalation:end-->",
+    "<!--docz:references:start-->",
+    "<!--docz:references:end-->"
+  ],
+  "rules": [
+    {
+      "code": "runbook.parse",
+      "severity": "error",
+      "since": 1,
+      "summary": "The document could not be read as this type: it has no frontmatter, or it holds a bare carriage return.",
+      "fix": "Fix the finding the general rules report for the same document; this one goes with it."
+    },
+    {
+      "code": "runbook.procedure.duplicate-token",
+      "severity": "error",
+      "since": 1,
+      "summary": "Two procedures claim one token, so their steps cannot be addressed.",
+      "fix": "Give each procedure heading its own token, as in Procedure 1 and Procedure 2."
+    },
+    {
+      "code": "runbook.procedure.no-title",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A procedure heading has no title.",
+      "fix": "Write the title after the colon in the procedure's heading."
+    },
+    {
+      "code": "runbook.procedure.no-steps",
+      "severity": "error",
+      "since": 1,
+      "summary": "A procedure has no steps.",
+      "fix": "Add a numbered list under the procedure's Steps heading."
+    },
+    {
+      "code": "runbook.step.empty",
+      "severity": "error",
+      "since": 1,
+      "summary": "A step is a numbered item with no text.",
+      "fix": "Write what the step does, or remove the item."
+    },
+    {
+      "code": "runbook.step.unordered",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A bullet sits at the top level of a list of numbered steps.",
+      "fix": "Number the item, or indent it under the step it belongs to."
+    },
+    {
+      "code": "runbook.scenario.no-symptom",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A troubleshooting scenario does not say what its symptom is.",
+      "fix": "Fill the scenario's **Symptom:** line."
+    },
+    {
+      "code": "runbook.scenario.no-steps",
+      "severity": "error",
+      "since": 1,
+      "summary": "A troubleshooting scenario has no steps.",
+      "fix": "Add a numbered list of what to do under the scenario."
+    },
+    {
+      "code": "runbook.overview.no-owner",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The overview names no owner.",
+      "fix": "Fill the **Owner:** line in the overview."
+    },
+    {
+      "code": "runbook.status.no-procedure",
+      "severity": "error",
+      "since": 1,
+      "summary": "An Active runbook has no procedure in it to run.",
+      "fix": "Add a procedure, or move the status back to Draft."
+    },
+    {
+      "code": "runbook.last-verified.bad-date",
+      "severity": "error",
+      "since": 1,
+      "summary": "The Last Verified row's date is not YYYY-MM-DD.",
+      "fix": "Write the date as YYYY-MM-DD."
+    },
+    {
+      "code": "runbook.last-verified.bad-pr",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The Last Verified row's PR is neither #N nor a URL.",
+      "fix": "Write the PR as #N or as its URL."
+    },
+    {
+      "code": "runbook.last-verified.bad-commit",
+      "severity": "error",
+      "since": 1,
+      "summary": "The Last Verified row's commit is not 7 to 40 hex characters.",
+      "fix": "Write the commit's SHA, short or whole."
+    },
+    {
+      "code": "runbook.last-verified.no-verifier",
+      "severity": "error",
+      "since": 1,
+      "summary": "The Last Verified row has a date and names nobody who ran the runbook.",
+      "fix": "Name who ran it in the row's Verified By cell."
+    },
+    {
+      "code": "runbook.last-verified.extra-rows",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The Last Verified table has more than one row, and only the first is read.",
+      "fix": "Replace the row when the runbook is run again; do not add one."
+    },
+    {
+      "code": "runbook.last-verified.missing",
+      "severity": "warning",
+      "since": 1,
+      "summary": "An Active runbook has never been verified.",
+      "fix": "Run the runbook and fill the Last Verified row."
+    }
+  ]
+}

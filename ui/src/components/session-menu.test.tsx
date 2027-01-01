@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -58,7 +58,11 @@ describe("session menu", () => {
     await user.click(
       await screen.findByRole("button", { name: "Account: donaldgifford" }),
     );
-    expect(await screen.findByText("via github")).toBeInTheDocument();
+    // The trigger shows the provider too, so the query is the menu's own:
+    // across the whole page it finds one or two by how far the menu has
+    // mounted.
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByText("via github")).toBeInTheDocument();
 
     await user.click(await screen.findByRole("menuitem", { name: "Sign out" }));
 

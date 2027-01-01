@@ -9,8 +9,8 @@ import (
 
 	"github.com/go-chi/httprate"
 
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
 )
 
 // The surface labels of docz_api_rate_limited_total.

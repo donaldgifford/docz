@@ -22,12 +22,12 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/internal/githubapp"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 const (

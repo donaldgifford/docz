@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
 var update = flag.Bool("update", false, "regenerate the migrated fixtures and golden fact files")

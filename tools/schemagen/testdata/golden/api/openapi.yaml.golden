@@ -1,0 +1,58 @@
+components:
+  schemas:
+    Kept:
+      type: string
+    # schemagen:layout:start
+    NoteLayout:
+      description: 'A note''s layout: its <sections>.'
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - sections
+      properties:
+        schema_version:
+          type: integer
+          const: 1
+        sections:
+          type: array
+          description: The sections, in order
+          items:
+            $ref: '#/components/schemas/LayoutSection'
+    LayoutSection:
+      description: One section
+      type: object
+      additionalProperties: false
+      required:
+        - id
+      properties:
+        id:
+          type: string
+        state:
+          enum:
+            - 'yes'
+            - 'no'
+        lines:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 9
+        facts:
+          $ref: '#/components/schemas/LayoutSectionFacts'
+    LayoutSectionFacts:
+      type: object
+      additionalProperties: false
+      properties:
+        count:
+          type: object
+          additionalProperties: false
+          required:
+            - done
+          properties:
+            done:
+              type: integer
+              minimum: 0
+    # schemagen:layout:end
+    After:
+      type: string

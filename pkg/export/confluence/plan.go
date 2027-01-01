@@ -12,10 +12,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // plan is the page tree one Export writes, in write order, and the set of

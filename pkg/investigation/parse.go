@@ -6,9 +6,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // The two bold fields the template asks for, given to kinds.Field without
@@ -30,16 +31,16 @@ const (
 // with no findings yet is the normal state of one for as long as the work
 // takes.
 //
-// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// CRLF line endings are read as LF (docfile.NormalizeLineEndings), so a
 // document checked out by Git for Windows gives the same Doc, line numbers
 // included, as the one git stores. A carriage return that ends no line is
 // the failure above.
 func Parse(doc []byte) (Doc, error) {
 	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
 	// a CR that ends no line.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return Doc{}, fmt.Errorf("investigation: %w", document.ErrUnsupportedLineEndings)
+		return Doc{}, fmt.Errorf("investigation: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	fm, err := document.ParseFrontmatter(doc)
@@ -58,54 +59,15 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
-	for _, r := range regions {
-		if !r.Closed {
-			continue
-		}
-
-		readRegion(&out, kinds.RegionBytes(doc, r), r)
-	}
+	// The switch from a region's kind to the field it fills is generated
+	// from the schema (doc_gen.go). It selects on the kind and never on
+	// the document's type name (ADR-0002 R7), which is what lets a custom
+	// type carrying these regions parse with this package. Every line a
+	// Doc carries is the document's: the kinds.Shift helpers convert a
+	// reader's region-relative lines, here and in the functions below.
+	fillRegions(&out, doc, regions)
 
 	return out, nil
-}
-
-// readRegion fills the field one region belongs to.
-//
-// Split out of Parse rather than written as a switch inside it: eleven kinds
-// plus the loop around them is past the complexity a reader — or the linter —
-// will take, and "which field does this kind fill" is a table anyway.
-//
-// The switch is on the kind and nothing else. No case reads the document's
-// type name (ADR-0002 R7), which is what lets a custom type carrying these
-// regions parse with this package.
-func readRegion(out *Doc, body []byte, at docparse.Region) {
-	switch at.Kind {
-	case kindQuestion:
-		out.Question = kinds.Body(body)
-	case kindHypothesis:
-		out.Hypothesis = kinds.Body(body)
-	case kindContext:
-		out.Context = kinds.Body(body)
-		out.TriggeredBy, _ = kinds.Field(body, fieldTriggeredBy)
-	case kindApproach:
-		out.Approach = kinds.ShiftItems(kinds.Items(body), at)
-	case kindEnvironment:
-		out.Environment = environment(body, at)
-	case kindFindings:
-		out.Findings = kinds.ShiftSections(kinds.Sections(body), at)
-	case kindConclusion:
-		out.Conclusion = kinds.Body(body)
-		out.Answer, _ = kinds.Field(body, fieldAnswer)
-		out.Verdict = verdictOf(out.Answer)
-	case kindRecommendation:
-		out.Recommendation = kinds.Body(body)
-	case kindOpenQuestions:
-		out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), at)
-	case kindDecisions:
-		out.Decisions = kinds.ShiftDecisions(kinds.Decisions(body), at)
-	case kindReferences:
-		out.References = kinds.ShiftReferences(kinds.References(body), at)
-	}
 }
 
 // environment reads the first table in the environment region, mapping
@@ -193,4 +155,29 @@ func firstWord(s string) string {
 	}
 
 	return rest[:end]
+}
+
+// readContext fills the context and the label read out of it.
+func readContext(out *Doc, body []byte, _ docparse.Region) {
+	out.Context = kinds.Body(body)
+	out.TriggeredBy, _ = kinds.Field(body, fieldTriggeredBy)
+}
+
+// readConclusion fills the conclusion, its answer, and the answer's
+// verdict.
+func readConclusion(out *Doc, body []byte, _ docparse.Region) {
+	out.Conclusion = kinds.Body(body)
+	out.Answer, _ = kinds.Field(body, fieldAnswer)
+	out.Verdict = verdictOf(out.Answer)
+}
+
+// readApproach reads the approach's steps, numbered or bulleted alike.
+func readApproach(body []byte, r docparse.Region) []kinds.Item {
+	return kinds.ShiftItems(kinds.Items(body), r)
+}
+
+// readFindings reads each level-3 heading in the findings region with
+// the evidence under it.
+func readFindings(body []byte, r docparse.Region) []kinds.Section {
+	return kinds.ShiftSections(kinds.Sections(body), r)
 }

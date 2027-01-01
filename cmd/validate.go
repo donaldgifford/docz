@@ -5,32 +5,19 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
 	"github.com/spf13/cobra"
 
-	clischema "github.com/donaldgifford/docz/v2/api/cli"
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/design"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
+	clischema "github.com/donaldgifford/docz/v3/api/cli"
+	"github.com/donaldgifford/docz/v3/pkg/doccheck"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
-
-// codeIndexDrift is the code `docz validate` prints for a drifted README
-// index.
-//
-// The library reports index drift as an IndexDrift rather than a Finding,
-// because the table is generated and the fix is `docz update` rather than an
-// edit (DESIGN-0015 §4). The CLI still prints it in the finding line format:
-// a user skimming output wants one shape, and a code is what they would
-// filter on either way.
-const codeIndexDrift = "index.drift"
 
 // errValidateFailed marks a run that found something at or above the
 // caller's threshold. Its own text is never shown — the summary message
@@ -135,6 +122,18 @@ func (r *Runner) validate(ctx context.Context, opts validateOpts, args []string)
 		return err
 	}
 
+	if r.ConfigBroken {
+		report := repo.ValidateReport{Config: r.configFindings()}
+		report.Resolve(r.Cfg.EffectiveSchemaVersion())
+		retally(&report)
+
+		if err := r.printValidateReport(format, &report); err != nil {
+			return err
+		}
+
+		return validateOutcome(&report, opts.strict)
+	}
+
 	rp := r.repoOrOpen()
 
 	if len(args) == 1 && isDocumentArg(&r.Cfg, args[0]) {
@@ -163,7 +162,7 @@ func (r *Runner) validate(ctx context.Context, opts validateOpts, args []string)
 // Extracted because `--fix` runs it twice — once to find what to mark, once to
 // report what is left — and a fix that reported against a different set of
 // checks than it decided from would be reporting about a different repository.
-func (*Runner) validatePass(
+func (r *Runner) validatePass(
 	ctx context.Context, rp *repo.Repo, args []string, opts validateOpts,
 ) (repo.ValidateReport, error) {
 	report, err := rp.Validate(ctx, args, repo.ValidateOptions{Strict: opts.strict})
@@ -173,7 +172,40 @@ func (*Runner) validatePass(
 
 	applyTypeTier(&report)
 
+	// The configuration's findings ride every run over a type or the
+	// whole repository. One document is checked alone, without them.
+	report.Config = r.configFindings()
+	report.Resolve(r.Cfg.EffectiveSchemaVersion())
+	retally(&report)
+
 	return report, nil
+}
+
+// configFindings checks the .docz.yaml the run read. A Runner with no
+// ConfigFile, and a file that is not there, have none.
+func (r *Runner) configFindings() []finding.Finding {
+	if r.ConfigFile == "" {
+		return nil
+	}
+
+	raw, err := os.ReadFile(r.ConfigFile)
+	if err != nil {
+		return nil
+	}
+
+	_, found := config.Check(raw, config.CheckOptions{})
+
+	return found
+}
+
+// configLabel is the path config findings print under: relative to the
+// repository root when the file is inside it.
+func (r *Runner) configLabel() string {
+	if rel, err := filepath.Rel(r.RepoRoot, r.ConfigFile); err == nil && r.RepoRoot != "" && filepath.IsLocal(rel) {
+		return filepath.ToSlash(rel)
+	}
+
+	return r.ConfigFile
 }
 
 // validateDocument is `docz validate <id|path>`: one document, read once,
@@ -244,6 +276,8 @@ func (r *Runner) documentPass(ctx context.Context, rp *repo.Repo, arg string) (r
 	}}}
 
 	applyTypeTier(&report)
+	report.Resolve(r.Cfg.EffectiveSchemaVersion())
+	retally(&report)
 
 	return report, nil
 }
@@ -343,7 +377,7 @@ func fixableTypes(report *repo.ValidateReport) []string {
 		doc := &report.Docs[i]
 
 		for _, f := range doc.Findings {
-			if f.Code != validate.CodeRegionInferred && f.Code != validate.CodeMarkerSpelling {
+			if f.Code != finding.CodeRegionInferred && f.Code != finding.CodeMarkerSpelling {
 				continue
 			}
 
@@ -402,55 +436,30 @@ func applyTypeTier(report *repo.ValidateReport) {
 	for i := range report.Docs {
 		doc := &report.Docs[i]
 
-		check := typeValidator(doc.Schema, doc.Type)
-		if check == nil {
+		// The schema the document validated against, falling back to its
+		// type name, because the schema is what the document said it was:
+		// a custom `spike` type whose documents declare `schema:
+		// investigation` gets the investigation rules (ADR-0002 R7).
+		name := doc.Schema
+		if name == "" {
+			name = doc.Type
+		}
+
+		// pkg/doccheck holds the switch from that name to a type package,
+		// generated from the schema files. The generic tier already ran, in
+		// repo.Validate against the schema it resolved, so only the type's
+		// own findings are asked for; a custom type has none.
+		if !doccheck.Known(name) {
 			continue
 		}
 
-		doc.Findings = append(doc.Findings, check(doc.Content)...)
+		doc.Findings = append(doc.Findings,
+			doccheck.Check(name, doc.Content, doccheck.Options{TypeTierOnly: true})...)
 
 		sortFindings(doc.Findings)
 	}
 
 	retally(report)
-}
-
-// typeValidator returns the per-type checker for a document, or nil when no
-// type package claims it.
-//
-// The switch is on the schema the document validated against, falling back to
-// its type name, because the schema is what the document said it was: a
-// custom `spike` type whose documents declare `schema: investigation` gets
-// the investigation rules, which is the whole reason the grammar is over
-// region kinds rather than type names (ADR-0002 R7).
-//
-// Nil for anything else, and that is the normal case for a custom type. A
-// registry keyed by name would let a type package be reached without being
-// imported, which is exactly the dispatch ADR-0002 Decision 4 rules out; an
-// explicit switch means the set of built-in types is visible in one place and
-// the linker can see every package the CLI depends on.
-func typeValidator(schema, typeName string) func([]byte) []validate.Finding {
-	name := schema
-	if name == "" {
-		name = typeName
-	}
-
-	switch name {
-	case "rfc":
-		return rfc.Validate
-	case "adr":
-		return adr.Validate
-	case "design":
-		return design.Validate
-	case "impl":
-		return impl.Validate
-	case "investigation":
-		return investigation.Validate
-	case "runbook":
-		return runbook.Validate
-	default:
-		return nil
-	}
 }
 
 // sortFindings puts a document's findings in the order a reader walks it: by
@@ -459,7 +468,7 @@ func typeValidator(schema, typeName string) func([]byte) []validate.Finding {
 // The same rule validate applies within its own tier, applied again here
 // because two tiers cannot merge-sort without agreeing on a tie-break neither
 // of them owns — so the caller that holds both does it (repo.DocFindings).
-func sortFindings(findings []validate.Finding) {
+func sortFindings(findings []finding.Finding) {
 	sort.SliceStable(findings, func(i, j int) bool {
 		if findings[i].Line != findings[j].Line {
 			return findings[i].Line < findings[j].Line
@@ -479,13 +488,22 @@ func sortFindings(findings []validate.Finding) {
 func retally(report *repo.ValidateReport) {
 	report.Errors, report.Warnings = 0, 0
 
+	for i := range report.Config {
+		switch report.Config[i].Severity {
+		case finding.Error:
+			report.Errors++
+		case finding.Warning:
+			report.Warnings++
+		}
+	}
+
 	for _, group := range [][]repo.DocFindings{report.Docs, report.Templates} {
 		for i := range group {
 			for _, f := range group[i].Findings {
 				switch f.Severity {
-				case validate.Error:
+				case finding.Error:
 					report.Errors++
-				case validate.Warning:
+				case finding.Warning:
 					report.Warnings++
 				}
 			}
@@ -515,6 +533,15 @@ func (r *Runner) printValidateReport(format string, report *repo.ValidateReport)
 // region missing from every document made from it, so seeing the template
 // first is seeing the cause first.
 func (r *Runner) printValidateText(report *repo.ValidateReport) error {
+	// The configuration first: a wrong docs_dir or type block is the cause
+	// of whatever the documents below it report.
+	for i := range report.Config {
+		f := &report.Config[i]
+		if _, err := fmt.Fprintf(r.Out, "%s:%d %s %s\n", r.configLabel(), f.Line, f.Code, f.Detail); err != nil {
+			return err
+		}
+	}
+
 	for _, group := range [][]repo.DocFindings{report.Templates, report.Docs} {
 		for i := range group {
 			if err := r.printDocFindings(&group[i]); err != nil {
@@ -523,14 +550,40 @@ func (r *Runner) printValidateText(report *repo.ValidateReport) error {
 		}
 	}
 
+	// The library reports index drift as an IndexDrift rather than a Finding,
+	// because the table is generated and the fix is `docz update` rather than
+	// an edit (DESIGN-0015 §4). It is still printed in the finding line
+	// format: a user skimming output wants one shape, and a code is what
+	// they would filter on either way.
 	for _, drift := range report.Index {
-		if _, err := fmt.Fprintf(r.Out, "%s:0 %s %s\n", drift.Path, codeIndexDrift,
+		if _, err := fmt.Fprintf(r.Out, "%s:0 %s %s\n", drift.Path, finding.CodeIndexDrift,
 			"index table is out of date; run docz update to regenerate it"); err != nil {
 			return err
 		}
 	}
 
-	return nil
+	return r.printLowered(report)
+}
+
+// printLowered says, in one line, that some findings are warnings only
+// because of the schema version the repository is held to, and which key
+// changes that. Nothing is printed when none were lowered.
+func (r *Runner) printLowered(report *repo.ValidateReport) error {
+	if report.Lowered == 0 {
+		return nil
+	}
+
+	verb := "are warnings"
+	if report.Lowered == 1 {
+		verb = "is a warning"
+	}
+
+	_, err := fmt.Fprintf(r.Out,
+		"%s %s at schema version %d; raise schema_version in %s to make them errors (this docz knows %d)\n",
+		plural(report.Lowered, "finding"), verb, report.DocumentSchemaVersion,
+		config.ConfigFileName, finding.SchemaVersion)
+
+	return err
 }
 
 // printDocFindings writes one entry's findings.

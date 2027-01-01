@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/config"
 )
 
 // testSigningKey is a fresh P-256 key in the SEC 1 encoding, what

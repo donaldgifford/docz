@@ -6,7 +6,7 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // resolutionLine opens a blockquote that records a question's resolution

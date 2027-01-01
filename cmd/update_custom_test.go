@@ -10,7 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // newCustomTypeRunner builds a Runner rooted at dir whose config enables a
@@ -48,7 +49,7 @@ func newCustomTypeRunner(t *testing.T, dir string, out io.Writer) *Runner {
 func TestUpdateType_CustomTypeGeneratedHeader(t *testing.T) {
 	dir := t.TempDir()
 	fwDir := filepath.Join(dir, "docs", "frameworks")
-	if err := os.MkdirAll(fwDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(fwDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 
@@ -77,15 +78,15 @@ func TestUpdateType_CustomTypeGeneratedHeader(t *testing.T) {
 func TestUpdateType_CustomTypeOverrideWins(t *testing.T) {
 	dir := t.TempDir()
 	fwDir := filepath.Join(dir, "docs", "frameworks")
-	if err := os.MkdirAll(fwDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(fwDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 	tmplDir := filepath.Join(dir, "docs", config.TemplatesDir)
-	if err := os.MkdirAll(tmplDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(tmplDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 	override := "# Bespoke Frameworks Index\n\nHand-written.\n\n"
-	if err := os.WriteFile(filepath.Join(tmplDir, "index_frameworks.md"), []byte(override), config.FileMode); err != nil {
+	if err := os.WriteFile(filepath.Join(tmplDir, "index_frameworks.md"), []byte(override), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 

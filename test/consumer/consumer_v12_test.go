@@ -5,12 +5,12 @@ package consumer
 // docz-api will freeze as contract clause R10.
 
 import (
-	"errors"
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 const apiYAML = `docs_dir: docs
@@ -36,7 +36,7 @@ func TestExternalConsumerResolvesAPIConfig(t *testing.T) {
 	if err != nil {
 		t.Fatalf("config.Load(\"\", %q) = %v, want nil", root, err)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("cfg.Validate() = %v, want nil", err)
 	}
 
@@ -116,8 +116,9 @@ func TestExternalConsumerDetectsInvalidAPIPath(t *testing.T) {
 	if err != nil {
 		t.Fatalf("config.Load() = %v, want nil: Load normalizes, Validate judges", err)
 	}
-	if _, err := cfg.Validate(); !errors.Is(err, config.ErrInvalidAPIPath) {
-		t.Errorf("cfg.Validate() = %v, want it to wrap ErrInvalidAPIPath", err)
+	found := cfg.Validate()
+	if len(found) != 1 || found[0].Code != finding.CodeConfigInvalid || found[0].Kind != "api" {
+		t.Errorf("cfg.Validate() = %v, want one config.invalid for api", found)
 	}
 }
 
@@ -134,7 +135,7 @@ func TestExternalConsumerToleratesDormantAPIBlock(t *testing.T) {
 	if err != nil {
 		t.Fatalf("config.Load() = %v, want nil", err)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Errorf("cfg.Validate() = %v, want nil while the block is dormant", err)
 	}
 }

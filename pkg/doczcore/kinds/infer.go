@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // HeadingRule maps one heading shape to a region kind.

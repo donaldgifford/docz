@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "schema_set_version": 1,
+  "types": [
+    "adr",
+    "design",
+    "impl",
+    "investigation",
+    "rfc",
+    "runbook"
+  ]
+}

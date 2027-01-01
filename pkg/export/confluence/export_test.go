@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // exportRepo builds a repository with sync enabled and two RFCs and one

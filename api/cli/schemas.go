@@ -1,10 +1,12 @@
 // Package cli holds the JSON Schemas for the docz CLI's machine-readable
 // outputs (DESIGN-0024 §3).
 //
-// Six documents are governed: `docz inspect --format json`,
+// Seven documents are governed: `docz inspect --format json`,
 // `docz validate --format json` (with and without --fix), `docz create
 // --format json`, `docz list --format json`, the review record docz-review
-// writes, and `docz export html --format json`. Each schema is draft 2020-12 with
+// writes, `docz export html --format json`, and `docz schema --format json`
+// with no argument (with one, the output is a file of api/schema, governed
+// there). Each schema is draft 2020-12 with
 // additionalProperties false on every object, which is the producer's view:
 // the contract test in cmd/ validates the CLI's real output against these
 // bytes, so an added, renamed, or removed field fails it. A consumer derives
@@ -31,10 +33,12 @@ const (
 	SchemaVersionReview   = 1
 	// SchemaVersionExportHTML is docz export html --format json's.
 	SchemaVersionExportHTML = 1
+	// SchemaVersionSchema is docz schema --format json's, with no argument.
+	SchemaVersionSchema = 1
 )
 
 // Names lists the governed schemas, in the order the design tabulates them.
-var Names = []string{"inspect", "validate", "create", "list", "review", "export-html"}
+var Names = []string{"inspect", "validate", "create", "list", "review", "export-html", "schema"}
 
 //go:embed *.schema.json
 var schemas embed.FS

@@ -12,10 +12,10 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/donaldgifford/docz/v2/internal/githubapp"
-	"github.com/donaldgifford/docz/v2/internal/githubapp/githubtest"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/githubapp"
+	"github.com/donaldgifford/docz/v3/internal/githubapp/githubtest"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 const (

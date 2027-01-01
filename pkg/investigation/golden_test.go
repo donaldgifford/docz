@@ -13,9 +13,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
 )
 
 var update = flag.Bool("update", false, "regenerate the migrated fixtures and golden fact files")
@@ -574,7 +575,10 @@ func regionFields() []regionField {
 // kindContext is the one kind an invariant names as well as the table does. A
 // constant so the rule's re-derivation and the table cannot drift into asking
 // about different regions.
-const kindContext = "context"
+const (
+	kindContext    = "context"
+	kindConclusion = "conclusion"
+)
 
 // TestCorpusFieldIsZeroOnlyWithoutItsRegion is invariant 2, both ways: a field
 // holds something exactly when its own region does.
@@ -834,6 +838,15 @@ func checkFindingConditions(t *testing.T, doc []byte, parsed *investigation.Doc)
 					f.Code, excerpt(parsed.Answer), parsed.Verdict)
 			}
 
+		case finding.CodeFieldUnread:
+			// The conclusion's unread rule: content, no answer, and a status
+			// at which the missing answer is not already an error.
+			if f.Kind != kindConclusion || parsed.Answer != "" || parsed.Conclusion == "" ||
+				concludedStatus(string(parsed.Status)) {
+				t.Errorf("%s reported for %s with status %q and answer %q",
+					f.Code, f.Kind, parsed.Status, excerpt(parsed.Answer))
+			}
+
 		case investigation.CodeParse:
 			t.Errorf("%s reported for a document Parse read: %s", f.Code, f.Detail)
 
@@ -896,6 +909,8 @@ func TestCorpusExercisesTheCodesItCan(t *testing.T) {
 		investigation.CodeContextNoTrigger,
 		investigation.CodeConclusionNoAnswer,
 		investigation.CodeConclusionVerdict,
+		// docz-inv-0006: an Open investigation whose conclusion is prose.
+		finding.CodeFieldUnread,
 	}
 
 	absent := []string{investigation.CodeParse}

@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // resolutionLine opens a blockquote that records a question's resolution

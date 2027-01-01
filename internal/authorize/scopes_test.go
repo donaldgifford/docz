@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/auth"
+	"github.com/donaldgifford/docz/v3/internal/session"
 )
 
 func TestScopesFor(t *testing.T) {

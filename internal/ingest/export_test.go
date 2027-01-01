@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/queue"
 )
 
 // fakeExportQueue records export enqueues.

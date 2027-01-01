@@ -60,5 +60,6 @@
     }
   ],
   "errors": 0,
-  "warnings": 4
+  "warnings": 4,
+  "document_schema_version": 1
 }

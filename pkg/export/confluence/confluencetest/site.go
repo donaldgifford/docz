@@ -19,7 +19,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // DefaultURL is the site URL a Site reports pages under unless URL is set.

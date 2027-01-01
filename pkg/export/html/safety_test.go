@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 const evil = `<script>alert(1)</script>`

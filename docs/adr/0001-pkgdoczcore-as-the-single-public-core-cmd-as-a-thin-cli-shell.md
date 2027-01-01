@@ -147,6 +147,12 @@ the API behind it.
 > Decisions 1, 5, and 7 are kept as written. ADR-0002's "What this supersedes
 > in ADR-0001" table is the item-by-item record.
 
+> **Amended 2026-12-30 by
+> [ADR-0006](0006-docz-v3-ends-the-v1-shape-freeze-and-splits-the-general-tree.md).**
+> Decision 6's freeze ends for the v3 line: on `/v3` the five packages may
+> move and change shape, `config` and `document` are under `pkg/docz/`, and
+> the shapes settle again at v3.0.0. v1.x and v2.x are unaffected.
+
 > Revised 2026-07-03 after the INV-0006 per-package demand audit and design
 > review. The original draft moved *all* `internal/` packages public; the
 > revision replaces that with a promotion rule and a smaller frozen core.

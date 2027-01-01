@@ -27,8 +27,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 var (
@@ -145,8 +146,17 @@ func loadAndValidateConfig(cmd *cobra.Command, _ []string) error {
 	// wrapped with the same two messages this function used to build by
 	// hand. Everything below adjusts the config it returned, so there is
 	// one config in the process and the Repo owns it.
+	// `docz validate` reports the configuration as findings, so it prints
+	// no warning line here and survives a configuration with an error in
+	// it (IMPL-0038 question 6). Every other command is as it was.
+	validating := cmd == validateCmd
+
 	rp, err := repo.Open(cmd.Context(), root, cfgFile)
 	if err != nil {
+		if validating && brokenConfigRunner(root) {
+			return nil
+		}
+
 		return err
 	}
 
@@ -160,12 +170,12 @@ func loadAndValidateConfig(cmd *cobra.Command, _ []string) error {
 	// puts a --docs-dir override back inside validation, where it was
 	// before the swap. Validate is pure and in-memory, so the only cost
 	// is the call.
-	warnings, validErr := rp.Cfg.Validate()
-	for _, w := range warnings {
-		fmt.Fprintf(os.Stderr, "Warning: %s\n", w)
-	}
-	if validErr != nil {
-		return fmt.Errorf("invalid config: %w", validErr)
+	if validErr := warnOrFail(rp.Cfg, validating); validErr != nil {
+		if validating && brokenConfigRunner(root) {
+			return nil
+		}
+
+		return validErr
 	}
 
 	// Absolutize cwd-relative config paths against root so handlers
@@ -183,6 +193,7 @@ func loadAndValidateConfig(cmd *cobra.Command, _ []string) error {
 	r := NewRunner(rp.Cfg)
 	r.RepoRoot = root
 	r.Git = realGit{Dir: root}
+	r.ConfigFile = configPath(root)
 
 	// Point the Repo back at the Runner's copy so there is one config
 	// rather than two that merely start out equal. A handler that adjusts
@@ -204,6 +215,61 @@ func loadAndValidateConfig(cmd *cobra.Command, _ []string) error {
 	cmd.SetContext(repo.WithHooks(cmd.Context(), r.hooks()))
 
 	return nil
+}
+
+// warnOrFail validates the loaded configuration, prints each warning on
+// stderr as every command but validate does, and returns the first error.
+func warnOrFail(cfg *config.Config, validating bool) error {
+	found := cfg.Validate()
+
+	for i := range found {
+		if found[i].Severity == finding.Warning && !validating {
+			fmt.Fprintf(os.Stderr, "Warning: %s\n", found[i].Detail)
+		}
+	}
+
+	if err := config.FirstError(found); err != nil {
+		return fmt.Errorf("invalid config: %w", err)
+	}
+
+	return nil
+}
+
+// configPath is the .docz.yaml the run reads: --config when given, else
+// the one at the repository root.
+func configPath(root string) string {
+	if cfgFile != "" {
+		return cfgFile
+	}
+
+	return filepath.Join(root, config.ConfigFileName)
+}
+
+// brokenConfigRunner installs the Runner `docz validate` reports a broken
+// configuration with, and reports whether it did. It does only when the
+// file itself has an error finding: a configuration that fails to load for
+// another reason, such as an unreadable file or a broken global one, is
+// still the load error.
+func brokenConfigRunner(root string) bool {
+	path := configPath(root)
+
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+
+	if _, found := config.Check(raw, config.CheckOptions{}); config.FirstError(found) == nil {
+		return false
+	}
+
+	cfg := config.DefaultConfig()
+	r := NewRunner(&cfg)
+	r.RepoRoot = root
+	r.ConfigFile = path
+	r.ConfigBroken = true
+	runner = r
+
+	return true
 }
 
 // resolveRepoRoot picks the directory PersistentPreRunE should treat as

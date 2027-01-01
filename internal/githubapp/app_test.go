@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/githubapp/githubtest"
+	"github.com/donaldgifford/docz/v3/internal/githubapp/githubtest"
 )
 
 func fakeApp(t *testing.T, gh *githubtest.Server) *App {

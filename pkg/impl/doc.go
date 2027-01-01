@@ -23,9 +23,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // ErrNoPhases reports a document with no phases at all.
@@ -55,54 +53,6 @@ func (e *DuplicatePhaseError) Error() string {
 
 	return fmt.Sprintf("impl: two phases claim the token %q, at lines %s",
 		e.Token, strings.Join(numbers, " and "))
-}
-
-// Doc is a parsed IMPL document: one field per section of the template.
-//
-// Every string is copied out of the input, so a caller may reuse or modify
-// the bytes it passed to Parse.
-type Doc struct {
-	// Frontmatter, as document.ParseFrontmatter read it.
-	ID      string
-	Title   string
-	Status  config.Status
-	Author  string
-	Created string
-
-	// Inferred is true when the document carried no docz markers and its
-	// spans came from its headings instead. A consumer surfaces it; the
-	// library never logs. validate.Document reports the matching
-	// region.inferred warning, so a run that does both says it once.
-	Inferred bool
-
-	// Objective is the objective region's body.
-	Objective string
-
-	// Implements holds the document IDs from the "**Implements:**" field.
-	Implements []string
-
-	InScope    []kinds.Item
-	OutOfScope []kinds.Item
-
-	// Phases are the phase regions in document order.
-	Phases []Phase
-
-	// FileChanges are the rows of the file-changes table.
-	FileChanges []FileChange
-
-	// Testing are the checkboxes in the testing region. They are never
-	// tasks: a consumer counting progress must not include them, which is
-	// why they have their own field and their own type (DESIGN-0014 §3).
-	Testing []docparse.TaskItem
-
-	Dependencies string
-
-	// OpenQuestions is nil when the document has none. The section is
-	// optional for every type but design.
-	OpenQuestions []kinds.Question
-
-	Decisions  []kinds.Decision
-	References []kinds.Reference
 }
 
 // FileChange is one row of the file-changes table.

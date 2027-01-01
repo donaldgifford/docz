@@ -11,7 +11,7 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
 project_name      := "docz-api"
 project_owner     := "donaldgifford"
-go_package        := "github.com/" + project_owner + "/docz/v2"
+go_package        := "github.com/" + project_owner + "/docz/v3"
 build_dir         := "build"
 bin_dir           := build_dir + "/bin"
 coverage_out      := "coverage.out"

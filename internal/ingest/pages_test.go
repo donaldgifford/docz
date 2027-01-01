@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // loadPagesConfig loads + validates a .docz.yaml body, the
@@ -17,7 +17,7 @@ func loadPagesConfig(t *testing.T, yaml string) doczcfg.Config {
 	if err != nil {
 		t.Fatalf("ParseBytes: %v", err)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if err := doczcfg.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("Validate: %v", err)
 	}
 	return cfg

@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	doczdoc "github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	doczdoc "github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 func TestMapDocType(t *testing.T) {

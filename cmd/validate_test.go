@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -14,7 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // vtestADRClean is an ADR carrying every region its schema requires, with
@@ -127,7 +131,7 @@ func vtestRunner(t *testing.T, doc string) (*Runner, *bytes.Buffer, string) {
 	root := t.TempDir()
 
 	adrDir := filepath.Join(root, "docs", "adr")
-	if err := os.MkdirAll(adrDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(adrDir, docfile.DirMode); err != nil {
 		t.Fatalf("mkdir %s: %v", adrDir, err)
 	}
 
@@ -188,7 +192,7 @@ func vtestEmptyConsequences() string {
 func vtestWrite(t *testing.T, path, body string) {
 	t.Helper()
 
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatalf("write %s: %v", path, err)
 	}
 }
@@ -406,8 +410,8 @@ func TestValidate_IndexDriftIsReported(t *testing.T) {
 		t.Fatalf("validate = %v, want nil: drift alone must not fail a default run", err)
 	}
 
-	if !vtestCodes(out.String())[codeIndexDrift] {
-		t.Fatalf("want %s in the output:\n%s", codeIndexDrift, out.String())
+	if !vtestCodes(out.String())[finding.CodeIndexDrift] {
+		t.Fatalf("want %s in the output:\n%s", finding.CodeIndexDrift, out.String())
 	}
 
 	r2, _, root2 := vtestRunner(t, vtestADRClean)
@@ -813,7 +817,7 @@ func TestValidate_JSONBeforeAndAfter(t *testing.T) {
 				strings.Replace(tc.name, "before", "after", 1)+".json")
 
 			if *updateExportGoldens {
-				if err := os.WriteFile(afterPath, out.Bytes(), config.FileMode); err != nil {
+				if err := os.WriteFile(afterPath, out.Bytes(), docfile.FileMode); err != nil {
 					t.Fatal(err)
 				}
 			}
@@ -852,12 +856,14 @@ func TestValidate_JSONBeforeAndAfter(t *testing.T) {
 	}
 }
 
-// stripAdditions removes schema_version and every content_sha256.
+// stripAdditions removes schema_version, every content_sha256, and the
+// schema version the findings were resolved at (IMPL-0038 Phase 6).
 func stripAdditions(node any) {
 	switch v := node.(type) {
 	case map[string]any:
 		delete(v, "schema_version")
 		delete(v, "content_sha256")
+		delete(v, "document_schema_version")
 
 		for _, child := range v {
 			stripAdditions(child)
@@ -866,5 +872,69 @@ func stripAdditions(node any) {
 		for _, child := range v {
 			stripAdditions(child)
 		}
+	}
+}
+
+// TestValidate_LoweredLine holds the one line a run prints when a finding
+// is a warning only because of the repository's schema version. Every
+// rule is at version 1 today, so the report is built here.
+func TestValidate_LoweredLine(t *testing.T) {
+	tests := []struct {
+		name    string
+		lowered int
+		want    string
+	}{
+		{"none prints nothing", 0, ""},
+		{
+			"one", 1,
+			fmt.Sprintf("1 finding is a warning at schema version 1; raise schema_version in "+
+				".docz.yaml to make them errors (this docz knows %d)\n", finding.SchemaVersion),
+		},
+		{
+			"several", 3,
+			fmt.Sprintf("3 findings are warnings at schema version 1; raise schema_version in "+
+				".docz.yaml to make them errors (this docz knows %d)\n", finding.SchemaVersion),
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var out bytes.Buffer
+
+			r := &Runner{Out: &out}
+			report := repo.ValidateReport{DocumentSchemaVersion: 1, Lowered: tt.lowered}
+
+			if err := r.printValidateText(&report); err != nil {
+				t.Fatal(err)
+			}
+
+			if out.String() != tt.want {
+				t.Errorf("printed %q, want %q", out.String(), tt.want)
+			}
+		})
+	}
+}
+
+// TestValidate_ReportsTheSchemaVersion holds the JSON to the version the
+// findings were resolved at, under a name that is not schema_version.
+func TestValidate_ReportsTheSchemaVersion(t *testing.T) {
+	r, out, _ := vtestRunner(t, vtestADRClean)
+
+	if err := r.validate(t.Context(), validateOpts{format: formatJSON}, nil); err != nil {
+		t.Fatalf("validate = %v", err)
+	}
+
+	var got struct {
+		SchemaVersion         int `json:"schema_version"`
+		DocumentSchemaVersion int `json:"document_schema_version"`
+		Lowered               int `json:"lowered"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &got); err != nil {
+		t.Fatal(err)
+	}
+
+	if got.SchemaVersion != 1 || got.DocumentSchemaVersion != r.Cfg.EffectiveSchemaVersion() || got.Lowered != 0 {
+		t.Errorf("got %+v, want the output's version 1, the repository's %d, and nothing lowered",
+			got, r.Cfg.EffectiveSchemaVersion())
 	}
 }

@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docwrite"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // formatText is the default --format value for `status set`; formatJSON
@@ -258,7 +258,7 @@ func resolveStatusFormat(format string) (string, error) {
 // only a lone CR is refused); everything else (missing frontmatter, IO) is
 // a lookup or write failure (exit 1).
 func statusWriteError(err error) error {
-	if errors.Is(err, docwrite.ErrUnsupportedLineEndings) {
+	if errors.Is(err, docfile.ErrUnsupportedLineEndings) {
 		return exitErrorf(errExitCode2, "%v", err)
 	}
 	return exitErrorf(errExitCode1, "%v", err)

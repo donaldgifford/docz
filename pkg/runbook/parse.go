@@ -7,9 +7,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 var (
@@ -42,16 +43,16 @@ const (
 // validate.Document to report against the schema: a runbook with only
 // scenarios, or with nothing filled in yet, is still a runbook.
 //
-// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// CRLF line endings are read as LF (docfile.NormalizeLineEndings), so a
 // document checked out by Git for Windows gives the same Doc, line numbers
 // included, as the one git stores. A carriage return that ends no line is
 // the failure above.
 func Parse(doc []byte) (Doc, error) {
 	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
 	// a CR that ends no line.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return Doc{}, fmt.Errorf("runbook: %w", document.ErrUnsupportedLineEndings)
+		return Doc{}, fmt.Errorf("runbook: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	fm, err := document.ParseFrontmatter(doc)
@@ -71,11 +72,31 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
+	// A region of a kind the Doc reads counts only at the top level: a
+	// references region somebody nested in a procedure is not the
+	// runbook's.
+	top := make([]docparse.Region, 0, len(regions))
+
 	for i := range regions {
-		if regions[i].Closed && regions[i].Depth == 0 {
-			out.read(doc, lines, regions, i)
+		if !regions[i].Closed || regions[i].Depth != 0 {
+			continue
+		}
+
+		top = append(top, regions[i])
+
+		switch regions[i].Kind {
+		case kindProcedure:
+			if p, ok := parseProcedure(doc, lines, regions, i, len(out.Procedures)+1); ok {
+				out.Procedures = append(out.Procedures, p)
+			}
+		case kindScenario:
+			if s, ok := parseScenario(doc, lines, regions, i, len(out.Scenarios)+1); ok {
+				out.Scenarios = append(out.Scenarios, s)
+			}
 		}
 	}
+
+	fillRegions(&out, doc, top)
 
 	if err := duplicateToken(out.Procedures); err != nil {
 		return Doc{}, err
@@ -84,36 +105,12 @@ func Parse(doc []byte) (Doc, error) {
 	return out, nil
 }
 
-// read fills the field one top-level region holds. It switches on the
-// region's kind and never on the document's type name (R7).
-func (d *Doc) read(doc []byte, lines []string, regions []docparse.Region, i int) {
-	r := regions[i]
-	body := kinds.RegionBytes(doc, r)
-
-	switch r.Kind {
-	case kindLastVerified:
-		d.LastVerified = lastVerified(body, r)
-	case kindOverview:
-		d.Overview = overviewProse(body)
-		d.Service = field(body, "Service")
-		d.Owner = field(body, "Owner")
-	case kindWhen:
-		d.When = kinds.ShiftItems(kinds.Items(body), r)
-	case kindPrerequisites:
-		d.Prerequisites = kinds.ShiftItems(kinds.Items(body), r)
-	case kindProcedure:
-		if p, ok := parseProcedure(doc, lines, regions, i, len(d.Procedures)+1); ok {
-			d.Procedures = append(d.Procedures, p)
-		}
-	case kindScenario:
-		if s, ok := parseScenario(doc, lines, regions, i, len(d.Scenarios)+1); ok {
-			d.Scenarios = append(d.Scenarios, s)
-		}
-	case kindEscalation:
-		d.Escalation = contacts(body, r)
-	case kindReferences:
-		d.References = kinds.ShiftReferences(kinds.References(body), r)
-	}
+// readOverview fills the three fields the overview region holds: its prose
+// and the Service and Owner lines.
+func readOverview(out *Doc, body []byte, _ docparse.Region) {
+	out.Overview = overviewProse(body)
+	out.Service = field(body, "Service")
+	out.Owner = field(body, "Owner")
 }
 
 // field reads a bold-labelled field the way kinds.Field does, then folds

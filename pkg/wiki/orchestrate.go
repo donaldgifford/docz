@@ -7,8 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/doctemplate"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // defaultSiteName is the site name of last resort, used only when the
@@ -317,7 +318,7 @@ func writeIndex(
 		return 0, err
 	}
 
-	if err := os.WriteFile(indexPath, []byte(content), config.FileMode); err != nil {
+	if err := os.WriteFile(indexPath, []byte(content), docfile.FileMode); err != nil {
 		return 0, fmt.Errorf("writing %s: %w", indexPath, err)
 	}
 
@@ -385,7 +386,7 @@ func planWrite(path string, force bool) Action {
 // without changing what the CLI does.
 func ensureParent(path string) error {
 	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, config.DirMode); err != nil {
+	if err := os.MkdirAll(dir, docfile.DirMode); err != nil {
 		return fmt.Errorf("creating directory %s: %w", dir, err)
 	}
 

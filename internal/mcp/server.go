@@ -18,7 +18,7 @@ import (
 
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
 )
 
 // ProtocolVersion is the one revision the server speaks (DESIGN-0023 §2,

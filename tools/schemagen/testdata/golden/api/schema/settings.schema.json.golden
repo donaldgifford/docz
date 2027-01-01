@@ -1,0 +1,56 @@
+{
+  "$id": "https://github.com/donaldgifford/docz/schemas/docz-config/v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The configuration file of a docz repository, at schema version 2. Generated from the schema files; do not edit.",
+  "properties": {
+    "dir": {
+      "description": "Where the notes are.",
+      "type": "string"
+    },
+    "kinds": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "site": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "type": "integer"
+        },
+        "readers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "titles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "dir"
+  ],
+  "title": ".docz.yaml",
+  "type": "object"
+}

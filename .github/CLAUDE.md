@@ -25,6 +25,39 @@ ECR stays behind `vars.ECR_PUBLISH_ENABLED`. The image tag is metadata-action's
 (`2.0.0-beta.3`) — a `v`-prefixed default 404s on pull, and the chart's
 bare-semver test says so.
 
+**The v3 line** (ADR-0006, IMPL-0038) is cut as v2's was: every pull
+request to `main` carries `dont-release`, a beta is
+`just release v3.0.0-beta.N` from the merge commit with `charts/docz` bumped
+to the beta first, and v3.0.0 comes from a `major`-labelled pull request. The
+freeze above ends for v3: a package under `pkg/` may move or change shape
+between betas, each change goes in `docs/migrating-to-v3.md`, and the shapes
+settle again at v3.0.0. **Do not put `major`, `minor`, or `patch` on a pull
+request to `main` before then**: `pr-semver-bump` would cut a release from
+the v3 tree.
+
+**v2 is maintained on `release/v2`**, cut from `main` at v2.11.0: fixes only
+until v3.0.0, security fixes for six months after (IMPL-0038 question 17).
+**Nothing runs there yet.** Every workflow triggers on `main` (`ci.yml`,
+`codeql.yml`, `license-check.yml` on pull requests to it; `release.yml` and
+`changelog-regen.yml` on pushes to it), a workflow is read from the branch
+that was pushed, and a non-beta tag pushed by hand triggers none. The first
+v2 fix therefore needs, on `release/v2` itself and before the fix:
+`release/v2` added to the `branches` of `ci.yml`'s `pull_request` and of
+`release.yml`'s `push`, and a check that `pr-semver-bump` bumps from the
+newest `v2.*` tag and not from a `v3.0.0-beta.N` one, which sorts higher. If
+it does not, cut the v2 tag by hand and publish with a `workflow_dispatch`.
+The fix is made on `release/v2` first and forward-ported to `main` by hand,
+since the packages it touches have moved.
+
+- **A rule added as an error, or a warning made an error, needs a new
+  schema version** (IMPL-0038 Phase 6, DESIGN-0033 §6). Raise `version` in
+  `schema/core.hcl` by one, give the rule that number as `since`, run
+  `just gen-schema`, and say in the release notes which rules arrived or
+  became errors and that a repository keeps its old result until it
+  raises `schema_version` in `.docz.yaml`. A new warning, or an error
+  made a warning, needs no new version. The loader fails for a `since`
+  above `version`, and `docz init` writes the new number by itself.
+
 ## Publishing and path filters
 
 - **Three components publish from one tag.** Bake has `-api` and `-ui` target
@@ -72,14 +105,19 @@ bare-semver test says so.
   `changes` job's `go` filter matches, and Security Scan also on `ui` (Trivy
   scans its lockfile). The `go` filter is every Go *input*, not just `*.go`:
   `pkg/**` (embedded templates and schemas), `cmd/**`, `internal/**`,
-  `api/**`, `test/**` (parity fixtures, goldens), `**/go.{mod,sum}`, the
+  `api/**`, `test/**` (parity fixtures, goldens), `schema/**` and `tools/**`
+  (the schema files and the generator, IMPL-0038), `**/go.{mod,sum}`, the
   justfiles, `.golangci.yml`, `.goreleaser.yml`, `mise.toml`, `sqlc.yaml`,
   and `ci.yml` itself. **Widen it when a Go job starts reading a new
   path.** Every push to `main` runs them unfiltered. One job, **Docs and
-  repository checks**, runs on every PR: `just validate` plus `go test
-  ./pkg/doczcore/repo/... ./test/archive/... ./pkg/theme/...`, because they read the
+  repository checks**, runs on every PR: `just validate`, `just
+  gen-schema-check schema-fmt schema-lint` (the generated
+  `docs/reference/codes.md` is under `docs/`, so a docs-only PR can make it
+  stale), plus `go test ./pkg/docz/repo/... ./test/archive/...
+  ./test/catalogue/... ./pkg/theme/...`, because they read the
   real tree (the migration test runs over `docs/`, `test/archive` scans every
-  tracked file and `.docz.yaml`, and `pkg/theme` reads `ui/bun.lock`), so a PR
+  tracked file and `.docz.yaml`, `test/catalogue` reads every tracked Go
+  file, and `pkg/theme` reads `ui/bun.lock`), so a PR
   that skips Test Go can break them. Add any
   new test that reads the real tree to that job. CodeQL runs on PRs only for
   Go or `ui/` changes, and the licence check only for `go.mod`/`go.sum`. No

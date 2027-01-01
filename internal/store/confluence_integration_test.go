@@ -64,10 +64,14 @@ func TestConfluenceRecordsAndTheURLJoin(t *testing.T) {
 		HeadSha: "head-1", Counts: json.RawMessage(`{"created":2}`), StartedAt: ts(now), FinishedAt: ts(now.Add(time.Minute)),
 	}
 	pages := []UpsertConfluencePageParams{
-		{RepoID: repoID, Key: "0001", DocID: "0001", PageID: "p1", Title: "confluence: 0001", Url: "https://x/p1",
-			Version: 1, Hash: "sha256:a", Action: "created", SyncedAt: ts(now)},
-		{RepoID: repoID, Key: "docz:type:framework", PageID: "p9", Title: "confluence: Frameworks", Url: "https://x/p9",
-			Version: 1, Action: "created", SyncedAt: ts(now)},
+		{
+			RepoID: repoID, Key: "0001", DocID: "0001", PageID: "p1", Title: "confluence: 0001", Url: "https://x/p1",
+			Version: 1, Hash: "sha256:a", Action: "created", SyncedAt: ts(now),
+		},
+		{
+			RepoID: repoID, Key: "docz:type:framework", PageID: "p9", Title: "confluence: Frameworks", Url: "https://x/p9",
+			Version: 1, Action: "created", SyncedAt: ts(now),
+		},
 	}
 
 	if err := testStore.RecordConfluenceExport(ctx, sync, pages); err != nil {

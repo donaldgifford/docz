@@ -6,9 +6,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // phaseHeading reads the token and title from a phase heading. The token
@@ -29,16 +30,16 @@ var implementsID = regexp.MustCompile(`\b([A-Za-z][A-Za-z0-9]*-\d+)\b`)
 // a plan and a parser that refused one would be useless during the work it
 // describes.
 //
-// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// CRLF line endings are read as LF (docfile.NormalizeLineEndings), so a
 // document checked out by Git for Windows gives the same Doc, line numbers
 // included, as the one git stores. A carriage return that ends no line is
 // the failure above.
 func Parse(doc []byte) (Doc, error) {
 	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
 	// a CR that ends no line.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return Doc{}, fmt.Errorf("impl: %w", document.ErrUnsupportedLineEndings)
+		return Doc{}, fmt.Errorf("impl: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	fm, err := document.ParseFrontmatter(doc)
@@ -57,35 +58,7 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
-	for _, r := range regions {
-		if !r.Closed {
-			continue
-		}
-
-		body := kinds.RegionBytes(doc, r)
-
-		switch r.Kind {
-		case kindObjective:
-			out.Objective = kinds.Body(body)
-			out.Implements = implementsIn(body)
-		case "in-scope":
-			out.InScope = kinds.ShiftItems(kinds.Items(body), r)
-		case "out-of-scope":
-			out.OutOfScope = kinds.ShiftItems(kinds.Items(body), r)
-		case "file-changes":
-			out.FileChanges = fileChanges(body, r)
-		case "testing":
-			out.Testing = shiftTasks(docparse.TaskItems(body), r)
-		case kindDependencies:
-			out.Dependencies = kinds.Body(body)
-		case kindOpenQuestions:
-			out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), r)
-		case kindDecisions:
-			out.Decisions = kinds.ShiftDecisions(kinds.Decisions(body), r)
-		case kindReferences:
-			out.References = kinds.ShiftReferences(kinds.References(body), r)
-		}
-	}
+	fillRegions(&out, doc, regions)
 
 	out.Phases, err = parsePhases(doc, regions)
 	if err != nil {
@@ -93,6 +66,19 @@ func Parse(doc []byte) (Doc, error) {
 	}
 
 	return out, nil
+}
+
+// readObjective fills the two fields the objective region holds: its body
+// and the documents it implements.
+func readObjective(out *Doc, body []byte, _ docparse.Region) {
+	out.Objective = kinds.Body(body)
+	out.Implements = implementsIn(body)
+}
+
+// readTesting reads the testing region's checkboxes, on the document's
+// lines.
+func readTesting(body []byte, r docparse.Region) []docparse.TaskItem {
+	return shiftTasks(docparse.TaskItems(body), r)
 }
 
 // implementsIn reads the document IDs from the objective region's

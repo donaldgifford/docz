@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/layout"
+	"github.com/donaldgifford/docz/v3/pkg/layout"
 )
 
 // TestInspect_Layout holds the layout field to pkg/layout's model of the

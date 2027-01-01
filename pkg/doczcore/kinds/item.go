@@ -3,7 +3,7 @@ package kinds
 import (
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // Item is a top-level list item with its continuation lines folded in.

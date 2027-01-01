@@ -19,13 +19,13 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
-	doczcfg "github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
-var tracer = otel.Tracer("github.com/donaldgifford/docz/v2/internal/export")
+var tracer = otel.Tracer("github.com/donaldgifford/docz/v3/internal/export")
 
 // Status is a repository's export state, as confluence_syncs records it.
 type Status string

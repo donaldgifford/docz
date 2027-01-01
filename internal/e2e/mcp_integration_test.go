@@ -29,18 +29,18 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 
-	"github.com/donaldgifford/docz/v2/internal/auth"
-	"github.com/donaldgifford/docz/v2/internal/authhttp"
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/config"
-	"github.com/donaldgifford/docz/v2/internal/export"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/mcp"
-	"github.com/donaldgifford/docz/v2/internal/oauth"
-	"github.com/donaldgifford/docz/v2/internal/session"
-	"github.com/donaldgifford/docz/v2/internal/telemetry"
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence/confluencetest"
+	"github.com/donaldgifford/docz/v3/internal/auth"
+	"github.com/donaldgifford/docz/v3/internal/authhttp"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/config"
+	"github.com/donaldgifford/docz/v3/internal/export"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/mcp"
+	"github.com/donaldgifford/docz/v3/internal/oauth"
+	"github.com/donaldgifford/docz/v3/internal/session"
+	"github.com/donaldgifford/docz/v3/internal/telemetry"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence/confluencetest"
 )
 
 // The MCP suite (IMPL-0026 Phase 6) proves DESIGN-0023 end to end over the
@@ -621,7 +621,9 @@ func repoLabels(t *testing.T, cs *sdk.ClientSession) []string {
 // the Confluence block.
 func accessConfig(scopes []string, sync bool) []byte {
 	var b strings.Builder
-	b.WriteString("---\ndocs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n  adr:\n    enabled: true\n  design:\n    enabled: true\n  impl:\n    enabled: true\n  investigation:\n    enabled: true\naccess:\n  scopes:\n")
+	b.WriteString(
+		"---\ndocs_dir: docs\ntypes:\n  rfc:\n    enabled: true\n  adr:\n    enabled: true\n  design:\n    enabled: true\n  impl:\n    enabled: true\n  investigation:\n    enabled: true\naccess:\n  scopes:\n",
+	)
 	for _, s := range scopes {
 		b.WriteString("    - " + s + "\n")
 	}

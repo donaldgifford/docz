@@ -20,11 +20,6 @@
 // existed. Markers, once present, are authoritative.
 package investigation
 
-import (
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-)
-
 // The words this package compares against and renders, lower-cased.
 //
 // One definition each because three places have to agree on them: Verdict's
@@ -38,82 +33,6 @@ const (
 	wordConcluded    = "concluded"
 	wordUnknown      = "unknown"
 )
-
-// Doc is a parsed INV document: one field per section of the template.
-//
-// Every string is copied out of the input, so a caller may reuse or modify
-// the bytes it passed to Parse.
-type Doc struct {
-	// Frontmatter, as document.ParseFrontmatter read it.
-	ID      string
-	Title   string
-	Status  config.Status
-	Author  string
-	Created string
-
-	// Inferred is true when the document carried no docz markers and its
-	// spans came from its headings instead. A consumer surfaces it; the
-	// library never logs. validate.Document reports the matching
-	// region.inferred warning, so a run that does both says it once.
-	Inferred bool
-
-	// Question is the question region's body: what the investigation set out
-	// to answer.
-	Question string
-
-	// Hypothesis is the hypothesis region's body.
-	Hypothesis string
-
-	// Context is the context region's body, the "**Triggered by:**" line
-	// included. The field is the same bytes read a second way, not a line cut
-	// out of the prose.
-	Context string
-
-	// TriggeredBy is the text after "**Triggered by:**", "" when the field is
-	// absent or still holds the template's placeholder comment.
-	TriggeredBy string
-
-	// Approach are the steps of the approach region's list, numbered or
-	// bulleted alike: the fleet writes it ordered, and a document that
-	// bullets it is describing the same thing.
-	Approach []kinds.Item
-
-	// Environment are the rows of the environment table, mapped by column
-	// position. Nil for a document with no table, or one whose only row is
-	// the template's empty placeholder.
-	Environment []Component
-
-	// Findings are the level-3 headings inside the findings region with the
-	// evidence under each. The titles are the author's — "Observation 1" from
-	// the template, or whatever the finding actually was — so nothing here
-	// depends on how they are worded.
-	Findings []kinds.Section
-
-	// Conclusion is the conclusion region's body, the "**Answer:**" line
-	// included.
-	Conclusion string
-
-	// Answer is the text after "**Answer:**", "" when the field is absent or
-	// unfilled. Either bold spelling the corpus writes is read (kinds.Field).
-	Answer string
-
-	// Verdict is Answer's first word as a value: VerdictUnknown when the
-	// answer is empty, or when its first word is none of yes, no, or
-	// inconclusive. Answer stays the text, because the sentence after the
-	// verdict is usually the useful half of it.
-	Verdict Verdict
-
-	// Recommendation is the recommendation region's body: what should happen
-	// next.
-	Recommendation string
-
-	// OpenQuestions is nil when the document has none. The section is
-	// optional for every type but design.
-	OpenQuestions []kinds.Question
-
-	Decisions  []kinds.Decision
-	References []kinds.Reference
-}
 
 // Component is one row of the environment table: a thing and the version or
 // value of it the investigation ran against.

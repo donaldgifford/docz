@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
 )
 
 // phaseProgressSpan is a phase card's "done / total".

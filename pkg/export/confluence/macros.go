@@ -9,7 +9,7 @@ import (
 
 	"github.com/yuin/goldmark/util"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // tocPlaceholder stands in for a ToC region's span until the renderer meets

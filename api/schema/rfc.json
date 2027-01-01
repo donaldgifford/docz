@@ -1,0 +1,181 @@
+{
+  "schema_set_version": 1,
+  "kind": "type",
+  "name": "rfc",
+  "code_prefix": "rfc",
+  "statuses": [
+    {
+      "name": "Draft",
+      "finished": false
+    },
+    {
+      "name": "Proposed",
+      "finished": false
+    },
+    {
+      "name": "Accepted",
+      "finished": true
+    },
+    {
+      "name": "Rejected",
+      "finished": false
+    },
+    {
+      "name": "Superseded",
+      "finished": false
+    }
+  ],
+  "regions": [
+    {
+      "kind": "summary",
+      "heading": {
+        "level": 2,
+        "text": "Summary"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "problem",
+      "heading": {
+        "level": 2,
+        "text": "Problem Statement"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "proposal",
+      "heading": {
+        "level": 2,
+        "text": "Proposed Solution"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "alternatives",
+      "heading": {
+        "level": 2,
+        "text": "Alternatives Considered"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "risks",
+      "heading": {
+        "level": 2,
+        "text": "Risks and Mitigations"
+      },
+      "reader": "table",
+      "columns": [
+        "Risk",
+        "Mitigation"
+      ],
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "criteria",
+      "heading": {
+        "level": 2,
+        "text": "Success Criteria"
+      },
+      "reader": "items",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "references",
+      "heading": {
+        "level": 2,
+        "text": "References"
+      },
+      "reader": "references",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "open-questions",
+      "heading": {
+        "level": 2,
+        "text": "Open Questions"
+      },
+      "reader": "questions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decisions",
+      "heading": {
+        "level": 2,
+        "text": "Decisions"
+      },
+      "reader": "decisions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    }
+  ],
+  "skeleton": [
+    "<!--toc:start-->",
+    "<!--toc:end-->",
+    "<!--docz:summary:start-->",
+    "<!--docz:summary:end-->",
+    "<!--docz:problem:start-->",
+    "<!--docz:problem:end-->",
+    "<!--docz:proposal:start-->",
+    "<!--docz:proposal:end-->",
+    "<!--docz:alternatives:start-->",
+    "<!--docz:alternatives:end-->",
+    "<!--docz:risks:start-->",
+    "<!--docz:risks:end-->",
+    "<!--docz:criteria:start-->",
+    "<!--docz:criteria:end-->",
+    "<!--docz:references:start-->",
+    "<!--docz:references:end-->"
+  ],
+  "rules": [
+    {
+      "code": "rfc.parse",
+      "severity": "error",
+      "since": 1,
+      "summary": "The document could not be read as this type: it has no frontmatter, or it holds a bare carriage return.",
+      "fix": "Fix the finding the general rules report for the same document; this one goes with it."
+    },
+    {
+      "code": "rfc.alternatives.empty",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The alternatives section names no alternative.",
+      "fix": "Add a heading per alternative considered, with why it was not chosen."
+    },
+    {
+      "code": "rfc.risks.no-mitigation",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A row of the risks table has no mitigation.",
+      "fix": "Fill the row's mitigation cell, or say that the risk is accepted."
+    },
+    {
+      "code": "rfc.status.open-question",
+      "severity": "error",
+      "since": 1,
+      "summary": "A question is still open at a status that says the document is settled (Accepted).",
+      "fix": "Resolve the question with a > **Resolved DATE: (a).** blockquote under it, or move the status back."
+    }
+  ]
+}

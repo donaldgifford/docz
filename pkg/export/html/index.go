@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // IndexPath is the index page's path under the output directory.

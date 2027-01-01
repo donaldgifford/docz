@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
 // alternativeBullets is the fixture's whole alternatives list, so a case can
@@ -19,7 +19,7 @@ const alternativeBullets = `- **A. Leave the parsing to each consumer.** Rejecte
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -157,25 +157,25 @@ func TestValidate_AlternativesEmptyIsAWarning(t *testing.T) {
 		name string
 		doc  []byte
 		code string
-		want validate.Severity
+		want finding.Severity
 	}{
 		{
 			name: "empty alternatives",
 			doc:  []byte(replace(alternativeBullets, "<!-- nothing considered yet -->")(doc)),
 			code: rfc.CodeAlternativesEmpty,
-			want: validate.Warning,
+			want: finding.Warning,
 		},
 		{
 			name: "no mitigation",
 			doc:  []byte(doc),
 			code: rfc.CodeRisksNoMitigation,
-			want: validate.Warning,
+			want: finding.Warning,
 		},
 		{
 			name: "accepted with an open question",
 			doc:  []byte(replace("status: Draft", "status: Accepted")(doc)),
 			code: rfc.CodeStatusOpenQuestion,
-			want: validate.Error,
+			want: finding.Error,
 		},
 	}
 
@@ -239,7 +239,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, rfc.CodeParse)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 

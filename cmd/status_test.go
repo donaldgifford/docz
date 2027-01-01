@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // newStatusRunner builds a Runner rooted at dir with docs under dir/docs,
@@ -41,7 +41,7 @@ func setupStatusRepo(t *testing.T) (dir, rfcDir string) {
 	t.Helper()
 	dir = t.TempDir()
 	rfcDir = filepath.Join(dir, "docs", "rfc")
-	if err := os.MkdirAll(rfcDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(rfcDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 	writeTestDoc(t, rfcDir, "0001-first.md", "RFC-0001", "First RFC", "Draft", "Author A", "2026-01-01")
@@ -179,12 +179,12 @@ func TestStatusSet_InvalidStatus(t *testing.T) {
 func TestStatusSet_CRLF(t *testing.T) {
 	dir := t.TempDir()
 	rfcDir := filepath.Join(dir, "docs", "rfc")
-	if err := os.MkdirAll(rfcDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(rfcDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 	lf := "---\nid: RFC-0001\ntitle: \"X\"\nstatus: Draft\n---\n\n# Body\n"
 	path := filepath.Join(rfcDir, "0001-first.md")
-	if err := os.WriteFile(path, []byte(strings.ReplaceAll(lf, "\n", "\r\n")), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(strings.ReplaceAll(lf, "\n", "\r\n")), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 	r := newStatusRunner(t, dir, io.Discard)
@@ -207,12 +207,12 @@ func TestStatusSet_CRLF(t *testing.T) {
 func TestStatusSet_LoneCR(t *testing.T) {
 	dir := t.TempDir()
 	rfcDir := filepath.Join(dir, "docs", "rfc")
-	if err := os.MkdirAll(rfcDir, config.DirMode); err != nil {
+	if err := os.MkdirAll(rfcDir, docfile.DirMode); err != nil {
 		t.Fatal(err)
 	}
 	body := "---\nid: RFC-0001\ntitle: \"X\"\nstatus: Draft\n---\n\n# Body\n\na lone\rcarriage return\n"
 	path := filepath.Join(rfcDir, "0001-first.md")
-	if err := os.WriteFile(path, []byte(body), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(body), docfile.FileMode); err != nil {
 		t.Fatal(err)
 	}
 	r := newStatusRunner(t, dir, io.Discard)
@@ -388,7 +388,7 @@ func TestExitCodeFor(t *testing.T) {
 		{"nil-ish plain error", errors.New("boom"), 1},
 		{"exit code 1 marker", exitErrorf(errExitCode1, "lookup"), 1},
 		{"exit code 2 marker", exitErrorf(errExitCode2, "validation"), 2},
-		{"wrapped exit code 2", document.ErrNoFrontmatter, 1},
+		{"wrapped exit code 2", docfile.ErrNoFrontmatter, 1},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

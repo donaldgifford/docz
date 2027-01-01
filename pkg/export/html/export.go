@@ -11,9 +11,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // DefaultOut is where Export writes when ExportOptions.Out is empty,
@@ -148,7 +149,7 @@ func Export(ctx context.Context, rp *repo.Repo, opts ExportOptions) (Report, err
 	var root *os.Root
 
 	if !opts.DryRun {
-		if err := os.MkdirAll(out, config.DirMode); err != nil {
+		if err := os.MkdirAll(out, docfile.DirMode); err != nil {
 			return rep, fmt.Errorf("html: output directory: %w", err)
 		}
 
@@ -329,12 +330,12 @@ func (x *exporter) write(rel string, body []byte) (Action, error) {
 	}
 
 	if dir := filepath.Dir(rel); dir != "." {
-		if err := x.root.MkdirAll(dir, config.DirMode); err != nil {
+		if err := x.root.MkdirAll(dir, docfile.DirMode); err != nil {
 			return "", fmt.Errorf("html: %w", err)
 		}
 	}
 
-	if err := x.root.WriteFile(rel, body, config.FileMode); err != nil {
+	if err := x.root.WriteFile(rel, body, docfile.FileMode); err != nil {
 		return "", fmt.Errorf("html: %w", err)
 	}
 

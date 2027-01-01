@@ -5,6 +5,20 @@ software repositories. `docz` creates documents (RFCs, ADRs, design docs,
 implementation plans) from embedded templates, auto-increments IDs, and keeps
 README index tables up to date.
 
+## v3 is in beta
+
+The `main` branch is the v3 line. v3.0.0 will give each document type a
+versioned schema and a generator
+([DESIGN-0033](docs/design/0033-a-versioned-schema-per-document-type-and-a-generator.md)),
+and it is being cut as `v3.0.0-beta.N` releases. It is a breaking release
+for Go library consumers only: the module path is
+`github.com/donaldgifford/docz/v3` and `pkg/` is laid out as two trees. The
+CLI and a repository's files do not change. See
+[Migrating from docz v2 to v3](docs/migrating-to-v3.md).
+
+v2 is the stable release. `@latest` installs it, and it gets fixes from the
+`release/v2` branch.
+
 ## What's new in v2
 
 v2.0.0 turns docz into a library whose first consumer is its CLI, and brings
@@ -66,9 +80,12 @@ just build
 
 # Or install directly
 go install github.com/donaldgifford/docz/v2/cmd/docz@latest
+
+# Or a v3 beta
+go install github.com/donaldgifford/docz/v3/cmd/docz@v3.0.0-beta.1
 ```
 
-The `/v2` path is the current line. Released v1.x tags stay on
+The `/v2` path is the stable line and `/v3` the beta. Released v1.x tags stay on
 the unversioned path, so `go install github.com/donaldgifford/docz/cmd/docz@v1.2.2`
 is how you pin the last v1 release. Coming from v1? See
 [Migrating from docz v1 to v2](docs/migrating-to-v2.md).
@@ -174,6 +191,8 @@ docz update --dry-run  # preview changes without writing
 | `docz list [type]` | List documents, optionally filtered by type |
 | `docz validate [type\|id\|path]` | Check documents, or one document, against their schema and report drift |
 | `docz inspect <id\|path>` | Report one document's structure: regions, headings, open questions, tasks |
+| `docz schema [type]` | Print the schema documents are checked against: the types, or one type's statuses, regions, and rules |
+| `docz explain <code>` | Explain a finding's code: its severity, what is wrong, and the fix |
 | `docz export confluence [id\|path...]` | Export documents to Confluence Cloud as pages ([Sync](#sync)) |
 | `docz export html [id\|path...]` | Export documents as standalone HTML pages ([HTML pages](#html-pages)) |
 | `docz template show <type>` | Print the resolved template to stdout |
@@ -245,12 +264,40 @@ type allows, and its bytes with their SHA-256, all from one read. A type
 name, or a path outside the repository or outside an enabled type's
 directory, exits 2.
 
+### `docz schema` and `docz explain`
+
+| Flag | Description |
+|------|-------------|
+| `--format <fmt>` | `docz schema` only. Output format: `yaml` (default), `json` |
+
+`docz schema` prints the schema built into this `docz`; it does not read
+the repository. With no argument it lists the types that have a schema and
+the schema set's version. With a type or one of its aliases it prints that
+type's statuses, its regions (each with its heading, its reader, and
+whether it is required or may repeat), the marker skeleton they imply, and
+its rules. `docz schema core` prints what belongs to no type: the marker
+prefix, the frontmatter keys, the readers, and the core rules. An unknown
+type exits 2.
+
+`docz explain <code>` prints one rule: its severity, the schema version it
+arrived in, what is wrong, and the fix. It is the code's section of
+[the codes page](docs/reference/codes.md). An unknown code exits 1 and
+names the nearest ones.
+
+```bash
+docz schema                       # the types and the schema set's version
+docz schema impl --format json    # one type, as api/schema/impl.json
+docz explain open-questions.unread
+```
+
 ### Machine-readable output
 
 The JSON outputs of `docz inspect`, `docz validate`, `docz create`,
-`docz list`, and `docz export html`, and the review record docz-review
-writes, are governed by the
-JSON Schemas in [`api/cli/`](api/cli/). Every output but `list`'s bare array
+`docz list`, `docz export html`, and `docz schema` with no argument, and
+the review record docz-review writes, are governed by the
+JSON Schemas in [`api/cli/`](api/cli/). `docz schema <type> --format json`
+prints a file of [`api/schema/`](api/schema/), whose shape is
+`api/schema/schema.schema.json`. Every output but `list`'s bare array
 carries a `schema_version`; a consumer validates against the schema with
 `additionalProperties` relaxed and ignores fields it does not know.
 
@@ -638,7 +685,7 @@ generate changelogs (git-cliff does), it only locates and parses them.
 When enabled, `file` must be a clean repo-relative path: absolute paths, `..`
 traversal, and trailing slashes are rejected at load time. A disabled block is
 never validated, so you can add it before you are ready to turn it on. The
-matching parser is `doczcore/document.ParseChangelog`, described in
+matching parser is `docz/document.ParseChangelog`, described in
 [Using docz as a Go Library](#using-docz-as-a-go-library).
 
 ### API
@@ -981,6 +1028,27 @@ same lines and then fails with a one-line count:
 Error: 0 errors, 5 warnings
 ```
 
+### The Configuration
+
+A run over a type or the whole repository checks `.docz.yaml` first and
+prints what it finds in the same line format, ahead of any document:
+
+```text
+.docz.yaml:5 config.type.removed plan was a built-in type through v1 and was removed in v2; this block is read as a custom type
+.docz.yaml:9 config.key.unknown typez is not a key docz reads; did you mean types?
+.docz.yaml:11 config.theme.unknown html.theme "papre" is not a theme (have paper, charcoal, classic, docz); using "paper"
+```
+
+A key `docz` does not read, a `plan` block, an unknown theme, and a file
+that names no scope under `access:` are warnings, so they fail only under
+`--strict`. A missing `docs_dir` or `types:` block, a value `docz` cannot
+use, and a file that does not parse are errors, and every one is reported
+where other commands stop at the first. A custom type is not a finding.
+With `--format json` they are the `config` array, counted in `errors` and
+`warnings`. A one-document run checks the document alone.
+`api/schema/docz-config.schema.json` is a JSON Schema for the file, for an
+editor that validates YAML.
+
 ### Exit Codes
 
 | Code | Meaning |
@@ -1010,6 +1078,12 @@ warnings. The errors authors meet most:
 | `impl.phase.no-tasks` | A phase with no tasks |
 | `region.duplicate-singleton` | Two sections of a kind a document holds one of |
 | `<type>.status.open-question` | A question still open in an Accepted RFC or ADR, an Approved or Implemented design, or a Completed IMPL |
+
+`docz explain <code>` prints any code's meaning and its fix, and
+[the codes page](docs/reference/codes.md) lists them all. A section with
+content its reader reads nothing from is reported whatever the section:
+`checklist.unread`, `ordered.unread`, and `field.unread` are warnings, and
+the rules above are the ones that are errors.
 
 An open question is a level-3 heading numbered from 1, with lettered
 options under it and, once it is answered, a `Resolved` blockquote:
@@ -1121,56 +1195,60 @@ Only enabled types (those with `enabled: true` in config) are included.
 ## Using docz as a Go Library
 
 Since v1.0.0 the parsing and writing core has been a public, semver-governed
-Go API. On the v2 line that surface is the whole of docz: eighteen packages
-under `pkg/`, and every `docz` command is one call into them plus printing:
+Go API. Since v2 that surface is the whole of docz, and every `docz`
+command is one call into it plus printing:
 
 ```bash
-go get github.com/donaldgifford/docz/v2@latest   # the v2 line
-go get github.com/donaldgifford/docz@v1.2.2      # the last v1 release
+go get github.com/donaldgifford/docz/v3@v3.0.0-beta.1   # the v3 beta line
+go get github.com/donaldgifford/docz/v2@latest          # the stable v2 line
+go get github.com/donaldgifford/docz@v1.2.2             # the last v1 release
 ```
 
-The module path carries the major version: the v2 line is
-`github.com/donaldgifford/docz/v2`, and every v1.x tag keeps the
-unversioned `github.com/donaldgifford/docz`. A consumer that pins v1 is
-unaffected by the v2 work and can stay there.
+The module path carries the major version, so a consumer that pins v2 or
+v1 is unaffected by the v3 work and can stay there. The table below is the
+v3 layout; [Migrating from docz v2 to v3](docs/migrating-to-v3.md) maps
+each v2 name to it.
 
-The packages are layered: facts, then mutation, then interpretation, then
-whole-repository operations. A layer imports only the layers beneath it.
+Below the type packages, `pkg/` is two trees (ADR-0006). `pkg/doczcore/`
+is general: it knows nothing of docz's document types, config, or
+frontmatter, and imports only itself and the standard library. `pkg/docz/`
+is docz's own. Within each, a package imports only what is beneath it.
 
 | Package | What it provides |
 |---------|------------------|
-| `pkg/doczcore/config` | `.docz.yaml` loading, validation, type resolution, and the `changelog:` / `api:` declarations (`Load`, `Validate`, `EnabledTypes`) |
-| `pkg/doczcore/document` | Frontmatter parsing, directory scanning, and changelog parsing (`ParseFrontmatter`, `ScanDocuments`, `ParseChangelog`) |
+| `pkg/docz/config` | `.docz.yaml` loading, validation, type resolution, and the `changelog:` / `api:` declarations (`Load`, `Validate`, `EnabledTypes`) |
+| `pkg/docz/document` | Frontmatter parsing, directory scanning, and changelog parsing (`ParseFrontmatter`, `ScanDocuments`, `ParseChangelog`) |
 | `pkg/doczcore/docparse` | Markdown facts: headings with GitHub anchor slugs, checkbox task items, list items, pipe tables, the document title, and the `<!--docz:…-->` region spans (`Headings`, `TaskItems`, `Title`, `Regions`) |
-| `pkg/doczcore/docwrite` | The write side: `Create` from templates, byte-preserving `SetStatus`, checkbox `SetTaskState`, and a `…Bytes` core for each so a consumer holding bytes never needs a path |
+| `pkg/doczcore/docwrite` | The write side: byte-preserving `SetStatus` and checkbox `SetTaskState`, each with a `…Bytes` core so a consumer holding bytes never needs a path |
+| `pkg/docz/doccreate` | A new document from docz's templates, numbered by its filename convention (`Create`, `NextNumber`, `Render`) |
 | `pkg/doczcore/toc` | ToC generation and marker splicing over `docparse` facts (`UpdateToC`, `UpdateFiles`) |
 | `pkg/doczcore/kinds` | Region spans to typed fields: the readers every document type shares, plus heading-based inference for documents written before markers (`ResolveRegions`, `RegionBytes`, `OpenQuestions`) |
-| `pkg/doczcore/validate` | The generic validator — markers, frontmatter, required regions, per-kind content rules, ToC freshness. It never fails; it returns findings (`Document`, `SchemaFromMarkers`) |
+| `pkg/doczcore/finding` | The shape every check reports in: a code, a severity, a line, and a default wording (`Finding`, `Severity`, `Sort`) |
+| `pkg/doczcore/check` | The general rules: markers, required regions, per-kind content rules, ToC freshness. It never fails; it returns findings (`Document`, `SchemaFromMarkers`) |
+| `pkg/docz/validate` | `check` plus docz's frontmatter rules, which is what `docz validate` runs on each document (`Document`) |
+| `pkg/doczcore/docfile` | What readers and writers share before any markdown is read: the line-ending rule, two errors, and file modes (`NormalizeLineEndings`) |
 | `pkg/rfc` | An RFC as a typed value: summary, problem, proposal, alternatives, and the risks table (`Parse`, `Validate`) |
 | `pkg/adr` | An ADR as a typed value: context, decision, and consequences split positive / negative / neutral (`Parse`, `Validate`) |
 | `pkg/design` | A design doc as a typed value: overview, goals, detailed design, decisions, and open questions with their options (`Parse`, `Validate`) |
 | `pkg/impl` | An implementation plan as a typed value: phases, tasks with byte-accurate lines to hand straight back to `docwrite`, and per-phase acceptance criteria (`Parse`, `Validate`) |
 | `pkg/investigation` | An investigation as a typed value: question, approach, findings, and a conclusion whose answer is also read as a `Verdict` (`Parse`, `Validate`) |
 | `pkg/runbook` | A runbook as a typed value: the Last Verified row, procedures and scenarios, and ordered steps with stable IDs, their commands, and what each should show (`Parse`, `Validate`) |
-| `pkg/doczcore/doctemplate` | Template and schema resolution (config path → repo override → embedded) and rendering (`Resolve`, `ResolveSchema`, `Render`) |
-| `pkg/doczcore/index` | The README index table and the splice between its markers, the latter as a pure function (`GenerateTable`, `Splice`, `UpdateReadme`) |
-| `pkg/doczcore/repo` | Whole-repository operations with typed reports and typed errors — what each `docz` command is one call to (`Open`, `Create`, `Update`, `Validate`, `Find`) |
+| `pkg/docz/doctemplate` | Template and schema resolution (config path → repo override → embedded) and rendering (`Resolve`, `ResolveSchema`, `Render`) |
+| `pkg/docz/index` | The README index table and the splice between its markers, the latter as a pure function (`GenerateTable`, `Splice`, `UpdateReadme`) |
+| `pkg/docz/repo` | Whole-repository operations with typed reports and typed errors — what each `docz` command is one call to (`Open`, `Create`, `Update`, `Validate`, `Find`) |
 | `pkg/wiki` | MkDocs / Backstage TechDocs integration: write `mkdocs.yml`, then rebuild its nav from the docs tree (`Init`, `UpdateNav`) |
 | `pkg/export/confluence` | Confluence Cloud export: a document to storage format with no I/O, a v2 REST client through Atlassian's gateway, and the page-tree reconcile `docz export confluence` is one call to (`Render`, `NewHTTPClient`, `Export`) |
 | `pkg/export/html` | Standalone HTML pages: a document to one themed page with no I/O, and the repository run `docz export html` is one call to (`Render`, `Export`). With `pkg/export/confluence`, the only packages allowed a third-party markdown parser, goldmark |
 | `pkg/theme` | docz's HTML design as token sets: the `paper` and `classic` themes' CSS and the page runtime, standard library only (`CSS`, `Names`, `Runtime`) |
 
-> **Stability.** The five packages promoted at v1.0.0 — `config`, `document`,
-> `docparse`, `docwrite`, and `toc` — are **frozen** and take additions only
-> (ADR-0001 Decision 6); the one break the v2 line makes to them is `plan`
-> leaving `DocTypeNames()` (ADR-0003). The fourteen the v2 line
-> added were experimental through the `v2.0.0-beta.N` tags and are **stable
-> from v2.0.0** (ADR-0002 Decision 7): semver covers them as it covers the
-> frozen five.
+> **Stability.** On the v3 beta line a package under `pkg/` may move or
+> change shape between betas (ADR-0006), and each change is listed in the
+> migration guide. The shapes settle at v3.0.0, and semver covers every
+> package from there. On v2, every package is stable.
 
 Semver covers exported identifiers under `pkg/` only; `cmd/`, CLI output
-text, and embedded template contents are not part of the contract. There is
-no `internal/` left. See `go doc` on each package for the full API.
+text, and embedded template contents are not part of the contract. `internal/`
+is the server's and no outside module can import it. See `go doc` on each package for the full API.
 
 ## Task Runner Integration
 

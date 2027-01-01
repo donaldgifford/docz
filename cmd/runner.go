@@ -13,8 +13,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/repo"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/repo"
 )
 
 // LogFormat values for the --log-format flag.
@@ -80,6 +80,16 @@ type Runner struct {
 	// pre-refactor "cwd" behavior for any caller that constructs a
 	// Runner without setting it.
 	RepoRoot string
+
+	// ConfigFile is the .docz.yaml `docz validate` reports findings for,
+	// set by loadAndValidateConfig. Empty checks none, which is what a
+	// Runner a test built directly gets.
+	ConfigFile string
+
+	// ConfigBroken says the configuration has an error, so there is
+	// nothing to validate documents against: `docz validate` reports the
+	// file's findings and stops. No other command runs with it set.
+	ConfigBroken bool
 }
 
 // NewRunner returns a Runner wired with default real-world

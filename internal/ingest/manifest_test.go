@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+
+	doczcfg "github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // TestConfigLoadsFixtureManifest is the one clause of the retired
@@ -24,8 +26,8 @@ func TestConfigLoadsFixtureManifest(t *testing.T) {
 	if err != nil {
 		t.Fatalf("CheckConfig: %v", err)
 	}
-	if warnings, err := cfg.Validate(); err != nil {
-		t.Fatalf("Validate: %v (warnings: %v)", err, warnings)
+	if err := doczcfg.FirstError(cfg.Validate()); err != nil {
+		t.Fatalf("Validate: %v", err)
 	}
 
 	if cfg.DocsDir != "docs" {

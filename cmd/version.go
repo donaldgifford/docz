@@ -5,12 +5,14 @@ import (
 	"io"
 
 	"github.com/spf13/cobra"
+
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // Version and Commit are set via ldflags at build time:
 //
-//	-X github.com/donaldgifford/docz/v2/cmd.Version=...
-//	-X github.com/donaldgifford/docz/v2/cmd.Commit=...
+//	-X github.com/donaldgifford/docz/v3/cmd.Version=...
+//	-X github.com/donaldgifford/docz/v3/cmd.Commit=...
 var (
 	Version = "dev"
 	Commit  = "none"
@@ -37,6 +39,7 @@ func (r *Runner) Version() error {
 // and any future caller that needs to format the version banner. Kept
 // separate to make the writer dependency explicit.
 func printVersion(w io.Writer) error {
-	_, err := fmt.Fprintf(w, "docz %s (commit: %s)\n", Version, Commit)
+	_, err := fmt.Fprintf(w, "docz %s (commit: %s)\nschema set version: %d\n",
+		Version, Commit, finding.SchemaVersion)
 	return err
 }

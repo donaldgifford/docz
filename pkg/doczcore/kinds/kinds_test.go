@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // Every reader is handed a region: its heading on the first line, the

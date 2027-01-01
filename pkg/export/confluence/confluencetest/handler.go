@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/export/confluence"
+	"github.com/donaldgifford/docz/v3/pkg/export/confluence"
 )
 
 // CloudID is the cloud id Handler's tenant_info reports.

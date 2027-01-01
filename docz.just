@@ -11,11 +11,11 @@ project_name  := "docz"
 project_owner := "donaldgifford"
 go_package    := "github.com/" + project_owner + "/" + project_name
 
-# module_path is the import path with its major-version suffix. The v2 line
-# ships as .../docz/v2 (ADR-0002 Decision 3), and ldflags must name that path
+# module_path is the import path with its major-version suffix. The v3 line
+# ships as .../docz/v3 (ADR-0006), and ldflags must name that path
 # or the version injection silently no-ops — a `-X` on a path no package has
 # is ignored without a word.
-module_path := go_package + "/v2"
+module_path := go_package + "/v3"
 
 ## Directories
 
@@ -343,6 +343,35 @@ gen-charcoal:
         exit 1
     fi
     cd ui && bun scripts/gen-charcoal.ts
+
+# Generate everything tools/schemagen writes from schema/: the code
+# catalogue and the core's constants in pkg/doczcore/finding, each type
+# package's codes_gen.go, and docs/reference/codes.md (IMPL-0038). Run it
+# after any edit to a schema file and commit the result.
+[group('build')]
+gen-schema:
+    @go run ./tools/schemagen -schema schema -root .
+
+# Fail when a generated file differs from what schema/ says it should be.
+# The generator builds every file in memory and compares; it writes nothing.
+[group('lint')]
+gen-schema-check:
+    @go run ./tools/schemagen -schema schema -root . -check
+
+# hclkit's CLI at the version go.mod pins, run from the module (IMPL-0038
+# Open Question 14): there is no second pin to keep in step.
+hclkit := "go run github.com/donaldgifford/hclkit/cmd/hclkit"
+
+# Fail when a schema file is not in hclkit's canonical format. To
+# rewrite: go run github.com/donaldgifford/hclkit/cmd/hclkit fmt schema/*.hcl
+[group('lint')]
+schema-fmt:
+    @{{ hclkit }} fmt --check schema/*.hcl tools/schemagen/*.hcl
+
+# Lint the schema files' top-level shape against tools/schemagen/lint.hcl
+[group('lint')]
+schema-lint:
+    @{{ hclkit }} lint --schema tools/schemagen/lint.hcl schema/*.hcl
 
 # ─── License compliance ────────────────────────────────────────────
 

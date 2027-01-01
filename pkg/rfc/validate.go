@@ -4,31 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-)
-
-// The codes this package reports (DESIGN-0015 §4). Constants because a
-// consumer filters on them and a caller's allow-list and the emitter have to
-// spell them the same.
-const (
-	// CodeParse reports a document Parse would not return a Doc for.
-	//
-	// It is not one of the rule families: the rules below all describe a
-	// document that parsed. The design requires a single finding for a
-	// rejected document, and this package rejects only bytes it cannot read
-	// at all, so there is one code for both reasons. The generic tier reports
-	// the same document's underlying problem in its own family — no
-	// frontmatter is frontmatter.missing there — and this says only that the
-	// typed model is unavailable, which is why every other check is silent
-	// for it.
-	CodeParse = "rfc.parse"
-
-	CodeAlternativesEmpty  = "rfc.alternatives.empty"
-	CodeRisksNoMitigation  = "rfc.risks.no-mitigation"
-	CodeStatusOpenQuestion = "rfc.status.open-question"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // statusAccepted is the status that makes an unresolved open question a
@@ -48,16 +27,24 @@ const statusAccepted = "accepted"
 // A document Parse rejects yields exactly one finding. Every check below
 // reads a parsed Doc, so reporting more would mean guessing at a document the
 // parser could not read.
-func Validate(doc []byte) []validate.Finding {
+func Validate(doc []byte) []finding.Finding {
 	// The same conversion Parse makes, so the rules below read the bytes
 	// the parsed lines number.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 
 	parsed, err := Parse(doc)
+
+	return typeFindings(doc, &parsed, err)
+}
+
+// typeFindings is Validate over a document already parsed, so Read, which
+// returns the parsed Doc as well, parses once. doc is in LF, parsed is what
+// Parse made of it, and err is what Parse returned.
+func typeFindings(doc []byte, parsed *Doc, err error) []finding.Finding {
 	if err != nil {
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeParse,
-			Severity: validate.Error,
+			Severity: finding.SeverityOf(CodeParse),
 			Detail:   strings.TrimPrefix(err.Error(), "rfc: "),
 		}}
 	}
@@ -66,9 +53,9 @@ func Validate(doc []byte) []validate.Finding {
 	// and the order a reader walks them. Built from the first rule's return
 	// rather than from an empty slice, so a clean document reports nil rather
 	// than an allocated nothing — the same shape pkg/impl returns.
-	out := emptyAlternatives(doc, &parsed)
-	out = append(out, unmitigatedRisks(&parsed)...)
-	out = append(out, openQuestionsPastAccepted(&parsed)...)
+	out := emptyAlternatives(doc, parsed)
+	out = append(out, unmitigatedRisks(parsed)...)
+	out = append(out, openQuestionsPastAccepted(parsed)...)
 
 	return out
 }
@@ -84,7 +71,7 @@ func Validate(doc []byte) []validate.Finding {
 // A warning rather than an error, because the section is empty in every
 // freshly created document and filling it in is review's job, not the
 // author's first draft.
-func emptyAlternatives(doc []byte, parsed *Doc) []validate.Finding {
+func emptyAlternatives(doc []byte, parsed *Doc) []finding.Finding {
 	if len(parsed.Alternatives) > 0 {
 		return nil
 	}
@@ -97,9 +84,9 @@ func emptyAlternatives(doc []byte, parsed *Doc) []validate.Finding {
 			continue
 		}
 
-		return []validate.Finding{{
+		return []finding.Finding{{
 			Code:     CodeAlternativesEmpty,
-			Severity: validate.Warning,
+			Severity: finding.SeverityOf(CodeAlternativesEmpty),
 			Line:     headingLine(doc, r),
 			Kind:     kindAlternatives,
 			Detail: "the alternatives section holds no alternatives, " +
@@ -136,17 +123,17 @@ func headingLine(doc []byte, r docparse.Region) int {
 // the section gets written. The row is still worth flagging: a risks table
 // read by a consumer is a list of things somebody is handling, and a blank
 // mitigation claims a handler nobody assigned.
-func unmitigatedRisks(parsed *Doc) []validate.Finding {
-	var out []validate.Finding
+func unmitigatedRisks(parsed *Doc) []finding.Finding {
+	var out []finding.Finding
 
 	for _, risk := range parsed.Risks {
 		if risk.Mitigation != "" {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeRisksNoMitigation,
-			Severity: validate.Warning,
+			Severity: finding.SeverityOf(CodeRisksNoMitigation),
 			Line:     risk.Line,
 			Kind:     kindRisks,
 			Detail:   fmt.Sprintf("risk %q has no mitigation", risk.Risk),
@@ -169,21 +156,21 @@ func unmitigatedRisks(parsed *Doc) []validate.Finding {
 // the same — and each unresolved question is its own piece of work, so a
 // finding per question points at every line somebody has to visit rather than
 // only the first.
-func openQuestionsPastAccepted(parsed *Doc) []validate.Finding {
+func openQuestionsPastAccepted(parsed *Doc) []finding.Finding {
 	if !strings.EqualFold(string(parsed.Status), statusAccepted) {
 		return nil
 	}
 
-	var out []validate.Finding
+	var out []finding.Finding
 
 	for _, question := range parsed.OpenQuestions {
 		if question.Resolved != nil {
 			continue
 		}
 
-		out = append(out, validate.Finding{
+		out = append(out, finding.Finding{
 			Code:     CodeStatusOpenQuestion,
-			Severity: validate.Error,
+			Severity: finding.SeverityOf(CodeStatusOpenQuestion),
 			Line:     question.Line,
 			Kind:     kindOpenQuestions,
 			Detail: fmt.Sprintf(

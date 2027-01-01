@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/donaldgifford/docz/schemas/cli/validate/v1",
-  "$version": "1.1",
+  "$version": "1.3",
   "title": "docz validate",
   "description": "Output of `docz validate \u2026 --format json`, with or without --fix.",
   "oneOf": [
@@ -39,6 +39,13 @@
             "$ref": "#/$defs/drift"
           }
         },
+        "config": {
+          "type": "array",
+          "description": "What is wrong with the repository's .docz.yaml, counted in errors and warnings. A finding's kind is the key it is about. Absent from a one-document run and when nothing is wrong",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
         "errors": {
           "type": "integer",
           "minimum": 0
@@ -46,6 +53,16 @@
         "warnings": {
           "type": "integer",
           "minimum": 0
+        },
+        "document_schema_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The schema version the findings were resolved at: the repository's schema_version, 1 when it states none, and the newest this docz knows when it states a later one. Not schema_version, which is this output's shape"
+        },
+        "lowered": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many findings are warnings only because their rule arrived in a schema version later than the repository's. Absent when none"
         }
       },
       "required": [
@@ -98,6 +115,13 @@
             "$ref": "#/$defs/drift"
           }
         },
+        "config": {
+          "type": "array",
+          "description": "What is wrong with the repository's .docz.yaml, counted in errors and warnings. A finding's kind is the key it is about. Absent from a one-document run and when nothing is wrong",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
         "errors": {
           "type": "integer",
           "minimum": 0
@@ -105,6 +129,16 @@
         "warnings": {
           "type": "integer",
           "minimum": 0
+        },
+        "document_schema_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The schema version the findings were resolved at: the repository's schema_version, 1 when it states none, and the newest this docz knows when it states a later one. Not schema_version, which is this output's shape"
+        },
+        "lowered": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many findings are warnings only because their rule arrived in a schema version later than the repository's. Absent when none"
         }
       },
       "required": [

@@ -874,3 +874,46 @@ func TestHTMLNormalizer(t *testing.T) {
 		})
 	}
 }
+
+// TestSchemaVersionNormalizer covers the tenth permitted delta: the
+// `schema_version:` line docz init writes and docz config prints.
+func TestSchemaVersionNormalizer(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{
+			name: "drops the generated line with its comments and blank",
+			in:   "html:\n  theme: paper\n\n# The version of docz's rules.\n# Raise it to adopt newer ones.\nschema_version: 1\n",
+			want: "html:\n  theme: paper\n",
+		},
+		{
+			name: "drops a docz config line followed by another key",
+			in:   "html:\n  theme: paper\nschema_version: 2\nnext: 1\n",
+			want: "html:\n  theme: paper\nnext: 1\n",
+		},
+		{
+			name: "leaves an indented key alone",
+			in:   "types:\n  rfc:\n    schema_version: 1\n",
+			want: "types:\n  rfc:\n    schema_version: 1\n",
+		},
+		{
+			name: "is a no-op on a v1.2.2 golden",
+			in:   "api:\n  enabled: false\n",
+			want: "api:\n  enabled: false\n",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			if got := Normalize(tt.in, SchemaVersionNormalizer()); got != tt.want {
+				t.Errorf("SchemaVersionNormalizer()\ngot:\n%q\nwant:\n%q", got, tt.want)
+			}
+		})
+	}
+}

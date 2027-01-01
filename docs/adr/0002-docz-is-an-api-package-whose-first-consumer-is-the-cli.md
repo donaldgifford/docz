@@ -254,6 +254,11 @@ implies.
    is the last chance to reshape them cheaply. From v2.0.0 forward this
    ADR governs the whole surface and ADR-0001 is superseded in part.
 
+   **Amended 2026-12-30 by
+   [ADR-0006](0006-docz-v3-ends-the-v1-shape-freeze-and-splits-the-general-tree.md):**
+   the freeze this decision carries forward ends for the v3 line, where
+   `pkg/` is two trees and the shapes settle again at v3.0.0.
+
    ```mermaid
    stateDiagram-v2
      direction LR

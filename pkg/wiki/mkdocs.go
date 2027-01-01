@@ -8,7 +8,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 // MkDocsConfig is the input for CreateMkDocs. Empty optional fields are
@@ -64,7 +64,7 @@ func CreateMkDocs(path string, cfg *MkDocsConfig) error {
 
 	b.WriteString("\nnav:\n    - Home: index.md\n")
 
-	if err := os.WriteFile(path, []byte(b.String()), config.FileMode); err != nil {
+	if err := os.WriteFile(path, []byte(b.String()), docfile.FileMode); err != nil {
 		return fmt.Errorf("writing %s: %w", path, err)
 	}
 
@@ -97,7 +97,7 @@ func WriteMkDocs(path string, data map[string]any) error {
 		return fmt.Errorf("marshalling mkdocs.yml: %w", err)
 	}
 
-	if err := os.WriteFile(path, out, config.FileMode); err != nil {
+	if err := os.WriteFile(path, out, docfile.FileMode); err != nil {
 		return fmt.Errorf("writing %s: %w", path, err)
 	}
 

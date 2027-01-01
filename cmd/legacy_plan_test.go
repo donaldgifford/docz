@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 // ADR-0003 removes `plan` from the built-in catalogue on the v2 line. A repo
@@ -113,7 +113,7 @@ func TestLegacyPlan_LoadsAsACustomType(t *testing.T) {
 		t.Fatalf("Load = %v, want nil", err)
 	}
 
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("Validate = %v, want nil: a dormant or live plan block must keep loading", err)
 	}
 

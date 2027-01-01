@@ -17,7 +17,7 @@ import (
 
 	"github.com/google/go-github/v88/github"
 
-	"github.com/donaldgifford/docz/v2/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
 )
 
 // fakeRepo answers the REST and GraphQL calls Fetch makes for one repository,

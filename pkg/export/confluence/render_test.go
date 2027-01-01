@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
 )
 
 var update = flag.Bool("update", false, "update golden files")
@@ -150,14 +150,14 @@ func TestRender_Errors(t *testing.T) {
 		opts RenderOptions
 		want error
 	}{
-		{"a lone CR", "---\nid: X\n---\na lone\rcarriage return\n", RenderOptions{}, document.ErrUnsupportedLineEndings},
+		{"a lone CR", "---\nid: X\n---\na lone\rcarriage return\n", RenderOptions{}, docfile.ErrUnsupportedLineEndings},
 		{
 			"a lone CR in a CRLF document",
 			"---\r\nid: X\r\n---\r\na lone\rcarriage return\r\n",
 			RenderOptions{},
-			document.ErrUnsupportedLineEndings,
+			docfile.ErrUnsupportedLineEndings,
 		},
-		{"no frontmatter, no title", "# Just a heading\n", RenderOptions{}, document.ErrNoFrontmatter},
+		{"no frontmatter, no title", "# Just a heading\n", RenderOptions{}, docfile.ErrNoFrontmatter},
 	}
 
 	for _, tt := range tests {

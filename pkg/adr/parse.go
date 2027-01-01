@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"fmt"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
 // Every reader in docparse and kinds numbers lines from the start of the bytes
@@ -28,16 +30,16 @@ import (
 // finding with a line on it rather than an error that hides the rest of the
 // document.
 //
-// CRLF line endings are read as LF (document.NormalizeLineEndings), so a
+// CRLF line endings are read as LF (docfile.NormalizeLineEndings), so a
 // document checked out by Git for Windows gives the same Doc, line numbers
 // included, as the one git stores. A carriage return that ends no line is
 // the failure above.
 func Parse(doc []byte) (Doc, error) {
 	// CRLF in, LF through (DESIGN-0030 part 1). What is left to refuse is
 	// a CR that ends no line.
-	doc = document.NormalizeLineEndings(doc)
+	doc = docfile.NormalizeLineEndings(doc)
 	if bytes.IndexByte(doc, '\r') >= 0 {
-		return Doc{}, fmt.Errorf("adr: %w", document.ErrUnsupportedLineEndings)
+		return Doc{}, fmt.Errorf("adr: %w", docfile.ErrUnsupportedLineEndings)
 	}
 
 	fm, err := document.ParseFrontmatter(doc)
@@ -56,44 +58,21 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
-	// The three consequence kinds arrive in this same flat slice at depth 1.
-	// Selecting on kind alone is enough because a kind names one section of
-	// the type: nothing an ADR carries means one thing at the top level and
-	// another inside consequences, so there is nothing for the depth to
-	// disambiguate.
-	//
-	// The consequences region itself has no case. It is a container for the
-	// three lists and carries no field of its own, which is why an ADR whose
-	// prose sits directly under "## Consequences" reports no consequences and
-	// earns the adr.consequences.empty warning.
-	for _, r := range regions {
-		if !r.Closed {
-			continue
-		}
-
-		body := kinds.RegionBytes(doc, r)
-
-		switch r.Kind {
-		case kindSummary:
-			out.Summary = kinds.Body(body)
-		case kindContext:
-			out.Context = kinds.Body(body)
-		case kindDecision:
-			out.Decision = kinds.Body(body)
-		case kindPositive:
-			out.Consequences.Positive = kinds.ShiftItems(kinds.Items(body), r)
-		case kindNegative:
-			out.Consequences.Negative = kinds.ShiftItems(kinds.Items(body), r)
-		case kindNeutral:
-			out.Consequences.Neutral = kinds.ShiftItems(kinds.Items(body), r)
-		case kindAlternatives:
-			out.Alternatives = kinds.ShiftAlternatives(kinds.Alternatives(body), r)
-		case kindOpenQuestions:
-			out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), r)
-		case kindReferences:
-			out.References = kinds.ShiftReferences(kinds.References(body), r)
-		}
-	}
+	// The switch from a region's kind to the field it fills is generated
+	// from the schema (doc_gen.go). The three consequence kinds arrive in
+	// the same flat slice at depth 1, and selecting on kind alone is enough
+	// because a kind names one section of the type. The consequences region
+	// itself has no case: it is a container for the three lists, which is
+	// why an ADR whose prose sits directly under "## Consequences" reports
+	// no consequences and earns the adr.consequences.empty warning.
+	fillRegions(&out, doc, regions)
 
 	return out, nil
+}
+
+// readAlternatives reads the alternatives region: the one field of an ADR
+// no plain reader fills, since the schema's reader set has prose, lists,
+// and tables and an alternative is a labelled subsection.
+func readAlternatives(body []byte, r docparse.Region) []kinds.Alternative {
+	return kinds.ShiftAlternatives(kinds.Alternatives(body), r)
 }

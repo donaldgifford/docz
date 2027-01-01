@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
 )
 
 // A GraphQL read holds at most this much, so one request stays well inside

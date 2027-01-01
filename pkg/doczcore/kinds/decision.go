@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // Decision is one row of a decisions table: a question and how it was

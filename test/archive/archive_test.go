@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 )
 
 const oldModule = "github.com/donaldgifford/docz-api"
@@ -65,7 +65,7 @@ func TestRewriteLeftNoOldModulePath(t *testing.T) {
 	}
 	for _, path := range strings.Split(strings.TrimSpace(string(out)), "\n") {
 		if !mayCite(path) {
-			t.Errorf("%s names %s; rewrite it to github.com/donaldgifford/docz/v2", path, oldModule)
+			t.Errorf("%s names %s; rewrite it to github.com/donaldgifford/docz/v3", path, oldModule)
 		}
 	}
 }

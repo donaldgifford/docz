@@ -1,0 +1,207 @@
+{
+  "schema_set_version": 1,
+  "kind": "type",
+  "name": "adr",
+  "code_prefix": "adr",
+  "statuses": [
+    {
+      "name": "Proposed",
+      "finished": false
+    },
+    {
+      "name": "Accepted",
+      "finished": true
+    },
+    {
+      "name": "Deprecated",
+      "finished": false
+    },
+    {
+      "name": "Superseded",
+      "finished": false
+    }
+  ],
+  "regions": [
+    {
+      "kind": "summary",
+      "heading": {
+        "level": 2,
+        "text": "Summary"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "context",
+      "heading": {
+        "level": 2,
+        "text": "Context"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decision",
+      "heading": {
+        "level": 2,
+        "text": "Decision"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "consequences",
+      "heading": {
+        "level": 2,
+        "text": "Consequences"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": [
+        {
+          "kind": "positive",
+          "heading": {
+            "level": 3,
+            "text": "Positive"
+          },
+          "reader": "items",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        },
+        {
+          "kind": "negative",
+          "heading": {
+            "level": 3,
+            "text": "Negative"
+          },
+          "reader": "items",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        },
+        {
+          "kind": "neutral",
+          "heading": {
+            "level": 3,
+            "text": "Neutral"
+          },
+          "reader": "items",
+          "required": true,
+          "repeat": false,
+          "regions": []
+        }
+      ]
+    },
+    {
+      "kind": "alternatives",
+      "heading": {
+        "level": 2,
+        "text": "Alternatives Considered"
+      },
+      "reader": "text",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "references",
+      "heading": {
+        "level": 2,
+        "text": "References"
+      },
+      "reader": "references",
+      "required": true,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "open-questions",
+      "heading": {
+        "level": 2,
+        "text": "Open Questions"
+      },
+      "reader": "questions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    },
+    {
+      "kind": "decisions",
+      "heading": {
+        "level": 2,
+        "text": "Decisions"
+      },
+      "reader": "decisions",
+      "required": false,
+      "repeat": false,
+      "regions": []
+    }
+  ],
+  "skeleton": [
+    "<!--toc:start-->",
+    "<!--toc:end-->",
+    "<!--docz:summary:start-->",
+    "<!--docz:summary:end-->",
+    "<!--docz:context:start-->",
+    "<!--docz:context:end-->",
+    "<!--docz:decision:start-->",
+    "<!--docz:decision:end-->",
+    "<!--docz:consequences:start-->",
+    "<!--docz:positive:start-->",
+    "<!--docz:positive:end-->",
+    "<!--docz:negative:start-->",
+    "<!--docz:negative:end-->",
+    "<!--docz:neutral:start-->",
+    "<!--docz:neutral:end-->",
+    "<!--docz:consequences:end-->",
+    "<!--docz:alternatives:start-->",
+    "<!--docz:alternatives:end-->",
+    "<!--docz:references:start-->",
+    "<!--docz:references:end-->"
+  ],
+  "rules": [
+    {
+      "code": "adr.parse",
+      "severity": "error",
+      "since": 1,
+      "summary": "The document could not be read as this type: it has no frontmatter, or it holds a bare carriage return.",
+      "fix": "Fix the finding the general rules report for the same document; this one goes with it."
+    },
+    {
+      "code": "adr.decision.empty",
+      "severity": "error",
+      "since": 1,
+      "summary": "An accepted ADR has no decision written in its decision section.",
+      "fix": "Write the decision as the section's first paragraph."
+    },
+    {
+      "code": "adr.consequences.empty",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The consequences section lists no consequence.",
+      "fix": "Add at least one bullet under Positive, Negative, or Neutral."
+    },
+    {
+      "code": "adr.superseded.no-reference",
+      "severity": "warning",
+      "since": 1,
+      "summary": "A superseded ADR does not say which record supersedes it.",
+      "fix": "Name the superseding ADR by its id in the document."
+    },
+    {
+      "code": "adr.status.open-question",
+      "severity": "error",
+      "since": 1,
+      "summary": "A question is still open at a status that says the document is settled (Accepted).",
+      "fix": "Resolve the question with a > **Resolved DATE: (a).** blockquote under it, or move the status back."
+    }
+  ]
+}

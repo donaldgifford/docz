@@ -1291,7 +1291,7 @@ DESIGN-0017, ADR-0004). Publishing and CI's path filters are in
 `.github/CLAUDE.md`.
 
 - **`ui/go.mod` fences the npm tree.** It is a stub
-  (`module github.com/donaldgifford/docz/v2/ui`) with no Go in it, and it
+  (`module github.com/donaldgifford/docz/v3/ui`) with no Go in it, and it
   exists because `ui/node_modules` ships stray `.go` files (flatted's) that
   the root module's `./...` would otherwise walk into and fail to build. A
   nested `go.mod` ends the root module at `ui/`, so `go test ./...`,

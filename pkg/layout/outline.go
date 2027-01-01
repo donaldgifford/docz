@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // span is one piece of the document a section is made of: a depth-0

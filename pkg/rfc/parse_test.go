@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docfile"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
 )
 
 // grammar is the marked fixture every grammar assertion reads. One document
@@ -401,12 +401,12 @@ func TestParse_Errors(t *testing.T) {
 		{
 			name: "no frontmatter",
 			doc:  []byte("# RFC-0001\n\n## Summary\n\nA proposal.\n"),
-			want: document.ErrNoFrontmatter,
+			want: docfile.ErrNoFrontmatter,
 		},
 		{
 			name: "a lone CR",
 			doc:  []byte(string(doc) + "a lone\rcarriage return\n"),
-			want: document.ErrUnsupportedLineEndings,
+			want: docfile.ErrUnsupportedLineEndings,
 		},
 	}
 

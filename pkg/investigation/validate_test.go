@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
 )
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -77,9 +77,12 @@ func TestValidate_Rules(t *testing.T) {
 		{
 			// The status gate: an investigation still running is allowed to have
 			// no answer yet, which is the state it spends most of its life in.
+			// A conclusion with nothing written in it yet says nothing at all.
 			name: "an unfinished document with no Answer field",
 			edit: both(replace("status: Concluded", "status: In Progress"), withoutAnswer),
-			want: nil,
+			// Not an error, and still said: the conclusion has content and
+			// the reader finds nothing in it.
+			want: []string{finding.CodeFieldUnread},
 		},
 		{
 			// A document with no context region at all is region.missing in the
@@ -113,25 +116,25 @@ func TestValidate_Severities(t *testing.T) {
 		name string
 		edit func(*testing.T, []byte) []byte
 		code string
-		want validate.Severity
+		want finding.Severity
 	}{
 		{
 			name: "no trigger",
 			edit: withoutTrigger,
 			code: investigation.CodeContextNoTrigger,
-			want: validate.Warning,
+			want: finding.Warning,
 		},
 		{
 			name: "no answer",
 			edit: withoutAnswer,
 			code: investigation.CodeConclusionNoAnswer,
-			want: validate.Error,
+			want: finding.Error,
 		},
 		{
 			name: "no verdict",
 			edit: answer("Probably not."),
 			code: investigation.CodeConclusionVerdict,
-			want: validate.Warning,
+			want: finding.Warning,
 		},
 	}
 
@@ -226,7 +229,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, investigation.CodeParse)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 

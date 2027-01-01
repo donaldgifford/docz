@@ -15,14 +15,14 @@ import (
 	"github.com/google/go-github/v88/github"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/donaldgifford/docz/v2/api"
-	"github.com/donaldgifford/docz/v2/internal/authorize"
-	"github.com/donaldgifford/docz/v2/internal/httpapi"
-	"github.com/donaldgifford/docz/v2/internal/ingest"
-	"github.com/donaldgifford/docz/v2/internal/mcp"
-	"github.com/donaldgifford/docz/v2/internal/queue"
-	"github.com/donaldgifford/docz/v2/internal/store"
-	"github.com/donaldgifford/docz/v2/internal/webhook"
+	"github.com/donaldgifford/docz/v3/api"
+	"github.com/donaldgifford/docz/v3/internal/authorize"
+	"github.com/donaldgifford/docz/v3/internal/httpapi"
+	"github.com/donaldgifford/docz/v3/internal/ingest"
+	"github.com/donaldgifford/docz/v3/internal/mcp"
+	"github.com/donaldgifford/docz/v3/internal/queue"
+	"github.com/donaldgifford/docz/v3/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/webhook"
 )
 
 // warmCache is an allowed set resolved before the repository was hidden, as the

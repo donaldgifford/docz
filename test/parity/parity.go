@@ -909,6 +909,19 @@ func HTMLNormalizer() Normalizer {
 	return Normalizer{Name: "html", Apply: dropTopLevelBlock(htmlKey)}
 }
 
+// schemaVersionKey matches the top-level `schema_version:` key with its
+// value.
+var schemaVersionKey = regexp.MustCompile(`^schema_version:[ \t]*\d+[ \t]*$`)
+
+// SchemaVersionNormalizer removes the `schema_version:` line (DESIGN-0033
+// §6, IMPL-0038 Phase 6) from a generated `.docz.yaml` and from `docz
+// config` output, as HTMLNormalizer removes `html:`. The tenth permitted
+// delta, additive in the same way: v1.2.2 never wrote the key, and at
+// version 1 it changes no finding a case observes.
+func SchemaVersionNormalizer() Normalizer {
+	return Normalizer{Name: "schema-version", Apply: dropTopLevelBlock(schemaVersionKey)}
+}
+
 // dropTopLevelBlock returns an Apply that removes every top-level yaml key
 // matching key, its indented body, and the comment run and blank line that
 // introduce it in the template.

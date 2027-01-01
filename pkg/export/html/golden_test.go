@@ -11,14 +11,14 @@ import (
 
 	"golang.org/x/net/html"
 
-	"github.com/donaldgifford/docz/v2/pkg/adr"
-	"github.com/donaldgifford/docz/v2/pkg/design"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/kinds"
-	"github.com/donaldgifford/docz/v2/pkg/impl"
-	"github.com/donaldgifford/docz/v2/pkg/investigation"
-	"github.com/donaldgifford/docz/v2/pkg/rfc"
-	"github.com/donaldgifford/docz/v2/pkg/runbook"
-	"github.com/donaldgifford/docz/v2/pkg/theme"
+	"github.com/donaldgifford/docz/v3/pkg/adr"
+	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
+	"github.com/donaldgifford/docz/v3/pkg/impl"
+	"github.com/donaldgifford/docz/v3/pkg/investigation"
+	"github.com/donaldgifford/docz/v3/pkg/rfc"
+	"github.com/donaldgifford/docz/v3/pkg/runbook"
+	"github.com/donaldgifford/docz/v3/pkg/theme"
 )
 
 var update = flag.Bool("update", false, "regenerate the golden pages")

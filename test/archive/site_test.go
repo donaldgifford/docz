@@ -62,7 +62,7 @@ func TestUIModuleFence(t *testing.T) {
 		t.Fatalf("ui/go.mod: %v; without it the root module reaches into ui/node_modules", err)
 	}
 
-	cmd := exec.CommandContext(t.Context(), "go", "list", "github.com/donaldgifford/docz/v2/...")
+	cmd := exec.CommandContext(t.Context(), "go", "list", "github.com/donaldgifford/docz/v3/...")
 	cmd.Dir = root
 	out, err := cmd.Output()
 	if err != nil {

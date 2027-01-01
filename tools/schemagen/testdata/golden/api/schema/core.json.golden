@@ -1,0 +1,91 @@
+{
+  "schema_set_version": 2,
+  "kind": "core",
+  "marker_prefix": "",
+  "toc_marker": "",
+  "types": [
+    "note"
+  ],
+  "frontmatter": [],
+  "readers": [
+    {
+      "name": "checklist",
+      "options": [],
+      "unread": "checks.unread"
+    },
+    {
+      "name": "decisions",
+      "options": [],
+      "unread": ""
+    },
+    {
+      "name": "field",
+      "options": [
+        "fields"
+      ],
+      "unread": ""
+    },
+    {
+      "name": "items",
+      "options": [],
+      "unread": ""
+    },
+    {
+      "name": "ordered",
+      "options": [],
+      "unread": "steps.unread"
+    },
+    {
+      "name": "questions",
+      "options": [],
+      "unread": ""
+    },
+    {
+      "name": "references",
+      "options": [],
+      "unread": ""
+    },
+    {
+      "name": "table",
+      "options": [
+        "columns"
+      ],
+      "unread": ""
+    },
+    {
+      "name": "text",
+      "options": [],
+      "unread": ""
+    }
+  ],
+  "rules": [
+    {
+      "code": "region.missing",
+      "severity": "error",
+      "since": 1,
+      "summary": "A section the schema requires is not in the document.",
+      "fix": "Add the section, with its heading, where the template has it."
+    },
+    {
+      "code": "toc.stale",
+      "severity": "warning",
+      "since": 1,
+      "summary": "The table of contents does not match the headings.",
+      "fix": "Run the update command to regenerate it."
+    },
+    {
+      "code": "steps.unread",
+      "severity": "warning",
+      "since": 2,
+      "summary": "A steps section has content and no numbered item.",
+      "fix": "Number the steps."
+    },
+    {
+      "code": "checks.unread",
+      "severity": "warning",
+      "since": 2,
+      "summary": "A checks section has content and no checkbox.",
+      "fix": "Write each check as a checkbox."
+    }
+  ]
+}

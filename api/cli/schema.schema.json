@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/donaldgifford/docz/schemas/cli/schema/v1",
+  "$version": "1.0",
+  "title": "docz schema",
+  "description": "Output of `docz schema --format json` with no argument: the whole of stdout. With a type or `core`, the output is that file of api/schema, governed by api/schema/schema.schema.json.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Major version of this output's shape"
+    },
+    "schema_set_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The version of the schema set built into this docz"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The document types that have a schema; each is an argument to docz schema"
+    }
+  },
+  "required": [
+    "schema_version",
+    "schema_set_version",
+    "types"
+  ],
+  "additionalProperties": false
+}

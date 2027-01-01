@@ -9,7 +9,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/internal/store"
+	"github.com/donaldgifford/docz/v3/internal/store"
 )
 
 // stubLister returns fixed repos (or an error) for the authorizer.

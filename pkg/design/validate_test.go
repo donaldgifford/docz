@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/design"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/validate"
+	"github.com/donaldgifford/docz/v3/pkg/design"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/finding"
 )
 
 // codes returns the findings' codes in order, which is what a table case
 // asserts: the wording of a Detail is not a contract, the code is.
-func codes(findings []validate.Finding) []string {
+func codes(findings []finding.Finding) []string {
 	out := make([]string, 0, len(findings))
 	for _, f := range findings {
 		out = append(out, f.Code)
@@ -181,7 +181,7 @@ func TestValidate_FindingLines(t *testing.T) {
 		t.Errorf("goals.empty Line = %d, want the heading at %d", got[0].Line, want)
 	}
 
-	if got[0].Severity != validate.Warning || got[0].Kind != "goals" {
+	if got[0].Severity != finding.Warning || got[0].Kind != "goals" {
 		t.Errorf("goals.empty = {Severity:%v Kind:%q}, want {warning goals}",
 			got[0].Severity, got[0].Kind)
 	}
@@ -197,7 +197,7 @@ func TestValidate_FindingLines(t *testing.T) {
 		t.Errorf("status.open-question Line = %d, want the question heading at %d", got[0].Line, want)
 	}
 
-	if got[0].Severity != validate.Error {
+	if got[0].Severity != finding.Error {
 		t.Errorf("status.open-question Severity = %v, want Error", got[0].Severity)
 	}
 }
@@ -233,7 +233,7 @@ func TestValidate_MismatchLines(t *testing.T) {
 	}
 
 	for _, f := range got {
-		if f.Severity != validate.Warning {
+		if f.Severity != finding.Warning {
 			t.Errorf("Severity = %v, want Warning: the table is a convenience", f.Severity)
 		}
 	}
@@ -274,7 +274,7 @@ func TestValidate_ParseErrorIsOneFinding(t *testing.T) {
 				t.Errorf("Code = %q, want %q", got[0].Code, design.CodeParse)
 			}
 
-			if got[0].Severity != validate.Error {
+			if got[0].Severity != finding.Error {
 				t.Errorf("Severity = %v, want Error", got[0].Severity)
 			}
 

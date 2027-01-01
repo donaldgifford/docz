@@ -1,7 +1,7 @@
 package layout
 
 import (
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/docparse"
+	"github.com/donaldgifford/docz/v3/pkg/doczcore/docparse"
 )
 
 // SchemaVersion is the schema_version every [Layout] carries. A removed,
@@ -112,6 +112,11 @@ type Problem struct {
 	Message string `json:"message"`
 	// Line is where, or 0 when the problem has no one line.
 	Line int `json:"line"`
+	// Code is the finding's code when the problem is a finding a check
+	// reported, as "open-questions.unread", and empty for one Build found
+	// itself. Build sets none; a caller that checks the document appends
+	// its findings with theirs.
+	Code string `json:"code,omitempty"`
 
 	// Err is the error behind the message, for a Go caller to match.
 	Err error `json:"-"`

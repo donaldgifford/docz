@@ -243,7 +243,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "data: markdown link": {
@@ -490,7 +516,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "data: svg image": {
@@ -737,7 +789,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "embed": {
@@ -984,7 +1062,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "form with formaction": {
@@ -1231,7 +1335,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "hostile mermaid": {
@@ -1360,7 +1490,58 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "no phases found",
+          "line": 0,
+          "code": "impl.parse"
+        },
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"phase\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"criteria\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"tasks\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"out-of-scope\" region inside \"scope\"",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "hostile widget": {
@@ -1489,7 +1670,58 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "no phases found",
+          "line": 0,
+          "code": "impl.parse"
+        },
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"phase\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"criteria\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"tasks\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"out-of-scope\" region inside \"scope\"",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "iframe": {
@@ -1736,7 +1968,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "img onerror": {
@@ -1983,7 +2241,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "inline script": {
@@ -2230,7 +2514,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "javascript: markdown link": {
@@ -2477,7 +2787,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "javascript: markdown link, entity-encoded": {
@@ -2724,7 +3060,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "javascript: mixed case": {
@@ -2971,7 +3333,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "javascript: raw anchor": {
@@ -3218,7 +3606,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "javascript: with whitespace": {
@@ -3465,7 +3879,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "mathml xlink": {
@@ -3712,7 +4152,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "object": {
@@ -3959,7 +4425,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "onclick handler": {
@@ -4206,7 +4698,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "onmouseover on a benign link": {
@@ -4453,7 +4971,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "payload in an alert": {
@@ -4700,7 +5244,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "payload nested in benign markdown": {
@@ -5032,7 +5602,48 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"criteria\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"tasks\" region inside \"phase\"",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "phase 1 has no tasks",
+          "line": 54,
+          "code": "impl.phase.no-tasks"
+        }
+      ]
     }
   },
   "protocol-relative link": {
@@ -5279,7 +5890,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "remote script": {
@@ -5526,7 +6163,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "span with a style": {
@@ -5773,7 +6436,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "style attribute payload": {
@@ -6020,7 +6709,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "svg foreignObject smuggling": {
@@ -6267,7 +6982,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "svg onload": {
@@ -6514,7 +7255,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   },
   "vbscript: anchor": {
@@ -6761,7 +7528,33 @@
         }
       ],
       "inferred": true,
-      "problems": []
+      "problems": [
+        {
+          "message": "the schema requires a \"dependencies\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"file-changes\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"objective\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"references\" region",
+          "line": 0,
+          "code": "region.missing"
+        },
+        {
+          "message": "the schema requires a \"testing\" region",
+          "line": 0,
+          "code": "region.missing"
+        }
+      ]
     }
   }
 }

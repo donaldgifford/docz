@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/config"
-	"github.com/donaldgifford/docz/v2/pkg/doczcore/document"
+	"github.com/donaldgifford/docz/v3/pkg/docz/config"
+	"github.com/donaldgifford/docz/v3/pkg/docz/document"
 )
 
 const changelogYAML = `docs_dir: docs
@@ -56,7 +56,7 @@ func TestExternalConsumerResolvesChangelogConfig(t *testing.T) {
 	if err != nil {
 		t.Fatalf("config.Load(\"\", %q) = %v, want nil", root, err)
 	}
-	if _, err := cfg.Validate(); err != nil {
+	if err := config.FirstError(cfg.Validate()); err != nil {
 		t.Fatalf("cfg.Validate() = %v, want nil", err)
 	}
 

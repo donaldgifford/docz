@@ -32,9 +32,10 @@ function fixture(name: string): string {
   return readFileSync(join(fixtureDir, name), "utf8");
 }
 
-// Outputs docz-review never reads: the bare list array, and the export
-// report, which the docz-html skill reads instead.
-const UNREAD = ["list", "export-html"];
+// Outputs docz-review never reads: the bare list array, the export
+// report, which the docz-html skill reads instead, and docz schema's list
+// of types.
+const UNREAD = ["list", "export-html", "schema"];
 
 describe("parse functions", () => {
   const files = readdirSync(fixtureDir).filter(
