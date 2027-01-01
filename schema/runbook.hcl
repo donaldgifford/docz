@@ -4,6 +4,8 @@ type "runbook" {
   go_package        = "pkg/runbook"
   generate_headings = true
   generate_skeleton = true
+  generate_doc      = true
+  doc_comment       = "a parsed runbook: one field per section of the template. Every string is copied out of the input, so a caller may reuse or modify the bytes it passed to Parse."
 
   status "Draft" {}
   status "Active" { finished = true }
@@ -11,7 +13,11 @@ type "runbook" {
   status "Deprecated" {}
 
   region "last-verified" {
-    check = "checkLastVerifiedTable"
+    field   = "LastVerified"
+    doc     = "LastVerified is the Last Verified table's first data row. It is nil while that row is still the template's empty one: a runbook nobody has run has no verification, not a verification with no date."
+    go_type = "*Verification"
+    fill    = "lastVerified"
+    check   = "checkLastVerifiedTable"
     heading {
       level = 2
       text  = "Last Verified"
@@ -22,6 +28,19 @@ type "runbook" {
   }
 
   region "overview" {
+    field    = "Overview"
+    doc      = "Overview is the overview region's prose, without its Service and Owner lines, which have fields of their own."
+    go_type  = "string"
+    fill_doc = "readOverview"
+    also "Service" {
+      type = "string"
+      doc  = "Service is the text after \"**Service:**\"."
+    }
+
+    also "Owner" {
+      type = "string"
+      doc  = "Owner is the text after \"**Owner:**\"."
+    }
     heading {
       level = 2
       text  = "Overview"
@@ -32,6 +51,7 @@ type "runbook" {
   }
 
   region "when" {
+    field = "When"
     check = "checkItems"
     heading {
       level = 2
@@ -42,6 +62,7 @@ type "runbook" {
   }
 
   region "prerequisites" {
+    field = "Prerequisites"
     check = "checkItems"
     heading {
       level = 2
@@ -52,6 +73,10 @@ type "runbook" {
   }
 
   region "procedure" {
+    field   = "Procedures"
+    doc     = "Procedures are the procedure regions in document order."
+    go_type = "[]Procedure"
+    walked  = true
     heading {
       level  = 3
       prefix = "Procedure"
@@ -89,6 +114,10 @@ type "runbook" {
   }
 
   region "scenario" {
+    field   = "Scenarios"
+    doc     = "Scenarios are the scenario regions in document order."
+    go_type = "[]Scenario"
+    walked  = true
     heading {
       level  = 3
       prefix = "Scenario:"
@@ -108,7 +137,11 @@ type "runbook" {
   }
 
   region "escalation" {
-    check = "checkEscalationTable"
+    field   = "Escalation"
+    doc     = "Escalation holds the escalation table's rows; a wholly empty row is the template's placeholder and is dropped."
+    go_type = "[]Contact"
+    fill    = "contacts"
+    check   = "checkEscalationTable"
     heading {
       level = 2
       text  = "Escalation"
@@ -119,6 +152,7 @@ type "runbook" {
   }
 
   region "references" {
+    field = "References"
     check = "checkReferences"
     heading {
       level = 2

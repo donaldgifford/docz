@@ -51,6 +51,25 @@ type "note" {
     }
   }
 
+  region "entry" {
+    heading {
+      level  = 2
+      prefix = "Entry"
+    }
+    repeat  = true
+    field   = "Entries"
+    doc     = "Entries are the note's entries in document order."
+    go_type = "[]Entry"
+    walked  = true
+
+    region "detail" {
+      heading {
+        level = 3
+        text  = "Detail"
+      }
+    }
+  }
+
   rule "nt.steps.none" {
     severity = "error"
     since    = 2

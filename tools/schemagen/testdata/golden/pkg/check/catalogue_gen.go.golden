@@ -11,6 +11,8 @@ package check
 // still have the markers checked.
 var catalogue = map[string]KindRule{
 	"checks":  {Singleton: true, Check: checkChecks},
+	"detail":  {Singleton: true},
+	"entry":   {Singleton: false},
 	"outcome": {Singleton: true},
 	"steps":   {Singleton: false},
 	"toc":     {Singleton: true},

@@ -104,7 +104,7 @@ func addDoc(files Files, core *Core, t *Type) error {
 
 	fmt.Fprintf(&body, `// fillRegions sets each field of out that a region fills: the switch from a
 // region's kind to its reader. An unclosed region is skipped, and a kind
-// with no field has no case.
+// with no field, or one Parse walks itself, has no case.
 func fillRegions(out *Doc, doc []byte, regions []%s.Region) {
 	for _, r := range regions {
 		if !r.Closed {
@@ -161,6 +161,10 @@ func regionFields(core *Core, regions []Region) ([]docField, error) {
 			continue
 		}
 
+		if err := checkWalked(r); err != nil {
+			return nil, err
+		}
+
 		typ, err := fieldType(core, r)
 		if err != nil {
 			return nil, err
@@ -178,6 +182,33 @@ func regionFields(core *Core, regions []Region) ([]docField, error) {
 	}
 
 	return out, nil
+}
+
+// checkWalked holds a walked region to what the generator can write for
+// it: a field of a stated type and nothing that fills it.
+func checkWalked(r *Region) error {
+	if !r.Walked {
+		return nil
+	}
+
+	if r.GoType == "" {
+		return fmt.Errorf("region %q: a walked field needs go_type", r.Kind)
+	}
+
+	if r.Fill != "" || r.FillDoc != "" || r.Struct != "" || len(r.Also) > 0 {
+		return fmt.Errorf("region %q: walked is for a field Parse fills; it takes no fill, fill_doc, struct, or also", r.Kind)
+	}
+
+	for i := range r.Regions {
+		if r.Regions[i].Field != "" {
+			return fmt.Errorf(
+				"region %q: names a field under %q, which Parse walks; the walker fills what is nested",
+				r.Regions[i].Kind, r.Kind,
+			)
+		}
+	}
+
+	return nil
 }
 
 // fieldType is the Go type of the field a region fills: the struct it
@@ -283,6 +314,11 @@ func writeCases(b *bytes.Buffer, core *Core, regions []Region, target string) er
 				return err
 			}
 
+			continue
+		}
+
+		// Parse fills a walked field itself.
+		if r.Walked {
 			continue
 		}
 

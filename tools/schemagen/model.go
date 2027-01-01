@@ -263,6 +263,12 @@ type Region struct {
 	// one field.
 	FillDoc string `hcl:"fill_doc,optional"`
 
+	// Walked says the package's Parse fills the field itself, reading the
+	// region with the ones around it (a phase with its tasks, a procedure
+	// with its steps). The field is declared with GoType and the switch
+	// has no case for the kind.
+	Walked bool `hcl:"walked,optional"`
+
 	Regions []Region `hcl:"region,block"`
 }
 

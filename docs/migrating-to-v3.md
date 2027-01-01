@@ -208,10 +208,10 @@ is not a built-in type's gets the general and frontmatter findings.
 ### Generated type packages
 
 A type package's kind constants and heading table are written by the
-generator from `schema/<type>.hcl` (`headings_gen.go`), for all six types,
-and so is the `Doc` struct of `pkg/adr`, `pkg/rfc`, `pkg/design`, and
-`pkg/investigation` (`doc_gen.go`). `pkg/impl` and `pkg/runbook` keep
-their hand-written `Doc`.
+generator from `schema/<type>.hcl` (`headings_gen.go`), and so is its
+`Doc` struct (`doc_gen.go`), for all six types. The types a `Doc` holds
+(`impl.Phase` and `Task`, `runbook.Procedure`, `Scenario`, and `Step`,
+and the rest) are hand-written and unchanged.
 
 - **`pkg/adr`: `apidiff` reports no difference.** Every exported name,
   type, and signature is what it was.
@@ -226,6 +226,10 @@ their hand-written `Doc`.
   `References`, `OpenQuestions`; `design.Doc` ends `OpenQuestions`,
   `References`, `Decisions`; `investigation.Doc` ends `Recommendation`,
   `References`, `OpenQuestions`, `Decisions`.
+- **`pkg/impl`, `pkg/runbook`: `apidiff` reports no difference.**
+  `impl.Doc` ends `Dependencies`, `References`, `OpenQuestions`,
+  `Decisions`. `runbook.Doc` has `LastVerified` before `Overview`, where
+  the template has the section; the rest is in the order it was.
 - **`Headings()` is unchanged for every type**: the generated tables
   equal the hand-written ones entry for entry.
 - **Doc comments are the schema's.** The text `go doc` prints for `Doc`,

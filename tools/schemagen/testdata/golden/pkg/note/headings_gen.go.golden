@@ -9,6 +9,8 @@ const (
 	kindSteps   = "steps"
 	kindChecks  = "checks"
 	kindOutcome = "outcome"
+	kindEntry   = "entry"
+	kindDetail  = "detail"
 )
 
 // headings is the heading table Parse falls back to for a document that
@@ -18,6 +20,8 @@ var headings = kinds.HeadingSpec{
 	{Kind: kindSteps, Level: 2, Prefix: "step"},
 	{Kind: kindChecks, Level: 3, Text: "checks", Parent: kindSteps},
 	{Kind: kindOutcome, Level: 2, Text: "outcome"},
+	{Kind: kindEntry, Level: 2, Prefix: "entry"},
+	{Kind: kindDetail, Level: 3, Text: "detail", Parent: kindEntry},
 }
 
 // Headings returns the heading table this package infers regions from, for

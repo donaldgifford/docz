@@ -58,7 +58,7 @@ type Doc struct {
 
 // fillRegions sets each field of out that a region fills: the switch from a
 // region's kind to its reader. An unclosed region is skipped, and a kind
-// with no field has no case.
+// with no field, or one Parse walks itself, has no case.
 func fillRegions(out *Doc, doc []byte, regions []docparse.Region) {
 	for _, r := range regions {
 		if !r.Closed {

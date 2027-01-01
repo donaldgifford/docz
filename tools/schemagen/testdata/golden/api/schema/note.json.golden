@@ -47,6 +47,29 @@
       "required": false,
       "repeat": false,
       "regions": []
+    },
+    {
+      "kind": "entry",
+      "heading": {
+        "level": 2,
+        "prefix": "Entry"
+      },
+      "reader": "text",
+      "required": false,
+      "repeat": true,
+      "regions": [
+        {
+          "kind": "detail",
+          "heading": {
+            "level": 3,
+            "text": "Detail"
+          },
+          "reader": "text",
+          "required": false,
+          "repeat": false,
+          "regions": []
+        }
+      ]
     }
   ],
   "skeleton": [

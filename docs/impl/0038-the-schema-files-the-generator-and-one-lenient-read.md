@@ -757,13 +757,17 @@ difference goes in the migration guide.
 - [x] Investigation: the same. A region may now fill more than one
   field (`also` blocks with `fill_doc`), which the context and the
   conclusion do; six of eleven regions use a hand-written function.
-- [ ] IMPL: the same, including the phase and task grammar's fields.
-  The heading table and the skeleton are generated. deferred - human
-  required: its `Doc` is decided after the three plain types (the
-  trial gate's answer).
-- [ ] Runbook: the same.
-  The heading table and the skeleton are generated. deferred - human
-  required: its `Doc`, as IMPL's.
+- [x] IMPL: the same, including the phase and task grammar's fields.
+  Decided 2027-01-01: generate it. `Doc` and the switch are generated;
+  `Phases` is a `walked` field, declared by the schema and filled by
+  the package's own walk, and `Phase`, `Task`, and `Marker` stay
+  hand-written. No golden changed, `apidiff` reports nothing, and sixty
+  seconds of `FuzzParse` found nothing.
+- [x] Runbook: the same.
+  As IMPL: `Procedures` and `Scenarios` are `walked`, and `Parse` hands
+  the switch the top-level regions only, as the hand-written one read
+  them. No golden changed, `apidiff` reports nothing, and sixty seconds
+  of `FuzzParse` found nothing.
 - [x] Delete the three agreement tests from Phase 2 for each type as its
   tables become generated, since there is nothing left to agree with.
   The heading-table and skeleton tests are deleted for all six types;

@@ -58,35 +58,7 @@ func Parse(doc []byte) (Doc, error) {
 		Inferred: inferred,
 	}
 
-	for _, r := range regions {
-		if !r.Closed {
-			continue
-		}
-
-		body := kinds.RegionBytes(doc, r)
-
-		switch r.Kind {
-		case kindObjective:
-			out.Objective = kinds.Body(body)
-			out.Implements = implementsIn(body)
-		case "in-scope":
-			out.InScope = kinds.ShiftItems(kinds.Items(body), r)
-		case "out-of-scope":
-			out.OutOfScope = kinds.ShiftItems(kinds.Items(body), r)
-		case "file-changes":
-			out.FileChanges = fileChanges(body, r)
-		case "testing":
-			out.Testing = shiftTasks(docparse.TaskItems(body), r)
-		case kindDependencies:
-			out.Dependencies = kinds.Body(body)
-		case kindOpenQuestions:
-			out.OpenQuestions = kinds.ShiftQuestions(kinds.OpenQuestions(body), r)
-		case kindDecisions:
-			out.Decisions = kinds.ShiftDecisions(kinds.Decisions(body), r)
-		case kindReferences:
-			out.References = kinds.ShiftReferences(kinds.References(body), r)
-		}
-	}
+	fillRegions(&out, doc, regions)
 
 	out.Phases, err = parsePhases(doc, regions)
 	if err != nil {
@@ -94,6 +66,19 @@ func Parse(doc []byte) (Doc, error) {
 	}
 
 	return out, nil
+}
+
+// readObjective fills the two fields the objective region holds: its body
+// and the documents it implements.
+func readObjective(out *Doc, body []byte, _ docparse.Region) {
+	out.Objective = kinds.Body(body)
+	out.Implements = implementsIn(body)
+}
+
+// readTesting reads the testing region's checkboxes, on the document's
+// lines.
+func readTesting(body []byte, r docparse.Region) []docparse.TaskItem {
+	return shiftTasks(docparse.TaskItems(body), r)
 }
 
 // implementsIn reads the document IDs from the objective region's

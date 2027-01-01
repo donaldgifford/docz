@@ -28,7 +28,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/donaldgifford/docz/v3/pkg/docz/config"
 	"github.com/donaldgifford/docz/v3/pkg/doczcore/kinds"
 )
 
@@ -51,48 +50,6 @@ func (e *DuplicateProcedureError) Error() string {
 
 	return fmt.Sprintf("runbook: two procedures claim the token %q, at lines %s",
 		e.Token, strings.Join(numbers, " and "))
-}
-
-// Doc is a parsed runbook: one field per section of the template.
-//
-// Every string is copied out of the input, so a caller may reuse or modify
-// the bytes it passed to Parse.
-type Doc struct {
-	// Frontmatter, as document.ParseFrontmatter read it.
-	ID      string
-	Title   string
-	Status  config.Status
-	Author  string
-	Created string
-
-	// Inferred is true when the document carried no docz markers and its
-	// spans came from its headings instead. A consumer surfaces it; the
-	// library never logs.
-	Inferred bool
-
-	// Overview is the overview region's prose, without its Service and
-	// Owner lines, which have fields of their own.
-	Overview string
-	Service  string
-	Owner    string
-
-	// LastVerified is the Last Verified table's first data row. It is nil
-	// while that row is still the template's empty one: a runbook nobody
-	// has run has no verification, not a verification with no date.
-	LastVerified *Verification
-
-	When          []kinds.Item
-	Prerequisites []kinds.Item
-
-	// Procedures and Scenarios are in document order.
-	Procedures []Procedure
-	Scenarios  []Scenario
-
-	// Escalation holds the escalation table's rows; a wholly empty row is
-	// the template's placeholder and is dropped.
-	Escalation []Contact
-
-	References []kinds.Reference
 }
 
 // Verification is the most recent end-to-end run of a runbook, read from

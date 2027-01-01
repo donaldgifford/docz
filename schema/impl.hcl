@@ -4,6 +4,8 @@ type "impl" {
   go_package        = "pkg/impl"
   generate_headings = true
   generate_skeleton = true
+  generate_doc      = true
+  doc_comment       = "a parsed IMPL document: one field per section of the template. Every string is copied out of the input, so a caller may reuse or modify the bytes it passed to Parse."
 
   status "Draft" {}
   status "In Progress" {}
@@ -12,6 +14,14 @@ type "impl" {
   status "Cancelled" {}
 
   region "objective" {
+    field    = "Objective"
+    doc      = "Objective is the objective region's body."
+    go_type  = "string"
+    fill_doc = "readObjective"
+    also "Implements" {
+      type = "[]string"
+      doc  = "Implements holds the document IDs from the \"**Implements:**\" field."
+    }
     heading {
       level = 2
       text  = "Objective"
@@ -27,6 +37,7 @@ type "impl" {
     required = true
 
     region "in-scope" {
+      field = "InScope"
       check = "checkItems"
       heading {
         level = 3
@@ -37,6 +48,7 @@ type "impl" {
     }
 
     region "out-of-scope" {
+      field = "OutOfScope"
       check = "checkItems"
       heading {
         level = 3
@@ -48,6 +60,10 @@ type "impl" {
   }
 
   region "phase" {
+    field   = "Phases"
+    doc     = "Phases are the phase regions in document order."
+    go_type = "[]Phase"
+    walked  = true
     heading {
       level  = 3
       prefix = "Phase"
@@ -77,7 +93,11 @@ type "impl" {
   }
 
   region "file-changes" {
-    check = "checkFileChangesTable"
+    field   = "FileChanges"
+    doc     = "FileChanges are the rows of the file-changes table."
+    go_type = "[]FileChange"
+    fill    = "fileChanges"
+    check   = "checkFileChangesTable"
     heading {
       level = 2
       text  = "File Changes"
@@ -88,6 +108,10 @@ type "impl" {
   }
 
   region "testing" {
+    field   = "Testing"
+    doc     = "Testing are the checkboxes in the testing region. They are never tasks: a consumer counting progress must not include them, which is why they have their own field and their own type (DESIGN-0014 §3)."
+    go_type = "[]docparse.TaskItem"
+    fill    = "readTesting"
     heading {
       level = 2
       text  = "Testing Plan"
@@ -96,6 +120,7 @@ type "impl" {
   }
 
   region "dependencies" {
+    field = "Dependencies"
     heading {
       level = 2
       text  = "Dependencies"
@@ -104,6 +129,7 @@ type "impl" {
   }
 
   region "references" {
+    field = "References"
     check = "checkReferences"
     heading {
       level = 2
@@ -114,6 +140,8 @@ type "impl" {
   }
 
   region "open-questions" {
+    field = "OpenQuestions"
+    doc   = "OpenQuestions is nil when the document has none. The section is optional for every type but design."
     check = "checkOpenQuestions"
     heading {
       level = 2
@@ -123,6 +151,7 @@ type "impl" {
   }
 
   region "decisions" {
+    field = "Decisions"
     heading {
       level = 2
       text  = "Decisions"
