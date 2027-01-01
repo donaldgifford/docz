@@ -41,6 +41,8 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(schemagen)* Generate every type's heading table and skeleton
 - *(schemagen)* Generate Doc for rfc, design, and investigation
 - *(schemagen)* Generate the kind catalogue from the schema files
+- *(schemagen)* Generate Doc for impl and runbook
+- *(schemagen)* Generate the layout model's schema and OpenAPI components
 
 ### Bug Fixes
 
@@ -101,6 +103,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(layer)* Hold the importers of a type package to a list
 - *(consumer)* Call Read and pkg/doccheck from outside the module
 - *(schemagen)* Delete the heading-table and skeleton agreement tests
+- *(ui)* Scope the session menu's provider check to the menu
 
 ### Miscellaneous Tasks
 
@@ -116,6 +119,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(chart)* Bump charts/docz to 2.0.0-beta.5
 - Ignore a stray schemagen build at the root
 - *(ui)* Install the design system from npmjs.org
+- *(chart)* Renumber the v3 beta to v3.0.0-beta.1
 
 ## [2.11.0] - 2026-12-30
 
