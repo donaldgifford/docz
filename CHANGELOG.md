@@ -115,6 +115,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
 - *(chart)* Bump charts/docz to 2.0.0-beta.4 for v3.0.0-beta.4
 - *(chart)* Bump charts/docz to 2.0.0-beta.5
 - Ignore a stray schemagen build at the root
+- *(ui)* Install the design system from npmjs.org
 
 ## [2.11.0] - 2026-12-30
 
