@@ -180,6 +180,8 @@ nothing imports it yet.
   exactly and out of any grouped update.
   **Deferred** - human required: the rule is in; the host rule waits for
   a token encrypted for this repository, which only a person can make.
+  **No longer needed (2026-12-31):** the package is installed from
+  npmjs.org, which Renovate reads without a host rule.
   The file says what to add.
 - [ ] Open a pull request from a fork that touches `ui/` and record
   whether the `ui` job can install (DESIGN-0028 question 5). Act on the
